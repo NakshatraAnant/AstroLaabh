@@ -25,6 +25,11 @@ _HEATED = re.compile(r"\bheat(?:ed|[\s-]treat\w*|ing)\b|हीटेड", re.IGN
 _NATURE = {"natural": re.compile(r"\b(?:natural|original|asli|genuine|real|ओरिजिनल)\b|असली|प्राकृतिक", re.IGNORECASE), "synthetic": re.compile(r"\b(?:synthetic|lab[\s-](?:made|grown|created)|artificial|nakli|fake|imitation)\b|नकली", re.IGNORECASE), "cultured": re.compile(r"\bcultured\b", re.IGNORECASE)}
 
 
+# "Tahiti origin": a place the glossary does not know is still a statement that needs checking
+_PLACE = re.compile(r"\b([A-Z][a-z]{3,19})\s+origin\b|\borigin\s*(?:is|hai|:|-)\s*([A-Z][a-z]{3,19})\b")
+_NOT_A_PLACE = {"what", "which", "whose", "country", "same", "natural", "original", "genuine", "stone", "this", "that", "their", "your", "best", "good", "iska", "iski", "uska", "uski", "pukka", "sahi", "exact", "verified", "certified"}
+
+
 @dataclass(frozen=True)
 class Slot:
     attribute: str
@@ -49,6 +54,11 @@ def extract(text: str) -> list[Slot]:
             if kind == "finger" and key in ("index", "middle") and text[start:end].lower() in ("index", "middle") and not re.search(r"finger|ungli|उंगली", text, re.IGNORECASE):
                 continue
             slots.append(Slot(kind, key, text[start:end], start))
+    if not any(s.attribute == "origin" for s in slots):
+        for m in _PLACE.finditer(text):
+            place = m.group(1) or m.group(2)
+            if place.lower() not in _NOT_A_PLACE and not g.keys("gemstone", place):
+                slots.append(Slot("origin", place.lower(), place, m.start(1) if m.group(1) else m.start(2)))
     for value, start, end in g.numbers(text):
         rest, before = text[end:], text[:start]
         money = bool(_MONEY_BEFORE.search(before) or _MONEY_AFTER.match(rest))

@@ -624,6 +624,7 @@ class Integration(Base):
 class Notification(Base):
     __tablename__ = "notifications"
     __table_args__ = (Index("ix_notifications_inbox", "user_id", "read_at", "created_at"),)
+    __mapper_args__ = {"eager_defaults": False}  # reading the new row back would fail when it is addressed to someone else
     id: Mapped[uuid.UUID] = pk()
     user_id: Mapped[uuid.UUID] = fk("users.id", index=False)
     kind: Mapped[str] = mapped_column(String(40), nullable=False)

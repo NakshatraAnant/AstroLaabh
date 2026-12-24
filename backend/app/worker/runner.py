@@ -23,6 +23,7 @@ from .. import models as m
 from ..core import audit, weblog
 from ..core.config import PROJECT_ROOT, get_settings
 from ..core.db import session_scope
+from ..core.errors import AppError
 from ..core.resources import memory_mb
 from ..core.security import now
 from ..services import jobs, pipeline
@@ -127,8 +128,8 @@ class Worker:
         except LostJob:
             log.warning("job %s was taken over by another worker", job_id)
             return "lost"
-        except (ExtractionError, LlmError) as exc:
-            retry = getattr(exc, "retryable", False)
+        except (ExtractionError, LlmError, AppError) as exc:
+            retry = exc.status >= 500 if isinstance(exc, AppError) else getattr(exc, "retryable", False)
             log.warning("job %s failed: %s", job_id, exc.code)
             return self._give_up(job_id, exc.code, exc.message, retry)
         except (OperationalError, MemoryError, OSError):

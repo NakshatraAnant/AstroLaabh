@@ -65,6 +65,7 @@ def current(request: Request, token: Annotated[HTTPAuthorizationCredentials | No
         if user is None or not user.is_active or not live:  # signing out or disabling an account takes effect at once
             raise AppError(401, "session_ended", "Your session has ended. Please sign in again.")
         allowed = frozenset(s.scalars(select(m.RolePermission.permission_id).where(m.RolePermission.role_id == user.role_id)))
+        request.state.user_id = str(user.id)  # for the access log
         principal = Principal(user.id, user.email, user.full_name, user.role_id, user.staff_id, allowed, claims.session_id, ip, user.must_change_password)
     if principal.must_change_password and not request.url.path.endswith(("/auth/me", "/auth/password", "/auth/logout")):
         raise AppError(403, "password_change_required", "Set a new password before continuing.")
