@@ -167,3 +167,25 @@ def test_sales_call_has_no_customer_summary_and_says_not_discussed(as_, worker, 
     r = as_("manager").get(f"/conversations/{made}/internal-report")
     remedies = next(x for x in r["sections"] if x["key"] == "remedies")
     assert remedies["remedies"] == [] and remedies["empty"].startswith("Not discussed")
+
+
+def test_mantra_given_as_a_plain_instruction_reaches_the_customer(as_, worker, knowledge):
+    """In Hindi "108 baar bolna" is an instruction, although it is not worded as a request."""
+    text = VTT.replace("Asar har vyakti", "Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti")
+    r = as_("astrologer").get(f"/conversations/{consultation(as_, worker, text)}/customer-report")
+    found = r["content"]["mantras_rituals"][0]
+    assert found["name"] == "Om Brim Brihaspataye Namah" and {i["label"]: i["value"] for i in found["instructions"]} == {"Repetitions": "108 baar", "Time": "Morning"}
+
+
+def test_anything_left_out_is_pointed_out_to_the_reviewer(as_, session):
+    c = as_("astrologer")
+    r = c.get(f"/conversations/{session}/customer-report")
+    saved = c.put(f"/customer-reports/{r['id']}", edited(r, gemstones=[]))
+    assert any(x["code"] == "left_out" and "Yellow Sapphire" in x["message"] and x["severity"] == "confirm" for x in saved["checks"])
+
+
+def test_question_about_results_is_not_a_delivery_question(as_, session):
+    card = as_("reviewer").get(f"/conversations/{session}/analysis")
+    question = next(q for q in card["questions"] if "asar" in q["text"])
+    assert question["status"] == "answered"
+    assert not any("delivery" in f["detail"] for f in card["follow_ups"])

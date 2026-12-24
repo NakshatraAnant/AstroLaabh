@@ -302,7 +302,7 @@ def from_wording(lines: list[Line], kind: str) -> list[ClaimDraft]:
                 break
     if chart:
         example = chart[0][1][:160]
-        text = f"“{example}”" if len(chart) == 1 else f"{len(chart)} statements about the chart, for example “{example}”"
+        text = example if len(chart) == 1 else f"{len(chart)} statements about the chart, for example “{example}”"
         refs = list(dict.fromkeys(r for r, _ in chart))
         out.append(ClaimDraft(refs[0], text, "astrology", None, "chart", also=refs[1:]))
     return out

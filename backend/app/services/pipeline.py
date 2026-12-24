@@ -335,7 +335,8 @@ def new_customer_report(s: Session, conversation: m.Conversation, analysis: m.An
 def report_checks(s: Session, report: m.CustomerReport) -> list[dict]:
     lines = lines_from(utterances(s, report.conversation_id))
     claims = [{"status": c.status, "subject": c.subject, "ref": c.ref, "explanation": c.explanation} for c in s.scalars(select(m.Claim).where(m.Claim.analysis_id == report.analysis_id))] if report.analysis_id else []
-    found = consultation.review_checks(report.content, lines, claims)
+    analysis = s.get(m.Analysis, report.analysis_id) if report.analysis_id else None
+    found = consultation.review_checks(report.content, lines, claims, analysis.facts.get("remedies") if analysis else None)
     return [{"id": hashlib.sha256(f"{c['code']}|{c['place']}|{c['message']}".encode()).hexdigest()[:12], **c} for c in found]
 
 

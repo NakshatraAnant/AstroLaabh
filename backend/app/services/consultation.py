@@ -90,6 +90,8 @@ _DO = re.compile(
     r"\b(?:i (?:would )?(?:recommend|suggest|advise)|recommend\w*|suggest\w*|you (?:should|can|may|need to|must|have to)|(?:he|she|they) (?:should|can|must)|should (?:wear|take|do|chant|keep)|please (?:wear|chant|do|keep|donate)|wear (?:a |an |the |it|this)|take (?:a |an |the )?\w+|chant|recite|donate|feed|offer|light|keep a|also keep|do the|perform"
     r"|pehn(?:na chahiye|iye|o|ein|lo|en)|pehen(?:na chahiye|iye|o| lena| lijiye| lo)|pahen(?:na chahiye|iye|o| lena| lijiye)|dhaa?ran (?:kare\w*|kar\w*|kijiye)|(?:kar(?:iye|en|ein|na chahiye|o|lena)|kijiye|kar (?:lijiye|len[a]?|lo|dijiye)|jaap kar\w*|padh(?:iye|o|en|na)|rakh(?:iye|o|en|na)|jala(?:iye|o|na)|chadha(?:iye|o|na)|chahiye|le (?:lijiye|lo|lena)))\b"
     r"|पहन(?:िए|ें|ना चाहिए|िये|ो)|धारण कर|कीजिए|करें|करिए|जाप|रखें|रखिए|चाहिए", re.IGNORECASE)
+_TO_DO = re.compile(r"\b(?:bol|jap|padh|sun|likh|gaa|kar|le|de|rakh|jala|chadha|pehn|pehen|pahan|pahen|pahn)(?:na|ni)(?:\s+(?:hai|hoga|hogi|rahega|padega))?\s*(?:[.,;!।]|$)|(?:बोल|पढ़|जप|कर|पहन|रख|जला|चढ़ा|ले|दे)ना(?:\s+(?:है|होगा))?\s*(?:[.,;!।]|$)", re.IGNORECASE)
+_OWN_PLAN = re.compile(r"\b(?:main|mai|mein|hum|mujhe|mujhko|humein|i|we)\b|मैं|मुझे|हम", re.IGNORECASE)
 _BECAUSE = re.compile(r"\b(?:because|since|as (?=it\b|it's|your\b|you\b|the\b|this\b|he\b|she\b|his\b|her\b)|kyunki|kyuki|kyonki|kyon ki|so that|taaki|taki|which will|which helps?(?= you| with| your))\b\s*|(?:क्योंकि|ताकि)\s*", re.IGNORECASE)
 _THEREFORE = re.compile(r"\s*[,;]?\s*\b(?:so|therefore|that is why|that's why|isliye|is liye|isi liye|is wajah se|to aap|hence)\b\s*|\s*[,;]?\s*इसलिए\s*", re.IGNORECASE)
 
@@ -178,7 +180,9 @@ def _stance(text: str, mention: _Mention) -> str | None:
     clause = _clause(text[low:high], mention.gem) if mention.gem else text[low:high]
     if _AGAINST.search(clause):
         return "advised_against"
-    return "recommended" if _DO.search(clause) else None
+    if _DO.search(clause) or (_TO_DO.search(clause) and not _OWN_PLAN.search(clause)):
+        return "recommended"
+    return None
 
 
 def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
@@ -395,7 +399,22 @@ def texts(content: dict) -> list[tuple[str, str]]:
     return [(place, text) for place, text in out if text and text.strip()]
 
 
-def review_checks(content: dict, lines: list[Line], claims: list[dict]) -> list[dict]:
+_LEFT_OUT = {"recommended": "was recommended", "unclear": "was mentioned, but it is unclear whether it was recommended", "only_discussed": "was mentioned, but not clearly recommended"}
+
+
+def _left_out(content: dict, remedies: list[dict]) -> list[dict]:
+    shown = g.fold(" ".join(text for _, text in texts(content)))
+    stones = set(g.keys("gemstone", " ".join(i.get("name", "") for i in content.get("gemstones", []))))
+    out = []
+    for r in remedies:
+        if r["status"] not in _LEFT_OUT or (r["type"] == "gemstone" and set(g.keys("gemstone", r["name"])) & stones) or g.fold(r["name"]) in shown:
+            continue
+        out.append({"severity": "confirm", "code": "left_out", "place": "Gemstones" if r["type"] == "gemstone" else "Mantras and rituals" if r["type"] in ("mantra", "ritual") else "Other remedies",
+                    "message": f"{r['name']} {_LEFT_OUT[r['status']]} ({', '.join(r['refs'][:3])}). It is not in the summary. Add it if it belongs there."})
+    return out
+
+
+def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies: list[dict] | None = None) -> list[dict]:
     """What a reviewer must fix or confirm before a summary can be approved."""
     checks: list[dict] = []
     spoken = [l.text for l in lines]
@@ -405,6 +424,7 @@ def review_checks(content: dict, lines: list[Line], claims: list[dict]) -> list[
         missing = unsupported_details(text, spoken)
         if missing:
             checks.append({"severity": "confirm", "code": "not_in_transcript", "place": place, "message": f"{', '.join(f'“{x}”' for x in missing[:4])} does not appear in the transcript."})
+    checks += _left_out(content, remedies or [])
     recommended = " ".join(i.get("name", "") for i in content.get("gemstones", []))
     stones = set(g.keys("gemstone", recommended))
     for c in claims:

@@ -20,6 +20,7 @@ _FREE = re.compile(r"\b(?:free|muft|no (?:extra )?charge|koi charge nahi)\b|म�
 _WHEN = re.compile(r"\b(?:today|tonight|tomorrow|kal|aaj|parso|next week|agle hafte|same day)\b|कल|आज|परसों", _I)
 
 
+_EFFECT = r"asar|effect\w*|results?\b|fayda|faayda|fark\b|farak|difference|improve\w*|start(?:s)? working|kaam kar\w*"
 _ARRIVES = re.compile(r"deliver|reach|arriv|receiv|ship|dispatch|pahunch|pahuch|milega|milegi|mil jay|aa jay|मिल|पहुँच|पहुंच|डिलीवर", _I)
 
 
@@ -49,6 +50,8 @@ ASKS = [
     _ask("price", "the price", r"\b(?:price|cost|rate|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t))),
     _ask("delivery", "the delivery time", r"\b(?:how (?:many|long)[^.?!]{0,25}(?:day|deliver|reach|arrive|take|ship)\w*|when will (?:it|i|my|the)[^.?!]{0,30}(?:arrive|reach|come|get|receive|deliver)|delivery (?:time|date|kab|kitne)|kitne din(?:o)? (?:me|mein|lag)|kab (?:tak )?(?:milega|milegi|mil jayega|aayega|ayega|pahunch\w*|deliver)|deliver\w* (?:kab|kitne))\b|कितने दिन|कब (?:तक )?(?:मिलेगा|मिलेगी|आएगा|पहुँचेगा)",
          lambda t: any(_slot("days", "weeks", "months", "hours")(x) or (_ARRIVES.search(x) and (_slot("day")(x) or _WHEN.search(x))) for x in language.sentences(t))),
+    _ask("effect", "when to expect a result", rf"\b(?:kab|kitne|kitna|how (?:long|soon|many)|when)\b[^.?!]{{0,40}}(?:{_EFFECT})|(?:{_EFFECT})[^.?!]{{0,25}}\b(?:kab|kitne|how (?:long|soon)|when)\b|(?:कब|कितने|कितना)[^.?!]{{0,30}}(?:असर|फायदा|फ़ायदा|परिणाम)",
+         lambda t: any(_slot("days", "weeks", "months")(x) or re.search(rf"(?:{_EFFECT}|असर|फायदा|फ़ायदा|परिणाम)[^.?!]*(?:alag|differ|var(?:y|ies)|depend|guarant|fix|nahi|not|अलग|नहीं)|(?:alag|differ|var(?:y|ies)|depend)[^.?!]*(?:{_EFFECT}|person|vyakti|insaan)", x, _I) for x in language.sentences(t))),
     _ask("finger", "which finger", r"\b(?:which|what|kis|kaun ?si|konsi)\b[^.?!]{0,14}\b(?:finger|ungli|ungali)\b|किस उ[ंँ]गली|कौन ?सी उ[ंँ]गली", _slot("finger")),
     _ask("metal", "which metal", r"\b(?:which|what|kis|kaun ?si|konsi)\b[^.?!]{0,14}\b(?:metal|dhatu)\b|\b(?:gold|silver|sone|chandi)\s+(?:or|ya)\s+(?:gold|silver|sone|chandi|panchdhatu)\b|किस धातु", _slot("metal")),
     _ask("day", "which day", r"\b(?:which|what|kis|kaun ?se)\b[^.?!]{0,10}\b(?:day|din)\b|किस दिन|कौन ?से दिन", _slot("day")),
@@ -80,7 +83,10 @@ def parts(text: str) -> list[Part]:
     for sentence in language.sentences(text):
         if not language.is_question(sentence):
             continue
-        part = Part(sentence, [a for a in ASKS if a.asked.search(sentence)], bool(not _WH.search(sentence)), bool(_EARLIER.search(sentence)))
+        asks = [a for a in ASKS if a.asked.search(sentence)]
+        if any(a.key == "effect" for a in asks) and not re.search(r"deliver|reach|arriv|pahunch|pahuch|parcel|courier|order|डिलीवर|पहुँच|पहुंच", sentence, _I):
+            asks = [a for a in asks if a.key != "delivery"]  # "in how many days will I see a result?"
+        part = Part(sentence, asks, bool(not _WH.search(sentence)), bool(_EARLIER.search(sentence)))
         found.append(part)
     return found
 

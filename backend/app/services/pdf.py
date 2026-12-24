@@ -203,7 +203,7 @@ def internal(r: dict) -> bytes:
     people = f"{'Astrologer' if r['type'] == 'consultation' else 'Team member'}: {mark(r['staff'] or 'Not identified')}{'' if r['staff_confirmed'] or not r['staff'] else ' (suggested, not confirmed)'}"
     score = "No overall score" if a["overall_score"] is None else f"Overall score {a['overall_score']:g} out of 100"
     story: list = [
-        _p(f"{r['type_label']} report", SMALL), _p(mark(r["title"]), TITLE), Spacer(1, 5),
+        _p(f"{r['type_label']} report", SMALL), _p(re.sub(r"(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})", "\\1\u00a0\\2\u00a0\\3", mark(r["title"])), TITLE), Spacer(1, 5),
         Table([[Dial(a["overall_score"], a["evidence_coverage"]), [
             _p(f"<b>{score}</b>"), _p(f"{a['evidence_coverage']:g}% of the rubric could be assessed from this material.", SMALL), Spacer(1, 4), _p(people), _p(f"Customer: {mark(r['customer'] or 'Not identified')}"),
             _p(f"Date: {_date(r['occurred_at'])}"), _p(f"Source: {r['channel_label']}")]]], colWidths=[42 * mm, WIDTH - 42 * mm], style=[("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]),
@@ -248,19 +248,27 @@ def _section(s: dict) -> list:
         for d in r.get("instructions") or []:
             lines.append(_bullet(f"{mark(d['label'])}: {mark(str(d['value']))}{_refs(d['refs'])}" + (' <font color="#A33327">Two different answers were given.</font>' if d.get("conflict") else "")))
         out.append(KeepTogether(lines))
+    spoken: dict[tuple, list[dict]] = {}
     for c in s.get("claims") or []:
-        lines = [_p(f"“{mark(c['statement'][:300])}”{_refs([c['ref']])}"), _p(f'<font color="{_tone(c["status"])}"><b>{c["status_label"]}</b></font>. {mark(c["explanation"])}', SMALL)]
-        if c["source"]:
-            lines.append(_p(f"Reference: {mark(c['source']['title'])}{', ' + mark(c['source']['location']) if c['source'].get('location') else ''}{' (sample data)' if c['source']['is_sample'] else ''}. “{mark((c['source']['excerpt'] or '')[:240])}”", SMALL))
-        if c["expert_decision"]:
-            lines.append(_p(f"Expert decision: {c['expert_decision'].replace('_', ' ')}. {mark(c['expert_reason'])}", SMALL))
+        spoken.setdefault((c["ref"], c["statement"]), []).append(c)
+    for (ref, statement), claims in spoken.items():  # one sentence can hold several details; it is quoted once
+        lines = [_p(f"{mark(statement[:300]) if '“' in statement else f'“{mark(statement[:300])}”'}{_refs([ref])}")]
+        sources: dict[tuple, dict] = {}
+        for c in claims:
+            decided = f" Expert decision: {c['expert_decision'].replace('_', ' ')}. {mark(c['expert_reason'])}" if c["expert_decision"] else ""
+            lines.append(_p(f'<font color="{_tone(c["status"])}"><b>{c["status_label"]}</b></font>. {mark(c["explanation"])}{decided}', SMALL))
+            if c["source"]:
+                sources.setdefault((c["source"]["title"], c["source"].get("location"), c["source"]["excerpt"]), c["source"])
+        for x in sources.values():
+            place = f", {mark(x['location'])}" if x.get("location") else ""
+            lines.append(_p(f"Reference: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '').strip(' ;')[:240])}”", SMALL))
         out.append(KeepTogether([*lines, Spacer(1, 5)]))
     for q in s.get("questions") or []:
         out.append(_bullet(f"{mark(q['text'])}{_refs([q['ref']], [q['time']] if q.get('time') else None)} – {'partly answered' if q['status'] == 'partly' else 'not answered'}"))
     for f in s.get("findings") or []:
         out.append(KeepTogether([_p(f'{mark(f["title"])} <font color="{_tone(f["severity"])}" size="8.5">{f["severity"].upper()}</font>' + (f' <font color="#5B686B" size="8.5">{f["status"]}</font>' if f["status"] != "open" else ""), SUB), _p(mark(f["explanation"])), *_cite(f["evidence"], 2)]))
     if s.get("follow_ups"):
-        out += [_p("Suggested follow-ups", SUB), *[_bullet(f"<b>{mark(f['title'])}</b>. {mark(f['detail'])}") for f in s["follow_ups"]]]
+        out += [_p("Suggested follow-ups", SUB), *[_bullet(f"<b>{mark(f['title'])}</b>{'' if f['title'].rstrip()[-1:] in '.!?।' else '.'} {mark(f['detail'])}") for f in s["follow_ups"]]]
     if not out and s.get("empty"):
         out.append(_p(mark(s["empty"])))
     if s.get("note"):

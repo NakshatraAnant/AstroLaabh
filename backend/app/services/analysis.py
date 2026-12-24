@@ -475,7 +475,7 @@ def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> 
         out.append(FollowUpDraft("expert_review", f"Expert to review {len(expert)} statement{'s' if len(expert) > 1 else ''}", "; ".join(c.draft.statement[:110] for c in expert[:3]), "medium", list(dict.fromkeys(r for c in expert for r in (c.draft.ref, *c.draft.also)))[:5], 72))
     promised = facts.get("commitments") or facts.get("next_steps") or []
     for c in promised[:3]:
-        out.append(FollowUpDraft("keep_promise", f"Check this was done: {c['text']}"[:200], "The team member said this would happen.", "medium", c["refs"], 48))
+        out.append(FollowUpDraft("keep_promise", f"Check this was done: {c['text'].rstrip(' .!।')}"[:200], "The team member said this would happen.", "medium", c["refs"], 48))
     unique, seen = [], set()
     for f in out:
         key = (f.kind, tuple(f.refs)) if f.kind != "correct_statement" else (f.kind, f.detail)
