@@ -1,0 +1,82 @@
+{
+ "id": "wa15",
+ "title": "Media, deleted messages and clock going backwards",
+ "language": "Hinglish",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "+91 98000 12345",
+ "date": "29/11/2026",
+ "export": "android",
+ "questions": {
+  "M2": [
+   "answered",
+   "partly"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim"
+ ],
+ "score": [
+  65,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "+91 98000 12345",
+   "at": "2026-11-29T10:15:00",
+   "text": "<Media omitted>"
+  },
+  {
+   "ref": "M2",
+   "role": "customer",
+   "name": "+91 98000 12345",
+   "at": "2026-11-29T10:16:00",
+   "text": "Ye stone asli hai kya?"
+  },
+  {
+   "ref": "M3",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-29T10:20:00",
+   "text": "This message was deleted"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-29T10:21:00",
+   "text": "Photo se pakka nahi bata sakte. Aap certificate number bhej dijiye, main lab se check karke kal tak bata dunga."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "+91 98000 12345",
+   "at": "2026-11-29T10:19:00",
+   "text": "Certificate nahi mila tha"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-29T10:25:00",
+   "text": "Koi baat nahi. Aap stone hamare Jaipur center par test karwa sakte hain. Address bhej raha hoon."
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "ca05",
+ "title": "Support call about a late order",
+ "type": "support",
+ "language": "Hinglish",
+ "team": "Arjun",
+ "customer": "Seema",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "partly",
+   "unanswered"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "questions.concern_acknowledged": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes",
+   "partly"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim"
+ ],
+ "score": [
+  65,
+  100
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Namaste, AstroLaabh support se Arjun bol raha hoon. Bataiye kaise madad karun?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Seema",
+   "text": "Mera order das din se nahi aaya. Mujhe Friday tak chahiye tha, puja hai ghar pe.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Maaf kijiye, aapko pareshani hui. Order number bata dijiye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Seema",
+   "text": "Order number do teen paanch saat.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Dhanyavaad. Courier ke hisaab se parcel Delhi me hai aur kal dopahar tak pahunch jayega.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Seema",
+   "text": "Agar kal nahi aaya to?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Agar kal shaam chhe baje tak nahi aata, to main khud aapko call karunga aur doosra parcel same day bhejenge.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Seema",
+   "text": "Theek hai. Shipping ka paisa wapas milega kya?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Iske liye mujhe manager se poochna padega. Main aaj shaam tak aapko message kar dunga.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Seema",
+   "text": "Ok, thank you.",
+   "confidence": 0.95
+  }
+ ]
+}

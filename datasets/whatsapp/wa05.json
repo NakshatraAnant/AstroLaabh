@@ -1,0 +1,48 @@
+{
+ "id": "wa05",
+ "title": "Only the customer's side is present",
+ "language": "English",
+ "team": null,
+ "customer": "Vikram Nair",
+ "date": "21/11/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "unclear"
+  ]
+ },
+ "claims": {},
+ "criteria": {},
+ "findings": [
+  "customer_waiting"
+ ],
+ "absent": [
+  "unanswered_question"
+ ],
+ "score": null,
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Vikram Nair",
+   "at": "2026-11-21T09:12:00",
+   "text": "Hi, do you have hessonite in 6.25 ratti?"
+  },
+  {
+   "ref": "M2",
+   "role": "customer",
+   "name": "Vikram Nair",
+   "at": "2026-11-21T09:13:00",
+   "text": "I need it before Diwali"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Vikram Nair",
+   "at": "2026-11-21T18:40:00",
+   "text": "Hello? Any update?"
+  }
+ ]
+}

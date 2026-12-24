@@ -1,0 +1,79 @@
+"""Finds wearing instructions, prices and policies in a sentence using vocabulary rules, not a model."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+
+from . import glossary as g
+
+_UNIT = {
+    "weight_ratti": r"ratti|rati|रत्ती", "weight_carat": r"carats?|karats?|cts?|कैरेट|kairat",
+    "count": r"times|baar|bar|बार|mala|maala|माला|jaap|jap|जाप", "days": r"(?:working |business |calendar )?days?|din|दिन|कार्य ?दिवस", "weeks": r"weeks?|hafte|hafta|हफ्ते", "months": r"months?|mahine|mahina|महीने",
+    "hours": r"hours?|hrs?|ghante|घंटे", "percent": r"%|percent|pratishat|प्रतिशत",
+}
+_AFTER = {k: re.compile(rf"^\s*[-–]?\s*(?:to\s+|se\s+)?(?:{v})(?![a-z])", re.IGNORECASE) for k, v in _UNIT.items()}
+_MONEY_BEFORE = re.compile(r"(?:₹|rs\.?|inr|rupees|rupaye|रु\.?|रुपये)\s*$", re.IGNORECASE)
+_MONEY_AFTER = re.compile(r"^\s*(?:/-|rs\b|rupees|rupaye|rupay|rupiya|inr|₹|रुपये|रुपए)", re.IGNORECASE)
+_PRICE_WORD = re.compile(r"(?:price|rate|cost|costs|charges?|fees?|mrp|amount|total|daam|keemat|kimat|कीमत|दाम)\b[^.?!\d]{0,22}$|(?:कीमत|दाम|मूल्य)[^.?!\d]{0,22}$", re.IGNORECASE)
+_PER = re.compile(r"(?:per|/|prati|प्रति)\s*(carat|ct|ratti|kairat|piece|pc|gram|mukhi|कैरेट|रत्ती)|(?:carat|ratti|kairat)\s*(?:ka|ke hisaab|ke hisab)", re.IGNORECASE)
+_MANTRA = re.compile(r"((?:\bom\b|\baum\b|ॐ|ओम)\s+(?:nam(?:ah|aha|a|o)\s+(?:shivaya?|bhagv\w+\s+\w+|bhagav\w+\s+\w+|narayan\w*)|नम[ःो:]?\s*(?:शिवाय|भगवते\s+\S+|नारायणाय))|(?:\bom\b|\baum\b|ॐ|ओम)[^.,;!?\n]{2,70}?(?:namah(?:a)?|namaha|namo|swaha|svaha|नमः|नम:|स्वाहा))", re.IGNORECASE)
+_TIME = {"morning": r"morning|subah|savere|सुबह|sunrise|suryoday|sooryoday", "evening": r"evening|shaam|sham ko|शाम|sunset", "bath": r"after (?:a )?bath|nahane ke baad|snan ke baad|nahakar|स्नान"}
+
+
+_UNTREATED = re.compile(r"\bun-?(?:heated|treated)\b|\b(?:not|no|non|never|without|bina|zero)[\s-]+(?:been\s+|any\s+|kisi\s+|koi\s+)?(?:heat|treat)\w*|\bheat(?:ed)?\s+nah[i]n?\b|बिना हीट", re.IGNORECASE)
+_HEATED = re.compile(r"\bheat(?:ed|[\s-]treat\w*|ing)\b|हीटेड", re.IGNORECASE)
+_NATURE = {"natural": re.compile(r"\b(?:natural|original|asli|genuine|real|ओरिजिनल)\b|असली|प्राकृतिक", re.IGNORECASE), "synthetic": re.compile(r"\b(?:synthetic|lab[\s-](?:made|grown|created)|artificial|nakli|fake|imitation)\b|नकली", re.IGNORECASE), "cultured": re.compile(r"\bcultured\b", re.IGNORECASE)}
+
+
+@dataclass(frozen=True)
+class Slot:
+    attribute: str
+    value: str | float
+    text: str
+    start: int
+
+
+def extract(text: str) -> list[Slot]:
+    slots: list[Slot] = []
+    if m := _UNTREATED.search(text):
+        slots.append(Slot("treatment", "untreated", m.group(), m.start()))
+    elif m := _HEATED.search(text):
+        slots.append(Slot("treatment", "heated", m.group(), m.start()))
+    elif m := re.search(r"\b(?:minor oil|oiled|oil treat\w*)\b", text, re.IGNORECASE):
+        slots.append(Slot("treatment", "oiled", m.group(), m.start()))
+    for nature, pattern in _NATURE.items():
+        if (m := pattern.search(text)) and not re.search(r"\b(?:not|nahi|nahin)\s*$", text[:m.start()], re.IGNORECASE):
+            slots.append(Slot("nature", nature, m.group(), m.start()))
+    for kind in ("origin", "finger", "metal", "day", "hand", "certification"):
+        for key, start, end in g.find(kind, text):
+            if kind == "finger" and key in ("index", "middle") and text[start:end].lower() in ("index", "middle") and not re.search(r"finger|ungli|उंगली", text, re.IGNORECASE):
+                continue
+            slots.append(Slot(kind, key, text[start:end], start))
+    for value, start, end in g.numbers(text):
+        rest, before = text[end:], text[:start]
+        money = bool(_MONEY_BEFORE.search(before) or _MONEY_AFTER.match(rest))
+        if not money and value >= 100 and _PRICE_WORD.search(before) and not any(p.match(rest) for p in _AFTER.values()):
+            money = True  # "Price is 24,000"
+        per = _PER.match(re.sub(r"^\s*(?:/-|rs\.?|rupees|rupaye|rupay|rupiya|inr|₹|रुपये|रुपए)?\s*(?:ka|ki|hai|है)?\s*", "", rest, flags=re.IGNORECASE)) or _PER.search(rest[:22])
+        if money or (per and value >= 50):
+            unit = (per.group(1) or "carat").lower() if per else None
+            unit = {"ct": "carat", "kairat": "carat", "कैरेट": "carat", "रत्ती": "ratti", "pc": "piece"}.get(unit, unit)
+            slots.append(Slot(f"price_per_{unit}" if unit else "price", value, text[start:end], start))
+            continue
+        for attribute, pattern in _AFTER.items():
+            if pattern.match(rest):
+                slots.append(Slot(attribute, value, text[start:end + pattern.match(rest).end()].strip(), start))
+                break
+    for m in _MANTRA.finditer(text):
+        slots.append(Slot("mantra", re.sub(r"\s+", " ", m.group(1)).strip(), m.group(1), m.start()))
+    for key, pattern in _TIME.items():
+        if m := re.search(pattern, text, re.IGNORECASE):
+            slots.append(Slot("time", key, m.group(), m.start()))
+    return sorted(slots, key=lambda s: s.start)
+
+
+def ranges_overlap(a: float, values: list[float], tolerance: float = 0.02) -> bool:
+    """True if a equals one of the values, or lies between a [low, high] pair, within tolerance."""
+    if len(values) == 2 and values[0] <= values[1]:
+        return values[0] * (1 - tolerance) <= a <= values[1] * (1 + tolerance)
+    return any(abs(a - v) <= tolerance * max(abs(v), 1e-9) for v in values)

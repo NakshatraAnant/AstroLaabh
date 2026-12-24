@@ -1,0 +1,170 @@
+{
+ "id": "ca04",
+ "title": "Sales call with a clear close",
+ "type": "sales",
+ "language": "English",
+ "team": "Riya",
+ "customer": "Joseph",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M5:price": "verified",
+  "M5:origin": "verified",
+  "M7:price": "verified",
+  "M9:days": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "requirement.used_details": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "questions.concern_acknowledged": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes"
+  ],
+  "recommendation.options": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "next_steps.made_it_easy": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question",
+  "unresolved_objection"
+ ],
+ "score": [
+  85,
+  100
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Riya",
+   "text": "Hello, this is Riya from AstroLaabh. Am I speaking with Joseph?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "Yes, speaking. I had asked about an emerald on your website.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Riya",
+   "text": "Thank you for your time. Is the emerald for you, and has an astrologer advised the weight?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "It is for me. The advice was five point two five ratti.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Riya",
+   "text": "We have a five point two five ratti emerald from Zambia for twenty four thousand rupees. It has a certificate from an independent gem laboratory.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "That is a bit expensive for me. Is there a discount?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Riya",
+   "text": "I understand it is a big purchase. If you pay online in advance, you get five percent off. We also have a four point two five ratti piece for eighteen thousand rupees, but it is lighter than you were advised.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "How long does delivery take?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Riya",
+   "text": "Five to seven working days.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "Okay, I will take the bigger one with the advance payment.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Riya",
+   "text": "Wonderful. I will send you the payment link on WhatsApp in ten minutes, and I will call you tomorrow at eleven to confirm the ring size.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Joseph",
+   "text": "Great, thank you.",
+   "confidence": 0.95
+  }
+ ]
+}

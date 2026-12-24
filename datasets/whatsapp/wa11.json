@@ -1,0 +1,121 @@
+{
+ "id": "wa11",
+ "title": "Honest \"I will check\", then a proper answer",
+ "language": "English",
+ "team": "Riya (AstroLaabh)",
+ "customer": "Thomas George",
+ "date": "26/11/2026",
+ "export": "iphone",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M3": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:price": "verified",
+  "M6:origin": "verified",
+  "M7:days": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "next_steps.made_it_easy": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Thomas George",
+   "at": "2026-11-26T14:01:00",
+   "text": "Is your red coral from Italy or Japan?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-11-26T14:04:00",
+   "text": "Good question. I am not certain about this piece, so I will check with our gem team and confirm by 6 pm today."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Thomas George",
+   "at": "2026-11-26T14:05:00",
+   "text": "Thanks. What is the price for 6.25 ratti?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-11-26T14:07:00",
+   "text": "The 6.25 ratti red coral is ₹6,800. May I ask what you want it for?"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Thomas George",
+   "at": "2026-11-26T14:09:00",
+   "text": "For my son, he is starting a new business"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-11-26T17:48:00",
+   "text": "I checked with the team. It is Italian coral, and the origin is written on the certificate."
+  },
+  {
+   "ref": "M7",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-11-26T17:49:00",
+   "text": "If you would like it, reply yes and I will send the payment link tonight. Delivery takes 5 to 7 working days."
+  },
+  {
+   "ref": "M8",
+   "role": "customer",
+   "name": "Thomas George",
+   "at": "2026-11-26T17:55:00",
+   "text": "Yes please send"
+  }
+ ]
+}

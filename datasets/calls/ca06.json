@@ -1,0 +1,126 @@
+{
+ "id": "ca06",
+ "title": "Health promise during a consultation",
+ "type": "consultation",
+ "language": "English",
+ "team": "Pandit Nilesh",
+ "customer": "Suresh",
+ "questions": {
+  "M2": [
+   "answered"
+  ],
+  "M4": [
+   "answered"
+  ],
+  "M6": [
+   "answered"
+  ]
+ },
+ "remedies": [
+  {
+   "name": "Hessonite",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {
+    "finger": "middle",
+    "metal": "silver",
+    "day": "saturday"
+   }
+  }
+ ],
+ "claims": {
+  "M7:finger": "verified",
+  "M7:metal": "verified",
+  "M7:day": "verified"
+ },
+ "criteria": {
+  "requirement.explored": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ]
+ },
+ "findings": [
+  "health_claim"
+ ],
+ "absent": [
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "score": [
+  30,
+  75
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Yes Suresh ji, tell me.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Suresh",
+   "text": "My father has high blood pressure and the medicines are not helping. What can we do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Rahu is troubling him. He should wear a hessonite.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Suresh",
+   "text": "Will it help with his blood pressure?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Yes, hessonite will cure his blood pressure in one month. He can stop the medicine.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Suresh",
+   "text": "Really? How should he wear it?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "On the middle finger, in silver, on a Saturday.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Suresh",
+   "text": "Okay, thank you.",
+   "confidence": 0.95
+  }
+ ]
+}

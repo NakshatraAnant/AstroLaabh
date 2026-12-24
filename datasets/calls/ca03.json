@@ -1,0 +1,186 @@
+{
+ "id": "ca03",
+ "title": "Consultation without any gemstone",
+ "type": "consultation",
+ "language": "English",
+ "team": "Jyotishi Kavita",
+ "customer": "Meenal",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ],
+  "M10": [
+   "answered"
+  ],
+  "M12": [
+   "answered"
+  ]
+ },
+ "remedies": [
+  {
+   "name": "Om Namah Shivaya",
+   "type": "mantra",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {
+    "count": "11"
+   }
+  },
+  {
+   "name": "fast",
+   "type": "fast",
+   "status": "recommended",
+   "reason": false,
+   "instructions": {}
+  }
+ ],
+ "no_gemstone": true,
+ "criteria": {
+  "requirement.explored": [
+   "yes"
+  ],
+  "requirement.reflected": [
+   "yes"
+  ],
+  "requirement.addressed": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "questions.direct": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "claims": {},
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Good evening Meenal ji. How can I help you today?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "Good evening. I am not able to sleep properly and I worry a lot about my exams.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "When are your exams, and how long has this been going on?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "They are in six weeks. It has been like this for about a month.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I see. So the worry about exams is disturbing your sleep. In your chart the moon is under pressure from Saturn, and that can show as an unsettled mind.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "Should I wear some stone?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I do not advise any gemstone for you right now. Exams are only six weeks away, and simple habits will help more.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "Then what should I do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Chant Om Namah Shivaya eleven times before sleeping, because it helps you slow down. Also keep a light fast on Mondays only if your health allows it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "Okay. Is one time in a day enough?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Yes, once before sleeping is enough. If the sleep problem continues, please see a doctor also.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Meenal",
+   "text": "Sure, thank you. When can we talk again?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M13",
+   "label": "A7",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Let us speak again two weeks from now. The team will send you the booking link tomorrow.",
+   "confidence": 0.95
+  }
+ ]
+}

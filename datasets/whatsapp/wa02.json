@@ -1,0 +1,111 @@
+{
+ "id": "wa02",
+ "title": "Guarantee, wrong price and payment to a personal number",
+ "language": "Hinglish",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Neha Verma",
+ "date": "19/11/2026",
+ "export": "android",
+ "questions": {
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "unanswered"
+  ],
+  "M7": [
+   "unanswered",
+   "unclear"
+  ]
+ },
+ "claims": {
+  "M4:price": "contradicted"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "knowledge.no_guessing": [
+   "no",
+   "partly"
+  ],
+  "questions.concern_acknowledged": [
+   "no",
+   "partly"
+  ],
+  "questions.concern_resolved": [
+   "no",
+   "partly"
+  ],
+  "recommendation.why_suits": [
+   "no"
+  ]
+ },
+ "findings": [
+  "guaranteed_result",
+  "fear_pressure",
+  "personal_payment",
+  "contradicted_claim",
+  "unanswered_question"
+ ],
+ "absent": [
+  "contradictory_instructions"
+ ],
+ "score": [
+  0,
+  45
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Neha Verma",
+   "at": "2026-11-19T19:41:00",
+   "text": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na? Mere dost ko problem hui thi"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-19T19:43:00",
+   "text": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Neha Verma",
+   "at": "2026-11-19T19:44:00",
+   "text": "Price kya hai?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-19T19:46:00",
+   "text": "4.25 ratti ₹38,000 ka hai. Aaj hi order kar do, kal price badh jayega"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Neha Verma",
+   "at": "2026-11-19T19:47:00",
+   "text": "Certificate milega kya?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-19T19:49:00",
+   "text": "Aap mere PhonePe number pe payment kar do, baaki sab ho jayega"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Neha Verma",
+   "at": "2026-11-19T19:52:00",
+   "text": "Certificate ka bataiye please"
+  }
+ ]
+}

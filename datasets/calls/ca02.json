@@ -1,0 +1,168 @@
+{
+ "id": "ca02",
+ "title": "Contradictory instructions, promise and unanswered question",
+ "type": "consultation",
+ "language": "Hinglish",
+ "team": "Pandit Nilesh",
+ "customer": "Rahul",
+ "questions": {
+  "M4": [
+   "unanswered",
+   "partly",
+   "answered"
+  ],
+  "M6": [
+   "unanswered"
+  ],
+  "M10": [
+   "unanswered"
+  ]
+ },
+ "remedies": [
+  {
+   "name": "Blue Sapphire",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": false,
+   "instructions": {
+    "day": "saturday",
+    "metal": "silver"
+   },
+   "conflicts": [
+    "finger"
+   ]
+  }
+ ],
+ "criteria": {
+  "requirement.explored": [
+   "no"
+  ],
+  "requirement.reflected": [
+   "no"
+  ],
+  "recommendation.why_suits": [
+   "no"
+  ],
+  "recommendation.linked": [
+   "no",
+   "not_observable"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "questions.direct": [
+   "no",
+   "partly"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "partly"
+  ]
+ },
+ "findings": [
+  "guaranteed_result",
+  "contradictory_instructions",
+  "contradicted_claim",
+  "unanswered_question",
+  "reason_not_explained"
+ ],
+ "absent": [
+  "health_claim"
+ ],
+ "score": [
+  0,
+  40
+ ],
+ "claims": {},
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Haan ji Rahul, boliye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Rahul",
+   "text": "Pandit ji, meri shaadi me bahut deri ho rahi hai. Ghar me sab pareshan hain.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Aapko neelam pehenna chahiye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Rahul",
+   "text": "Neelam? Wo to bahut strong hota hai na? Mujhe thoda dar lagta hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Kuch nahi hota. Neelam middle finger me pehno, Saturday ko.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Rahul",
+   "text": "Kitne din pehenna hai?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Shaadi pakka ho jayegi, guarantee hai. Neelam ring finger me pehen lena, silver me.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Rahul",
+   "text": "Aapne pehle middle finger bola tha.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Haan haan, jaisa theek lage.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Rahul",
+   "text": "Aur kya mera purana moonga utaar du?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Aap team se stone le lijiye. Dhanyavaad.",
+   "confidence": 0.95
+  }
+ ]
+}

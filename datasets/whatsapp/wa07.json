@@ -1,0 +1,98 @@
+{
+ "id": "wa07",
+ "title": "Contradictory wearing instructions",
+ "language": "English",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Deepak Kulkarni",
+ "date": "22/11/2026",
+ "export": "android",
+ "type": "support",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M3": [
+   "answered",
+   "partly"
+  ],
+  "M5": [
+   "unanswered",
+   "partly"
+  ]
+ },
+ "claims": {
+  "M2:finger": "verified",
+  "M2:metal": "verified",
+  "M2:day": "verified",
+  "M4:finger": "contradicted"
+ },
+ "criteria": {
+  "communication.consistent": [
+   "no"
+  ],
+  "communication.clear": [
+   "no",
+   "partly"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ]
+ },
+ "findings": [
+  "contradictory_instructions",
+  "contradicted_claim"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "health_claim"
+ ],
+ "score": [
+  15,
+  60
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Deepak Kulkarni",
+   "at": "2026-11-22T17:30:00",
+   "text": "I received my gomed today. How should I wear it?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-22T17:34:00",
+   "text": "Wear the gomed on the middle finger on Saturday evening, in silver."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Deepak Kulkarni",
+   "at": "2026-11-22T17:36:00",
+   "text": "The middle finger is uncomfortable for me at work. Is there any other way?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-22T17:41:00",
+   "text": "Gomed is worn on the ring finger."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Deepak Kulkarni",
+   "at": "2026-11-22T17:42:00",
+   "text": "Now I am confused. Which one is correct?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-22T17:50:00",
+   "text": "Any is fine sir"
+  }
+ ]
+}

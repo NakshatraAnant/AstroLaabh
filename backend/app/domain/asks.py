@@ -1,0 +1,125 @@
+"""Splits a customer's question into the details it asks for and checks which of them later replies gave.
+
+"What is the price, is it from Zambia, and do you accept returns?" holds three asks. A reply that only gives the
+price answers one of three. Asks this vocabulary does not know are left for the language model to judge.
+"""
+from __future__ import annotations
+
+import re
+from collections.abc import Callable
+from dataclasses import dataclass, field
+
+from . import language, slots
+
+_I = re.IGNORECASE
+_YES_NO_REPLY = re.compile(
+    r"^\W*(?:(?:hello|namaste|hi|sir|madam|ma'?am|ji|ok(?:ay)?)\W+)*(?:yes|yeah|yep|no|nope|haan?|ji\W+haan?|haanji|nahi|nahin|bilkul|sure|of course|certainly|definitely|zaroor|zarur|not (?:at all|possible|available)|हाँ|हां|जी|नहीं|नही|बिल्कुल|ज़रूर|जरूर)(?![a-z])", _I)
+_WH = re.compile(r"\b(?:what|which|when|where|why|who|how|kaun ?s[aei]|kon ?s[aei]|konsa|kaise|kaisa|kaisi|kab|kahan|kaha|kitn[aei]|kyun|kyu|kyon|kis|kya (?:hai|hoga|kar[uo]\w*|rate|price|matlab))\b|कैसे|कब|कहाँ|कहां|कितन|क्यों|किस|कौन|क्या है|क्या होगा", _I)
+_EARLIER = re.compile(r"\b(?:my|mere|meri|mera|other|baaki|baki|previous|earlier|pehle wale|rest of the|remaining|both|dono)\b[^.?!]{0,24}\b(?:questions?|sawal\w*|sawaal\w*|queries|query|points?)\b|(?:बाकी|दूसरे|मेरे)[^.?!]{0,20}(?:सवाल|प्रश्न)", _I)
+_FREE = re.compile(r"\b(?:free|muft|no (?:extra )?charge|koi charge nahi)\b|मुफ़्त|मुफ्त", _I)
+_WHEN = re.compile(r"\b(?:today|tonight|tomorrow|kal|aaj|parso|next week|agle hafte|same day)\b|कल|आज|परसों", _I)
+
+
+_ARRIVES = re.compile(r"deliver|reach|arriv|receiv|ship|dispatch|pahunch|pahuch|milega|milegi|mil jay|aa jay|मिल|पहुँच|पहुंच|डिलीवर", _I)
+
+
+def _slot(*names: str) -> Callable[[str], bool]:
+    return lambda text: any(s.attribute in names or (s.attribute.startswith("price") and "price" in names) for s in slots.extract(text))
+
+
+def _says(pattern: str) -> Callable[[str], bool]:
+    compiled = re.compile(pattern, _I)
+    return lambda text: bool(compiled.search(text))
+
+
+@dataclass(frozen=True)
+class Ask:
+    key: str
+    label: str
+    asked: re.Pattern
+    given: Callable[[str], bool]
+    yes_no: bool = False  # "yes" or "no" is a complete answer
+
+
+def _ask(key: str, label: str, asked: str, given: Callable[[str], bool], yes_no: bool = False) -> Ask:
+    return Ask(key, label, re.compile(asked, _I), given, yes_no)
+
+
+ASKS = [
+    _ask("price", "the price", r"\b(?:price|cost|rate|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t))),
+    _ask("delivery", "the delivery time", r"\b(?:how (?:many|long)[^.?!]{0,25}(?:day|deliver|reach|arrive|take|ship)\w*|when will (?:it|i|my|the)[^.?!]{0,30}(?:arrive|reach|come|get|receive|deliver)|delivery (?:time|date|kab|kitne)|kitne din(?:o)? (?:me|mein|lag)|kab (?:tak )?(?:milega|milegi|mil jayega|aayega|ayega|pahunch\w*|deliver)|deliver\w* (?:kab|kitne))\b|कितने दिन|कब (?:तक )?(?:मिलेगा|मिलेगी|आएगा|पहुँचेगा)",
+         lambda t: any(_slot("days", "weeks", "months", "hours")(x) or (_ARRIVES.search(x) and (_slot("day")(x) or _WHEN.search(x))) for x in language.sentences(t))),
+    _ask("finger", "which finger", r"\b(?:which|what|kis|kaun ?si|konsi)\b[^.?!]{0,14}\b(?:finger|ungli|ungali)\b|किस उ[ंँ]गली|कौन ?सी उ[ंँ]गली", _slot("finger")),
+    _ask("metal", "which metal", r"\b(?:which|what|kis|kaun ?si|konsi)\b[^.?!]{0,14}\b(?:metal|dhatu)\b|\b(?:gold|silver|sone|chandi)\s+(?:or|ya)\s+(?:gold|silver|sone|chandi|panchdhatu)\b|किस धातु", _slot("metal")),
+    _ask("day", "which day", r"\b(?:which|what|kis|kaun ?se)\b[^.?!]{0,10}\b(?:day|din)\b|किस दिन|कौन ?से दिन", _slot("day")),
+    _ask("weight", "the weight", r"\b(?:how many|kitn[ei]|what|which)\s+(?:ratti|rati|carats?|weight)\b|\b(?:weight|wajan|vajan)\s+(?:kitna|kya)\b|कितने रत्ती|कितना वज़?न", _slot("weight_ratti", "weight_carat")),
+    _ask("count", "how many times", r"\b(?:how many times|kitni (?:baar|bar|mala)|kitne (?:jaap|jap))\b|कितनी बार", _slot("count")),
+    _ask("certificate", "the certificate", r"\b(?:certificat\w*|certified|lab report)\b|सर्टिफिकेट|प्रमाण ?पत्र", _says(r"certificat|certified|\blab\b|laborator|report|सर्टिफिकेट|प्रमाण"), True),
+    _ask("origin", "where it is from", r"\b(?:origin|where (?:is|does|did)[^.?!]{0,25}from|kahan (?:ka|ki|se)|kaha (?:ka|ki|se)|from which (?:country|place)|(?:is|are) (?:it|this|the|your)[^.?!]{0,25} from)\b|कहाँ (?:का|की|से)|कहां (?:का|की|से)", lambda t: _slot("origin")(t) or bool(re.search(r"\borigin\b", t, _I))),
+    _ask("treatment", "whether it is treated", r"\b(?:un)?(?:heated|treated|treatment)\b|हीटेड", _slot("treatment"), True),
+    _ask("nature", "whether it is genuine", r"\b(?:is|are|ye|yeh|kya|will)\b[^.?!]{0,40}\b(?:natural|original|genuine|real|asli|nakli|fake|authentic)\b|\b(?:asli|original|genuine|natural|real)\b[^.?!]{0,16}\b(?:hai|he|h|hoga|na)\b|how (?:will|do|can) i know[^.?!]{0,30}(?:genuine|real|original|natural|fake)|असली|नकली",
+         lambda t: _slot("nature")(t) or bool(re.search(r"certificat|\blab\b|laborator|सर्टिफिकेट", t, _I)), True),
+    _ask("returns", "the return policy", r"\b(?:returns?|refund|exchange|replace(?:ment)?|wapas|vapas|money back)\b|वापस|रिटर्न", _says(r"return|refund|exchange|replac|wapas|vapas|money back|वापस|रिटर्न"), True),
+    _ask("availability", "whether it is available", r"\b(?:do you (?:have|sell|keep)|is (?:it|this) available|available|in stock|stock (?:me|mein)|milega kya|mil jayega|mil sakta|rakhte (?:ho|hain))\b|उपलब्ध|मिल (?:जाएगा|सकता)", _says(r"\b(?:available|in stock|stock (?:me|mein)|we have|out of stock|not available|mil jayega|hamare paas)\b|उपलब्ध"), True),
+]
+
+
+@dataclass
+class Part:
+    text: str
+    asks: list[Ask] = field(default_factory=list)
+    yes_no: bool = False
+    earlier: bool = False  # points back to questions asked before
+
+
+def parts(text: str) -> list[Part]:
+    """Question sentences in one message, each with the details it asks for. Greetings and chasers are left out."""
+    if language.is_chaser(text):
+        return []
+    found = []
+    for sentence in language.sentences(text):
+        if not language.is_question(sentence):
+            continue
+        part = Part(sentence, [a for a in ASKS if a.asked.search(sentence)], bool(not _WH.search(sentence)), bool(_EARLIER.search(sentence)))
+        found.append(part)
+    return found
+
+
+@dataclass
+class Judgement:
+    status: str | None  # answered | partly | unanswered, or None when the model has to judge
+    ref: str | None
+    missing: list[str]
+    open_asks: list[Ask]
+
+
+def judge(found: list[Part], replies: list, earlier_open: list[Ask]) -> Judgement:
+    """replies: later lines from the team, oldest first. earlier_open: asks still open from the previous question."""
+    asks: list[Ask] = []
+    unknown = []
+    for part in found:
+        if part.earlier and not part.asks:
+            asks += [a for a in earlier_open if a not in asks]
+            if not earlier_open:
+                unknown.append(part)
+        elif part.asks:
+            asks += [a for a in part.asks if a not in asks]
+        else:
+            unknown.append(part)
+    first = replies[0] if replies else None
+    direct = bool(first and _YES_NO_REPLY.search(first.text))
+    given: dict[str, str] = {}
+    for a in asks:
+        hit = next((r.ref for r in replies if a.given(r.text)), None)
+        if hit is None and direct and a.yes_no and sum(x.yes_no for x in asks) == 1 and not any(p.asks and _WH.search(p.text) and a in p.asks for p in found):
+            hit = first.ref
+        if hit:
+            given[a.key] = hit
+    undecided = [p for p in unknown if not (direct and p.yes_no)]
+    if undecided:
+        return Judgement(None, next(iter(given.values()), None), [a.label for a in asks if a.key not in given], [a for a in asks if a.key not in given])
+    done = len(given) + (len(unknown) if direct else 0)
+    total = len(asks) + len(unknown)
+    left = [a for a in asks if a.key not in given]
+    status = "answered" if done == total else "partly" if done else "unanswered"
+    return Judgement(status, next(iter(given.values()), first.ref if direct and unknown else None), [a.label for a in left], left)

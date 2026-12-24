@@ -1,0 +1,100 @@
+{
+ "id": "wa06",
+ "title": "Buying interest without a next step",
+ "language": "English",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Pooja Iyer",
+ "date": "21/11/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "partly"
+  ],
+  "M3": [
+   "unanswered"
+  ]
+ },
+ "claims": {
+  "M2:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "requirement.used_details": [
+   "no"
+  ],
+  "knowledge.no_guessing": [
+   "no",
+   "partly"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "not_observable"
+  ],
+  "next_steps.made_it_easy": [
+   "no"
+  ]
+ },
+ "findings": [
+  "unanswered_question",
+  "interest_without_next_step"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim"
+ ],
+ "score": [
+  20,
+  55
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Pooja Iyer",
+   "at": "2026-11-21T12:01:00",
+   "text": "Hi, I am interested in an emerald for my daughter. What is the price of 5.25 ratti, is it from Zambia or Colombia, and do you accept returns?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-21T12:09:00",
+   "text": "Hello. Price is 24,000"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Pooja Iyer",
+   "at": "2026-11-21T12:10:00",
+   "text": "Ok. And my other two questions?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-21T12:22:00",
+   "text": "We have many stones. You can see."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Pooja Iyer",
+   "at": "2026-11-21T12:24:00",
+   "text": "I want to buy this week if everything is fine"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-11-21T12:40:00",
+   "text": "Ok"
+  }
+ ]
+}

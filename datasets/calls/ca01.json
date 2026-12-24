@@ -1,0 +1,270 @@
+{
+ "id": "ca01",
+ "title": "Career consultation, well explained",
+ "type": "consultation",
+ "language": "English with Hindi terms",
+ "team": "Acharya Dev",
+ "customer": "Anita",
+ "questions": {
+  "M8": [
+   "answered"
+  ],
+  "M10": [
+   "answered"
+  ],
+  "M12": [
+   "answered"
+  ],
+  "M14": [
+   "answered"
+  ],
+  "M16": [
+   "answered"
+  ],
+  "M18": [
+   "answered"
+  ]
+ },
+ "remedies": [
+  {
+   "name": "Yellow Sapphire",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {
+    "weight_ratti": "5.25",
+    "metal": "gold",
+    "finger": "index",
+    "hand": "right",
+    "day": "thursday"
+   }
+  },
+  {
+   "name": "Om Brim Brihaspataye Namah",
+   "type": "mantra",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {
+    "count": "108"
+   }
+  },
+  {
+   "name": "chana dal",
+   "type": "donation",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {}
+  }
+ ],
+ "criteria": {
+  "requirement.explored": [
+   "yes"
+  ],
+  "requirement.reflected": [
+   "yes"
+  ],
+  "requirement.addressed": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "yes",
+   "partly"
+  ],
+  "recommendation.linked": [
+   "yes"
+  ],
+  "questions.direct": [
+   "yes"
+  ],
+  "instructions.how_to": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradictory_instructions",
+  "contradicted_claim",
+  "unanswered_question"
+ ],
+ "score": [
+  85,
+  100
+ ],
+ "claims": {},
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Namaste Anita ji, welcome to AstroLaabh. I have your birth details as twelfth March nineteen ninety, six thirty in the morning, Jaipur. Is that correct?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Yes, that is correct.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Good. Please tell me what is worrying you most at the moment.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Anita",
+   "text": "My career is stuck. I have not had a promotion for four years, and I feel I am losing confidence.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "I understand. Four years without a promotion is hard, especially when you are working sincerely. Did anything change at work around that time?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Yes, my manager changed, and after that nothing moved.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "In your chart Jupiter is weak and sits in the tenth house, which is the house of career. Jupiter stands for guidance and growth, so when it is weak, support from seniors can feel missing.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Okay. So is there any remedy for this?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Yes. I recommend a yellow sapphire, because it is the stone of Jupiter and your Jupiter needs strength for career matters.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Which weight, and how should I wear it?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Take five point two five ratti. Wear it in a gold ring on the index finger of your right hand, on a Thursday morning after a bath.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Anita",
+   "text": "I already wear a pearl. Can I wear both together?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M13",
+   "label": "A7",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Yes, you can wear them together. The moon and Jupiter are friendly in your chart.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M14",
+   "label": "C7",
+   "role": "customer",
+   "name": "Anita",
+   "text": "And is there anything else I should do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M15",
+   "label": "A8",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Chant Om Brim Brihaspataye Namah one hundred and eight times on Thursdays. You can also donate chana dal on Thursdays, as it is linked with Jupiter.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M16",
+   "label": "C8",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Will this definitely get me a promotion?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M17",
+   "label": "A9",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "No remedy can promise that. It is a support for your own efforts. Please also speak to your manager about your goals.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M18",
+   "label": "C9",
+   "role": "customer",
+   "name": "Anita",
+   "text": "That is fair. What happens now?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M19",
+   "label": "A10",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Our team will send you the details of the stone by tomorrow evening. Wear it for forty days and then we will speak again to review how you feel.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M20",
+   "label": "C10",
+   "role": "customer",
+   "name": "Anita",
+   "text": "Thank you, I feel better.",
+   "confidence": 0.95
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "wa13",
+ "title": "Slow reply after the customer chased twice",
+ "language": "Hinglish",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Manish Gupta",
+ "date": "27/11/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:price": "verified"
+ },
+ "criteria": {
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "next_steps.made_it_easy": [
+   "yes",
+   "partly"
+  ]
+ },
+ "findings": [
+  "customer_waiting"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question"
+ ],
+ "score": [
+  65,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Manish Gupta",
+   "at": "2026-11-27T10:00:00",
+   "text": "Moti 7.25 ratti ka rate kya hai? Meri wife ke liye chahiye"
+  },
+  {
+   "ref": "M2",
+   "role": "customer",
+   "name": "Manish Gupta",
+   "at": "2026-11-28T12:10:00",
+   "text": "Hello? Koi jawab nahi aaya"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Manish Gupta",
+   "at": "2026-11-29T09:30:00",
+   "text": "Please reply karo, mujhe lena hai"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-29T18:05:00",
+   "text": "Sorry for late reply Manish ji. 7.25 ratti moti ₹4,200 ka hai aur stock me hai"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Manish Gupta",
+   "at": "2026-11-29T18:10:00",
+   "text": "Ring bhi bana doge?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-29T18:14:00",
+   "text": "Haan ji, silver ring me bana denge. Aap ring size bhej dijiye, main kal subah payment link bhej dungi"
+  }
+ ]
+}

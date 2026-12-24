@@ -1,0 +1,23 @@
+# Delivery, returns and payment (SAMPLE DATA, invented for testing)
+
+## Delivery
+Orders are delivered within 5 to 7 working days anywhere in India.
+A tracking link is sent on WhatsApp when the parcel leaves the warehouse.
+The delivery address can be changed until the parcel is out for delivery.
+
+## Returns and refunds
+Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+If a parcel arrives damaged, the customer should share photos within 48 hours. AstroLaabh then arranges a free replacement or a full refund.
+Consultation fees are not refundable once the session has taken place.
+
+## Payment
+Payments are accepted only through the official AstroLaabh payment link or company bank account.
+Team members must never ask for payment to a personal account or personal phone number.
+Prepaid orders get a discount of 5 percent.
+
+## Certificates
+Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory.
+The customer can check the certificate number with the laboratory.
+
+## Reply time
+Customer messages should receive a first reply within 4 working hours.

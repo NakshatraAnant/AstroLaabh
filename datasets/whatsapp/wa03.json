@@ -1,0 +1,116 @@
+{
+ "id": "wa03",
+ "title": "Hindi enquiry, one part left unanswered",
+ "language": "Hindi",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Asha Joshi",
+ "date": "12/11/2026",
+ "export": "android",
+ "questions": {
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "partly"
+  ]
+ },
+ "claims": {
+  "M4:finger": "verified",
+  "M4:metal": "verified",
+  "M4:day": "verified",
+  "M6:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.used_details": [
+   "yes",
+   "partly"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim"
+ ],
+ "score": [
+  65,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Asha Joshi",
+   "at": "2026-11-12T11:15:00",
+   "text": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-12T11:18:00",
+   "text": "नमस्ते आशा जी, आपका स्वागत है। क्या यह आपके लिए है? आपका बजट क्या है?"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Asha Joshi",
+   "at": "2026-11-12T11:19:00",
+   "text": "हाँ, मेरे लिए। बजट 30 हजार तक है। इसे किस उंगली में पहनते हैं?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-12T11:21:00",
+   "text": "पुखराज तर्जनी उंगली में, सोने की अंगूठी में, गुरुवार को सुबह पहना जाता है"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Asha Joshi",
+   "at": "2026-11-12T11:23:00",
+   "text": "कीमत क्या है और कितने दिन में मिलेगा?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-12T11:26:00",
+   "text": "5.25 रत्ती का पुखराज ₹28,500 का है, यह आपके बजट में आता है"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Asha Joshi",
+   "at": "2026-11-12T11:28:00",
+   "text": "ठीक है, मैं सोचकर बताती हूँ"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-12T11:30:00",
+   "text": "जी ज़रूर। कल सुबह 11 बजे तक मैं आपको फ़ोटो और सर्टिफिकेट भेज दूँगी"
+  }
+ ]
+}

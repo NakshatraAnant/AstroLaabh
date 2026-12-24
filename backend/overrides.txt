@@ -1,0 +1,2 @@
+# rapidocr asks for the desktop OpenCV build; servers use the headless one, which provides the same module.
+opencv-python ; sys_platform == "never"

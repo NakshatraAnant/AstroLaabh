@@ -1,0 +1,82 @@
+{
+ "id": "ca07",
+ "title": "Unclear audio and an unknown speaker",
+ "type": "consultation",
+ "language": "English",
+ "team": "Jyotishi Kavita",
+ "customer": "Unknown",
+ "questions": {},
+ "remedies": [],
+ "no_gemstone": true,
+ "criteria": {
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "contradictory_instructions"
+ ],
+ "limits": [
+  "uncertain_attribution",
+  "unclear_text"
+ ],
+ "score": null,
+ "claims": {},
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Please tell me your concern.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Unknown",
+   "text": "I want to know about [unclear] marriage.",
+   "confidence": 0.35
+  },
+  {
+   "ref": "M3",
+   "label": "U1",
+   "role": "unknown",
+   "name": null,
+   "text": "[unclear] the stone is not good for him.",
+   "confidence": 0.42
+  },
+  {
+   "ref": "M4",
+   "label": "A2",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Let us see the chart. Venus is well placed.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "C2",
+   "role": "customer",
+   "name": "Unknown",
+   "text": "[unclear] when [unclear]",
+   "confidence": 0.3
+  },
+  {
+   "ref": "M6",
+   "label": "A3",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I would like to look at the chart in detail. We will talk again on Wednesday at five.",
+   "confidence": 0.95
+  }
+ ]
+}

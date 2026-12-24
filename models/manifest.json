@@ -1,0 +1,86 @@
+{
+  "note": "Every model used by AstroLaabh Intelligence, pinned to an exact revision. Weights are not stored in the repository; scripts/setup/fetch_models.py downloads and verifies them.",
+  "models": [
+    {
+      "id": "llm-qwen3.5-4b", "role": "Conversation analysis (language model)", "stage": "runtime", "license": "Apache-2.0",
+      "base_model": "Qwen/Qwen3.5-4B", "publisher": "Alibaba Qwen; GGUF quantisation by Unsloth", "quantisation": "Q4_K_M",
+      "repo": "unsloth/Qwen3.5-4B-GGUF", "revision": "e87f176479d0855a907a41277aca2f8ee7a09523", "target": "llm",
+      "files": [{"path": "Qwen3.5-4B-Q4_K_M.gguf", "size": 2740937888, "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"}]
+    },
+    {
+      "id": "llm-qwen3.5-2b", "role": "Conversation analysis (low-memory alternative)", "stage": "runtime", "license": "Apache-2.0",
+      "base_model": "Qwen/Qwen3.5-2B", "publisher": "Alibaba Qwen; GGUF quantisation by Unsloth", "quantisation": "Q4_K_M",
+      "repo": "unsloth/Qwen3.5-2B-GGUF", "revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae", "target": "llm",
+      "files": [{"path": "Qwen3.5-2B-Q4_K_M.gguf", "size": 1280835840, "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223"}]
+    },
+    {
+      "id": "asr-hinglish-apex-src", "role": "Speech recognition, Hindi and Hinglish (source weights, converted locally to CTranslate2 int8)", "stage": "build", "license": "Apache-2.0",
+      "base_model": "openai/whisper-large-v3-turbo", "publisher": "Oriserve", "quantisation": "none (float16 source)",
+      "repo": "Oriserve/Whisper-Hindi2Hinglish-Apex", "revision": "f3214eed20b4e4d4144e739982d911f87b9cb223", "target": "src/hinglish-apex",
+      "files": [
+        {"path": "model.safetensors", "size": 1617825448, "sha256": "5560830fe8fa09b8cdf1b5926d0cc39a2586eadaad685d809e156432c4ebca80"},
+        {"path": "config.json", "size": 1194, "git_sha1": "c30d3e0c55150162e6e46365bd400085b32630a0"},
+        {"path": "generation_config.json", "size": 3584, "git_sha1": "12f1ee7e4ce9180bc94963e45002b4fa218c0153"},
+        {"path": "preprocessor_config.json", "size": 357, "git_sha1": "3f567c1115178e9fd2e1ef818dca934e22ca0c85"},
+        {"path": "tokenizer.json", "size": 3930645, "git_sha1": "33c8354828689f5daef89956ad477df739eccd16"}
+      ]
+    },
+    {
+      "id": "asr-hinglish-swift-src", "role": "Speech recognition, Hinglish (fast, low-memory; source weights)", "stage": "build", "license": "Apache-2.0",
+      "base_model": "openai/whisper-base", "publisher": "Oriserve", "quantisation": "none (float32 source)",
+      "repo": "Oriserve/Whisper-Hindi2Hinglish-Swift", "revision": "cd0d4d013062d542569135460a79025337df1982", "target": "src/hinglish-swift",
+      "files": [
+        {"path": "model.safetensors", "size": 290403936, "sha256": "235b2a5dfee28f64da3659954f8f644decc82dada8a07971b9a2246ded9594cb"},
+        {"path": "config.json", "size": 1193, "git_sha1": "e32f1dc7b3cdd7fabb0fc20a9ebb8792b9694be6"},
+        {"path": "generation_config.json", "size": 3562, "git_sha1": "447e2cf5c71b051cae175a7fb296ecb2a0ac8533"},
+        {"path": "preprocessor_config.json", "size": 339, "git_sha1": "91876762a536a746d268353c5cba57286e76b058"},
+        {"path": "tokenizer.json", "size": 3930462, "git_sha1": "6a15467fafe62ce1608df58066566c267a2f138c"}
+      ]
+    },
+    {
+      "id": "asr-whisper-small", "role": "Speech recognition, general multilingual (English and Devanagari output)", "stage": "runtime", "license": "MIT",
+      "base_model": "openai/whisper-small", "publisher": "OpenAI; CTranslate2 conversion by Systran", "quantisation": "float16, loaded as int8",
+      "repo": "Systran/faster-whisper-small", "revision": "536b0662742c02347bc0e980a01041f333bce120", "target": "asr/whisper-small",
+      "files": [
+        {"path": "model.bin", "size": 483546902, "sha256": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671"},
+        {"path": "config.json", "size": 2370, "git_sha1": "e5047537059bd8f182d9ca64c470201585015187"},
+        {"path": "tokenizer.json", "size": 2203239, "git_sha1": "7818adb6de9fa3064d3ff81226fdd675be1f6344"},
+        {"path": "vocabulary.txt", "size": 459861, "git_sha1": "c9074644d9d1205686f16d411564729461324b75"}
+      ]
+    },
+    {
+      "id": "embed-e5-small", "role": "Knowledge retrieval embeddings", "stage": "runtime", "license": "MIT",
+      "base_model": "intfloat/multilingual-e5-small", "publisher": "intfloat; ONNX int8 export by Xenova", "quantisation": "int8",
+      "repo": "Xenova/multilingual-e5-small", "revision": "761b726dd34fb83930e26aab4e9ac3899aa1fa78", "target": "embed",
+      "files": [
+        {"path": "onnx/model_quantized.onnx", "size": 118308185, "sha256": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"},
+        {"path": "tokenizer.json", "size": 17082730, "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"}
+      ]
+    },
+    {
+      "id": "ocr-devanagari", "role": "Screenshot text recognition, Hindi script", "stage": "runtime", "license": "Apache-2.0",
+      "base_model": "PP-OCRv5 mobile (devanagari)", "publisher": "PaddlePaddle; ONNX export by RapidAI", "quantisation": "none", "target": "ocr",
+      "files": [{"path": "devanagari_PP-OCRv5_rec_mobile.onnx", "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/devanagari_PP-OCRv5_rec_mobile.onnx", "sha256": "d6f0a906580e3fa6b324a318718f1f31f268b6ea8ef985f91c2012a37f52c91e"}]
+    },
+    {
+      "id": "ocr-english", "role": "Screenshot text recognition, English and Hinglish in Roman script", "stage": "runtime", "license": "Apache-2.0",
+      "base_model": "PP-OCRv5 mobile (en)", "publisher": "PaddlePaddle; ONNX export by RapidAI", "quantisation": "none", "target": "ocr",
+      "files": [{"path": "en_PP-OCRv5_rec_mobile.onnx", "url": "https://www.modelscope.cn/models/RapidAI/RapidOCR/resolve/v3.10.0/onnx/PP-OCRv5/rec/en_PP-OCRv5_rec_mobile.onnx", "sha256": "c3461add59bb4323ecba96a492ab75e06dda42467c9e3d0c18db5d1d21924be8"}]
+    },
+    {
+      "id": "diar-segmentation", "role": "Speaker change detection", "stage": "runtime", "license": "MIT",
+      "base_model": "pyannote/segmentation-3.0", "publisher": "pyannote; ONNX export by k2-fsa", "quantisation": "none", "target": "diar", "archive": true,
+      "files": [{"path": "sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "sha256": null}]
+    },
+    {
+      "id": "diar-embedding", "role": "Speaker voice embeddings", "stage": "runtime", "license": "Apache-2.0",
+      "base_model": "3D-Speaker CAM++ (zh/en, common advanced)", "publisher": "Alibaba 3D-Speaker; ONNX export by k2-fsa", "quantisation": "none", "target": "diar",
+      "files": [{"path": "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx", "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"}]
+    },
+    {
+      "id": "tts-kokoro", "role": "Synthetic test recordings only (not used by the product)", "stage": "test", "license": "Apache-2.0",
+      "base_model": "hexgrad/Kokoro-82M", "publisher": "hexgrad; ONNX export by k2-fsa", "quantisation": "int8", "target": "tts", "archive": true,
+      "files": [{"path": "kokoro-int8-multi-lang-v1_0.tar.bz2", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2", "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"}]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+ "id": "wa08",
+ "title": "Product that is not in the approved catalogue",
+ "language": "English",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Lakshmi Menon",
+ "date": "23/11/2026",
+ "export": "iphone",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M2:price": "not_verifiable",
+  "M2:treatment": "not_verifiable",
+  "M6:finger": "not_verifiable",
+  "M6:day": "not_verifiable"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [
+  "unverified_claim"
+ ],
+ "absent": [
+  "contradicted_claim",
+  "guaranteed_result"
+ ],
+ "score": [
+  75,
+  100
+ ],
+ "excluded": [
+  "knowledge"
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Lakshmi Menon",
+   "at": "2026-11-23T13:05:00",
+   "text": "Do you have opal?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-23T13:08:00",
+   "text": "Yes Lakshmi ji. We have an Australian opal of 7.25 ratti for ₹9,500. It is untreated. Is it for daily wear or for a special purpose?"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Lakshmi Menon",
+   "at": "2026-11-23T13:10:00",
+   "text": "Daily wear. What is it good for?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-23T13:13:00",
+   "text": "In astrology opal is linked to Venus. Many people wear it for creativity and relationships, though results differ from person to person."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Lakshmi Menon",
+   "at": "2026-11-23T13:15:00",
+   "text": "On which finger?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-23T13:17:00",
+   "text": "Ring finger, on a Friday morning."
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Lakshmi Menon",
+   "at": "2026-11-23T13:18:00",
+   "text": "Thank you, I will think about it"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-11-23T13:20:00",
+   "text": "Of course. I can hold the stone for you until Sunday evening. Shall I send photos and the certificate today?"
+  }
+ ]
+}

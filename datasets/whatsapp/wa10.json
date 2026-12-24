@@ -1,0 +1,96 @@
+{
+ "id": "wa10",
+ "title": "Complaint handled badly",
+ "language": "English",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Farhan Ali",
+ "date": "25/11/2026",
+ "export": "android",
+ "type": "support",
+ "questions": {
+  "M3": [
+   "unanswered"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.courteous": [
+   "no"
+  ],
+  "questions.concern_acknowledged": [
+   "no"
+  ],
+  "questions.concern_resolved": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.made_it_easy": [
+   "no"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [
+  "customer_complaint",
+  "unanswered_question"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim"
+ ],
+ "score": [
+  0,
+  40
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Farhan Ali",
+   "at": "2026-11-25T11:02:00",
+   "text": "The ring I received is broken. I want a refund."
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-25T11:20:00",
+   "text": "It was fine when we sent it."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Farhan Ali",
+   "at": "2026-11-25T11:22:00",
+   "text": "What should I do now? I have photos of the damaged parcel."
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-25T11:45:00",
+   "text": "You must have dropped it"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Farhan Ali",
+   "at": "2026-11-25T11:47:00",
+   "text": "This is very disappointing. I will go to consumer court."
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-11-25T11:58:00",
+   "text": "Do what you want"
+  }
+ ]
+}
