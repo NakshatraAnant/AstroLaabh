@@ -20,6 +20,8 @@ from .extraction import ExtractionError
 
 log = logging.getLogger("astro.audio")
 RATE = 16_000
+# Uploaded files are untrusted: FFmpeg may only read the file itself, and only as one of these containers.
+_SAFE = {"protocol_whitelist": "file", "format_whitelist": "mp3,wav,w64,mov,mp4,m4a,3gp,3g2,mj2,matroska,webm,ogg,aac,flac,amr,amrnb,amrwb,avi,asf,mpeg,mpegts,caf,aiff"}
 SAME_CHANNELS = 0.98  # correlation above this means both channels carry the same sound
 
 
@@ -60,8 +62,8 @@ class Audio:
 def open_recording(source: str | Path, *, max_seconds: int, temp_dir: Path, progress: Callable[[float], None] = lambda share: None) -> Audio:
     """Decodes any audio or video file FFmpeg understands. Raises ExtractionError with a clear message otherwise."""
     try:
-        container = av.open(str(source), metadata_errors="ignore")
-    except Exception as exc:  # FFmpeg raises many different errors for damaged or unknown files
+        container = av.open(Path(source), options=_SAFE)
+    except (av.error.FFmpegError, UnicodeDecodeError, ValueError) as exc:  # damaged or unknown files; mistakes in our own code must not look like that
         log.info("could not open recording: %s", exc)
         raise ExtractionError("unsupported_recording", "This file could not be opened as audio or video. It may be damaged or in an unsupported format.") from exc
     temp_dir.mkdir(parents=True, exist_ok=True)

@@ -60,7 +60,11 @@ def save(chunks: Iterable[bytes], max_bytes: int) -> Stored:
     """Encrypts a stream to disk. Raises TooLarge as soon as the limit is passed, leaving nothing behind."""
     name = secrets.token_hex(20)
     key = f"{name[:2]}/{name}"
-    path = _path(key)
+    return seal(chunks, _path(key), key, max_bytes)
+
+
+def seal(chunks: Iterable[bytes], path: Path, name: str, max_bytes: int | None = None) -> Stored:
+    """Encrypts a stream into one file. The same name is needed to open it again."""
     path.parent.mkdir(parents=True, exist_ok=True)
     cipher = AESGCM(get_settings().storage_key_bytes)
     prefix = secrets.token_bytes(8)
@@ -71,20 +75,20 @@ def save(chunks: Iterable[bytes], max_bytes: int) -> Stored:
             out.write(MAGIC + prefix)
             for chunk in chunks:
                 size += len(chunk)
-                if size > max_bytes:
+                if max_bytes is not None and size > max_bytes:
                     raise TooLarge(f"file is larger than {max_bytes // (1024 * 1024)} MB")
                 digest.update(chunk)
                 buffer += chunk
                 while len(buffer) > PLAIN:  # strictly greater: the final chunk must be marked as last
-                    out.write(cipher.encrypt(_nonce(prefix, index), bytes(buffer[:PLAIN]), _aad(key, index, False)))
+                    out.write(cipher.encrypt(_nonce(prefix, index), bytes(buffer[:PLAIN]), _aad(name, index, False)))
                     del buffer[:PLAIN]
                     index += 1
-            out.write(cipher.encrypt(_nonce(prefix, index), bytes(buffer), _aad(key, index, True)))
+            out.write(cipher.encrypt(_nonce(prefix, index), bytes(buffer), _aad(name, index, True)))
         partial.replace(path)
     except BaseException:
         partial.unlink(missing_ok=True)
         raise
-    return Stored(key, size, digest.hexdigest())
+    return Stored(name, size, digest.hexdigest())
 
 
 def save_bytes(data: bytes) -> Stored:
@@ -93,8 +97,11 @@ def save_bytes(data: bytes) -> Stored:
 
 def read_range(key: str, size: int, start: int = 0, end: int | None = None) -> Iterator[bytes]:
     """Yields decrypted bytes start..end inclusive."""
+    return _unseal(_path(key), key, size, start, end)
+
+
+def _unseal(path: Path, name: str, size: int, start: int = 0, end: int | None = None) -> Iterator[bytes]:
     end = size - 1 if end is None else min(end, size - 1)
-    path = _path(key)
     if not path.is_file():
         raise StorageError("stored file is missing")
     cipher = AESGCM(get_settings().storage_key_bytes)
@@ -110,7 +117,7 @@ def read_range(key: str, size: int, start: int = 0, end: int | None = None) -> I
             fh.seek(HEADER + index * (PLAIN + TAG))
             block = fh.read(PLAIN + TAG)
             try:
-                plain = cipher.decrypt(_nonce(prefix, index), block, _aad(key, index, index == last_index))
+                plain = cipher.decrypt(_nonce(prefix, index), block, _aad(name, index, index == last_index))
             except InvalidTag as exc:
                 raise StorageError("stored file failed its integrity check") from exc
             low = start - index * PLAIN if index == start // PLAIN else 0
@@ -125,13 +132,20 @@ def read_all(key: str, size: int) -> bytes:
 @contextmanager
 def decrypted_file(key: str, size: int, suffix: str = "") -> Iterator[Path]:
     """Decrypts to a private temporary file for tools that need a path; always deleted afterwards."""
+    with opened(_path(key), key, size, suffix) as path:
+        yield path
+
+
+@contextmanager
+def opened(sealed: Path, sealed_name: str, size: int, suffix: str = "") -> Iterator[Path]:
+    """The same for a file that was made with seal()."""
     folder = get_settings().temp_dir
     folder.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(suffix=suffix, dir=folder)
     path = Path(name)
     try:
         with os.fdopen(fd, "wb") as out:
-            for block in read_range(key, size):
+            for block in _unseal(sealed, sealed_name, size):
                 out.write(block)
         yield path
     finally:

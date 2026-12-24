@@ -1,0 +1,90 @@
+{
+ "id": "au02",
+ "title": "Hinglish consultation, two similar voices",
+ "purpose": "mixed language, two male voices, contradictory instructions",
+ "synthetic": true,
+ "file": "au02.m4a",
+ "seconds": 47.4,
+ "speakers": 2,
+ "noise_db": null,
+ "call": "ca02",
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Haan ji Rahul, boliye.",
+   "start": 0.6,
+   "end": 2.31,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Pandit ji, meri shaadi mein bahut deri ho rahi hai. Ghar mein sab pareshan hain.",
+   "start": 2.8,
+   "end": 8.82,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aapko neelam pehenna chahiye.",
+   "start": 9.33,
+   "end": 11.43,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Neelam? Woh to bahut strong hota hai na? Mujhe thoda dar lagta hai.",
+   "start": 12.23,
+   "end": 18.71,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Kuch nahi hota. Neelam middle finger mein pehno, Saturday ko.",
+   "start": 19.11,
+   "end": 24.13,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kitne din pehenna hai?",
+   "start": 24.81,
+   "end": 26.38,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Shaadi pakka ho jayegi, guarantee hai. Neelam ring finger mein pehen lena, silver mein.",
+   "start": 27.13,
+   "end": 33.59,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aapne pehle middle finger bola tha.",
+   "start": 34.04,
+   "end": 36.5,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Haan haan, jaisa theek lage.",
+   "start": 36.88,
+   "end": 38.76,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aur kya mera purana moonga utaar du?",
+   "start": 39.26,
+   "end": 41.79,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aap team se stone le lijiye. Dhanyavaad.",
+   "start": 42.5,
+   "end": 46.3,
+   "unclear": false
+  }
+ ]
+}

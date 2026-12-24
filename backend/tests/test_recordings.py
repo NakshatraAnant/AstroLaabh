@@ -1,0 +1,241 @@
+"""Recordings: the formats the app offers, clear answers for files that cannot be used, and the clean-up of transcripts."""
+from __future__ import annotations
+
+import os
+import random
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from app.core.config import get_settings
+from app.domain import spelling
+from app.services import audio, files, isolated, speech
+from app.services.extraction import ExtractionError
+from app.services.speech import Word
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "datasets" / "tools"))
+
+
+# ---------------------------------------------------------------- files
+
+def tone(seconds: float, channels: int = 1, other: float = 330.0) -> np.ndarray:
+    """A sound that is not speech, at 24 kHz. With two channels each side is different."""
+    t = np.arange(int(seconds * 24_000)) / 24_000
+    left = 0.3 * np.sin(2 * np.pi * 220 * t) * (np.sin(2 * np.pi * 1.5 * t) > 0)
+    return np.stack([left, 0.3 * np.sin(2 * np.pi * other * t) * (np.sin(2 * np.pi * 1.5 * t) <= 0)], 1) if channels == 2 else left[:, None]
+
+
+def amr(seconds: float) -> bytes:
+    """A phone recording in the AMR format, which has no free encoder here: valid frames with random content."""
+    rng = random.Random(1)
+    return b"#!AMR\n" + b"".join(bytes([0x3C]) + rng.randbytes(31) for _ in range(int(seconds * 50)))
+
+
+def opened(path: Path, tmp_path: Path, limit: int = 60) -> audio.Audio:
+    return audio.open_recording(path, max_seconds=limit, temp_dir=tmp_path / "tmp")
+
+
+@pytest.mark.parametrize("kind", sorted(f.strip(".") for f in files.RECORDING_FORMATS))
+def test_every_offered_format_can_be_opened(kind, tmp_path):
+    from build_audio import CODECS, VIDEO, encode
+
+    path = tmp_path / f"test.{kind}"
+    if kind == "amr":
+        path.write_bytes(amr(2))
+    else:
+        if kind == "3gp":
+            CODECS.setdefault("3gp", CODECS["mp4"])
+            VIDEO.setdefault("3gp", VIDEO["mp4"])
+        encode(path, tone(2), kind)
+    with opened(path, tmp_path) as found:
+        assert 1.8 < found.seconds < 2.4 and found.quality["seconds"] > 1.8
+        assert found.has_video == (kind in VIDEO)
+        assert np.abs(found.samples()).max() > 0.02
+        kept = found.path
+    assert not kept.exists(), "the temporary copy is deleted"
+    known = files.sniff(path.read_bytes()[:4096], path.name)
+    assert known.kind in ("audio", "video") and known.suffix.strip(".") in ({"ogg", "opus"} if kind in ("ogg", "opus") else {kind})
+
+
+def test_two_sides_of_a_call_stay_separate(tmp_path):
+    from build_audio import encode
+
+    encode(tmp_path / "call.wav", tone(2, channels=2), "wav")
+    with opened(tmp_path / "call.wav", tmp_path) as found:
+        assert found.channels == 2 and found.separate_channels
+    both = np.repeat(tone(2), 2, axis=1)
+    encode(tmp_path / "same.wav", both, "wav")
+    with opened(tmp_path / "same.wav", tmp_path) as found:
+        assert found.channels == 2 and not found.separate_channels
+
+
+def refused(path: Path, tmp_path: Path, limit: int = 60) -> str:
+    with pytest.raises(ExtractionError) as e:
+        opened(path, tmp_path, limit).close()
+    assert not list((tmp_path / "tmp").glob("*")) if (tmp_path / "tmp").exists() else True
+    return e.value.code
+
+
+def test_unusable_files_get_a_clear_answer(tmp_path):
+    import av
+    from build_audio import encode
+
+    (tmp_path / "noise.mp3").write_bytes(random.Random(2).randbytes(5000))
+    assert refused(tmp_path / "noise.mp3", tmp_path) == "unsupported_recording"
+    (tmp_path / "text.wav").write_text("This is not a recording")
+    assert refused(tmp_path / "text.wav", tmp_path) == "unsupported_recording"
+    encode(tmp_path / "short.wav", tone(0.3), "wav")
+    assert refused(tmp_path / "short.wav", tmp_path) == "too_short"
+    encode(tmp_path / "long.mp3", tone(8), "mp3")
+    assert refused(tmp_path / "long.mp3", tmp_path, limit=4) == "too_long"
+    with av.open(str(tmp_path / "silent-film.mp4"), "w") as container:
+        picture = container.add_stream("mpeg4", rate=2)
+        picture.width, picture.height, picture.pix_fmt = 64, 64, "yuv420p"
+        for _ in range(4):
+            container.mux(picture.encode(av.VideoFrame.from_ndarray(np.zeros((64, 64, 3), dtype=np.uint8), format="rgb24")))
+        container.mux(picture.encode(None))
+    assert refused(tmp_path / "silent-film.mp4", tmp_path) == "no_audio"
+
+
+def test_a_playlist_cannot_make_the_server_read_other_files(tmp_path):
+    secret = tmp_path / "secret.wav"
+    from build_audio import encode
+
+    encode(secret, tone(1), "wav")
+    (tmp_path / "list.mp3").write_text(f"#EXTM3U\n#EXTINF:1,\n{secret.as_uri()}\n")
+    assert refused(tmp_path / "list.mp3", tmp_path) == "unsupported_recording"
+    (tmp_path / "concat.mp3").write_text(f"ffconcat version 1.0\nfile '{secret.as_posix()}'\n")
+    assert refused(tmp_path / "concat.mp3", tmp_path) == "unsupported_recording"
+
+
+def test_silence_is_reported_and_not_filled_with_words(tmp_path):
+    if not speech.available():
+        pytest.skip("no speech model is installed")
+    from build_audio import encode
+
+    encode(tmp_path / "silence.wav", np.random.default_rng(3).normal(0, 0.0004, (24_000 * 3, 1)), "wav")
+    with opened(tmp_path / "silence.wav", tmp_path) as found, pytest.raises(ExtractionError) as e:
+        speech.transcribe(found)
+    assert e.value.code == "no_speech"
+
+
+# ---------------------------------------------------------------- wording of the transcript
+
+@pytest.mark.parametrize(("heard", "expected"), [
+    ("Mujhe pukharaaj chaahie", "Mujhe pukhraj chahiye"), ("Aap bataaie, main bhej doonga", "Aap bataiye, main bhej doonga"), ("Kripaya link bhej dijie", "Kripaya link bhej dijiye"), ("Nilam silva mein pahaniye", "Neelam silver mein peheniye"),
+    ("Yeh shrilanka ka hai", "Yeh Sri Lanka ka hai"), ("Welcome to astro lab", "Welcome to AstroLaabh"), ("Kal ho jaega", "Kal ho jayega"),
+])
+def test_known_words_get_the_usual_spelling(heard, expected):
+    assert spelling.usual(heard) == expected
+
+
+@pytest.mark.parametrize("text", ["I like this movie and a cookie", "Marie will lie down", "Please call me at 5 pm", "The lab report is ready", "Pukhraj 5.25 ratti, price 21,000"])
+def test_other_words_stay_as_they_are(text):
+    assert spelling.usual(text) == text
+
+
+def test_a_repaired_weight_is_marked_for_checking():
+    assert spelling.weights("5.25 vetti ka pukhraj") == ("5.25 ratti ka pukhraj", True)
+    assert spelling.weights("Rakti Devi ne 5 baje call kiya") == ("Rakti Devi ne 5 baje call kiya", False)
+    assert spelling.weights("5.25 ratti ka pukhraj") == ("5.25 ratti ka pukhraj", False)
+
+
+def words(*items: tuple[str, float, float, float]) -> list[Word]:
+    return [Word(f" {t}", a, b, p) for t, a, b, p in items]
+
+
+def test_words_without_sound_are_left_out():
+    levels = np.full(50 * 10, -60.0, dtype=np.float32)
+    levels[50:250] = -20  # someone speaks from 1 s to 5 s
+    levels[250:262] = -32  # the voice fades
+    said = words(("Aap", 1.0, 1.4, 0.9), ("ka", 1.5, 1.7, 0.9), ("order", 1.8, 2.4, 0.95), ("nikal", 3.0, 3.6, 0.9), ("gaya", 3.7, 4.2, 0.9), ("hai", 4.4, 4.9, 0.9))
+    made_up = words(("Haan.", 5.05, 5.2, 0.3), ("Music", 7.0, 7.4, 0.5))
+    assert speech.invented(said + made_up, levels, [(0.8, 5.2)]) == {6, 7}
+    assert speech.invented(said, levels, [(0.8, 5.2)]) == set()
+    certain = words(("ji", 5.05, 5.2, 0.9))  # a quiet last word that was clearly heard stays
+    assert speech.invented(said + certain, levels, [(0.8, 5.2)]) == set()
+
+
+# ---------------------------------------------------------------- a process of its own
+
+def test_heavy_work_runs_in_its_own_process():
+    seen = []
+    result = isolated.run("tests.isolated_targets:add", 2, 3, extra=4, progress=lambda p, s: seen.append((p, s)))
+    assert result["sum"] == 9 and result["pid"] != os.getpid() and (40, "Adding") in seen
+
+
+def test_problems_come_back_in_words():
+    nothing = lambda p, s: None  # noqa: E731
+    with pytest.raises(ExtractionError) as e:
+        isolated.run("tests.isolated_targets:refuse", progress=nothing)
+    assert e.value.code == "too_short"
+    with pytest.raises(RuntimeError, match="ZeroDivisionError"):
+        isolated.run("tests.isolated_targets:fail", progress=nothing)
+    with pytest.raises(ExtractionError) as e:
+        isolated.run("tests.isolated_targets:crash", progress=nothing)
+    assert e.value.code == "processing_stopped"
+
+
+def test_cancelling_stops_the_process(tmp_path):
+    class Cancelled(Exception):
+        pass
+
+    def progress(percent, stage):
+        if stage == "Waiting":
+            raise Cancelled()
+
+    started = time.monotonic()
+    with pytest.raises(Cancelled):
+        isolated.run("tests.isolated_targets:wait", tmp_path, progress=progress)
+    assert time.monotonic() - started < 30 and not (tmp_path / "finished").exists()
+
+
+def test_a_stuck_process_is_stopped(tmp_path):
+    with pytest.raises(ExtractionError) as e:
+        isolated.run("tests.isolated_targets:wait", tmp_path, progress=lambda p, s: None, silence_seconds=2)
+    assert e.value.code == "processing_stuck"
+
+
+# ---------------------------------------------------------------- the whole way
+
+@pytest.mark.skipif(not speech.available(), reason="no speech model is installed")
+def test_a_voice_note_from_upload_to_transcript(as_, worker):
+    c = as_("employee")
+    data = (ROOT / "datasets" / "audio" / "au07.opus").read_bytes()
+    made = c.post("/conversations", {"source": "recording", "type": "sales", "upload_ids": [c.upload("voice note.opus", data)], "consent_confirmed": True, "allow_duplicate": True}, 201)
+    found = made["conversation"]["id"]
+    assert worker() == ["succeeded"]
+    items = c.get(f"/conversations/{found}/messages")["items"]
+    text = " ".join(i["text"] for i in items).lower()
+    assert "neelam" in text and "rakhte" in text
+    assert items[0]["role"] == "unknown", "nobody has confirmed who is speaking"
+    assert abs(items[0]["start_ms"] - 600) < 700
+    seen = c.get(f"/conversations/{found}")
+    assert seen["status"] == "needs_review" and seen["transcript"]["source"] == "speech_recognition" and seen["transcript"]["speech_model"] and 3500 < seen["transcript"]["duration_ms"] < 4500
+    part = c.request("GET", f"/media/{seen['media'][0]['id']}", 206, headers={"Range": "bytes=0-99"})
+    assert part.content == data[:100]
+
+
+def test_a_damaged_recording_fails_with_a_reason(as_, worker):
+    c = as_("employee")
+    data = b"ID3\x04\x00\x00\x00\x00\x00\x00" + random.Random(4).randbytes(4000)
+    made = c.post("/conversations", {"source": "recording", "type": "sales", "upload_ids": [c.upload("broken.mp3", data)], "consent_confirmed": True, "allow_duplicate": True}, 201)
+    found = made["conversation"]["id"]
+    assert worker() == ["failed"]
+    seen = c.get(f"/conversations/{found}")
+    assert seen["status"] == "failed" and seen["last_job"]["error"]["code"] == "unsupported_recording" and "damaged" in seen["last_job"]["error"]["message"]
+
+
+def test_the_model_fits_the_memory_of_the_computer(monkeypatch):
+    monkeypatch.setattr(speech, "available", lambda: ["hinglish-apex", "hinglish-swift"])
+    monkeypatch.setattr(get_settings(), "asr_model", "auto")
+    monkeypatch.setattr(speech, "total_memory_mb", lambda: 7_900)
+    assert speech.standard() == "hinglish-swift"
+    monkeypatch.setattr(speech, "total_memory_mb", lambda: 16_000)
+    assert speech.standard() == "hinglish-apex"
+    monkeypatch.setattr(speech, "available", lambda: ["whisper-small"])
+    assert speech.standard() == "whisper-small"

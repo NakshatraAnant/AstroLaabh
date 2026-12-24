@@ -1,0 +1,62 @@
+{
+ "id": "au08",
+ "title": "Two people talk at the same time",
+ "purpose": "overlapping speech",
+ "synthetic": true,
+ "file": "au08.mp3",
+ "seconds": 21.5,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Good morning, how can I help you today?",
+   "start": 0.6,
+   "end": 2.64,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I ordered a pearl ring last week and the size is wrong.",
+   "start": 3.17,
+   "end": 6.22,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I am sorry about that. Which size did you receive?",
+   "start": 7.11,
+   "end": 10.63,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I received size twelve but I asked for size fourteen.",
+   "start": 9.43,
+   "end": 12.59,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "We can exchange it for free within ten days.",
+   "start": 13.37,
+   "end": 15.78,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is good. Please send me the return label.",
+   "start": 14.58,
+   "end": 18.04,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I will send it by email this evening.",
+   "start": 18.61,
+   "end": 20.49,
+   "unclear": false
+  }
+ ]
+}

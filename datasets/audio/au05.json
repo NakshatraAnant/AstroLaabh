@@ -1,0 +1,69 @@
+{
+ "id": "au05",
+ "title": "Passages that cannot be understood, three voices",
+ "purpose": "unclear audio, a third person",
+ "synthetic": true,
+ "file": "au05.mp3",
+ "seconds": 27.6,
+ "speakers": 3,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Please tell me your concern.",
+   "start": 0.6,
+   "end": 2.04,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I want to know about the timing of my marriage.",
+   "start": 2.83,
+   "end": 5.38,
+   "unclear": true
+  },
+  {
+   "speaker": "B",
+   "text": "My mother says the stone is not good for him.",
+   "start": 6.28,
+   "end": 8.41,
+   "unclear": true
+  },
+  {
+   "speaker": "A",
+   "text": "Let us see the chart. Venus is well placed.",
+   "start": 9.11,
+   "end": 12.71,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "So should I wait for one more year before we decide?",
+   "start": 13.07,
+   "end": 15.67,
+   "unclear": false
+  },
+  {
+   "speaker": "B",
+   "text": "His father also wants to know about the house.",
+   "start": 16.15,
+   "end": 18.34,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And when can we come to meet you again?",
+   "start": 18.73,
+   "end": 20.58,
+   "unclear": true
+  },
+  {
+   "speaker": "A",
+   "text": "I would like to look at the chart in detail. We will talk again on Wednesday at five.",
+   "start": 21.19,
+   "end": 26.4,
+   "unclear": false
+  }
+ ]
+}

@@ -39,7 +39,7 @@ def create_app() -> FastAPI:
     @app.get("/health", tags=["system"])
     def health() -> dict:
         """The process is running."""
-        return {"status": "ok", "version": st.app_version}
+        return {"status": "ok", "service": "astrolaabh-intelligence", "version": st.app_version}
 
     @app.get("/ready", tags=["system"])
     def ready(response: Response) -> dict:

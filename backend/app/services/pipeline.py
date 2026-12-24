@@ -143,7 +143,7 @@ def _images(media: m.Media):
 
 
 def transcribe(conversation_id: uuid.UUID, progress: Progress) -> dict:
-    from . import audio, speech
+    from . import audio, isolated
 
     settings = get_settings()
     with session_scope() as s:
@@ -156,7 +156,7 @@ def transcribe(conversation_id: uuid.UUID, progress: Progress) -> dict:
     with storage.decrypted_file(media.storage_key, media.size, Path(media.original_name).suffix) as source:
         recording = audio.open_recording(source, max_seconds=settings.max_recording_minutes * 60, temp_dir=settings.temp_dir, progress=lambda share: progress(2 + int(3 * share), "Extracting the audio"))
     with recording:
-        found, details = speech.transcribe(recording, model=options.get("speech_model"), speakers=options.get("speakers"), progress=progress)
+        found, details = isolated.run("app.services.speech:transcribe", recording, model=options.get("speech_model"), speakers=options.get("speakers"), progress=progress)
     with session_scope() as s:
         conversation = s.get(m.Conversation, conversation_id)
         stored = s.get(m.Media, media.id)

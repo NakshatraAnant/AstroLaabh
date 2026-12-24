@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import csv
 import io
+import uuid
 from functools import partial
 
 import pytest
+from sqlalchemy import select
 
 from app import models as m
 from app.core.db import session_scope
@@ -104,3 +106,12 @@ def test_opportunities_never_show_revenue(as_, team):
 def test_search_treats_wildcards_as_text(as_, team):
     assert as_("manager").get("/conversations?q=%25%25%25")["total"] == 0
     assert as_("manager").get("/conversations?q=payment link&limit=5")["total"] >= 1
+
+
+def test_customer_mood_is_counted_and_missing_moods_are_not_guessed(as_, team):
+    """The language model reads the mood. Without it the mood is unknown, which is not the same as calm."""
+    staff, ids = team
+    with session_scope() as s:
+        first = s.scalar(select(m.Analysis).where(m.Analysis.conversation_id == uuid.UUID(ids[0]), m.Analysis.is_current))
+        first.facts = {**first.facts, "sentiment": {"label": "unhappy", "confidence": 0.8, "basis": "inferred"}}
+    assert as_("manager").get(f"/analytics/customers?staff_id={staff['id']}")["sentiment"] == {"unhappy": 1, "unclear": 2}

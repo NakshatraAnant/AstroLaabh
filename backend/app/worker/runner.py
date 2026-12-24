@@ -195,20 +195,11 @@ class Worker:
 
         if kind != "extract_whatsapp":
             engine.release()
-        if kind != "transcribe":
-            self._release_speech()
         if kind in ("extract_whatsapp", "transcribe", "ingest_knowledge") and memory_mb()[0] < 3000:
             llm.server.stop()
         if kind not in ("analyse", "evaluation_run"):
             embedder.release()
         gc.collect()
-
-    @staticmethod
-    def _release_speech() -> None:
-        import sys
-
-        if speech := sys.modules.get("app.services.speech"):
-            speech.recogniser.release()
 
     def _rest(self) -> None:
         """After a quiet period every model is unloaded, so the computer gets its memory back."""
@@ -220,7 +211,6 @@ class Worker:
             llm.server.stop()
             engine.release()
             embedder.release()
-            self._release_speech()
             gc.collect()
             self._loaded = False
 

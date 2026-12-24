@@ -24,18 +24,19 @@ SETS = {
     "held_out": ("Held-out set", "Labelled synthetic conversations written after the rules were frozen. The fairer measure of new material.", ("hw", "hc")),
 }
 WATCHED = ("domain/asks.py", "domain/glossary.py", "domain/language.py", "domain/rubrics.py", "domain/scoring.py", "domain/slots.py", "services/analysis.py", "services/behaviours.py", "services/consultation.py", "services/context.py", "services/prompts.py", "services/verification.py",
-           "services/whatsapp_export.py", "services/whatsapp_screenshot.py", "services/transcript_files.py", "services/speech.py")
+           "services/whatsapp_export.py", "services/whatsapp_screenshot.py", "services/transcript_files.py", "services/speech.py", "domain/spelling.py", "services/isolated.py")
 
 
 @lru_cache
 def versions() -> dict[str, str]:
     """What the results depend on. When any of these changes, the tests are due again."""
+    from ..services import speech  # brings in the audio libraries, which the rest of the API does not need
+
     root = Path(__file__).resolve().parents[1]
     code = hashlib.sha256()
     for name in WATCHED:
         code.update((root / name).read_bytes().replace(b"\r\n", b"\n"))
-    st = get_settings()
-    return {"prompts": prompts.PROMPT_VERSION, "model": st.llm_model_id, "speech_model": st.asr_model, "rules": code.hexdigest()[:12]}
+    return {"prompts": prompts.PROMPT_VERSION, "model": get_settings().llm_model_id, "speech_model": speech.standard(), "rules": code.hexdigest()[:12]}
 
 
 def cases(name: str) -> list[dict]:

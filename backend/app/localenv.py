@@ -115,8 +115,24 @@ def _ensure_roles(env: dict[str, str]) -> None:
             verb = "alter" if exists else "create"
             conn.execute(sql.SQL(verb + " role {} login nosuperuser nocreatedb nocreaterole nobypassrls password {}").format(sql.Identifier(role), sql.Literal(_password(env[key]))))
         for name in ("astrolaabh", "astrolaabh_test"):
-            if not conn.execute("select 1 from pg_database where datname = %s", (name,)).fetchone():
-                conn.execute(sql.SQL("create database {} owner astro_owner encoding 'UTF8' template template0").format(sql.Identifier(name)))
+            _database(conn, name)
+
+
+def _database(conn, name: str) -> bool:
+    from psycopg import sql
+
+    if conn.execute("select 1 from pg_database where datname = %s", (name,)).fetchone():
+        return False
+    conn.execute(sql.SQL("create database {} owner astro_owner encoding 'UTF8' template template0").format(sql.Identifier(name)))
+    return True
+
+
+def create_db(name: str) -> bool:
+    """An empty database for restoring a backup. False when it exists already."""
+    import psycopg
+
+    with psycopg.connect(host="127.0.0.1", port=PG_PORT, user="postgres", password=read_env()["LOCAL_PG_SUPERUSER_PASSWORD"], dbname="postgres", autocommit=True) as conn:
+        return _database(conn, name)
 
 
 def lan_addresses() -> list[str]:
@@ -179,5 +195,9 @@ if __name__ == "__main__":
         print("PostgreSQL stopped")
     elif action == "certificate":
         print(ensure_certificate())
+    elif action == "create-db" and len(sys.argv) > 2:
+        print("Created" if create_db(sys.argv[2]) else "This database exists already")
+    elif action == "addresses":
+        print("\n".join(a for a in lan_addresses() if a != "127.0.0.1") or "127.0.0.1")
     else:
         print("running" if db_running() else "stopped")

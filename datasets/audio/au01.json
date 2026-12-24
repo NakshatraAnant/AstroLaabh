@@ -1,0 +1,153 @@
+{
+ "id": "au01",
+ "title": "English consultation, clear sound",
+ "purpose": "clear audio, Hindi terms in English speech",
+ "synthetic": true,
+ "file": "au01.mp3",
+ "seconds": 128.9,
+ "speakers": 2,
+ "noise_db": null,
+ "call": "ca01",
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste Anita ji, welcome to AstroLaabh. I have your birth details as twelfth March nineteen ninety, six thirty in the morning, Jaipur. Is that correct?",
+   "start": 0.6,
+   "end": 12.37,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, that is correct.",
+   "start": 13.0,
+   "end": 14.22,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Good. Please tell me what is worrying you most at the moment.",
+   "start": 15.09,
+   "end": 19.47,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "My career is stuck. I have not had a promotion for four years, and I feel I am losing confidence.",
+   "start": 19.9,
+   "end": 26.5,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I understand. Four years without a promotion is hard, especially when you are working sincerely. Did anything change at work around that time?",
+   "start": 27.37,
+   "end": 37.61,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, my manager changed, and after that nothing moved.",
+   "start": 38.13,
+   "end": 41.2,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "In your chart Jupiter is weak and sits in the tenth house, which is the house of career. Jupiter stands for guidance and growth, so when it is weak, support from seniors can feel missing.",
+   "start": 41.78,
+   "end": 54.15,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Okay. So is there any remedy for this?",
+   "start": 54.96,
+   "end": 57.91,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes. I recommend a yellow sapphire, because it is the stone of Jupiter and your Jupiter needs strength for career matters.",
+   "start": 58.49,
+   "end": 66.93,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Which weight, and how should I wear it?",
+   "start": 67.58,
+   "end": 69.21,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Take five point two five ratti. Wear it in a gold ring on the index finger of your right hand, on a Thursday morning after a bath.",
+   "start": 69.58,
+   "end": 78.62,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I already wear a pearl. Can I wear both together?",
+   "start": 79.38,
+   "end": 82.52,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes, you can wear them together. The moon and Jupiter are friendly in your chart.",
+   "start": 83.17,
+   "end": 88.33,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And is there anything else I should do?",
+   "start": 88.86,
+   "end": 90.49,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Chant Om Brim Brihaspataye Namah one hundred and eight times on Thursdays. You can also donate chana dal on Thursdays, as it is linked with Jupiter.",
+   "start": 91.27,
+   "end": 101.76,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Will this definitely get me a promotion?",
+   "start": 102.28,
+   "end": 104.3,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "No remedy can promise that. It is a support for your own efforts. Please also speak to your manager about your goals.",
+   "start": 104.9,
+   "end": 113.43,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is fair. What happens now?",
+   "start": 113.85,
+   "end": 116.41,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Our team will send you the details of the stone by tomorrow evening. Wear it for forty days and then we will speak again to review how you feel.",
+   "start": 116.98,
+   "end": 126.31,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Thank you, I feel better.",
+   "start": 126.77,
+   "end": 128.03,
+   "unclear": false
+  }
+ ]
+}

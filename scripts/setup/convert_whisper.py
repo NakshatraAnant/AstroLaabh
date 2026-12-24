@@ -15,6 +15,8 @@ from pathlib import Path
 import numpy as np
 from ctranslate2.specs import common_spec, whisper_spec
 
+# Published in the generation_config.json of openai/whisper-base and openai/whisper-large-v3-turbo
+BASE_HEADS = {(6, 8): [[3, 1], [4, 2], [4, 3], [4, 7], [5, 1], [5, 2], [5, 4], [5, 6]], (4, 20): [[2, 4], [2, 11], [3, 3], [3, 6], [3, 11], [3, 14]]}
 _TYPES = {"F16": np.float16, "F32": np.float32, "F64": np.float64, "I64": np.int64}
 
 
@@ -116,8 +118,10 @@ def convert(source: Path, target: Path, quantization: str) -> None:
     spec.decoder.projection.weight = w("proj_out.weight") if w.has("proj_out.weight") else embedding
     spec.config.suppress_ids = generation.get("suppress_tokens") or []
     spec.config.suppress_ids_begin = generation.get("begin_suppress_tokens") or [220, 50257]
-    if generation.get("alignment_heads"):
-        spec.config.alignment_heads = generation["alignment_heads"]
+    # Word times need to know which attention heads follow the audio. Fine-tuned models often leave this out;
+    # they keep the heads of the model they were trained from.
+    heads = generation.get("alignment_heads") or BASE_HEADS.get((config["decoder_layers"], config["decoder_attention_heads"]))
+    spec.config.alignment_heads = heads or [[layer, head] for layer in range(config["decoder_layers"] // 2, config["decoder_layers"]) for head in range(config["decoder_attention_heads"])]
     if generation.get("lang_to_id"):
         spec.config.lang_ids = sorted(generation["lang_to_id"].values())
     spec.register_vocabulary(vocabulary(source, config["vocab_size"]))

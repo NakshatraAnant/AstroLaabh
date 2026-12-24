@@ -1,0 +1,52 @@
+"""Brings transcribed Hinglish into the spelling people use in chats.
+
+Speech models write Hindi in Latin letters in a scholarly way ("chaahie", "dijie", "pukharaaj"), while customers and the
+team write "chahiye", "dijiye", "pukhraj". Only known words are changed, nothing is guessed, and the text exactly as the
+model wrote it is kept next to the result. Text that people typed themselves is never changed.
+"""
+from __future__ import annotations
+
+import re
+
+_SAME = {  # one common spelling: how speech models write the same word
+    "chahiye": "chaahie chaahiye chahie chaahiae", "chahta": "chaahata chaahta", "chahti": "chaahati chaahti", "chahte": "chaahate chaahte", "nahi": "nahin naheen naheeN", "theek": "thik thiik theeka",
+    "woh": "vah voh", "yeh": "yah", "wahi": "vahi vahin", "wapas": "vaapas vaapis waapas", "wapasi": "vaapasi", "purana": "puraana", "purani": "puraani", "purane": "puraane", "kuch": "kuchh kuchch", "accha": "achchha achchhaa achchaa achchha",
+    "acchi": "achchhi achchi", "acche": "achchhe achche", "pehenna": "pahnana pahanana pahnna pahanna", "pehen": "pahan pahn", "pehna": "pahna pahana", "pehno": "pahno pahnon pahano", "pehle": "pahle pahale", "pehla": "pahla pahala",
+    "poochna": "poochhana poochhna puchhna puchhana", "pooch": "poochh puchh", "bahut": "bahot bohot", "rakhna": "rakhana", "rakhte": "rakhate", "rakhti": "rakhati", "karna": "karana", "milta": "milata", "milti": "milati",
+    "swagat": "svaagat svagat swaagat", "swasthya": "svaasthya svasthya", "ratna": "ratn", "gyarah": "gyaarah", "barah": "baarah", "shaadi": "shaadee", "naukri": "naukari", "zyada": "jyaada jyada zyaada", "zaroor": "jaroor jarur",
+    "zaroorat": "jaroorat jarurat", "aawaz": "aavaaz aavaj avaaz", "bhejenge": "bhejengi bhejange", "banwani": "banvaani banvani", "banwana": "banvaana banvana", "karwana": "karvaana karvana", "karwa": "karva karvaa", "banwa": "banva banvaa",
+    "wajah": "vajah", "wazan": "vajan vazan", "waqt": "vakt waqta", "wala": "vaala vala", "wali": "vaali vali", "wale": "vaale vale", "vishwas": "vishvaas vishvas", "bataya": "bataayaa bataaya", "bataya tha": "bataaya tha", "batana": "bataana",
+    "pukhraj": "pukharaaj pukharaj pukhraaj pukhuraaj pukhraja", "neelam": "nilam neelama nilama", "moonga": "munga moongaa mungaa moonga", "gomed": "gomeda gomedh", "manik": "maanik maanika", "heera": "hiraa heeraa", "moti": "motee", "rudraksha": "rudraaksh rudraaksha",
+    "lehsunia": "lahasuniya lahsuniya lahasunia", "silver": "silva silwar", "Sri Lanka": "shrilanka srilanka", "ungli": "ungali ungalee", "angoothi": "angoothee anguthi angoothhi", "kundli": "kundali kundalee", "budhwar": "budhavaar budhvaar",
+    "somwar": "somavaar somvaar", "mangalwar": "mangalavaar mangalvaar", "guruwar": "guruvaar guroovaar", "shukrawar": "shukravaar", "shaniwar": "shanivaar", "ravivar": "ravivaar", "brihaspati": "brihaspatee brhaspati",
+    "dhanyavaad": "dhanyavaada dhanyavad dhanyawad", "pareshani": "pareshaani", "daam": "daama", "keemat": "kimat kimata", "asli": "asalee asali", "nakli": "nakalee nakali", "jaldi": "jaldee",
+}
+_WORDS = {spoken: usual for usual, forms in _SAME.items() for spoken in forms.split()}
+_POLITE = re.compile(r"\b(di|li|ki|pi)j(?:ie|iye|iae)(ga)?\b", re.IGNORECASE)  # dijie -> dijiye
+_REQUEST = re.compile(r"\b(bataa?|batlaa?|bhej|bol|sun|kar|dekh|pahan|rakh|ruk|aa|ja|likh|poochh|puchh|banvaa?|karvaa?|mangvaa?|kah|samajh|chal|baith|sunaa?|dikhaa?|bulaa?|milaa?)i(?:e|ye|ae)(ga)?\b", re.IGNORECASE)
+_FUTURE = re.compile(r"\b(ja|jaa|aa|kha|laa?|bataa?|banaa?|karvaa?|dikhaa?|paa?|ho|pahunchaa?|milaa?)e(ga|gi|nge|ngi)\b", re.IGNORECASE)  # jaega -> jayega
+_STEM = {"pahan": "pehen", "poochh": "pooch", "puchh": "pooch", "banva": "banwa", "karva": "karwa", "mangva": "mangwa", "kah": "keh", "batla": "batla", "batlaa": "batla", "jaa": "ja", "laa": "la", "bataa": "bata", "banaa": "bana", "karvaa": "karwa", "dikhaa": "dikha", "paa": "pa", "milaa": "mila", "sunaa": "suna", "bulaa": "bula", "banvaa": "banwa", "mangvaa": "mangwa",
+         "pahunchaa": "pahuncha"}
+_WORD = re.compile(r"[A-Za-z]+")
+# After a number and before anything else these can only be the weight unit, which English models do not know.
+_RATTI = re.compile(r"(?<=\d )(?:vetti|vetty|retti|rakti|raktee|rati|ratty|rutty|ruttie|rutti|rathi|rattie|ratthi|ratee|rothy)\b(?!\s+(?:devi|kumar|ji|agnihotri)\b)|(?<=paanch )(?:rakti|rati|retti|vetti)\b|(?<=saat )(?:rakti|rati|retti|vetti)\b|(?<=chhe )(?:rakti|rati|retti|vetti)\b", re.IGNORECASE)
+_BRAND = re.compile(r"\bastro\s*(?:laabh|labh|lab|lap|laab|love|lav)\b", re.IGNORECASE)
+
+
+def _like(model: str, new: str) -> str:
+    return new[:1].upper() + new[1:] if model[:1].isupper() else new
+
+
+def usual(text: str) -> str:
+    """The same words in the spelling used in chats."""
+    text = _BRAND.sub("AstroLaabh", text)
+    text = _POLITE.sub(lambda m: f"{m[1]}jiye{m[2] or ''}", text)
+    text = _REQUEST.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}iye{m[2] or ''}"), text)
+    text = _FUTURE.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}ye{m[2]}"), text)
+    return _WORD.sub(lambda m: _like(m[0], _WORDS[m[0].lower()]) if m[0].lower() in _WORDS else m[0], text)
+
+
+def weights(text: str) -> tuple[str, bool]:
+    """Repairs a misheard "ratti" straight after a number. Says whether it did, because a person should check it."""
+    fixed = _RATTI.sub("ratti", text)
+    return fixed, fixed != text

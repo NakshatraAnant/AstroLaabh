@@ -1,0 +1,69 @@
+{
+ "id": "au06",
+ "title": "Hindi sales call as a video",
+ "purpose": "Hindi, video file",
+ "synthetic": true,
+ "file": "au06.mp4",
+ "seconds": 39.1,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste, AstroLaabh mein aapka swagat hai. Aapko kaunsa ratna chahiye?",
+   "start": 0.6,
+   "end": 6.03,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Mujhe pukhraj lena hai. Pandit ji ne paanch ratti bola hai.",
+   "start": 6.68,
+   "end": 11.72,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Theek hai. Kya aapko angoothi bhi banwani hai?",
+   "start": 12.26,
+   "end": 16.01,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Haan, sone ki angoothi. Pukhraj asli hoga na?",
+   "start": 16.56,
+   "end": 20.97,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Ji haan, saath mein lab ka certificate milega. Pukhraj Sri Lanka ka hai.",
+   "start": 21.53,
+   "end": 26.83,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aur kitne din mein milega?",
+   "start": 27.72,
+   "end": 29.62,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Paanch se saat din mein delivery ho jayegi. Main aapko aaj payment link bhej deti hoon.",
+   "start": 30.32,
+   "end": 35.86,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai, bhej dijiye.",
+   "start": 36.58,
+   "end": 38.15,
+   "unclear": false
+  }
+ ]
+}

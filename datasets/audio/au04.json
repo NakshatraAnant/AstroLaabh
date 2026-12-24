@@ -1,0 +1,97 @@
+{
+ "id": "au04",
+ "title": "English sales call with background noise",
+ "purpose": "noisy audio",
+ "synthetic": true,
+ "file": "au04.ogg",
+ "seconds": 65.0,
+ "speakers": 2,
+ "noise_db": 8,
+ "call": "ca04",
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Hello, this is Riya from AstroLaabh. Am I speaking with Joseph?",
+   "start": 0.6,
+   "end": 4.76,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, speaking. I had asked about an emerald on your website.",
+   "start": 5.63,
+   "end": 9.23,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Thank you for your time. Is the emerald for you, and has an astrologer advised the weight?",
+   "start": 9.86,
+   "end": 15.25,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "It is for me. The advice was five point two five ratti.",
+   "start": 16.14,
+   "end": 19.86,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "We have a five point two five ratti emerald from Zambia for twenty four thousand rupees. It has a certificate from an independent gem laboratory.",
+   "start": 20.25,
+   "end": 29.21,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is a bit expensive for me. Is there a discount?",
+   "start": 29.89,
+   "end": 33.0,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I understand it is a big purchase. If you pay online in advance, you get five percent off. We also have a four point two five ratti piece for eighteen thousand rupees, but it is lighter than you were advised.",
+   "start": 33.56,
+   "end": 46.04,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "How long does delivery take?",
+   "start": 46.83,
+   "end": 48.1,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Five to seven working days.",
+   "start": 48.55,
+   "end": 50.1,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Okay, I will take the bigger one with the advance payment.",
+   "start": 50.93,
+   "end": 53.56,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Wonderful. I will send you the payment link on WhatsApp in ten minutes, and I will call you tomorrow at eleven to confirm the ring size.",
+   "start": 54.21,
+   "end": 62.26,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Great, thank you.",
+   "start": 63.11,
+   "end": 64.0,
+   "unclear": false
+  }
+ ]
+}

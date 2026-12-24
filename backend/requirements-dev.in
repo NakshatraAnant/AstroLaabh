@@ -6,3 +6,5 @@ jiwer>=3.0
 ruff>=0.8
 pip-audit>=2.7
 safetensors>=0.4
+# Only for datasets/tools: makes the synthetic test voices. espeak-ng is GPL-3.0 and is never part of the product.
+espeakng-loader==0.2.4

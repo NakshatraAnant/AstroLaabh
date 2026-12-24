@@ -1,0 +1,20 @@
+{
+ "id": "au07",
+ "title": "Voice note of a few seconds",
+ "purpose": "short audio, one voice",
+ "synthetic": true,
+ "file": "au07.opus",
+ "seconds": 4.0,
+ "speakers": 1,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "C",
+   "text": "Namaste, kya aap neelam rakhte hain?",
+   "start": 0.6,
+   "end": 2.93,
+   "unclear": false
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "au03",
+ "title": "Hinglish support call on the phone, one channel per person",
+ "purpose": "telephone sound, separate channels",
+ "synthetic": true,
+ "file": "au03.wav",
+ "seconds": 55.8,
+ "speakers": 2,
+ "noise_db": null,
+ "call": "ca05",
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste, AstroLaabh support se Arjun bol raha hoon. Bataiye kaise madad karun?",
+   "start": 0.6,
+   "end": 7.24,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Mera order das din se nahi aaya. Mujhe Friday tak chahiye tha, puja hai ghar pe.",
+   "start": 7.64,
+   "end": 13.97,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Maaf kijiye, aapko pareshani hui. Order number bata dijiye.",
+   "start": 14.45,
+   "end": 19.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Order number do teen paanch saat.",
+   "start": 20.59,
+   "end": 22.8,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Dhanyavaad. Courier ke hisaab se parcel Delhi mein hai aur kal dopahar tak pahunch jayega.",
+   "start": 23.47,
+   "end": 30.58,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Agar kal nahi aaya to?",
+   "start": 30.98,
+   "end": 32.69,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Agar kal shaam chhe baje tak nahi aata, to main khud aapko call karunga aur doosra parcel same day bhejenge.",
+   "start": 33.28,
+   "end": 41.26,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai. Shipping ka paisa wapas milega kya?",
+   "start": 41.87,
+   "end": 46.08,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Iske liye mujhe manager se poochna padega. Main aaj shaam tak aapko message kar dunga.",
+   "start": 46.52,
+   "end": 53.13,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Ok, thank you.",
+   "start": 53.88,
+   "end": 54.99,
+   "unclear": false
+  }
+ ]
+}

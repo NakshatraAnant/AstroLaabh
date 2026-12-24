@@ -66,12 +66,12 @@ class Settings(BaseSettings):
     llm_idle_seconds: int = 180
 
     # Speech
-    asr_model: str = "hinglish-apex"  # hinglish-apex | hinglish-swift | whisper-small
+    asr_model: str = "auto"  # auto (by memory) | hinglish-apex | hinglish-swift | whisper-small
     asr_threads: int = 0
     asr_device: str = "cpu"
     asr_compute_type: str = "int8"
     asr_beam_size: int = 2
-    speaker_threshold: float = 0.5  # lower = more speakers
+    speaker_threshold: float = 0.65  # lower = more speakers
 
     retrieval_dense: bool = True
 

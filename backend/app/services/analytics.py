@@ -185,7 +185,7 @@ def customers(s: Session, f: Filter) -> dict:
     objections: list[dict] = []
     for conversation_id, title, facts in s.execute(select(m.Conversation.id, m.Conversation.title, m.Analysis.facts).join(m.Analysis, m.Analysis.conversation_id == m.Conversation.id).where(m.Analysis.id.in_(ids)).order_by(WHEN.desc()).limit(500)):
         mood = facts.get("sentiment")
-        moods[(mood.get("value") if isinstance(mood, dict) else mood) or "unclear"] += 1
+        moods[(mood or {}).get("label") or "unclear"] += 1
         objections += [{"text": o["text"], "conversation_id": str(conversation_id), "title": title} for o in facts.get("objections") or []]
     examples: dict[str, list[dict]] = defaultdict(list)
     for q, title in s.execute(select(m.Question, m.Conversation.title).join(m.Analysis, m.Analysis.id == m.Question.analysis_id).join(m.Conversation, m.Conversation.id == m.Analysis.conversation_id).where(m.Question.analysis_id.in_(ids), m.Question.status.in_(("unanswered", "partly"))).order_by(m.Analysis.created_at.desc()).limit(300)):

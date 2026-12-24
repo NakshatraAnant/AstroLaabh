@@ -446,6 +446,7 @@ def status(user: User, s: Db) -> dict:
     """What is running and what is not set up, stated plainly."""
     user.need("evaluation.run")
     st = get_settings()
+    from ..services import speech
     from ..services.ocr import engine
     from ..services.retrieval import embedder
 
@@ -459,7 +460,7 @@ def status(user: User, s: Db) -> dict:
         "version": st.app_version, "environment": st.environment, "database": "ok", "worker": {"running": alive, "last_seen": iso(seen), "name": beat.value.get("name") if beat else None}, "queue": {"waiting": waiting.get("queued", 0), "running": waiting.get("running", 0), "failed_today": failed},
         "models": [
             {"name": "Language model", "id": st.llm_model_id, "ready": bool(st.llm_url) or (st.models_dir / st.llm_model_file).is_file(), "where": "separate server" if st.llm_url else "this server"},
-            {"name": "Speech recognition", "id": st.asr_model, "ready": bool(_speech_models()), "where": "this server"},
+            {"name": "Speech recognition", "id": speech.standard(), "ready": bool(_speech_models()), "where": "this server"},
             {"name": "Screenshot reading", "id": "PP-OCR", "ready": engine.available, "where": "this server"},
             {"name": "Reference search", "id": "multilingual-e5-small", "ready": embedder.available, "where": "this server"},
         ],
