@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from ..domain import asks, language, scoring, slots
 from ..domain import glossary as g
 from ..domain.wording import many
-from . import behaviours, consultation, prompts, verification
+from . import behaviours, consultation, llm, prompts, verification
 from .behaviours import Material, Seen, conflict_text
 from .context import Context, QuestionResult
 from .llm import Chat, count_tokens
@@ -65,6 +65,7 @@ class Draft:
     usage: dict = field(default_factory=dict)
     timings: dict = field(default_factory=dict)
     rules_only: bool = False
+    answers: list[dict] = field(default_factory=list)  # what the model was asked and how sure it was, for measuring
 
 
 class Reader:
@@ -75,19 +76,22 @@ class Reader:
         self.windows = _windows(lines) if enabled else [lines]
         self.system = prompts.system(kind)
         self._openings = [prompts.opening(w, kind) for w in self.windows]
-        self._model = model_file
+        self.model = model_file
         self._chat: tuple[int, Chat] | None = None
         self.usage = {"prompt_tokens": 0, "output_tokens": 0, "seconds": 0.0, "calls": 0}
+        self.answers: list[dict] = []
 
     def ask(self, task: prompts.Task, window: int = 0):
         if not self.enabled:
             return None
         if self._chat is None or self._chat[0] != window:
-            self._chat = (window, Chat(self.system, self._openings[window], self._model))
+            self._chat = (window, Chat(self.system, self._openings[window], self.model))
         chat = self._chat[1]
         before = dict(chat.usage)
         try:
-            return chat.ask(task)
+            reply = chat.ask(task)
+            self.answers.append({"task": task.name, "about": task.about, "odds": {k: round(v, 3) for k, v in reply.odds.items()}} if reply.odds else {"task": task.name, "about": task.about, "text": reply.raw})
+            return reply
         finally:
             for key in self.usage:
                 self.usage[key] = round(self.usage[key] + chat.usage[key] - before[key], 1)
@@ -126,12 +130,14 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     material = Material(ctx, questions, claims, conflicts, remedies, concerns)
     progress(72, "Checking behaviours against the rubric")
     parameters = _score(rubric, material, reader)
-    overall = scoring.score_overall(parameters, rubric)
+    facts["readable_share"] = readable = round(sum(l.role != "unknown" and (1.0 if l.confidence is None else l.confidence) >= 0.6 for l in lines) / len(lines), 2) if lines else 1.0
+    overall = scoring.score_overall(parameters, rubric, readable)
     progress(95, "Preparing findings and follow-ups")
     findings = _findings(ctx, questions, claims, conflicts, facts, remedies, parameters)
     follow_ups = _follow_ups(ctx, questions, claims, findings, facts, conflicts)
     known = [p.confidence for p in parameters if p.confidence is not None]
     draft = Draft(facts, questions, claims, parameters, overall, findings, follow_ups, _limits(ctx, overall, use_model), _attention(findings, overall), round(sum(known) / len(known), 2) if known else None, remedies, usage=reader.usage, rules_only=not use_model)
+    draft.answers = reader.answers
     if kind == "consultation":
         draft.customer_report = consultation.customer_report(facts, remedies, lines, base, conflicts)
     draft.timings = {"total_seconds": round(time.monotonic() - started, 1), "model_seconds": reader.usage["seconds"], "model_calls": reader.usage["calls"], "parts": len(reader.windows)}
@@ -340,9 +346,10 @@ def closest(d: ClaimDraft, base: KnowledgeBase) -> tuple[Fact | None, str]:
 def _verify(ctx: Context, base: KnowledgeBase, reader: Reader, statements: list[tuple[ClaimDraft, Fact | None, str]]) -> list[ClaimResult]:
     results = [verification.check(d, base) for d in verification.from_rules(ctx.lines)]
     results += verification.promises(ctx.lines, base)
+    comparing = reader.enabled and llm.compares(reader.model)
     for d, fact, around in statements:
-        reply = reader.ask(prompts.compare(d.statement, around), reader.window_of(d.ref)) if fact and reader.enabled else None
-        results.append(verification.from_text(d, reply.odds if reply else None, fact))
+        reply = reader.ask(prompts.compare(d.statement, around), reader.window_of(d.ref)) if fact and comparing else None
+        results.append(verification.from_text(d, reply.odds if reply else None, fact, around))
     unique: dict[tuple, ClaimResult] = {}
     for r in results:
         unique.setdefault((r.draft.ref, r.draft.topic, r.draft.attribute, str(r.draft.values), r.draft.statement if not r.draft.attribute else ""), r)
@@ -374,7 +381,7 @@ def _judge(parameter: str, c: dict, m: Material, reader: Reader) -> Seen:
         if not any(l.role == "team" for l in window) or (parameter == "next_steps" and i < len(reader.windows) - 1):
             continue
         about = behaviours.evidence(parameter, c["key"], m, window)
-        reply = reader.ask(prompts.behaviour(c, about, m.ctx.kind), i)
+        reply = reader.ask(prompts.behaviour(c, about, m.ctx.kind, parameter), i)
         verdict, confidence = behaviours.from_odds(reply.odds)
         refs = [l.ref for l in about]
         text = c["yes"] if verdict == "yes" else c["no"]
@@ -510,7 +517,7 @@ def _limits(ctx: Context, overall: scoring.Overall, use_model: bool) -> list[dic
         out.append({"code": "end_missing", "label": "Insufficient context", "message": "The end of the conversation is missing. Later replies may change these findings.", "refs": []})
     if not ctx.of("team"):
         out.append({"code": "no_team_messages", "label": "Not observable", "message": "No message from the team member is present, so their performance could not be assessed.", "refs": []})
-    if overall.excluded:
+    if overall.excluded or overall.score is None:
         out.append({"code": "score_scope", "label": "Score coverage", "message": overall.note, "refs": []})
     return out
 

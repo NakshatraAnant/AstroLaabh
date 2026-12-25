@@ -66,7 +66,7 @@ def merge(files: list[Path], out: str | None) -> None:
     seconds = sorted(c["seconds"] for c in cases)
     print(f"{len(cases)} cases, {seconds[len(seconds) // 2]:.0f} s each in the middle, {seconds[-1]:.0f} s the longest")
     if out:
-        Path(out).write_text(json.dumps({**first, "areas": areas, "cases": cases}, ensure_ascii=False, indent=1), "utf-8")
+        Path(out).write_text(json.dumps({**first, "areas": areas, "cases": cases}, ensure_ascii=False, indent=1, default=str), "utf-8")
 
 
 def main() -> None:
@@ -98,12 +98,14 @@ def main() -> None:
         print(f"{case['id']} {seconds:5.1f}s score {draft.overall.score} coverage {draft.overall.coverage:g}%  {len(found) - len(failed)}/{len(found)} checks passed", flush=True)
         for c in found if args.all else failed:
             print(f"      {'ok  ' if c.ok else 'FAIL'} {c.area}: {c.name} — expected {c.expected}, got {c.actual}")
-        report.append({"case": case["id"], "seconds": seconds, "score": draft.overall.score, "usage": draft.usage, "checks": checks.as_rows(found)})
+        report.append({"case": case["id"], "seconds": seconds, "score": draft.overall.score, "usage": draft.usage, "checks": checks.as_rows(found), "answers": draft.answers,
+                       "claims": [{"ref": c.draft.ref, "statement": c.draft.statement, "status": c.status, "why": c.explanation, "source": c.source.source_text[:200] if getattr(c, "source", None) and hasattr(c.source, "source_text") else None} for c in draft.claims],
+                       "facts": draft.facts, "summary": draft.customer_report})
     print()
     for area, a in checks.summarise(everything).items():
         print(f"{area:18} {a['passed']:4}/{a['total']:<4} {a['share']:5.1f}%")
     if args.out:
-        Path(args.out).write_text(json.dumps({"prompt_version": prompts.PROMPT_VERSION, "model": args.model or get_settings().llm_model_file, "rules_only": args.no_model, "areas": checks.summarise(everything), "cases": report}, ensure_ascii=False, indent=1), encoding="utf-8")
+        Path(args.out).write_text(json.dumps({"prompt_version": prompts.PROMPT_VERSION, "model": args.model or llm.standard(), "rules_only": args.no_model, "areas": checks.summarise(everything), "cases": report}, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     llm.server.stop()
 
 

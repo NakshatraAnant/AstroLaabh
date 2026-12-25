@@ -383,7 +383,9 @@ def _product_link(gem: str | None, base) -> dict | None:
     return {"name": items[0].name, "url": items[0].url} if len(items) == 1 and items[0].url else None
 
 
-_INTERNAL = re.compile(r"\b(?:scor(?:e|ed|ing)|rating|rubric|coaching|performance|quality (?:score|review|check)|internal|risk flag|confidence|evaluation|reviewer|unverified|\d+\s*/\s*(?:5|100)|out of (?:5|100))\b", re.IGNORECASE)
+_INTERNAL = re.compile(  # numbers belong to the phrase, so "score of 45" is found even when somebody mentioned an exam score
+    r"\b(?:rubric|coaching|reviewer|risk flag|quality (?:score|review|check)|scor(?:e|ed|ing)(?: (?:of|is|was))?:? \d+|scor(?:e|ed|ing)|rating|performance|internal|confidence|evaluation|unverified"
+    r"|\d+\s*/\s*(?:5|100)|(?:\d+ )?out of (?:5|100))\b", re.IGNORECASE)
 
 
 def texts(content: dict) -> list[tuple[str, str]]:
@@ -419,8 +421,9 @@ def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies
     """What a reviewer must fix or confirm before a summary can be approved."""
     checks: list[dict] = []
     spoken = [l.text for l in lines]
+    said = {phrase.lower() for text in spoken for phrase in _INTERNAL.findall(text)}  # "I am losing confidence" is the customer's own wording
     for place, text in texts(content):
-        if found := _INTERNAL.search(text):
+        if found := next((f for f in _INTERNAL.finditer(text) if f.group().lower() not in said), None):
             checks.append({"severity": "block", "code": "internal_information", "place": place, "message": f"“{found.group()}” looks like internal information. Remove it before approving."})
         missing = unsupported_details(text, spoken)
         if missing:

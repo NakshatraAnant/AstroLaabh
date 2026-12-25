@@ -64,5 +64,5 @@ def test_samples_match_the_server(samples):
         pytest.skip("no samples written yet")
     for name, body in samples.items():
         saved = json.loads((FOLDER / f"{name}.json").read_text(encoding="utf-8"))
-        gone = {f for f in shape(saved) - shape(body) if f.count("[]") < 2 and ".facts" not in f and ".metrics" not in f}
+        gone = {f for f in shape(saved) - shape(body) if f.count("[]") < 2 and ".facts" not in f and ".metrics" not in f and ".detail." not in f}  # free-form, different for each entry
         assert not gone, f"{name}: fields the app may use are missing: {sorted(gone)[:5]}"

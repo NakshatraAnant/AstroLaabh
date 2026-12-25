@@ -23,7 +23,7 @@ from ..core.config import get_settings
 from ..core.db import session_scope
 from ..core.security import now
 from ..domain import rubrics, scoring
-from . import consultation, prompts, speakers, verification
+from . import consultation, llm, prompts, speakers, verification
 from .extraction import Extraction, ExtractionError
 from .prompts import Line
 
@@ -208,11 +208,12 @@ def _manifest() -> dict[str, dict]:
 
 def model_version(s: Session) -> m.ModelVersion:
     settings = get_settings()
-    entry = _manifest().get(settings.llm_model_id, {})
+    name = llm.standard()
+    entry = _manifest().get(name, {})
     fingerprint = (entry.get("files") or [{}])[0].get("sha256", "unknown")[:32]
-    row = s.scalar(select(m.ModelVersion).where(m.ModelVersion.model_key == settings.llm_model_id, m.ModelVersion.fingerprint == fingerprint))
+    row = s.scalar(select(m.ModelVersion).where(m.ModelVersion.model_key == name, m.ModelVersion.fingerprint == fingerprint))
     if row is None:
-        row = m.ModelVersion(kind="language", model_key=settings.llm_model_id, fingerprint=fingerprint, details={"file": settings.llm_model_file, "license": entry.get("license"), "base_model": entry.get("base_model"), "server": bool(settings.llm_url)})
+        row = m.ModelVersion(kind="language", model_key=name, fingerprint=fingerprint, details={"file": llm.file_of(name), "license": entry.get("license"), "base_model": entry.get("base_model"), "server": bool(settings.llm_url)})
         s.add(row)
         s.flush()
     return row
@@ -347,7 +348,7 @@ def content_hash(content: dict) -> str:
 
 
 def _announce(s: Session, conversation: m.Conversation, analysis: m.Analysis, findings: list[m.Finding]) -> None:
-    score = "No overall score: too little could be assessed." if analysis.overall_score is None else f"Score {analysis.overall_score:g} out of 100."
+    score = "No overall score." if analysis.overall_score is None else f"Score {analysis.overall_score:g} out of 100."
     viewers = [u for u in [conversation.created_by] if u]
     notify(s, viewers, "analysis_ready", "Analysis ready", f"“{conversation.title}”. {score}" if _may_see_scores(s, conversation.created_by) else f"“{conversation.title}” has been analysed.", conversation.id)
     urgent = [f for f in findings if f.severity == "high" and f.status == "open" and f.category == "risk"]
@@ -367,7 +368,7 @@ def rescore(s: Session, analysis: m.Analysis) -> None:
     """Recalculates the overall score from the stored parameter scores, using the rubric version of that analysis."""
     rubric = s.get(m.RubricVersion, analysis.rubric_version_id).definition
     rows = list(s.scalars(select(m.Score).where(m.Score.analysis_id == analysis.id).order_by(m.Score.position)))
-    overall = scoring.score_overall([scoring.ParameterResult(r.parameter_key, r.name, r.weight, r.status, r.score, None, 0.0, r.confidence, r.explanation, r.improvement, []) for r in rows], rubric)
+    overall = scoring.score_overall([scoring.ParameterResult(r.parameter_key, r.name, r.weight, r.status, r.score, None, 0.0, r.confidence, r.explanation, r.improvement, []) for r in rows], rubric, analysis.facts.get("readable_share", 1.0))
     analysis.overall_score, analysis.evidence_coverage = overall.score, overall.coverage
     analysis.facts = {**analysis.facts, "score_note": overall.note}
     reasons = [r for r in analysis.attention_reasons if r != "Low quality score"] + (["Low quality score"] if overall.score is not None and overall.score < 60 else [])

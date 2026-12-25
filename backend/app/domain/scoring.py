@@ -57,7 +57,8 @@ def score_parameter(definition: dict, results: list[CriterionResult], rubric: di
     unverifiable = [r for r in results if r.verdict == "unverifiable"]
 
     status, score, share = "assessed", None, None
-    if observed_share < rubric.get("min_observed_share", 0.5) or not observed:
+    unchecked = any(r.key == definition.get("must_verify") for r in unverifiable)  # statements were made, but nobody can say yet whether they were right
+    if unchecked or observed_share < rubric.get("min_observed_share", 0.5) or not observed:
         if unverifiable:
             status = "requires_verification"
         elif observed or incomplete_input:
@@ -99,14 +100,19 @@ def _explain(status: str, score: int | None, rubric: dict, observed: list, resul
     return "Not observable: the situation this measures did not come up. Left out of the overall score, not counted against the team member."
 
 
-def score_overall(parameters: list[ParameterResult], rubric: dict) -> Overall:
-    """Final score = SUM(score x weight) / 5, with weights rescaled over the parameters that could be assessed."""
+def score_overall(parameters: list[ParameterResult], rubric: dict, readable: float = 1.0) -> Overall:
+    """Final score = SUM(score x weight) / 5, with weights rescaled over the parameters that could be assessed.
+
+    readable is the share of messages that could be read and have a known speaker. Below the limit there is no overall
+    score, because a number would look more certain than it is."""
     total = sum(p.weight for p in parameters)
     assessed = [p for p in parameters if p.status == "assessed" and p.weight > 0]
     assessed_weight = sum(p.weight for p in assessed)
     coverage = round(100 * assessed_weight / total, 1) if total else 0.0
     excluded = [{"key": p.key, "name": p.name, "weight": p.weight, "status": p.status} for p in parameters if p.status != "assessed"]
     minimum = rubric.get("min_coverage_for_overall", 40)
+    if 100 * readable < rubric.get("min_readable_for_overall", 60):
+        return Overall(None, coverage, excluded, f"No overall score: {100 * (1 - readable):.0f}% of the messages are hard to understand or have no known speaker.")
     if not assessed or coverage < minimum:
         return Overall(None, coverage, excluded, f"No overall score: only {coverage:g}% of the rubric could be assessed and at least {minimum:g}% is needed.")
     score = round(sum(p.score * p.weight for p in assessed) / 5 * 100 / assessed_weight, 1)

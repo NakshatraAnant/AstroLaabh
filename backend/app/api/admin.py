@@ -18,7 +18,7 @@ from ..core.permissions import PERMISSIONS
 from ..core.resources import memory_mb
 from ..core.security import hash_password, now, password_problem
 from ..domain import rubrics
-from ..services import analytics, files, jobs
+from ..services import analytics, files, jobs, llm
 from .deps import Db, User, log
 from .schemas import Body, Reason, Short, ident, iso, page
 
@@ -472,7 +472,7 @@ def status(user: User, s: Db) -> dict:
     return {
         "version": st.app_version, "environment": st.environment, "database": "ok", "worker": {"running": alive, "last_seen": iso(seen), "name": beat.value.get("name") if beat else None}, "queue": {"waiting": waiting.get("queued", 0), "running": waiting.get("running", 0), "failed_today": failed},
         "models": [
-            {"name": "Language model", "id": st.llm_model_id, "ready": bool(st.llm_url) or (st.models_dir / st.llm_model_file).is_file(), "where": "separate server" if st.llm_url else "this server"},
+            {"name": "Language model", "id": llm.standard(), "ready": bool(st.llm_url) or llm.installed(llm.standard()), "where": "separate server" if st.llm_url else "this server"},
             {"name": "Speech recognition", "id": speech.standard(), "ready": bool(_speech_models()), "where": "this server"},
             {"name": "Screenshot reading", "id": "PP-OCR", "ready": engine.available, "where": "this server"},
             {"name": "Reference search", "id": "multilingual-e5-small", "ready": embedder.available, "where": "this server"},

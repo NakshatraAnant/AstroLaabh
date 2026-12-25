@@ -170,8 +170,7 @@ All settings are environment variables. In production they are in `server.env`, 
 | `ASTRO_LLAMA_SERVER` | Path | `PROJECT_ROOT / ".toolchain" / "llama" / "llama-server"` | the program that runs the language model |
 | `ASTRO_LLM_URL` | str \| None | `None` | set to use a llama.cpp server that runs elsewhere, for example with a graphics card |
 | `ASTRO_LLM_API_KEY` | SecretStr \| None | `None` | the key of that server |
-| `ASTRO_LLM_MODEL_FILE` | str | `"llm/Qwen3.5-2B-Q4_K_M.gguf"` | inside the models folder |
-| `ASTRO_LLM_MODEL_ID` | str | `"llm-qwen3.5-2b"` | its name in models/manifest.json, written into every report |
+| `ASTRO_LLM_MODEL` | str | `"auto"` | auto (by memory) \| llm-qwen3.5-4b \| llm-qwen3.5-2b; with ASTRO_LLM_URL, the name of the model that server runs. Written into every report |
 | `ASTRO_LLM_PORT` | int | `55480` | only reachable from the same computer |
 | `ASTRO_LLM_CONTEXT` | int | `8192` | tokens; longer conversations are read in overlapping parts |
 | `ASTRO_LLM_THREADS` | int | `0` | 0 = physical performance and efficiency cores |

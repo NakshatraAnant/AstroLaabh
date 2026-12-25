@@ -48,14 +48,14 @@ def main() -> None:
         if fact and not args.no_model:
             lines = [Line("M1", "customer", "Please tell me more."), Line("M2", "team", pair["statement"])]
             odds = Reader(lines, "sales", args.model).ask(prompts.compare(pair["statement"], around)).odds
-        status = verification.from_text(draft, odds, fact).status
+        status = verification.from_text(draft, odds, fact, around).status
         rows.append({**pair, "passage": fact.source_text if fact else None, "odds": {k: round(v, 3) for k, v in (odds or {}).items()}, "status": status, "expected": expected(pair), "ok": status == expected(pair)})
         print(f"{pair['id']} {'ok  ' if rows[-1]['ok'] else 'FAIL'} wanted {expected(pair)}, got {status} {rows[-1]['odds']}\n      {pair['statement']}\n      {rows[-1]['passage']}", flush=True)
     right, total = Counter(r["label"] for r in rows if r["ok"]), Counter(r["label"] for r in rows)
     wrong_way = [r["id"] for r in rows if (r["label"], r["status"]) in {("supports", "contradicted"), ("contradicts", "supported")}]
     print("\n" + ", ".join(f"{k}: {right[k]} of {n}" for k, n in total.items()) + f". Turned around: {wrong_way or 'none'}. {time.monotonic() - started:.0f} s")
     if args.out:
-        args.out.write_text(json.dumps({"prompt_version": prompts.PROMPT_VERSION, "model": args.model or get_settings().llm_model_file, "right": dict(right), "total": dict(total), "turned_around": wrong_way, "pairs": rows}, ensure_ascii=False, indent=1), "utf-8")
+        args.out.write_text(json.dumps({"prompt_version": prompts.PROMPT_VERSION, "model": args.model or llm.standard(), "right": dict(right), "total": dict(total), "turned_around": wrong_way, "pairs": rows}, ensure_ascii=False, indent=1), "utf-8")
     llm.server.stop()
 
 

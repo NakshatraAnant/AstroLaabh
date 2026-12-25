@@ -32,8 +32,8 @@ services:
     environment:
       ASTRO_MODELS: llm-qwen3.5-4b asr-hinglish-apex-src asr-hinglish-swift-src embed-e5-small ocr-devanagari ocr-english diar-segmentation diar-embedding
   worker:
-    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_API_KEY: "${ASTRO_LLM_API_KEY}", ASTRO_LLM_MODEL_FILE: llm/Qwen3.5-4B-Q4_K_M.gguf, ASTRO_LLM_MODEL_ID: llm-qwen3.5-4b}
+    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_API_KEY: "${ASTRO_LLM_API_KEY}", ASTRO_LLM_MODEL: llm-qwen3.5-4b}
     depends_on:
       llm: {condition: service_healthy}
   api:
-    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_MODEL_FILE: llm/Qwen3.5-4B-Q4_K_M.gguf, ASTRO_LLM_MODEL_ID: llm-qwen3.5-4b}
+    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_MODEL: llm-qwen3.5-4b}

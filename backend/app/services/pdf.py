@@ -261,10 +261,11 @@ def _section(s: dict) -> list:
             decided = f" Expert decision: {c['expert_decision'].replace('_', ' ')}. {mark(c['expert_reason'])}" if c["expert_decision"] else ""
             lines.append(_p(f'<font color="{_tone(c["status"])}"><b>{c["status_label"]}</b></font>. {mark(c["explanation"])}{decided}', SMALL))
             if c["source"]:
-                sources.setdefault((c["source"]["title"], c["source"].get("location"), c["source"]["excerpt"]), c["source"])
+                word = "Reference" if c["status"] in ("verified", "supported", "contradicted") else "Closest approved passage"
+                sources.setdefault((c["source"]["title"], c["source"].get("location"), c["source"]["excerpt"]), {**c["source"], "word": word})
         for x in sources.values():
             place = f", {mark(x['location'])}" if x.get("location") else ""
-            lines.append(_p(f"Reference: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '')[:240].strip(' ;'))}”", SMALL))
+            lines.append(_p(f"{x['word']}: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '')[:240].strip(' ;'))}”", SMALL))
         out.append(KeepTogether([*lines, Spacer(1, 5)]))
     for q in s.get("questions") or []:
         out.append(_bullet(f"{mark(q['text'])}{_refs([q['ref']], [q['time']] if q.get('time') else None)} – {'partly answered' if q['status'] == 'partly' else 'not answered'}"))

@@ -36,11 +36,13 @@ Missing information is never a bad mark. A parameter gets no score when less tha
 | Insufficient context | Too little is visible, for example because a screenshot shows only part of the chat. |
 | Requires verification | Something was said that no approved reference covers. An expert has to look at it. |
 
+Product knowledge has one extra condition. If product statements were made but none of them could be checked, there is no knowledge score, however fluent the answers were.
+
 ## The overall score
 
 `Final score = SUM(score × weight) / 5`, on a scale from 0 to 100.
 
-Parameters without a score are left out, and the remaining weights are scaled up to 100%. So missing information neither raises nor lowers the score. The share of the weight that could be judged is shown beside every score as **evidence coverage**. Below 40% coverage there is no overall score.
+Parameters without a score are left out, and the remaining weights are scaled up to 100%. So missing information neither raises nor lowers the score. The share of the weight that could be judged is shown beside every score as **evidence coverage**. Below 40% coverage there is no overall score. There is also none when fewer than 60% of the messages can be read and have a known speaker, because a number would look more certain than it is.
 
 **Example.** A chat in which the customer asked for a price and no recommendation was made:
 

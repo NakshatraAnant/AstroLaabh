@@ -47,10 +47,15 @@ DAYS = {
     "thursday": ["thursday", "guruvar", "guruvaar", "guruwar", "brihaspativar", "veervar", "गुरुवार", "बृहस्पतिवार"],
     "friday": ["friday", "shukravar", "shukravaar", "shukrawar", "शुक्रवार"], "saturday": ["saturday", "shanivar", "shanivaar", "shaniwar", "शनिवार"],
 }
-PLANETS = {
-    "sun": ["sun", "surya", "soorya", "सूर्य"], "moon": ["moon", "chandra", "chandrama", "चंद्र", "चंद्रमा"], "mars": ["mars", "mangal", "मंगल"],
-    "mercury": ["mercury", "budh", "बुध"], "jupiter": ["jupiter", "guru", "brihaspati", "गुरु", "बृहस्पति"], "venus": ["venus", "shukra", "शुक्र"],
-    "saturn": ["saturn", "shani", "शनि"], "rahu": ["rahu", "राहु"], "ketu": ["ketu", "केतु"],
+PLANETS = {  # with the forms used in mantras, such as "Om Brim Brihaspataye Namah"
+    "sun": ["sun", "surya", "soorya", "suryaya", "सूर्य", "सूर्याय"],
+    "moon": ["moon", "chandra", "chandrama", "somaya", "chandraya", "चंद्र", "चंद्रमा", "सोमाय", "चंद्राय"],
+    "mars": ["mars", "mangal", "bhaumaya", "mangalaya", "angarakaya", "मंगल", "भौमाय"],
+    "mercury": ["mercury", "budh", "budhaya", "बुध", "बुधाय"],
+    "jupiter": ["jupiter", "guru", "brihaspati", "brihaspataye", "gurave", "गुरु", "बृहस्पति", "बृहस्पतये", "गुरवे"],
+    "venus": ["venus", "shukra", "shukraya", "शुक्र", "शुक्राय"],
+    "saturn": ["saturn", "shani", "shanaishcharaya", "shanicharaya", "shanaye", "शनि", "शनैश्चराय"],
+    "rahu": ["rahu", "rahave", "राहु", "राहवे"], "ketu": ["ketu", "ketave", "केतु", "केतवे"],
 }
 CERTIFICATIONS = {
     "gia": ["gia"], "igi": ["igi"], "gjepc": ["gjepc"], "gii": ["gii"], "igl": ["igl"], "government lab": ["government lab", "govt lab", "sarkari lab", "govt approved lab"],

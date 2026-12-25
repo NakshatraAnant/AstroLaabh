@@ -11,12 +11,15 @@
 
 | Task | Model | Size | Licence |
 |---|---|---|---|
-| Reading screenshots | PP-OCRv5, English and Devanagari | about 20 MB | Apache-2.0 |
-| Speech to text, Hindi, English and Hinglish | Whisper-Hindi2Hinglish Apex (large server) or Swift (small computer) | 825 MB or 81 MB | Apache-2.0 |
+| Finding text in screenshots | PP-OCRv6 detector | 10 MB | Apache-2.0 |
+| Reading that text | PP-OCRv5, English and Devanagari | 16 MB | Apache-2.0 |
+| Speech to text, Hindi, English and Hinglish | Whisper-Hindi2Hinglish Apex (large server) or Swift (small computer) | 820 MB or 76 MB | Apache-2.0 |
 | Speech to text, other choice | whisper-small | 484 MB | MIT |
 | Who spoke when | pyannote segmentation 3.0 and CAM++ | about 35 MB | MIT, Apache-2.0 |
 | Searching knowledge by meaning | multilingual-e5-small | 118 MB | MIT |
-| Understanding replies | Qwen3.5 2B, or 4B on a larger server | 1.3 GB or 2.7 GB | Apache-2.0 |
+| Understanding replies | Qwen3.5 4B, or 2B on a small computer | 2.7 GB or 1.3 GB | Apache-2.0 |
+
+The language and speech models are chosen by memory. From 12 GB on, the server uses the larger ones. `ASTRO_LLM_MODEL` and `ASTRO_ASR_MODEL` fix a choice.
 
 None of these models was trained or changed for AstroLaabh. Their exact versions and checksums are fixed in `models/manifest.json`. The reasons for choosing them are in [MODEL_SELECTION.md](MODEL_SELECTION.md).
 
@@ -68,13 +71,20 @@ flowchart TD
     fact -- "same" --> v["Verified"]
     fact -- "different" --> c["Contradicted"]
     fact -- "no" --> text
-    text -- "model: supports" --> s["Supported"]
-    text -- "model: contradicts" --> r["Requires expert review"]
-    text -- "no passage, important" --> r
-    text -- "no passage" --> n["Not verifiable"]
+    text -- "4B model: supports" --> same{"Same numbers and planets?"}
+    same -- yes --> s["Supported"]
+    text -- "4B model: contradicts" --> c
+    same -- no --> open{"About astrology or effects?"}
+    text -- "undecided, or no passage" --> open
+    open -- yes --> r["Requires expert review"]
+    open -- no --> n["Not verifiable"]
 ```
 
-The language model may only say whether an approved passage supports or contradicts a statement. It is never asked whether the statement is true. “Not verifiable” is not a fault and does not lower a score.
+- The language model may only say whether an approved passage supports or contradicts a statement. It is never asked whether the statement is true.
+- It must be at least 60% sure. It can never confirm a statement that has other numbers or another planet than the passage.
+- The 2B model does not take part. In the tests it said “supports” about nearly every passage. On a small computer the closest passage is therefore only shown, for a person to compare.
+- A chant is checked against the stone of the planet it names, not against the stone mentioned last.
+- “Not verifiable” is not a fault and does not lower a score.
 
 ### 7. Behaviours and score
 

@@ -26,6 +26,36 @@ from .prompts import READY, Task
 log = logging.getLogger("astro.llm")
 
 
+MODELS = {"llm-qwen3.5-4b": "llm/Qwen3.5-4B-Q4_K_M.gguf", "llm-qwen3.5-2b": "llm/Qwen3.5-2B-Q4_K_M.gguf"}  # largest first
+LARGE_FROM_MB = 12_000  # the 4B model needs about 4 GB beside the rest of the system
+
+
+def standard() -> str:
+    """The language model in use. "auto" takes the 4B model when the computer has enough memory, else the 2B model."""
+    settings = get_settings()
+    if settings.llm_model != "auto":
+        return settings.llm_model
+    large, small = MODELS
+    wanted = large if settings.llm_url or memory_mb()[1] >= LARGE_FROM_MB else small
+    here = [] if settings.llm_url else [name for name in MODELS if installed(name)]
+    return wanted if wanted in here or not here else here[0]
+
+
+def file_of(name: str) -> str:
+    """Its file inside the models folder. A path is also accepted, to try another model."""
+    return MODELS.get(name, name)
+
+
+def installed(name: str) -> bool:
+    return (get_settings().models_dir / file_of(name)).is_file()
+
+
+def compares(name: str | None = None) -> bool:
+    """Whether the model is good enough to say that a statement agrees with an approved passage. Measured with
+    datasets/comparisons.json: the 2B model says "supports" about nearly every passage, so it is not asked."""
+    return file_of(name or standard()) != MODELS["llm-qwen3.5-2b"]
+
+
 class LlmError(Exception):
     def __init__(self, code: str, message: str, retryable: bool = True):
         super().__init__(message)
@@ -49,7 +79,7 @@ class LlamaServer:
             key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else ""
             return settings.llm_url.rstrip("/"), {"Authorization": f"Bearer {key}"} if key else {}
         with self._lock:
-            wanted = model_file or settings.llm_model_file
+            wanted = file_of(model_file or standard())
             if self._process is None or self._process.poll() is not None or self._model != wanted:
                 self.stop()
                 self._start(wanted)

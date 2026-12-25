@@ -12,11 +12,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import models as m
-from ..core.config import get_settings
 from ..core.db import session_scope
 from ..core.security import now
 from ..domain import rubrics
-from ..services import jobs, prompts
+from ..services import jobs, llm, prompts
 from . import benchmark, checks
 
 SETS = {
@@ -37,7 +36,7 @@ def versions() -> dict[str, str]:
     code = hashlib.sha256()
     for name in WATCHED:
         code.update((root / name).read_bytes().replace(b"\r\n", b"\n"))
-    return {"prompts": prompts.PROMPT_VERSION, "model": get_settings().llm_model_id, "speech_model": speech.standard(), "rules": code.hexdigest()[:12]}
+    return {"prompts": prompts.PROMPT_VERSION, "model": llm.standard(), "speech_model": speech.standard(), "rules": code.hexdigest()[:12]}
 
 
 def cases(name: str, s: Session) -> list[dict]:

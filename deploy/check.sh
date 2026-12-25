@@ -55,6 +55,9 @@ PY
 step "Real use: a chat export, screenshots and a transcript go through reading, analysis and reports"
 compose exec -T api python -m app.demo load --server http://127.0.0.1:8000 --only "${SAMPLES:-wa02,ca02}"
 compose exec -T worker python -m app.worker.runner --check && echo "The worker reports that it is running"
+sql() { compose exec -T db psql -h 127.0.0.1 -U postgres -d astrolaabh -Atc "$1" | tr -d '\r'; }
+[ "$(sql 'select count(*) from analyses where model_version_id is null')" = 0 ] || { echo "An analysis was made without the language model"; exit 1; }
+sql "select 'Analysed with ' || v.model_key || ', score ' || coalesce(round(a.overall_score::numeric, 1)::text, 'none') || ', ' || (a.timings->>'model_calls') || ' questions to the model in ' || (a.timings->>'model_seconds') || ' s' from analyses a join model_versions v on v.id = a.model_version_id"
 
 step "Backup, check and restore into a new database"
 compose exec -T backup sh -c 'python -m app.backup create --folder /backups'

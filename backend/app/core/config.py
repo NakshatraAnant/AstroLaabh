@@ -59,8 +59,7 @@ class Settings(BaseSettings):
     llama_server: Path = PROJECT_ROOT / ".toolchain" / "llama" / ("llama-server.exe" if os.name == "nt" else "llama-server")  # the program that runs the language model
     llm_url: str | None = None  # set to use a llama.cpp server that runs elsewhere, for example with a graphics card
     llm_api_key: SecretStr | None = None  # the key of that server
-    llm_model_file: str = "llm/Qwen3.5-2B-Q4_K_M.gguf"  # inside the models folder
-    llm_model_id: str = "llm-qwen3.5-2b"  # its name in models/manifest.json, written into every report
+    llm_model: str = "auto"  # auto (by memory) | llm-qwen3.5-4b | llm-qwen3.5-2b; with ASTRO_LLM_URL, the name of the model that server runs. Written into every report
     llm_port: int = 55480  # only reachable from the same computer
     llm_context: int = 8192  # tokens; longer conversations are read in overlapping parts
     llm_threads: int = 0  # 0 = physical performance and efficiency cores

@@ -233,9 +233,9 @@ def test_a_damaged_recording_fails_with_a_reason(as_, worker):
 def test_the_model_fits_the_memory_of_the_computer(monkeypatch):
     monkeypatch.setattr(speech, "available", lambda: ["hinglish-apex", "hinglish-swift"])
     monkeypatch.setattr(get_settings(), "asr_model", "auto")
-    monkeypatch.setattr(speech, "total_memory_mb", lambda: 7_900)
+    monkeypatch.setattr(speech, "memory_mb", lambda: (2_000, 7_900))
     assert speech.standard() == "hinglish-swift"
-    monkeypatch.setattr(speech, "total_memory_mb", lambda: 16_000)
+    monkeypatch.setattr(speech, "memory_mb", lambda: (9_000, 16_000))
     assert speech.standard() == "hinglish-apex"
     monkeypatch.setattr(speech, "available", lambda: ["whisper-small"])
     assert speech.standard() == "whisper-small"

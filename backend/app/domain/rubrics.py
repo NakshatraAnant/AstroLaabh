@@ -26,7 +26,7 @@ def _c(key: str, text: str, yes: str, no: str, improve: str, *, source: str = "m
 
 def _base(name: str, parameters: list[dict]) -> dict:
     return {"name": name, "scale": SCALE, "bands": BANDS, "anchors": ANCHORS, "min_observed_share": 0.5,
-            "min_coverage_for_overall": 40, "parameters": parameters}
+            "min_coverage_for_overall": 40, "min_readable_for_overall": 60, "parameters": parameters}
 
 
 REQUIREMENT = {
@@ -63,7 +63,7 @@ COMMUNICATION = {
 }
 
 KNOWLEDGE = {
-    "key": "knowledge", "name": "Product knowledge", "weight": 20,
+    "key": "knowledge", "name": "Product knowledge", "weight": 20, "must_verify": "matches_reference",
     "why": "Gemstones are costly and hard for customers to judge, so wrong facts do real harm. Accuracy is checked only against approved references, never the model's own knowledge.",
     "strong": "Gives specific details that match approved references, and offers to check when unsure.",
     "weak": "Vague, guesses, or states facts that approved references contradict.",
@@ -161,7 +161,7 @@ def _consultation() -> dict:
             ],
         },
         {
-            "key": "knowledge", "name": "Domain and product knowledge", "weight": 20,
+            "key": "knowledge", "name": "Domain and product knowledge", "weight": 20, "must_verify": "matches_reference",
             "why": "Checked only against AstroLaabh's approved references. Astrological judgement itself is left to a senior astrologer.",
             "strong": "Gemstone and remedy instructions match approved references.", "weak": "Instructions contradict approved references.",
             "criteria": [

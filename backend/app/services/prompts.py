@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.24-9"
+PROMPT_VERSION = "2026.12.25-1"
 READY = "Ready."
 
 
@@ -41,6 +41,7 @@ class Task:
     max_tokens: int
     parse: Callable[[str], dict]
     options: tuple[str, ...] = ()  # set when the answer starts with one of these choices
+    about: str = ""  # which message or behaviour this is about
 
 
 def names(kind: str) -> tuple[str, str]:
@@ -168,9 +169,9 @@ def mood() -> Task:
 ANSWERED = ("answered", "partly", "unanswered")
 
 
-def _pick(name: str, prompt: str, options: tuple[str, ...]) -> Task:
+def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "") -> Task:
     """One word out of a few. Only the first token is read, with the odds the model gave each word."""
-    return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options)
+    return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options, about)
 
 
 def question(line: Line, replies: list[Line], missing: list[str], kind: str) -> Task:
@@ -182,21 +183,21 @@ Later replies from the {team}:
 {later}
 
 Did a reply give the information the customer asked for?{about}
-answered = yes; partly = only some of it; unanswered = the replies ignored it, changed the subject or only promised to check.
-Answer with one word: answered, partly or unanswered.""", ANSWERED)
+answered = yes, also when the answer is a clear no; partly = only some of it; unanswered = the replies ignored it, changed the subject or only said they would find out.
+Answer with one word: answered, partly or unanswered.""", ANSWERED, line.ref)
 
 
 YES_NO = ("yes", "no")
 
 
-def behaviour(criterion: dict, about: list[Line], kind: str) -> Task:
+def behaviour(criterion: dict, about: list[Line], kind: str, parameter: str = "") -> Task:
     """One yes/no question. The odds between the two words say how clear the case is."""
     team, _ = names(kind)
     focus = f"Judge mainly {', '.join(l.ref for l in about[:4])}." if about else f"Judge only what the {team} wrote."
     return _pick("behaviour", f"""Check: {criterion['text']}
 yes = {criterion['yes']}
 no = {criterion['no']}
-{focus} Answer with one word: yes or no.""", YES_NO)
+{focus} Answer with one word: yes or no.""", YES_NO, f"{parameter}.{criterion['key']}")
 
 
 REMEDY_STATUS = ("recommended", "advised against", "only mentioned")
@@ -216,7 +217,7 @@ Example: recommended | Mercury is weak, which affects business"""
         status, rest = choice(raw, REMEDY_STATUS)
         return {"status": {"advised against": "advised_against", "only mentioned": "only_discussed"}.get(status, status), "reason": _none(rest.lstrip("| "))}
 
-    return Task("remedy", prompt, grammar, 70, parse, REMEDY_STATUS)
+    return Task("remedy", prompt, grammar, 70, parse, REMEDY_STATUS, name)
 
 
 REFERENCE = ("supports", "contradicts", "unrelated")
@@ -228,4 +229,4 @@ Statement: "{plain(statement)[:260]}"
 
 Use only the reference, not your own knowledge. Does it support the statement, contradict it, or not cover it?
 supports = it says the same thing; contradicts = it says something that cannot also be true; unrelated = it does not deal with this.
-Answer with one word: supports, contradicts or unrelated.""", REFERENCE)
+Answer with one word: supports, contradicts or unrelated.""", REFERENCE, statement[:60])

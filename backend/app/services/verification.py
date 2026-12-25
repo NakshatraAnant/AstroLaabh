@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 import uuid
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -29,6 +29,8 @@ _PLANET_LINK = re.compile(r"\b(?:stone|gem|gemstone|ratna|ratan)\b[^.?!]{0,15}\b
 _OFFER = re.compile(r"\?|\bcan (?:we|you|i) (?:do|give|get)\b|budget", re.IGNORECASE)
 _WORN = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|ring|angoothi|jaap|mantra|finger|ungli|पहन|धारण", re.IGNORECASE)
 _WORN_WHEN = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|jaap|mantra|chant|finger|ungli|पहन|धारण|जाप|उंगली", re.IGNORECASE)
+_CHANT = re.compile(r"jaap|japa\b|mantra|chant|जाप|मंत्र", re.IGNORECASE)
+_ON_THE_BODY = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|finger|ungli|\bring\b|angoothi|पहन|धारण|उंगली", re.IGNORECASE)
 _DISCOUNT = re.compile(r"discount|\boff\b|kam kar|special price|offer price|छूट", re.IGNORECASE)
 _NOT_THE_STONE = re.compile(r"^\s*(?:pack\w*|box|bill|invoice|price|certificate|concern|question|buyer|problem|time)", re.IGNORECASE)
 
@@ -218,7 +220,14 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
                 continue
             if s.attribute in ("day", "time", "count") and not _WORN_WHEN.search(sentence):
                 continue  # "I will call on Friday" is not a wearing instruction
-            grouped.setdefault((subject_at(lines, i, s.start), s.attribute), []).append(s)
+            subject = subject_at(lines, i, s.start)
+            if _CHANT.search(sentence) and not _ON_THE_BODY.search(sentence):
+                if s.attribute != "count":
+                    continue  # the approved day and time are for wearing the stone, not for chanting
+                subject = _chanted_for(sentence)
+                if subject is None:
+                    continue
+            grouped.setdefault((subject, s.attribute), []).append(s)
         for (subject, attribute), group in grouped.items():
             if subject is None and (attribute not in WEARING or not _WORN.search(line.text)):
                 continue
@@ -249,6 +258,12 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
         if len(gems) == 1 and len(planets) == 1 and _PLANET_LINK.search(line.text) and not asking:
             drafts.append(ClaimDraft(line.ref, said, "astrology", gems[0], "planet", planets, g.label("planet", planets[0])))
     return drafts
+
+
+def _chanted_for(sentence: str) -> str | None:
+    """A chant belongs to the stone or planet named with it, not to the stone that was talked about last."""
+    stones, planets = g.keys("gemstone", sentence), g.keys("planet", sentence)
+    return stones[0] if len(stones) == 1 else f"planet:{planets[0]}" if len(planets) == 1 and not stones else None
 
 
 def _asked_delivery(lines: list[Line], i: int) -> bool:
@@ -314,6 +329,12 @@ def check(draft: ClaimDraft, base: KnowledgeBase) -> ClaimResult:
         return _check_price(draft, base)
     if draft.subject is None:
         return ClaimResult(draft, "insufficient_context", f"It is not clear which gemstone this {name} refers to, so it was not checked.", "none")
+    if draft.subject.startswith("planet:"):
+        planet = draft.subject.removeprefix("planet:")
+        stones = sorted({s for (s, a), found in base.facts.items() if a == "planet" and any(planet in f.values for f in found)})
+        if len(stones) != 1:
+            return ClaimResult(draft, "not_verifiable", f"No approved reference gives the {name} for {g.label('planet', planet)}.", "none")
+        draft = replace(draft, subject=stones[0])
     subject = draft.subject
     facts = base.facts.get((subject, draft.attribute), [])
     if not facts and draft.attribute == "certification":
@@ -396,7 +417,12 @@ def best_sentence(statement: str, passage: str, room: int = 480) -> tuple[str, s
     alone can be misleading: "arranges a full refund" means something else without "if a parcel arrives damaged"."""
     from .retrieval import terms
 
-    options = language.sentences(passage)
+    options: list[str] = []
+    for sentence in language.sentences(passage):
+        if options and options[-1].endswith("?"):
+            options[-1] += " " + sentence  # a question without its answer says nothing
+        else:
+            options.append(sentence)
     if not options:
         return passage, passage[:room]
     wanted = [t for t in dict.fromkeys(terms(statement)) if t not in _CONNECTING]
@@ -424,13 +450,25 @@ NEEDS_EXPERT = {"benefit", "astrology"}
 SURE = 0.6  # the model must be at least this sure before an approved passage counts for or against a statement
 
 
-def from_text(draft: ClaimDraft, odds: dict[str, float] | None, fact: Fact | None) -> ClaimResult:
+def _other_details(statement: str, passage: str) -> bool:
+    """A number or a planet in the statement that the approved passage does not contain. Then it cannot say the same."""
+    numbers = lambda text: {n.replace(",", "") for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text)}  # noqa: E731
+    return bool(numbers(statement) - numbers(passage) or set(g.keys("planet", statement)) - set(g.keys("planet", passage)))
+
+
+def from_text(draft: ClaimDraft, odds: dict[str, float] | None, fact: Fact | None, around: str = "") -> ClaimResult:
     """Result for a statement compared with an approved passage by the model, or with nothing at all."""
     odds = odds or {}
-    if fact and odds.get("supports", 0) >= SURE:
+    other = bool(fact) and _other_details(draft.statement, around or fact.source_text)
+    if fact and odds.get("supports", 0) >= SURE and not other:
         return ClaimResult(draft, "supported", "An approved reference says the same.", "text", fact, odds["supports"])
     if fact and odds.get("contradicts", 0) >= SURE:
         return ClaimResult(draft, "contradicted", "An approved reference appears to say otherwise. Please confirm.", "text", fact, odds["contradicts"])
+    if fact and (odds.get("supports", 0) + odds.get("contradicts", 0) >= SURE):
+        why = "An approved reference deals with this, but with other details. Please compare them." if other else "An approved reference deals with this, but it is not clear whether it says the same. Please compare them."
+        return ClaimResult(draft, "requires_expert_review" if draft.topic in NEEDS_EXPERT else "not_verifiable", why, "text", fact)
+    if fact and not odds:
+        return ClaimResult(draft, "requires_expert_review" if draft.topic in NEEDS_EXPERT else "not_verifiable", "Not compared automatically. The approved passage closest to it is shown, so please compare them.", "text", fact)
     if draft.attribute == "chart":
         return ClaimResult(draft, "requires_expert_review", "Chart interpretations cannot be checked against a document. A senior astrologer should review them.", "none")
     if draft.topic in NEEDS_EXPERT:

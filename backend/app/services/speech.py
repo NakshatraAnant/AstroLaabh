@@ -17,6 +17,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ..core.config import get_settings
+from ..core.resources import memory_mb
 from ..domain import spelling
 from . import audio as sound
 from .extraction import Extraction, ExtractionError, Item
@@ -89,24 +90,11 @@ def available() -> list[str]:
     return [k for k, v in MODELS.items() if (root / v["folder"] / "model.bin").is_file()]
 
 
-def total_memory_mb() -> int:
-    if os.name != "nt":
-        return os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") >> 20
-    import ctypes
-
-    class Status(ctypes.Structure):
-        _fields_ = [("length", ctypes.c_ulong), ("load", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ("total", "free", "a", "b", "c", "d", "e")]
-
-    status = Status()
-    status.length = ctypes.sizeof(Status)
-    return int(status.total) >> 20 if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(status)) else 0
-
-
 def standard() -> str:
     """The model for recordings where nobody chose one. The large one needs about 5 GB, so small computers use the small one."""
     wanted, installed = get_settings().asr_model, available()
     if wanted == "auto":
-        wanted = "hinglish-apex" if total_memory_mb() >= 12_000 else "hinglish-swift"
+        wanted = "hinglish-apex" if memory_mb()[1] >= 12_000 else "hinglish-swift"
     return wanted if wanted in installed or not installed else installed[0]
 
 

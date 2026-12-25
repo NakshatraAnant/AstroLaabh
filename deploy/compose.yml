@@ -52,12 +52,12 @@ services:
       db: {condition: service_healthy}
     restart: "no"
 
-  # Downloads the AI models once and checks each file.
+  # Downloads the AI models once and checks each file. On a server with less than 12 GB of memory, write llm-qwen3.5-2b instead of llm-qwen3.5-4b in .env.
   models:
     <<: *app
     command: ["sh", "-c", "exec python /srv/scripts/setup/fetch_models.py --folder /models --only $$ASTRO_MODELS"]
     environment:
-      ASTRO_MODELS: ${ASTRO_MODELS:-llm-qwen3.5-2b asr-hinglish-apex-src asr-hinglish-swift-src embed-e5-small ocr-devanagari ocr-english diar-segmentation diar-embedding}
+      ASTRO_MODELS: ${ASTRO_MODELS:-llm-qwen3.5-4b asr-hinglish-apex-src asr-hinglish-swift-src embed-e5-small ocr-devanagari ocr-english diar-segmentation diar-embedding}
     networks: [outside]
     volumes: ["models:/models"]
     restart: "no"
