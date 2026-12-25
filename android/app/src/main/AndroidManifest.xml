@@ -16,7 +16,8 @@
         android:networkSecurityConfig="@xml/network"
         android:supportsRtl="true"
         android:theme="@style/Theme.Astro.Start"
-        android:usesCleartextTraffic="false">
+        android:usesCleartextTraffic="false"
+        tools:targetApi="33">
 
         <activity
             android:name=".MainActivity"

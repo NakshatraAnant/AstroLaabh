@@ -57,7 +57,12 @@ android {
             }
         }
     }
-    lint { abortOnError = true; checkReleaseBuilds = false; warningsAsErrors = false }
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = false // done in a step of its own, see .github/workflows/checks.yml
+        disable += "ModifierParameter" // the order of parameters is chosen for short calls
+        disable += "OldTargetApi" // see targetSdk above
+    }
 }
 
 dependencies {

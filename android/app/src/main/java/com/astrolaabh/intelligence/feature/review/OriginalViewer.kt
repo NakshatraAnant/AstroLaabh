@@ -33,6 +33,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.core.graphics.createBitmap
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.astrolaabh.intelligence.Parts
@@ -87,19 +88,21 @@ private fun Zoomable(load: suspend () -> Bitmap) {
     }
 }
 
-private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.awaitZoom(change: (Float, Offset) -> Boolean) = awaitPointerEventScope {
-    var enlarged = false
-    while (true) {
-        val event = awaitPointerEvent()
-        val down = event.changes.filter { it.pressed && it.previousPressed }
-        if (down.isEmpty()) continue
-        if (down.size < 2 && !enlarged) continue
-        val centre = down.fold(Offset.Zero) { a, p -> a + p.position } / down.size.toFloat()
-        val before = down.fold(Offset.Zero) { a, p -> a + p.previousPosition } / down.size.toFloat()
-        val spread = down.sumOf { (it.position - centre).getDistance().toDouble() }
-        val was = down.sumOf { (it.previousPosition - before).getDistance().toDouble() }
-        enlarged = change(if (down.size > 1 && was > 0) (spread / was).toFloat() else 1f, centre - before)
-        event.changes.forEach { it.consume() }
+private suspend fun androidx.compose.ui.input.pointer.PointerInputScope.awaitZoom(change: (Float, Offset) -> Boolean) {
+    awaitPointerEventScope {
+        var enlarged = false
+        while (true) {
+            val event = awaitPointerEvent()
+            val down = event.changes.filter { it.pressed && it.previousPressed }
+            if (down.isEmpty()) continue
+            if (down.size < 2 && !enlarged) continue
+            val centre = down.fold(Offset.Zero) { a, p -> a + p.position } / down.size.toFloat()
+            val before = down.fold(Offset.Zero) { a, p -> a + p.previousPosition } / down.size.toFloat()
+            val spread = down.sumOf { (it.position - centre).getDistance().toDouble() }
+            val was = down.sumOf { (it.previousPosition - before).getDistance().toDouble() }
+            enlarged = change(if (down.size > 1 && was > 0) (spread / was).toFloat() else 1f, centre - before)
+            event.changes.forEach { it.consume() }
+        }
     }
 }
 
@@ -133,7 +136,7 @@ private suspend fun open(parts: Parts, media: Media): List<suspend () -> Bitmap>
                     PdfRenderer(fd).use { pdf ->
                         pdf.openPage(n).use { page ->
                             val scale = 1440f / page.width
-                            Bitmap.createBitmap(1440, (page.height * scale).toInt().coerceAtMost(4096), Bitmap.Config.ARGB_8888).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
+                            createBitmap(1440, (page.height * scale).toInt().coerceAtMost(4096)).also { it.eraseColor(android.graphics.Color.WHITE); page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY) }
                         }
                     }
                 }

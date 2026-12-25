@@ -41,8 +41,8 @@ import kotlinx.coroutines.delay
 
 /** Plays the original recording from the server. Nothing is stored on the phone. */
 @Stable
+@OptIn(UnstableApi::class)
 class Playback(context: android.content.Context, parts: Parts, media: Media) {
-    @OptIn(UnstableApi::class)
     private val player = ExoPlayer.Builder(context).setMediaSourceFactory(DefaultMediaSourceFactory(OkHttpDataSource.Factory(parts.api.http.client)))
         .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true).setHandleAudioBecomingNoisy(true).build()
     private val source = MediaItem.fromUri(parts.api.http.url("media/${media.id}").toString())

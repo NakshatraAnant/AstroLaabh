@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -76,7 +77,7 @@ class One<T : Any>(api: Api, pollWhile: (T) -> Boolean, private val get: suspend
 
 /** A long list, loaded in pages. A row can move to the next page while somebody reads, so each [id] is kept only once. */
 class Many<T : Any>(api: Api, private val id: (T) -> Any, pollWhile: (List<T>) -> Boolean, private val get: suspend (Api, Int) -> Page<T>) : Loading<List<T>>(api, pollWhile) {
-    var total by mutableStateOf(0)
+    var total by mutableIntStateOf(0)
         private set
     var more by mutableStateOf(false)
         private set

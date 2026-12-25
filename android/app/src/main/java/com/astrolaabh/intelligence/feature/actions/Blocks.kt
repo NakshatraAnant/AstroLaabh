@@ -78,6 +78,8 @@ fun FindingBlock(f: Finding, showConversation: Boolean = true) {
     }
 }
 
+private val COMPARED = setOf("verified", "supported", "contradicted")
+
 /** A statement about a product or remedy, compared with approved references. */
 @Composable
 fun ClaimBlock(claim: Claim, showConversation: Boolean = true) {
@@ -96,7 +98,8 @@ fun ClaimBlock(claim: Claim, showConversation: Boolean = true) {
         claim.expertReason?.let { Note("Expert's reason: $it") }
         claim.source?.let { s ->
             Column {
-                Note("Source: ${listed(s.title, s.location)}" + if (s.sample) " (sample data)" else "")
+                val word = if (claim.status in COMPARED) "Source" else "Closest approved passage"  // shown so that a person can compare; it proves nothing yet
+                Note("$word: ${listed(s.title, s.location)}" + if (s.sample) " (sample data)" else "")
                 s.excerpt?.takeIf { it.isNotBlank() }?.let { Note("“$it”") }
                 if (s.versionId != null && LocalMe.current.can("knowledge.view")) Quiet("Open the reference") { open(DocumentPlace(s.versionId)) }
             }

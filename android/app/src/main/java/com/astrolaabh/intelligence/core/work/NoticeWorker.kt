@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.core.content.edit
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -36,7 +37,7 @@ class NoticeWorker(context: Context, parameters: WorkerParameters) : CoroutineWo
             val last = seen.getString("last", null)
             val new = parts.api.unread().items.filter { last == null || (it.createdAt ?: "") > last }
             new.reversed().forEach { show(applicationContext, it) }
-            new.mapNotNull { it.createdAt }.maxOrNull()?.let { seen.edit().putString("last", it).apply() }
+            new.mapNotNull { it.createdAt }.maxOrNull()?.let { seen.edit { putString("last", it) } }
             Result.success()
         } catch (e: Failure) {
             if (e.temporary) Result.retry() else Result.success()

@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
@@ -65,7 +66,7 @@ fun UploadScreen(place: String, shared: MutableStateFlow<Incoming?>) {
     val limits = one("limits") { it.limits() }.value ?: Limits()
     var kind by rememberSaveable { mutableStateOf(place) }
     var picked by rememberSaveable(stateSaver = PICKED) { mutableStateOf<List<Picked>>(emptyList()) }
-    var left by remember { mutableStateOf(0) }
+    var left by remember { mutableIntStateOf(0) }
     var text by rememberSaveable { mutableStateOf("") }
     var type by rememberSaveable { mutableStateOf(if (place == "recording" || place == "transcript") "consultation" else "sales") }
     var title by rememberSaveable { mutableStateOf("") }
@@ -74,7 +75,7 @@ fun UploadScreen(place: String, shared: MutableStateFlow<Incoming?>) {
     var customer by rememberSaveable { mutableStateOf("") }
     var on by rememberSaveable { mutableStateOf<String?>(null) }
     var owner by rememberSaveable { mutableStateOf("unknown") }
-    var speakers by rememberSaveable { mutableStateOf(2) }
+    var speakers by rememberSaveable { mutableIntStateOf(2) }
     var model by rememberSaveable { mutableStateOf<String?>(null) }
     var meet by rememberSaveable { mutableStateOf(false) }
     var consent by rememberSaveable { mutableStateOf(false) }

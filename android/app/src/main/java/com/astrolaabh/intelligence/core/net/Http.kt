@@ -1,5 +1,6 @@
 package com.astrolaabh.intelligence.core.net
 
+import android.annotation.SuppressLint
 import com.astrolaabh.intelligence.core.data.Store
 import java.io.IOException
 import java.net.ConnectException
@@ -55,6 +56,7 @@ class UnknownCertificate(val fingerprint: String, val changed: Boolean) : Certif
 fun X509Certificate.fingerprint(): String = MessageDigest.getInstance("SHA-256").digest(encoded).joinToString(":") { "%02X".format(it) }
 
 /** Accepts certificates the phone trusts and the one certificate the user confirmed for this server. Nothing else. */
+@SuppressLint("CustomX509TrustManager") // Not weaker than the usual check: it adds one certificate that a person compared by hand
 private class ServerTrust(private val accepted: () -> String?) : X509TrustManager {
     private val system = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).run {
         init(null as KeyStore?)
