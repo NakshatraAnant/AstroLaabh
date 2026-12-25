@@ -130,12 +130,13 @@ def test_silence_is_reported_and_not_filled_with_words(tmp_path):
     ("Mujhe pukharaaj chaahie", "Mujhe pukhraj chahiye"), ("Aap bataaie, main bhej doonga", "Aap bataiye, main bhej doonga"), ("Kripaya link bhej dijie", "Kripaya link bhej dijiye"), ("Nilam silva mein pahaniye", "Neelam silver mein peheniye"),
     ("Yeh shrilanka ka hai", "Yeh Sri Lanka ka hai"), ("Welcome to astro lab", "Welcome to AstroLaabh"), ("Kal ho jaega", "Kal ho jayega"),
     ("Main do haphte baad phone karoonga", "Main do hafte baad phone karoonga"), ("sirph ek yellow saphar", "sirf ek yellow sapphire"),
+    ("Donate chana dao on Thursday", "Donate chana dal on Thursday"), ("Masoor ki doll daan karein", "Masoor ki dal daan karein"),
 ])
 def test_known_words_get_the_usual_spelling(heard, expected):
     assert spelling.usual(heard) == expected
 
 
-@pytest.mark.parametrize("text", ["I like this movie and a cookie", "Marie will lie down", "Please call me at 5 pm", "The lab report is ready", "Pukhraj 5.25 ratti, price 21,000"])
+@pytest.mark.parametrize("text", ["I like this movie and a cookie", "Marie will lie down", "Please call me at 5 pm", "The lab report is ready", "Pukhraj 5.25 ratti, price 21,000", "Gaay ko chana do", "Thursday ko chana daan karein", "A doll for my daughter"])
 def test_other_words_stay_as_they_are(text):
     assert spelling.usual(text) == text
 

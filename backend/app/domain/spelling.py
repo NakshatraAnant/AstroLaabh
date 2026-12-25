@@ -36,6 +36,8 @@ _NAMES = {n.lower(): n for n in "Mercury Venus Mars Jupiter Saturn Rahu Ketu Mon
 # "5 roti" (bread for a cow), "mere saat rahti hai" (she lives with me) and names such as Reddy or Rakti Devi stay as they are.
 _NUMBER = r"(?:(?<=\d )|(?<=paanch )|(?<=panch )|(?<=saat )|(?<=chhe )|(?<=aath )|(?<=chaar )|(?<=point five )|(?<=quarter ))"
 _RATTI = re.compile(_NUMBER + r"(?:(?:r[aeu](?:kt|tth|tt|th|t)|[wvd][aeu]tt)(?:i|y|ie|ee)|rothy|(?-i:redd[iy])|ra+hti(?= k[aei]\b))\b(?!\s+(?:devi|kumar|ji|agnihotri|nagar)\b)", re.IGNORECASE)
+# After the name of a lentil this can only be "dal". "chana do" (give chickpeas) and "chana daan" (donate them) stay as they are.
+_DAL = re.compile(r"\b(ch?ann?a|masoo?r|urad|udad|moong|mung|arhar|toor|tuvar)( k[ia])? (?:dao|dau|dow|daul|dahl|dhal|doll|dol)\b", re.IGNORECASE)
 _BRAND = re.compile(r"\bastro\s*(?:laabh|labh|lab|lap|laab|love|lav)\b", re.IGNORECASE)
 
 
@@ -50,6 +52,7 @@ def usual(text: str) -> str:
     """The same words in the spelling used in chats."""
     text = _BRAND.sub("AstroLaabh", text)
     text = _OWNED.sub(r"\1's", text)
+    text = _DAL.sub(lambda m: f"{m[1]}{m[2] or ''} dal", text)
     text = _POLITE.sub(lambda m: f"{m[1]}jiye{m[2] or ''}", text)
     text = _REQUEST.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}iye{m[2] or ''}"), text)
     text = _FUTURE.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}ye{m[2]}"), text)
