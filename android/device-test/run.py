@@ -279,7 +279,10 @@ class App:
         for name in names:
             self.phone.go(name)
             self.phone.wait(re.compile("^Counts for"), 30)
-            grade = self.phone.bring(GRADE).text
+            seen = self.phone.texts()  # the grade stands right above its weight. A single behaviour below may be "Not observable" as well
+            grade = next((x for x in reversed(seen[:next(i for i, x in enumerate(seen) if x.startswith("Counts for"))]) if GRADE.match(x)), None)
+            if not grade:
+                raise Missing(f"The page of “{name}” shows no grade: {' | '.join(seen)[:300]}")
             self.phone.bring("What was looked for")
             self.phone.back()
             self.phone.wait("Scores by parameter", 30)
