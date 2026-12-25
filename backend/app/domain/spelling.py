@@ -19,7 +19,9 @@ _SAME = {  # one common spelling: how speech models write the same word
     "pukhraj": "pukharaaj pukharaj pukhraaj pukhuraaj pukhraja", "neelam": "nilam neelama nilama", "moonga": "munga moongaa mungaa moonga", "gomed": "gomeda gomedh", "manik": "maanik maanika", "heera": "hiraa heeraa", "moti": "motee", "rudraksha": "rudraaksh rudraaksha",
     "lehsunia": "lahasuniya lahsuniya lahasunia", "silver": "silva silwar", "Sri Lanka": "shrilanka srilanka", "ungli": "ungali ungalee", "angoothi": "angoothee anguthi angoothhi", "kundli": "kundali kundalee", "budhwar": "budhavaar budhvaar",
     "somwar": "somavaar somvaar", "mangalwar": "mangalavaar mangalvaar", "guruwar": "guruvaar guroovaar", "shukrawar": "shukravaar", "shaniwar": "shanivaar", "ravivar": "ravivaar", "brihaspati": "brihaspatee brhaspati",
-    "dhanyavaad": "dhanyavaada dhanyavad dhanyawad", "pareshani": "pareshaani", "daam": "daama", "keemat": "kimat kimata", "asli": "asalee asali", "nakli": "nakalee nakali", "jaldi": "jaldee",
+    "hafte": "haphte haphate hafate", "hafta": "haphta haphata haphtaa", "hafton": "haphton", "sirf": "sirph siraph", "fayda": "phaayda phayda phaida faaida phaaida", "fark": "phark", "takleef": "takaliph takliph taklif takalif",
+    "maaf": "maaph", "muft": "mupht", "taraf": "taraph", "saaf": "saaph", "safed": "saphed", "safal": "saphal", "safalta": "saphalata saphalta safalata", "fikar": "phikar", "fikr": "phikr", "munafa": "munaapha munaafa munapha", "farvari": "pharavari pharvari",
+    "sapphire": "saphar saphire sapphir saffire safire sapphaire sappire", "dhanyavaad": "dhanyavaada dhanyavad dhanyawad", "pareshani": "pareshaani", "daam": "daama", "keemat": "kimat kimata", "asli": "asalee asali", "nakli": "nakalee nakali", "jaldi": "jaldee",
 }
 _WORDS = {spoken: usual for usual, forms in _SAME.items() for spoken in forms.split()}
 _POLITE = re.compile(r"\b(di|li|ki|pi)j(?:ie|iye|iae)(ga)?\b", re.IGNORECASE)  # dijie -> dijiye

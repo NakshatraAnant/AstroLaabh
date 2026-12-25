@@ -6,6 +6,7 @@ listed as "[unclear speech]" with its time, so nothing disappears silently.
 """
 from __future__ import annotations
 
+import bisect
 import gc
 import logging
 import os
@@ -26,11 +27,14 @@ log = logging.getLogger("astro.speech")
 Progress = Callable[[int, str], None]
 UNCLEAR = "[unclear speech]"
 CLEAR_WORD, UNCLEAR_PASSAGE = 0.5, 0.55
-MODELS = {  # language None means the model decides
-    "hinglish-apex": {"folder": "hinglish-apex", "language": "en", "label": "Whisper Hindi2Hinglish Apex (large-v3-turbo)"},
-    "hinglish-swift": {"folder": "hinglish-swift", "language": "en", "label": "Whisper Hindi2Hinglish Swift (base)"},
-    "whisper-small": {"folder": "whisper-small", "language": None, "label": "Whisper small, multilingual"},
+MODELS = {  # language None means the model decides. Latin: the model writes Hindi in Latin letters, so any other alphabet is a mistake
+    "hinglish-apex": {"folder": "hinglish-apex", "language": "en", "latin": True, "label": "Whisper Hindi2Hinglish Apex (large-v3-turbo)"},
+    "hinglish-swift": {"folder": "hinglish-swift", "language": "en", "latin": True, "label": "Whisper Hindi2Hinglish Swift (base)"},
+    "whisper-small": {"folder": "whisper-small", "language": None, "latin": False, "label": "Whisper small, multilingual"},
 }
+PART = 25.0  # seconds of speech that the model hears at once. It can take 30
+SURE = 0.6  # average certainty from which words of a second attempt are used
+Stretch = tuple[float, float]
 
 
 @dataclass
@@ -59,6 +63,7 @@ class _Loaded:
         self._lock = threading.Lock()
         self._model = None
         self._name: str | None = None
+        self.foreign: list[int] = []
 
     def get(self, name: str):
         with self._lock:
@@ -73,6 +78,7 @@ class _Loaded:
                     raise ExtractionError("speech_model_missing", f"The speech model “{name}” is not installed. Run scripts/setup/setup-backend.ps1.")
                 self._model = WhisperModel(str(folder), device=settings.asr_device, compute_type=settings.asr_compute_type, cpu_threads=settings.asr_threads or max(2, (os.cpu_count() or 4) - 2), local_files_only=True)
                 self._name = name
+                self.foreign = _foreign(self._model.hf_tokenizer.get_vocab()) if MODELS[name]["latin"] else []
             return self._model
 
     def release(self) -> None:
@@ -80,6 +86,11 @@ class _Loaded:
             had, self._model, self._name = self._model is not None, None, None
         if had:
             gc.collect()
+
+
+def _foreign(vocabulary: dict[str, int]) -> list[int]:
+    """Pieces of words with anything but plain Latin letters, digits and signs. In the vocabulary Ġ stands for a space and Ċ for a new line."""
+    return sorted(number for piece, number in vocabulary.items() if not piece.startswith("<|") and not all("!" <= c <= "~" or c in "ĠĊ" for c in piece))
 
 
 recogniser = _Loaded()
@@ -130,10 +141,11 @@ def sound_regions(levels: np.ndarray, speech: list[tuple[float, float]]) -> list
     return [(a, b) for a, b in out if b - a >= 0.8]
 
 
-def speech_regions(samples: np.ndarray) -> list[tuple[float, float]]:
+def speech_regions(samples: np.ndarray) -> list[Stretch]:
+    """Where somebody speaks. The usual limit of 0.5 misses a third of the speech on phone lines, 0.25 finds it."""
     from faster_whisper.vad import VadOptions, get_speech_timestamps
 
-    found = get_speech_timestamps(samples, VadOptions(min_silence_duration_ms=500, speech_pad_ms=200, min_speech_duration_ms=200))
+    found = get_speech_timestamps(samples, VadOptions(threshold=0.25, min_silence_duration_ms=500, speech_pad_ms=200, min_speech_duration_ms=200))
     return [(f["start"] / sound.RATE, f["end"] / sound.RATE) for f in found]
 
 
@@ -169,26 +181,144 @@ def invented(words: list[Word], levels: np.ndarray | None = None, speech: list[t
     return out
 
 
-def recognise(samples: np.ndarray, name: str, channel: int | None, progress: Callable[[float], None], prompt: str | None = None, found: list[tuple[float, float]] | None = None) -> tuple[list[Word], str]:
-    """Word-level transcription. Earlier text is not fed back in, which stops one mistake from repeating."""
-    model = recogniser.get(name)
-    segments, info = model.transcribe(
-        samples, language=MODELS[name]["language"], beam_size=get_settings().asr_beam_size, best_of=2, temperature=[0.0, 0.4, 0.8], word_timestamps=True, vad_filter=True, vad_parameters={"min_silence_duration_ms": 500, "speech_pad_ms": 200},
-        condition_on_previous_text=False, hallucination_silence_threshold=2.0, no_speech_threshold=0.6, compression_ratio_threshold=2.4, initial_prompt=prompt,
+def own_voice(regions: list[Stretch], levels: np.ndarray, other: np.ndarray, usual: float, usual_other: float) -> list[Stretch]:
+    """Leaves out what is only the other side of the call, heard faintly: quiet for this channel while the other one speaks as usual."""
+    def level(x: np.ndarray, a: float, b: float) -> float:
+        return float(np.percentile(x[int(a * 50):int(b * 50) + 1], 80)) if len(x) > int(a * 50) else -140.0
+
+    return [(a, b) for a, b in regions if not (level(levels, a, b) < usual - 10 and level(other, a, b) > usual_other - 6)]
+
+
+def _usual(levels: np.ndarray, speech: list[Stretch]) -> float:
+    return float(np.percentile(np.concatenate([levels[int(a * 50):int(b * 50) + 1] for a, b in speech]), 80)) if speech else -140.0
+
+
+def _quietest(levels: np.ndarray, start: float, end: float) -> float:
+    """The best moment to cut between two times: the quietest tenth of a second."""
+    first, last = int(start * 50), max(int(start * 50) + 1, min(int(end * 50), len(levels)))
+    near = levels[first:last]
+    if not len(near):
+        return (start + end) / 2
+    return (first + int(np.argmin(np.convolve(near, np.ones(5) / 5, "same") if len(near) > 5 else near))) / 50
+
+
+def parts(regions: list[Stretch], levels: np.ndarray, most: float = PART) -> list[list[Stretch]]:
+    """Groups speech into parts the model can hear at once. Cuts are made in pauses, or where a long speech is quietest."""
+    pieces: list[Stretch] = []
+    for start, end in regions:
+        while end - start > most:
+            cut = _quietest(levels, start + most * 0.6, start + most)
+            pieces.append((start, cut))
+            start = cut
+        pieces.append((start, end))
+    out: list[list[Stretch]] = []
+    for piece in pieces:
+        if out and sum(b - a for a, b in out[-1]) + piece[1] - piece[0] <= most:
+            out[-1].append(piece)
+        else:
+            out.append([piece])
+    return out
+
+
+def _halves(part: list[Stretch], levels: np.ndarray, least: float = 4.0) -> list[list[Stretch]]:
+    """Two smaller parts, or nothing when the part is short already."""
+    total = sum(b - a for a, b in part)
+    if total < 2 * least:
+        return []
+    if len(part) == 1:
+        start, end = part[0]
+        cut = _quietest(levels, start + total * 0.3, start + total * 0.7)
+        return [[(start, cut)], [(cut, end)]]
+    done, best, at = 0.0, total, 1
+    for n, (a, b) in enumerate(part[:-1], 1):
+        done += b - a
+        if abs(done - total / 2) < best:
+            best, at = abs(done - total / 2), n
+    return [part[:at], part[at:]]
+
+
+@dataclass
+class Heard:
+    words: list[Word]
+    weak: bool  # the model was guessing or repeating itself
+    language: str
+
+    @property
+    def certain(self) -> float:
+        """Seconds of recognised speech, weighted by certainty."""
+        return sum(w.probability * (w.end - w.start) for w in self.words)
+
+
+def _listen(samples: np.ndarray, part: list[Stretch], name: str, language: str | None, channel: int | None, prompt: str | None) -> Heard:
+    """One look at one part. Pauses are left out, and the times are put back to where the words are in the recording.
+
+    The models are not asked for time marks: the Hinglish ones were trained without them and then skip sentences. The time of
+    each word comes from where the model was listening. Nothing is drawn at random, so the same recording gives the same text.
+    """
+    from faster_whisper import BatchedInferencePipeline
+
+    cut = np.concatenate([samples[int(a * sound.RATE):int(b * sound.RATE)] for a, b in part])
+    segments, info = BatchedInferencePipeline(recogniser.get(name)).transcribe(
+        cut, language=language, beam_size=get_settings().asr_beam_size, temperature=0.0, word_timestamps=True, without_timestamps=True, vad_filter=False,
+        clip_timestamps=[{"start": 0.0, "end": len(cut) / sound.RATE}], batch_size=1, suppress_tokens=[-1, *recogniser.foreign], initial_prompt=prompt,
     )
-    words: list[Word] = []
-    total = len(samples) / sound.RATE
+    begins, at = [], 0.0
+    for a, b in part:
+        begins.append(at)
+        at += b - a
+    words, weak = [], False
     for s in segments:
-        progress(min(1.0, s.end / total))
-        # A segment that is mostly repetition or silence is likely invented by the model.
-        doubtful = s.compression_ratio > 2.4 or (s.no_speech_prob > 0.6 and s.avg_logprob < -1.0)
-        for n, w in enumerate(s.words or []):
-            text = f" {w.word}" if n == 0 and words and not w.word.startswith(" ") else w.word  # some models leave out the space between passages
-            words.append(Word(text, float(w.start), float(w.end), min(w.probability, 0.2) if doubtful else float(w.probability), channel))
-    fake = invented(words, loudness(samples), found)
+        doubtful = s.compression_ratio > 2.4 or s.avg_logprob < -1.0
+        weak = weak or doubtful
+        for w in s.words or []:
+            n = max(0, bisect.bisect_right(begins, w.start + 0.01) - 1)
+            (a, b), begin = part[n], begins[n]
+            start = min(b, a + w.start - begin)
+            text = w.word if w.word.startswith(" ") or words and words[-1].end - words[-1].start > 0 and not w.word[:1].isalnum() else f" {w.word}"
+            words.append(Word(text, start, max(start, min(b, a + w.end - begin)), min(w.probability, 0.2) if doubtful else float(w.probability), channel))
+    if MODELS[name]["latin"]:  # these models write "nan" when nothing was said
+        words = [w for w in words if w.text.strip(" .,?!").lower() != "nan"]
+    return Heard(words, weak, info.language)
+
+
+def recognise(samples: np.ndarray, name: str, channel: int | None, progress: Callable[[float], None], prompt: str | None = None, found: list[Stretch] | None = None,
+              audible: list[Stretch] | None = None) -> tuple[list[Word], str]:
+    """Word-level transcription. What was hard for the model is given to it once more in smaller parts, and only better results are used."""
+    levels = loudness(samples)
+    found = speech_regions(samples) if found is None else found
+    audible = _joined(found + sound_regions(levels, found)) if audible is None else audible
+    todo = parts(found, levels)
+    language = MODELS[name]["language"]
+    spare = 6 + len(todo)  # further attempts, so that a bad recording takes at most about twice as long
+    words: list[Word] = []
+
+    def best(part: list[Stretch]) -> Heard:
+        nonlocal language, spare
+        heard = _listen(samples, part, name, language, channel, prompt)
+        language = language or heard.language
+        halves = _halves(part, levels) if heard.weak and spare >= 2 else []
+        if halves:
+            spare -= 2
+            again = [best(h) for h in halves]
+            if sum(h.certain for h in again) > heard.certain:
+                return Heard([w for h in again for w in h.words], any(h.weak for h in again), heard.language)
+        return heard
+
+    for n, part in enumerate(todo, 1):
+        words += best(part).words
+        progress(0.9 * n / len(todo))
+    silent = _missed(audible, words, 0.9)
+    for start, end in sorted(silent, key=lambda s: s[0] - s[1])[:max(0, spare)]:
+        again = _listen(samples, [(max(0.0, start - 0.2), min(len(samples) / sound.RATE, end + 0.2))], name, language, channel, prompt)
+        new = [w for w in again.words if w.end > start and w.start < end]
+        if new and not again.weak and sum(w.probability for w in new) / len(new) >= SURE:
+            words += new
+    words.sort(key=lambda w: w.start)
+    fake = invented(words, levels, found)
     if fake:
         log.info("left out %d words that had no sound", len(fake))
-    return [w for i, w in enumerate(words) if i not in fake], info.language
+    progress(1.0)
+    return [w for i, w in enumerate(words) if i not in fake], language or ""
 
 
 # ---------------------------------------------------------------- speakers
@@ -303,21 +433,24 @@ def transcribe(recording: sound.Audio, *, model: str | None = None, speakers: in
         clock = time.monotonic()
 
     channels = [0, 1] if recording.separate_channels else [None]
+    progress(5, "Finding speech")
+    levels = [loudness(recording.samples(c)) for c in channels]
+    speaking = [speech_regions(recording.samples(c)) for c in channels]
+    hearing = [_joined(found + sound_regions(level, found)) for found, level in zip(speaking, levels, strict=True)]
+    if recording.separate_channels:
+        usual = [_usual(level, found) for level, found in zip(levels, speaking, strict=True)]
+        speaking, hearing = ([own_voice(x[i], levels[i], levels[1 - i], usual[i], usual[1 - i]) for i in (0, 1)] for x in (speaking, hearing))
     words: list[Word] = []
-    regions: list[tuple[float, float]] = []
-    audible: list[tuple[float, float]] = []
+    silent: list[tuple[float, float, int | None]] = []
     language = ""
     for i, channel in enumerate(channels):
-        samples = recording.samples(channel)
-        progress(5 + 60 * i // len(channels), "Finding speech")
-        found = speech_regions(samples)
-        regions += found
-        audible += sound_regions(loudness(samples), found)
-        if not found:
+        if not speaking[i]:
             continue
         label = "Transcribing" if channel is None else f"Transcribing channel {channel + 1} of 2"
-        heard, language = recognise(samples, name, channel, lambda share, i=i, label=label: progress(int(8 + (57 * (i + share)) / len(channels)), label), found=found)
+        heard, language = recognise(recording.samples(channel), name, channel, lambda share, i=i, label=label: progress(int(8 + (57 * (i + share)) / len(channels)), label), found=speaking[i], audible=hearing[i])
         words += heard
+        silent += [(a, b, channel) for a, b in _missed(hearing[i], heard, 0.9)]
+    regions = [r for found in speaking for r in found]
     lap("transcription_seconds")
     recogniser.release()
     if not regions:
@@ -339,7 +472,7 @@ def transcribe(recording: sound.Audio, *, model: str | None = None, speakers: in
     words.sort(key=lambda w: (w.start, w.end))
     if not recording.separate_channels:
         _smooth(words)
-    result = _build(words, regions + audible, recording)
+    result = _build(words, silent, recording)
     speech = sum(b - a for a, b in regions) / max(1, len(channels))
     for code, message in sound.concerns(recording.quality, speech / recording.seconds):
         result.note(code, message, "warning")
@@ -359,10 +492,12 @@ def _joined(regions: list[tuple[float, float]]) -> list[tuple[float, float]]:
     return out
 
 
-def _build(words: list[Word], regions: list[tuple[float, float]], recording: sound.Audio) -> Extraction:
+def _build(words: list[Word], silent: list[tuple[float, float, int | None]], recording: sound.Audio) -> Extraction:
+    """The passages in the order in which they began. Both sides of a call keep their sentences whole, even when they talk at once."""
     numbers: dict[int, int] = {}
     items: list[Item] = []
-    for group in passages(words):
+    sides = [[w for w in words if w.channel == c] for c in dict.fromkeys(w.channel for w in words)]
+    for group in sorted((g for side in sides for g in passages(side)), key=lambda g: g[0].start):
         heard = "".join(w.text for w in group).strip()
         if not heard:
             continue
@@ -386,8 +521,10 @@ def _build(words: list[Word], regions: list[tuple[float, float]], recording: sou
         items.append(Item(text=text, role="unknown", speaker=label, speaker_confidence=round(share, 2) if speaker is not None else 0.0, confidence=round(confidence, 2),
                           start_ms=int(group[0].start * 1000), end_ms=int(group[-1].end * 1000), flags=flags,
                           meta=({"weak_words": weak[:12]} if weak else {}) | ({"as_heard": heard} if heard != text else {})))
-    for start, end in _missed(_joined(regions), words, 0.9):
-        items.append(Item(text=UNCLEAR, role="unknown", speaker=None, speaker_confidence=0.0, confidence=0.0, start_ms=int(start * 1000), end_ms=int(end * 1000), flags=["unclear", "speaker_unknown"]))
+    for start, end, channel in silent:
+        known = channel is not None  # with one channel for each person the voice is known even when the words are not
+        items.append(Item(text=UNCLEAR, role="unknown", speaker=f"Speaker {numbers.setdefault(channel, len(numbers) + 1)}" if known else None, speaker_confidence=0.95 if known else 0.0, confidence=0.0,
+                          start_ms=int(start * 1000), end_ms=int(end * 1000), flags=["unclear"] if known else ["unclear", "speaker_unknown"]))
     items.sort(key=lambda i: i.start_ms or 0)
     result = Extraction(items, {})
     unclear = [i for i in items if "unclear" in i.flags]

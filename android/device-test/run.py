@@ -20,6 +20,7 @@ import argparse
 import difflib
 import hashlib
 import json
+import os
 import re
 import secrets
 import statistics
@@ -1138,6 +1139,18 @@ def write(journal: Journal) -> None:
     (journal.folder / "report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
+def tell_github(journal: Journal) -> None:
+    """Shows failed steps on the page of the run, so nobody has to wait for the other phones to read them."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    def one_line(text: str) -> str:
+        return text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+    bad = [r for r in journal.rows if not r["ok"]]
+    for r in bad[:9]:
+        print(f"::error title={one_line(r['step']).replace(',', '%2C').replace(':', '%3A')}::{one_line(r['problem'][:700])}")
+    print(f"::notice title={journal.phone.about.replace(',', '%2C')}::{len(journal.rows) - len(bad)} of {len(journal.rows)} steps passed", flush=True)
+
+
 def read_logins(file: str, administrator: str | None) -> dict[str, tuple[str, str]]:
     """Only the demo accounts, so that this test never signs in as a real person, and the administrator if one is named."""
     found = {}
@@ -1180,6 +1193,7 @@ def main() -> int:
             phone.put(*(folder / name for name, folder in FILES.items()))
     except Exception:  # noqa: BLE001 - the report says what went wrong
         write(journal)
+        tell_github(journal)
         return 1
     for part in parts:
         journal.area = part
@@ -1194,6 +1208,7 @@ def main() -> int:
         except Exception as e:  # noqa: BLE001
             print(f"Part “{part}”: {str(e)[:200]}", flush=True)
         write(journal)
+    tell_github(journal)
     failed = sum(not r["ok"] for r in journal.rows)
     print(f"\n{len(journal.rows) - failed} of {len(journal.rows)} steps passed. Results: {journal.folder}")
     return 1 if failed else 0

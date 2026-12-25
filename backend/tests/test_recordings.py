@@ -1,6 +1,7 @@
 """Recordings: the formats the app offers, clear answers for files that cannot be used, and the clean-up of transcripts."""
 from __future__ import annotations
 
+import json
 import os
 import random
 import sys
@@ -128,6 +129,7 @@ def test_silence_is_reported_and_not_filled_with_words(tmp_path):
 @pytest.mark.parametrize(("heard", "expected"), [
     ("Mujhe pukharaaj chaahie", "Mujhe pukhraj chahiye"), ("Aap bataaie, main bhej doonga", "Aap bataiye, main bhej doonga"), ("Kripaya link bhej dijie", "Kripaya link bhej dijiye"), ("Nilam silva mein pahaniye", "Neelam silver mein peheniye"),
     ("Yeh shrilanka ka hai", "Yeh Sri Lanka ka hai"), ("Welcome to astro lab", "Welcome to AstroLaabh"), ("Kal ho jaega", "Kal ho jayega"),
+    ("Main do haphte baad phone karoonga", "Main do hafte baad phone karoonga"), ("sirph ek yellow saphar", "sirf ek yellow sapphire"),
 ])
 def test_known_words_get_the_usual_spelling(heard, expected):
     assert spelling.usual(heard) == expected
@@ -158,6 +160,54 @@ def test_words_without_sound_are_left_out():
     assert speech.invented(said, levels, [(0.8, 5.2)]) == set()
     certain = words(("ji", 5.05, 5.2, 0.9))  # a quiet last word that was clearly heard stays
     assert speech.invented(said + certain, levels, [(0.8, 5.2)]) == set()
+
+
+def test_long_speech_is_cut_in_pauses():
+    levels = np.full(50 * 100, -20.0, dtype=np.float32)
+    levels[1000:1010] = -60  # a breath at 20 s in the middle of a long monologue
+    found = speech.parts([(0.0, 40.0), (41.0, 46.0), (47.0, 70.0), (80.0, 81.0)], levels)
+    assert all(sum(b - a for a, b in part) <= speech.PART for part in found)
+    assert 20.0 <= found[0][0][1] <= 20.2, "the cut is where the speaker breathes"
+    assert found[0][0][0] == 0.0 and found[-1][-1] == (80.0, 81.0)
+    assert [x for part in found for x in part][1][0] == found[0][0][1], "nothing is lost at the cut"
+    first, second = speech._halves([(0.0, 4.0), (5.0, 9.0), (10.0, 18.0)], levels)
+    assert first == [(0.0, 4.0), (5.0, 9.0)] and second == [(10.0, 18.0)]
+    assert speech._halves([(0.0, 5.0)], levels) == []
+
+
+def test_quiet_voices_on_phone_lines_are_found():
+    labels = json.loads((ROOT / "datasets" / "audio" / "au03.json").read_text("utf-8"))
+    with audio.open_recording(ROOT / "datasets" / "audio" / labels["file"], max_seconds=600, temp_dir=get_settings().temp_dir) as recording:
+        found = [r for c in ([0, 1] if recording.separate_channels else [None]) for r in speech.speech_regions(recording.samples(c))]
+    for line in labels["lines"]:
+        heard = sum(max(0.0, min(b, line["end"]) - max(a, line["start"])) for a, b in found)
+        assert heard > 0.7 * (line["end"] - line["start"]), line["text"]
+
+
+def test_the_other_side_of_a_call_is_not_written_twice():
+    agent, customer = np.full(500, -70.0, dtype=np.float32), np.full(500, -70.0, dtype=np.float32)
+    agent[50:150], customer[50:150] = -20, -45  # the agent speaks and is faintly heard on the customer's channel
+    agent[200:300], customer[200:300] = -46, -22  # the other way round
+    agent[350:400], customer[350:400] = -21, -23  # both at once
+    said = [(1.0, 3.0), (4.0, 6.0), (7.0, 8.0)]
+    assert speech.own_voice(said, agent, customer, -20, -22) == [(1.0, 3.0), (7.0, 8.0)]
+    assert speech.own_voice(said, customer, agent, -22, -20) == [(4.0, 6.0), (7.0, 8.0)]
+
+
+def test_both_sides_keep_their_sentences_when_they_talk_at_once():
+    agent = words(("Your", 1.0, 1.2, 0.9), ("ring", 1.3, 1.6, 0.9), ("is", 1.7, 1.8, 0.9), ("ready.", 1.9, 2.4, 0.9))
+    customer = words(("Haan", 1.5, 1.7, 0.9), ("ji.", 1.8, 2.0, 0.9))
+    for w in agent + customer:
+        w.channel = w.speaker = 0 if w in agent else 1
+        w.speaker_share = 0.95
+    found = speech._build(sorted(agent + customer, key=lambda w: w.start), [(5.0, 7.0, 1), (8.0, 9.5, None)], None).items
+    assert [(i.speaker, i.text) for i in found] == [("Speaker 1", "Your ring is ready."), ("Speaker 2", "Haan ji."), ("Speaker 2", speech.UNCLEAR), (None, speech.UNCLEAR)]
+    assert found[2].flags == ["unclear"] and found[3].flags == ["unclear", "speaker_unknown"]
+
+
+def test_only_the_letters_that_the_model_writes_are_allowed():
+    pieces = {"Ġmoti": 1, "5": 2, ".": 3, "<|en|>": 4, "Ġв": 5, "vá»ģ": 6, "à¤": 7, "'s": 8}
+    assert speech._foreign(pieces) == [5, 6, 7]
 
 
 # ---------------------------------------------------------------- a process of its own
