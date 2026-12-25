@@ -5,6 +5,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -48,6 +49,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
@@ -107,13 +109,13 @@ fun Marks(score: Int?, modifier: Modifier = Modifier) = Row(modifier.semantics {
 }
 
 @Composable
-fun Key(vararg entries: Pair<Color, String>, modifier: Modifier = Modifier) = FlowRow(modifier, Arrangement.spacedBy(16.dp), Arrangement.spacedBy(4.dp)) {
-    entries.forEach { (color, text) ->
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(10.dp).clip(CircleShape).background(color))
-            Text(text, color = Astro.colors.muted, style = Type.small)
-        }
+fun Key(vararg entries: Pair<Color, String>, modifier: Modifier = Modifier, open: String? = null) = FlowRow(modifier, Arrangement.spacedBy(16.dp), Arrangement.spacedBy(4.dp)) {
+    @Composable fun entry(mark: Modifier, text: String) = Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(10.dp).then(mark))
+        Text(text, color = Astro.colors.muted, style = Type.small)
     }
+    entries.forEach { (color, text) -> entry(Modifier.clip(CircleShape).background(color), text) }
+    if (open != null) entry(Modifier.border(1.5.dp, Astro.colors.muted, CircleShape), open) // hollow, because nobody could judge it
 }
 
 /** Average scores by week. Touch the chart to read one week, or show the same numbers as a table. */
@@ -185,27 +187,28 @@ private fun DrawScope.series(values: List<Double?>, color: Color, surface: Color
     }
 }
 
-/** A labelled bar in one or two parts. [full] is the length of the whole track. */
+/** A labelled bar. [full] is the length of the whole track, [open] a hollow part for what could not be judged, [spoken] the same in words. */
 @Composable
-fun Bar(label: String, value: String, first: Float, second: Float, full: Float, modifier: Modifier = Modifier, firstColor: Color = Astro.colors.chartA, secondColor: Color = Astro.colors.chartB, onClick: (() -> Unit)? = null) {
+fun Bar(label: String, value: String, first: Float, second: Float, full: Float, modifier: Modifier = Modifier, open: Float = 0f, spoken: String? = null, onClick: (() -> Unit)? = null) {
     val c = Astro.colors
-    Column((if (onClick == null) modifier else modifier.clickable(role = Role.Button, onClick = onClick)).fillMaxWidth().padding(vertical = 7.dp).semantics(mergeDescendants = true) {}, Arrangement.spacedBy(5.dp)) {
+    Column((if (onClick == null) modifier else modifier.clickable(role = Role.Button, onClick = onClick)).fillMaxWidth().padding(vertical = 7.dp).semantics(mergeDescendants = true) { if (spoken != null) stateDescription = spoken }, Arrangement.spacedBy(5.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(label, Modifier.weight(1f), c.ink, style = Type.small)
             Text(value, color = c.ink, style = Type.smallStrong)
         }
         Canvas(Modifier.fillMaxWidth().height(10.dp)) {
-            val gap = if (first > 0 && second > 0) 2.dp.toPx() else 0f
-            val scale = (size.width - gap) / full.coerceAtLeast(1f)
-            val round = CornerRadius(4.dp.toPx())
-            fun part(from: Float, length: Float, color: Color, end: Boolean) {
-                if (length <= 0) return
-                val corner = if (end) round else CornerRadius.Zero
-                drawPath(Path().apply { addRoundRect(RoundRect(Rect(Offset(from, 0f), Size(length, size.height)), topRight = corner, bottomRight = corner)) }, color)
-            }
+            val parts = listOf(first to c.chartA, second to c.chartB, open to null).filter { it.first > 0 }
+            val gap = 2.dp.toPx()
+            val scale = (size.width - gap * (parts.size - 1).coerceAtLeast(0)) / full.coerceAtLeast(1f)
             drawLine(c.line, Offset(0f, size.height / 2), Offset(size.width, size.height / 2), 1.dp.toPx())
-            part(0f, first * scale, firstColor, second <= 0)
-            part(first * scale + gap, second * scale, secondColor, true)
+            var from = 0f
+            parts.forEachIndexed { n, (length, color) ->
+                val corner = if (n == parts.lastIndex) CornerRadius(4.dp.toPx()) else CornerRadius.Zero
+                val edge = if (color == null) 0.75.dp.toPx() else 0f // an outline is drawn half inside and half outside
+                val shape = Path().apply { addRoundRect(RoundRect(Rect(Offset(from + edge, edge), Size((length * scale - 2 * edge).coerceAtLeast(0f), size.height - 2 * edge)), topRight = corner, bottomRight = corner)) }
+                if (color != null) drawPath(shape, color) else { drawPath(shape, c.surface); drawPath(shape, c.muted, style = Stroke(2 * edge)) }
+                from += length * scale + gap
+            }
         }
     }
 }

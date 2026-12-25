@@ -149,7 +149,8 @@ class ClaimResult:
         return self.status in ("verified", "supported", "contradicted") and self.draft.topic != "promise"
 
 
-def _show(attribute: str, value) -> str:
+def show(attribute: str, value) -> str:
+    """A value as people write it: "Friday", "Ring finger", "5.25"."""
     if attribute in g.LABELS:
         return g.label(attribute, str(value))
     return f"{value:g}" if isinstance(value, float) else str(value)
@@ -254,7 +255,7 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
                 continue
             values = list(dict.fromkeys(s.value for s in group))
             topic = "wearing" if attribute in WEARING else "quality"
-            drafts.append(ClaimDraft(line.ref, said, topic, subject, attribute, values, ", ".join(_show(attribute, v) for v in values), either=len(values) > 1))
+            drafts.append(ClaimDraft(line.ref, said, topic, subject, attribute, values, ", ".join(show(attribute, v) for v in values), either=len(values) > 1))
         for s in found:
             if s.attribute.startswith("price") and not (asking and _OFFER.search(line.text)):
                 unit = s.attribute.removeprefix("price_per_") if s.attribute != "price" else None
@@ -276,7 +277,7 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
                 drafts.append(ClaimDraft(line.ref, sentence, topic, topic, "days", [float(d) for d in days], " to ".join(f"{d:g}" for d in days) + " days"))
         labs = list(dict.fromkeys(s.value for s in found if s.attribute == "certification"))
         if labs and not asking:
-            drafts.append(ClaimDraft(line.ref, said, "certification", subject_at(lines, i, 10_000), "certification", labs, ", ".join(_show("certification", v) for v in labs)))
+            drafts.append(ClaimDraft(line.ref, said, "certification", subject_at(lines, i, 10_000), "certification", labs, ", ".join(show("certification", v) for v in labs)))
         gems, planets = g.keys("gemstone", line.text), g.keys("planet", line.text)
         if len(gems) == 1 and len(planets) == 1 and _PLANET_LINK.search(line.text) and not asking:
             drafts.append(ClaimDraft(line.ref, said, "astrology", gems[0], "planet", planets, g.label("planet", planets[0])))
@@ -371,9 +372,9 @@ def check(draft: ClaimDraft, base: KnowledgeBase) -> ClaimResult:
     else:
         matched = [v for v in draft.values if v in approved]
         good = bool(matched) if draft.either else len(matched) == len(draft.values)
-        expected = " or ".join(_show(draft.attribute, v) for v in approved)
+        expected = " or ".join(show(draft.attribute, v) for v in approved)
         if draft.either and matched and len(matched) < len(draft.values):
-            odd = ", ".join(_show(draft.attribute, v) for v in draft.values if v not in approved)
+            odd = ", ".join(show(draft.attribute, v) for v in draft.values if v not in approved)
             return ClaimResult(draft, "contradicted", f"The approved reference gives {expected}. It does not include {odd}.", "structured", fact, 0.9)
     if good:
         return ClaimResult(draft, "verified", f"Matches the approved reference: {expected}.", "structured", fact, 0.95)

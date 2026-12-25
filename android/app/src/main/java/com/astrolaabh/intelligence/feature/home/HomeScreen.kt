@@ -92,7 +92,7 @@ private fun LazyListScope.overview(d: Dashboard, open: (Place) -> Unit) {
     }
     if (d.topics.isNotEmpty()) item(key = "topics") {
         Strip(title = "What customers ask about", action = "See all" to { open(AnalyticsPlace("customers")) }, spacing = 4.dp) {
-            Key(Astro.colors.chartA to "Answered", Astro.colors.chartB to "No full answer", modifier = Modifier.padding(vertical = 4.dp))
+            TopicKey(d.topics)
             val most = d.topics.maxOf { it.asked }
             d.topics.take(5).forEach { TopicBar(it, most) }
         }

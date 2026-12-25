@@ -33,9 +33,14 @@ fun GapBar(g: Gap, onClick: (() -> Unit)? = null) {
 
 @Composable
 fun TopicBar(t: Topic, most: Int, onClick: (() -> Unit)? = null) {
-    val open = t.unanswered + t.partly
-    Bar(t.label, "${t.asked}", (t.asked - open).coerceAtLeast(0).toFloat(), open.toFloat(), most.toFloat(), onClick = onClick)
+    val lacking = t.unanswered + t.partly
+    val spoken = listOf(t.answered to "answered", lacking to "without a full answer", t.unclear to "not clear").filter { it.first > 0 }.joinToString { "${it.first} ${it.second}" }
+    Bar(t.label, "${t.asked}", t.answered.toFloat(), lacking.toFloat(), most.toFloat(), open = t.unclear.toFloat(), spoken = spoken, onClick = onClick)
 }
+
+/** The meaning of the bars above. What nobody could judge, for example because a screenshot ends there, is never shown as answered. */
+@Composable
+fun TopicKey(topics: List<Topic>) = Key(Astro.colors.chartA to "Answered", Astro.colors.chartB to "No full answer", modifier = Modifier.padding(vertical = 4.dp), open = "Not clear".takeIf { topics.any { it.unclear > 0 } })
 
 /** Average of each rubric parameter on its 1 to 5 scale. */
 @Composable
@@ -83,7 +88,7 @@ fun AnalyticsScreen(start: String) {
     }
     topic?.let { t ->
         Sheet(t.label, { topic = null }) {
-            Body("Asked ${count(t.asked, "time")}. ${t.unanswered} not answered, ${t.partly} answered in part" + if (t.unclear > 0) ", ${t.unclear} unclear." else ".")
+            Body("Asked ${count(t.asked, "time")}. ${t.unanswered} not answered, ${t.partly} answered in part" + if (t.unclear > 0) ", ${t.unclear} not clear." else ".")
             if (t.examples.isNotEmpty()) Text("Without a full answer", color = Astro.colors.ink, style = Type.strong)
             Column { t.examples.forEachIndexed { n, e -> if (n > 0) Line(); Entry("“${e.text}”", detail = e.title) { topic = null; nav.open(ConversationPlace(e.conversationId)) } } }
         }
@@ -117,7 +122,7 @@ private fun CustomersView(scope: Scope, change: (Scope) -> Unit, open: (Topic) -
     val nav = LocalNavigator.current
     Strip(title = "What customers ask about", note = "Touch a line for questions that got no full answer.", spacing = 4.dp) {
         if (d.topics.isEmpty()) Note("No customer questions for this selection.") else {
-            Key(Astro.colors.chartA to "Answered", Astro.colors.chartB to "No full answer", modifier = Modifier.padding(vertical = 4.dp))
+            TopicKey(d.topics)
             val most = d.topics.maxOf { it.asked }
             d.topics.forEach { TopicBar(it, most) { open(it) } }
         }

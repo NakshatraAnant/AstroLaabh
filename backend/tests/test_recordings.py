@@ -146,6 +146,24 @@ def test_a_repaired_weight_is_marked_for_checking():
     assert spelling.weights("5.25 ratti ka pukhraj") == ("5.25 ratti ka pukhraj", False)
 
 
+@pytest.mark.parametrize(("heard", "weight"), [
+    ("Take 5.25 reddi. Wear it in a gold ring.", "Take 5.25 ratti. Wear it in a gold ring."), ("We have a 5.25 wetty emerald.", "We have a 5.25 ratti emerald."), ("It was size 16 with 8 dutty coral.", "It was size 16 with 8 ratti coral."),
+    ("Paanch rahti ka taambe ki angoothi.", "Paanch ratti ka taambe ki angoothi."), ("saat rati ka moti", "saat ratti ka moti"),
+])
+def test_a_misheard_weight_unit_is_repaired_and_marked(heard, weight):
+    assert spelling.weights(heard) == (weight, True)
+
+
+@pytest.mark.parametrize("heard", ["Meri behen mere saat rahti hai.", "Flat 5 Reddy Nagar", "Gaay ko 5 roti khilaiye.", "Paanch roti daan kijiye.", "Kal 5 vyakti aaye the.", "Subah 2 vati lijiye.", "I have 5 ready pieces.", "It takes 5 duty hours.", "In 8 weeks it is ready.", "5 witty people", "We charge at a rate of 5 rupees."])
+def test_other_words_after_a_number_stay(heard):
+    assert spelling.weights(heard) == (heard, False)
+
+
+def test_names_of_stones_are_only_repaired_from_words_that_do_not_exist():
+    assert spelling.usual("I brought a yellow saffer from zambiya.") == "I brought a yellow sapphire from Zambia."
+    assert spelling.usual("Apply a yellow saffron tilak.") == "Apply a yellow saffron tilak."  # a real word is never turned into a gemstone
+
+
 def words(*items: tuple[str, float, float, float]) -> list[Word]:
     return [Word(f" {t}", a, b, p) for t, a, b, p in items]
 

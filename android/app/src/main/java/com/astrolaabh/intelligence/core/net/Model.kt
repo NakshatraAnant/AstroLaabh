@@ -160,7 +160,9 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class Gap(val key: String = "", val behaviour: String = "", val parameter: String = "", val improve: String? = null, val observed: Int = 0, val missing: Int = 0, val partly: Int = 0, val share: Double = 0.0, @SerialName("conversation_ids") val conversationIds: List<String> = emptyList())
 @Serializable data class ParameterAverage(val key: String = "", val name: String = "", val scored: Int = 0, @SerialName("not_observable") val notObservable: Int = 0, val average: Double? = null, val low: Int = 0)
 @Serializable data class AskedExample(val text: String = "", val ref: String = "", val status: String = "", val title: String = "", @SerialName("conversation_id") val conversationId: String = "")
-@Serializable data class Topic(val topic: String = "", val label: String = "", val asked: Int = 0, val unanswered: Int = 0, val partly: Int = 0, val unclear: Int = 0, val examples: List<AskedExample> = emptyList())
+@Serializable data class Topic(val topic: String = "", val label: String = "", val asked: Int = 0, val unanswered: Int = 0, val partly: Int = 0, val unclear: Int = 0, val examples: List<AskedExample> = emptyList()) {
+    val answered get() = (asked - unanswered - partly - unclear).coerceAtLeast(0)
+}
 /** Set when the chosen period holds no analysed conversation, but other days do. */
 @Serializable data class Outside(val conversations: Int = 0, val newest: String? = null)
 @Serializable data class Dashboard(@SerialName("generated_at") val generatedAt: String? = null, val demo: Boolean = false, val totals: Totals = Totals(), val quality: Averages = Averages(), val attention: Attention = Attention(), val trend: List<Week> = emptyList(), val gaps: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList(), val topics: List<Topic> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)

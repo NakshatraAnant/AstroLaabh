@@ -107,7 +107,7 @@ def version(version_id: uuid.UUID, user: User, s: Db) -> dict:
     return {
         **version_view(v), "title": v.document.title, "category": v.document.category, "category_label": CATEGORIES.get(v.document.category, v.document.category), "is_sample": v.document.is_sample, "issues": v.issues, "job": jobs.view(job), "can_approve": user.can("knowledge.approve") and v.status == "in_review",
         "products": [{"sku": p.sku, "name": p.name, "gemstone": g.label("gemstone", p.gemstone) if p.gemstone else None, "price_inr": p.price_inr, "price_unit": p.price_unit, "availability": p.availability, "url": p.url, "attributes": p.attributes} for p in products],
-        "facts": [{"subject": g.subject_label(f.subject), "attribute": f.attribute.replace("_", " "), "values": f.values, "source_text": f.source_text, "location": f.location} for f in facts],
+        "facts": [{"subject": g.subject_label(f.subject), "attribute": f.attribute.replace("_", " "), "values": [verification.show(f.attribute, x) for x in f.values], "source_text": f.source_text, "location": f.location} for f in facts],
         "passages": [{"heading": c.heading, "location": c.location, "text": c.text} for c in passages], "history": [version_view(x) for x in history],
     }
 

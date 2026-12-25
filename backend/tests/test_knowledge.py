@@ -22,6 +22,14 @@ def test_document_is_unused_until_approved(as_, worker):
     assert any(p["sku"] == "T-01" for p in employee.get("/knowledge/products?q=topaz")["items"])
 
 
+def test_facts_are_shown_as_people_write_them(as_, worker):
+    """The page once listed "friday" and "ring" where a reviewer compares it with "Friday" and "ring finger"."""
+    text = "Opal is worn on the ring finger of the right hand, set in silver, on a Friday morning."
+    v = add(as_("reviewer"), worker, data=text, name="guide.txt", title="Opal guide", category="wearing")
+    facts = {f["attribute"]: f["values"] for f in as_("expert").get(f"/knowledge/versions/{v['id']}")["facts"]}
+    assert facts["day"] == ["Friday"] and facts["finger"] == ["Ring finger"] and facts["hand"] == ["Right hand"] and facts["metal"] == ["Silver"], facts
+
+
 def test_new_version_replaces_the_old_one(as_, worker):
     reviewer, expert = as_("reviewer"), as_("expert")
     first = add(reviewer, worker, title="Versioned list", data=CSV.replace("T-01", "T-02"))

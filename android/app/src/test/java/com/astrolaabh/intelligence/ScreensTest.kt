@@ -14,6 +14,7 @@ import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
 import com.astrolaabh.intelligence.core.data.SignIn
+import com.astrolaabh.intelligence.core.net.Topic
 import com.astrolaabh.intelligence.navigation.AnalysisPlace
 import com.astrolaabh.intelligence.navigation.AnalyticsPlace
 import com.astrolaabh.intelligence.navigation.CorrectionsPlace
@@ -91,6 +92,21 @@ class ScreensTest : AppTest() {
             }
         }
         assertEquals("words that are cut off", emptyList<String>(), cut.distinct())
+    }
+
+    /** A question whose answer was cut off was once drawn in the colour of "Answered". */
+    @Test fun questionsThatNobodyCouldJudgeAreNotShownAsAnswered() {
+        assertEquals(1, Topic(asked = 5, unanswered = 1, partly = 1, unclear = 2).answered)
+        fun customers(unclear: Int) = """{"topics": [{"topic": "delivery", "label": "Delivery and order status", "asked": 3, "unanswered": 1, "partly": 0, "unclear": $unclear, "examples": []}], "sentiment": {}, "concerns": [], "concern_count": 0, "complaints": []}"""
+        special["analytics/customers"] = { answer(customers(2)) }
+        launch()
+        open(AnalyticsPlace("customers"))
+        picture("customers-not-clear")
+        assertTrue("1 without a full answer, 2 not clear" in nodes().mapNotNull { it.config.getOrNull(SemanticsProperties.StateDescription) })
+        assertTrue("Not clear" in texts())
+        special["analytics/customers"] = { answer(customers(0)) }
+        open(HomePlace); open(AnalyticsPlace("customers"))
+        assertTrue("the mark is explained only where it is used", "Not clear" !in texts())
     }
 
     /** The percent sign was once measured as almost nothing, so that numbers stuck out of the page. */

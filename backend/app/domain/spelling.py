@@ -21,7 +21,7 @@ _SAME = {  # one common spelling: how speech models write the same word
     "somwar": "somavaar somvaar", "mangalwar": "mangalavaar mangalvaar", "guruwar": "guruvaar guroovaar", "shukrawar": "shukravaar", "shaniwar": "shanivaar", "ravivar": "ravivaar", "brihaspati": "brihaspatee brhaspati",
     "hafte": "haphte haphate hafate", "hafta": "haphta haphata haphtaa", "hafton": "haphton", "sirf": "sirph siraph", "fayda": "phaayda phayda phaida faaida phaaida", "fark": "phark", "takleef": "takaliph takliph taklif takalif",
     "maaf": "maaph", "muft": "mupht", "taraf": "taraph", "saaf": "saaph", "safed": "saphed", "safal": "saphal", "safalta": "saphalata saphalta safalata", "fikar": "phikar", "fikr": "phikr", "munafa": "munaapha munaafa munapha", "farvari": "pharavari pharvari",
-    "sapphire": "saphar saphire sapphir saffire safire sapphaire sappire", "dhanyavaad": "dhanyavaada dhanyavad dhanyawad", "pareshani": "pareshaani", "daam": "daama", "keemat": "kimat kimata", "asli": "asalee asali", "nakli": "nakalee nakali", "jaldi": "jaldee",
+    "Zambia": "zambiya zaambiya zambiyaa", "sapphire": "saffer saffir saphar saphire sapphir saffire safire sapphaire sappire", "dhanyavaad": "dhanyavaada dhanyavad dhanyawad", "pareshani": "pareshaani", "daam": "daama", "keemat": "kimat kimata", "asli": "asalee asali", "nakli": "nakalee nakali", "jaldi": "jaldee",
 }
 _WORDS = {spoken: usual for usual, forms in _SAME.items() for spoken in forms.split()}
 _POLITE = re.compile(r"\b(di|li|ki|pi)j(?:ie|iye|iae)(ga)?\b", re.IGNORECASE)  # dijie -> dijiye
@@ -32,8 +32,10 @@ _STEM = {"pahan": "pehen", "poochh": "pooch", "puchh": "pooch", "banva": "banwa"
 _WORD = re.compile(r"[A-Za-z]+")
 # Speech models write many names in small letters. "sun" and "moon" stay as they are, "may" and "march" are also other words.
 _NAMES = {n.lower(): n for n in "Mercury Venus Mars Jupiter Saturn Rahu Ketu Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February April June July August September October November December WhatsApp Google Hanuman Ganga Lakshmi Diwali India Hindi English".split()}
-# After a number and before anything else these can only be the weight unit, which English models do not know.
-_RATTI = re.compile(r"(?<=\d )(?:vetti|vetty|retti|rakti|raktee|rati|ratty|rutty|ruttie|rutti|rathi|rattie|ratthi|ratee|rothy)\b(?!\s+(?:devi|kumar|ji|agnihotri)\b)|(?<=paanch )(?:rakti|rati|retti|vetti)\b|(?<=saat )(?:rakti|rati|retti|vetti)\b|(?<=chhe )(?:rakti|rati|retti|vetti)\b", re.IGNORECASE)
+# After a number these can only be the weight unit "ratti", which English models do not know: "5.25 vetti", "8 dutty coral".
+# "5 roti" (bread for a cow), "mere saat rahti hai" (she lives with me) and names such as Reddy or Rakti Devi stay as they are.
+_NUMBER = r"(?:(?<=\d )|(?<=paanch )|(?<=panch )|(?<=saat )|(?<=chhe )|(?<=aath )|(?<=chaar )|(?<=point five )|(?<=quarter ))"
+_RATTI = re.compile(_NUMBER + r"(?:(?:r[aeu](?:kt|tth|tt|th|t)|[wvd][aeu]tt)(?:i|y|ie|ee)|rothy|(?-i:redd[iy])|ra+hti(?= k[aei]\b))\b(?!\s+(?:devi|kumar|ji|agnihotri|nagar)\b)", re.IGNORECASE)
 _BRAND = re.compile(r"\bastro\s*(?:laabh|labh|lab|lap|laab|love|lav)\b", re.IGNORECASE)
 
 
