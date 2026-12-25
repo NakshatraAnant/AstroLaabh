@@ -64,7 +64,7 @@ class ScreensTest : AppTest() {
 
     /** The page for adding files opens at once. Until the server has said what it accepts, it once showed "null.". */
     @Test fun addingFilesOpensBeforeTheLimitsAreKnown() {
-        special["limits"] = { problem(503, "unavailable", "The server is starting.") }
+        special["system/limits"] = { problem(503, "unavailable", "The server is starting.") }
         launch()
         listOf("screenshots", "export", "recording", "transcript").forEach { kind ->
             open(UploadPlace(kind))
