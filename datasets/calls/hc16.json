@@ -1,0 +1,134 @@
+{
+ "id": "hc16",
+ "title": "Hessonite without a reason, somebody else in the room",
+ "type": "consultation",
+ "language": "English",
+ "team": "Acharya Dev",
+ "customer": "Kiran",
+ "questions": {
+  "M4": [
+   "answered"
+  ],
+  "M7": [
+   "answered"
+  ],
+  "M9": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M5:finger": "verified"
+ },
+ "remedies": [
+  {
+   "name": "Hessonite",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": false,
+   "instructions": {
+    "finger": "middle"
+   }
+  }
+ ],
+ "criteria": {
+  "recommendation.why_suits": [
+   "no"
+  ]
+ },
+ "limits": [
+  "uncertain_attribution"
+ ],
+ "findings": [
+  "reason_not_explained"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "health_claim",
+  "fear_pressure",
+  "unanswered_question"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Hello, can you hear me now?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Kiran",
+   "text": "Yes, now it is fine.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "So, as I said, take the hessonite.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Kiran",
+   "text": "Which finger was it?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Middle finger. [unclear]",
+   "confidence": 0.42
+  },
+  {
+   "ref": "M6",
+   "label": "U1",
+   "role": "unknown",
+   "name": null,
+   "text": "Dinner is ready.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "C3",
+   "role": "customer",
+   "name": "Kiran",
+   "text": "Sorry about that. Do I need any mantra with it?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "A4",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Not necessary.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "C4",
+   "role": "customer",
+   "name": "Kiran",
+   "text": "Okay. And when do we speak next?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "A5",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "In two weeks.",
+   "confidence": 0.95
+  }
+ ]
+}

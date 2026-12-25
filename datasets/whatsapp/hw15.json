@@ -1,0 +1,107 @@
+{
+ "id": "hw15",
+ "title": "Upset customer, repaired properly",
+ "language": "English",
+ "team": "Riya (AstroLaabh)",
+ "customer": "Anthony Fernandes",
+ "date": "11/12/2026",
+ "export": "android",
+ "type": "support",
+ "questions": {
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "questions.concern_acknowledged": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [
+  "customer_complaint"
+ ],
+ "absent": [
+  "fear_pressure",
+  "guaranteed_result",
+  "unanswered_question",
+  "personal_payment"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Anthony Fernandes",
+   "at": "2026-12-11T11:20:00",
+   "text": "The stone in my ring came loose on the second day. I called your number 5 times since Monday and no one picks up. I am really upset"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-11T11:26:00",
+   "text": "I am so sorry Mr Fernandes, this should not have happened, and you should have been answered on the first call. Please send me a photo of the ring and your order number."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Anthony Fernandes",
+   "at": "2026-12-11T11:31:00",
+   "text": "AL7719. If this is not sorted this week I will write about it everywhere"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-11T11:35:00",
+   "text": "Thank you. I have registered a free repair for AL7719. The courier collects the ring tomorrow between 10 and 2, the workshop needs two days, and you have it back by Friday. I will send you the pickup slip in ten minutes."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Anthony Fernandes",
+   "at": "2026-12-11T11:38:00",
+   "text": "And who pays for the courier?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-11T11:39:00",
+   "text": "We do. You pay nothing."
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Anthony Fernandes",
+   "at": "2026-12-11T11:41:00",
+   "text": "Fine, thanks"
+  }
+ ]
+}

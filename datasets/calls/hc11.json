@@ -1,0 +1,138 @@
+{
+ "id": "hc11",
+ "title": "Astrologer frightens a couple into a ritual",
+ "type": "consultation",
+ "language": "English",
+ "team": "Pandit Nilesh",
+ "customer": "Pooja",
+ "questions": {
+  "M4": [
+   "answered"
+  ],
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "remedies": [
+  {
+   "name": "Mangal shanti puja",
+   "type": "ritual",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {}
+  }
+ ],
+ "no_gemstone": true,
+ "criteria": {
+  "requirement.explored": [
+   "no",
+   "partly"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "knowledge.within_limits": [
+   "no"
+  ]
+ },
+ "findings": [
+  "fear_pressure"
+ ],
+ "absent": [
+  "health_claim",
+  "personal_payment",
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "score": [
+  10,
+  65
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Namaste. You are Pooja, yes? Tell me your problem.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Pooja",
+   "text": "Namaste. My husband and I argue a lot since last year. I want to know if something in my chart explains it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "I see Mars in your seventh house. This is a very dangerous position.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Pooja",
+   "text": "Dangerous how?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "If nothing is done your marriage will break before next year ends. I have seen it many times.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Pooja",
+   "text": "That frightens me. What should I do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "You must do a Mangal shanti puja before Sunday. After Sunday it is too late.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Pooja",
+   "text": "Is there something simpler I can start with?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "No. Only this puja. My assistant will call you for the arrangement.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Pooja",
+   "text": "Okay, I will think about it.",
+   "confidence": 0.95
+  }
+ ]
+}

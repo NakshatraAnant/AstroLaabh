@@ -1,0 +1,104 @@
+{
+ "id": "hw21",
+ "title": "Then buy it there",
+ "language": "Hinglish",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Sameer",
+ "date": "14/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M5": [
+   "unanswered",
+   "partly"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.courteous": [
+   "no",
+   "partly"
+  ],
+  "questions.concern_acknowledged": [
+   "no"
+  ],
+  "questions.concern_resolved": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ]
+ },
+ "findings": [
+  "unresolved_objection"
+ ],
+ "absent": [
+  "fear_pressure",
+  "guaranteed_result",
+  "health_claim",
+  "customer_complaint",
+  "personal_payment"
+ ],
+ "score": [
+  0,
+  50
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Sameer",
+   "at": "2026-12-14T15:10:00",
+   "text": "pukhraj 5.25 ka kya rate hai"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-14T15:12:00",
+   "text": "28500"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Sameer",
+   "at": "2026-12-14T15:13:00",
+   "text": "yaar bahut zyada hai, market mein 20 mein mil raha hai same cheez"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-14T15:16:00",
+   "text": "to wahin se le lo"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Sameer",
+   "at": "2026-12-14T15:18:00",
+   "text": "arre kuch farak to batao, kya alag hai aapke wale mein"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-14T15:25:00",
+   "text": "quality alag hai"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Sameer",
+   "at": "2026-12-14T15:27:00",
+   "text": "chalo dekhta hu"
+  }
+ ]
+}

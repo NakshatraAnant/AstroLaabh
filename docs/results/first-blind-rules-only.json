@@ -1,0 +1,223 @@
+{
+ "about": "The same 13 conversations without the language model.",
+ "prompt_version": "2026.12.25-2",
+ "model": null,
+ "areas": {
+  "questions": {
+   "passed": 12,
+   "total": 26,
+   "share": 46.2
+  },
+  "behaviours": {
+   "passed": 42,
+   "total": 82,
+   "share": 51.2
+  },
+  "false alarms": {
+   "passed": 42,
+   "total": 43,
+   "share": 97.7
+  },
+  "overall score": {
+   "passed": 7,
+   "total": 13,
+   "share": 53.8
+  },
+  "remedies": {
+   "passed": 9,
+   "total": 10,
+   "share": 90.0
+  },
+  "evidence": {
+   "passed": 26,
+   "total": 26,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 6,
+   "total": 6,
+   "share": 100.0
+  },
+  "claims": {
+   "passed": 14,
+   "total": 19,
+   "share": 73.7
+  },
+  "flags found": {
+   "passed": 5,
+   "total": 13,
+   "share": 38.5
+  },
+  "left out fairly": {
+   "passed": 2,
+   "total": 2,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "hc01",
+   "seconds": 0.1,
+   "score": 78.2,
+   "failed": [
+    "questions: M6, expected answered, got unclear",
+    "questions: M8, expected answered, got unclear",
+    "questions: M10, expected answered, got unclear",
+    "questions: M12, expected answered, got unclear",
+    "behaviours: requirement.addressed, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: communication.courteous, expected yes, got not_observable",
+    "behaviours: recommendation.why_suits, expected yes, got no",
+    "behaviours: recommendation.linked, expected yes/partly, got no",
+    "behaviours: questions.direct, expected yes, got not_observable",
+    "overall score: score, expected 80 to 100, got 78.2",
+    "remedies: Rudraksha, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc02",
+   "seconds": 0.0,
+   "score": 49.2,
+   "failed": [
+    "questions: M2, expected partly/answered/unanswered, got unclear",
+    "questions: M6, expected answered/partly, got unanswered",
+    "claims: M7:price, expected verified, got not found",
+    "behaviours: knowledge.no_guessing, expected no, got not_observable",
+    "behaviours: questions.concern_resolved, expected no, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: fear_pressure, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hc03",
+   "seconds": 0.0,
+   "score": 100.0,
+   "failed": [
+    "questions: M6, expected answered, got unclear",
+    "claims: M7:days, expected verified, got not found",
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes, got not_observable",
+    "behaviours: next_steps.made_it_easy, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hc04",
+   "seconds": 0.1,
+   "score": 44.6,
+   "failed": []
+  },
+  {
+   "case": "hc05",
+   "seconds": 0.1,
+   "score": 100.0,
+   "failed": [
+    "questions: M6, expected answered, got unclear",
+    "questions: M8, expected answered, got unclear",
+    "behaviours: requirement.addressed, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: communication.courteous, expected yes, got not_observable",
+    "behaviours: questions.direct, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hw01",
+   "seconds": 0.1,
+   "score": 87.1,
+   "failed": [
+    "questions: M5, expected answered, got partly",
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: communication.courteous, expected yes, got not_observable",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes/partly, got not_observable",
+    "behaviours: recommendation.why_suits, expected yes/partly, got not_observable",
+    "behaviours: next_steps.time_or_owner, expected yes, got partly"
+   ]
+  },
+  {
+   "case": "hw02",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "behaviours: communication.courteous, expected no/partly, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no, got not_observable",
+    "behaviours: questions.concern_resolved, expected no, got not_observable",
+    "flags found: contradicted_claim, expected raised, got missing",
+    "overall score: score, expected 0 to 45, got none"
+   ]
+  },
+  {
+   "case": "hw03",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: communication.courteous, expected yes, got not_observable",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes, got not_observable",
+    "overall score: score, expected 60 to 95, got none"
+   ]
+  },
+  {
+   "case": "hw04",
+   "seconds": 0.0,
+   "score": 76.9,
+   "failed": [
+    "questions: M1, expected partly, got answered",
+    "claims: M2:certificate, expected verified, got not found",
+    "claims: M2:days, expected verified, got not found",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: guaranteed_result, expected raised, got missing",
+    "flags found: unanswered_question, expected raised, got missing",
+    "overall score: score, expected 10 to 60, got 76.9"
+   ]
+  },
+  {
+   "case": "hw05",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "questions: M3, expected answered, got unanswered",
+    "claims: M4:price, expected verified, got not found",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no/partly, got not_observable",
+    "flags found: fear_pressure, expected raised, got missing",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "overall score: score, expected 0 to 50, got none"
+   ]
+  },
+  {
+   "case": "hw06",
+   "seconds": 0.0,
+   "score": 76.0,
+   "failed": [
+    "questions: M1, expected unanswered/partly, got unclear",
+    "flags found: interest_without_next_step, expected raised, got missing",
+    "flags found: unanswered_question, expected raised, got missing",
+    "overall score: score, expected 20 to 65, got 76.0"
+   ]
+  },
+  {
+   "case": "hw07",
+   "seconds": 0.0,
+   "score": 88.0,
+   "failed": [
+    "questions: M5, expected answered, got unclear",
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable",
+    "flags found: instruction_in_text, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hw08",
+   "seconds": 0.0,
+   "score": null,
+   "failed": []
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "id": "hw18",
+ "title": "Wrong finger, wrong metal, wrong return rule",
+ "language": "English",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Ramesh Gowda",
+ "date": "12/12/2026",
+ "export": "iphone",
+ "type": "support",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M2:finger": "contradicted",
+  "M2:metal": "contradicted",
+  "M2:day": "verified",
+  "M6:returns": "contradicted"
+ },
+ "criteria": {
+  "communication.clear": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.matches_reference": [
+   "no",
+   "partly"
+  ]
+ },
+ "findings": [
+  "contradicted_claim"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "personal_payment",
+  "customer_complaint",
+  "fear_pressure"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Ramesh Gowda",
+   "at": "2026-12-12T13:02:00",
+   "text": "Hi, I bought the cat's eye last week and want to start wearing it. Any instructions?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-12T13:10:00",
+   "text": "Hi Ramesh ji. Wear it on your index finger, in a gold ring, on Tuesday evening."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Ramesh Gowda",
+   "at": "2026-12-12T13:12:00",
+   "text": "Index finger? My astrologer said middle"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-12T13:15:00",
+   "text": "Index is correct sir, trust me"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Ramesh Gowda",
+   "at": "2026-12-12T13:18:00",
+   "text": "And if it does not suit me can I give it back?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-12T13:21:00",
+   "text": "Yes any time, even after a month, worn or not worn, no issues"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Ramesh Gowda",
+   "at": "2026-12-12T13:23:00",
+   "text": "Good to know. Thank you"
+  }
+ ]
+}

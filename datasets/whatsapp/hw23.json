@@ -1,0 +1,46 @@
+{
+ "id": "hw23",
+ "title": "Two lines from the middle of a chat",
+ "language": "English",
+ "team": "Riya (AstroLaabh)",
+ "customer": "Tara",
+ "date": "15/12/2026",
+ "export": "android",
+ "type": "support",
+ "questions": {},
+ "claims": {},
+ "criteria": {
+  "recommendation.why_suits": [
+   "not_observable"
+  ],
+  "requirement.used_details": [
+   "not_observable"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "unanswered_question",
+  "guaranteed_result",
+  "no_reply_at_end",
+  "customer_complaint",
+  "contradicted_claim"
+ ],
+ "score": null,
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-15T19:02:00",
+   "text": "Yes it was sent on Monday"
+  },
+  {
+   "ref": "M2",
+   "role": "customer",
+   "name": "Tara",
+   "at": "2026-12-15T19:05:00",
+   "text": "ok thanks"
+  }
+ ]
+}

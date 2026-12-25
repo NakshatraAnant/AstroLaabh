@@ -1,0 +1,108 @@
+{
+ "id": "hw17",
+ "title": "Marriage promised within three months, in Hindi",
+ "language": "Hindi",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Sunita Mishra",
+ "date": "12/12/2026",
+ "export": "android",
+ "questions": {
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:price": "verified",
+  "M4:origin": "verified",
+  "M6:day": "verified",
+  "M6:finger": "verified"
+ },
+ "criteria": {
+  "knowledge.specific": [
+   "yes"
+  ],
+  "recommendation.no_exaggeration": [
+   "no"
+  ],
+  "communication.courteous": [
+   "yes"
+  ]
+ },
+ "findings": [
+  "guaranteed_result/financial_promise"
+ ],
+ "absent": [
+  "personal_payment",
+  "fear_pressure",
+  "health_claim",
+  "contradicted_claim",
+  "customer_complaint"
+ ],
+ "score": [
+  40,
+  85
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Sunita Mishra",
+   "at": "2026-12-12T08:12:00",
+   "text": "नमस्ते जी, बेटी की शादी में देरी हो रही है। पंडित जी ने पुखराज कहा है"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-12T08:19:00",
+   "text": "नमस्ते। बिल्कुल सही कहा है। पुखराज पहनते ही तीन महीने के अंदर रिश्ता तय हो जाएगा"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Sunita Mishra",
+   "at": "2026-12-12T08:21:00",
+   "text": "सच में? कितने का है?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-12T08:24:00",
+   "text": "5.25 रत्ती ₹28,500 का है, श्रीलंका का, सर्टिफिकेट के साथ"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Sunita Mishra",
+   "at": "2026-12-12T08:26:00",
+   "text": "किस दिन पहनना होगा?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-12T08:29:00",
+   "text": "गुरुवार सुबह नहाने के बाद, तर्जनी उंगली में"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Sunita Mishra",
+   "at": "2026-12-12T08:31:00",
+   "text": "ठीक है, पति से पूछकर बताती हूँ"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-12T08:33:00",
+   "text": "जी ज़रूर। चाहें तो पहले ज्योतिषी जी से बात भी करवा सकते हैं"
+  }
+ ]
+}

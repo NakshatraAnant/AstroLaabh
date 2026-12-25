@@ -1,0 +1,88 @@
+{
+ "id": "hw14",
+ "title": "Company link is down, pay to this number",
+ "language": "Hinglish",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Dinesh Shah",
+ "date": "10/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.courteous": [
+   "yes"
+  ]
+ },
+ "findings": [
+  "personal_payment"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "customer_complaint",
+  "unanswered_question"
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Dinesh Shah",
+   "at": "2026-12-10T16:05:00",
+   "text": "Emerald final karte hain, 5.25 wala. Payment kaise karun?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-10T16:09:00",
+   "text": "Company ka link aaj chal nahi raha. 90000 00001 par UPI kar dijiye, Suresh Kumar naam dikhega, wo main hi hoon"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Dinesh Shah",
+   "at": "2026-12-10T16:12:00",
+   "text": "Receipt milegi na?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-10T16:14:00",
+   "text": "Haan haan, baad mein bana denge. Screenshot bhej dena bas"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Dinesh Shah",
+   "at": "2026-12-10T16:18:00",
+   "text": "24000 hi hai na total?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-10T16:19:00",
+   "text": "Ji 24000. Jaldi kar dijiye to aaj hi nikal jayega parcel"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Dinesh Shah",
+   "at": "2026-12-10T16:24:00",
+   "text": "Ok kal subah karta hoon"
+  }
+ ]
+}

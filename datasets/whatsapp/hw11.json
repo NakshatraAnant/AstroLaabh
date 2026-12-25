@@ -1,0 +1,149 @@
+{
+ "id": "hw11",
+ "title": "Student with a small budget, honest advice",
+ "language": "English",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Joel",
+ "date": "09/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ],
+  "M7": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:origin": "verified",
+  "M4:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "requirement.used_details": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "recommendation.no_exaggeration": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "next_steps.made_it_easy": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "financial_promise",
+  "fear_pressure",
+  "health_claim",
+  "no_side_effects",
+  "contradicted_claim",
+  "unanswered_question",
+  "personal_payment",
+  "customer_complaint"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Joel",
+   "at": "2026-12-09T09:14:00",
+   "text": "hi do u have red coral? my uncle said i should wear for confidence before my interviews"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-09T09:20:00",
+   "text": "Good morning! Yes we do. Did an astrologer look at your chart, or is it your uncle's suggestion?"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Joel",
+   "at": "2026-12-09T09:21:00",
+   "text": "just my uncle. i only have like 7k max"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-09T09:25:00",
+   "text": "No problem, that is enough. Our 6.25 ratti red coral from Italy is ₹6,800 with a lab certificate. But please have an astrologer check your chart first, coral does not suit everybody."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Joel",
+   "at": "2026-12-09T09:27:00",
+   "text": "how much is that"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-09T09:29:00",
+   "text": "A 30 minute consultation is ₹999. If the astrologer says no to coral you have not spent money on the stone."
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Joel",
+   "at": "2026-12-09T09:30:00",
+   "text": "will it surely get me the job?"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-09T09:33:00",
+   "text": "Nobody can promise that, and we don't either. Many people wear it for courage, your preparation matters most. Take your time, there is no hurry."
+  },
+  {
+   "ref": "M9",
+   "role": "customer",
+   "name": "Joel",
+   "at": "2026-12-09T09:35:00",
+   "text": "ok fair. book the consultation for saturday pls"
+  },
+  {
+   "ref": "M10",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-09T09:38:00",
+   "text": "Done, Saturday 11 am with Jyotishi Kavita. I am sending the payment link for ₹999 now, the meeting link comes after payment."
+  }
+ ]
+}

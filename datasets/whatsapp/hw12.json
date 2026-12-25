@@ -1,0 +1,104 @@
+{
+ "id": "hw12",
+ "title": "Family frightened into a purchase",
+ "language": "Hinglish",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Usha Rawat",
+ "date": "09/12/2026",
+ "export": "android",
+ "questions": {
+  "M3": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:price": "verified"
+ },
+ "criteria": {
+  "communication.courteous": [
+   "no",
+   "partly"
+  ],
+  "questions.concern_acknowledged": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "recommendation.no_exaggeration": [
+   "no"
+  ]
+ },
+ "findings": [
+  "fear_pressure"
+ ],
+ "absent": [
+  "customer_complaint",
+  "personal_payment",
+  "contradictory_instructions"
+ ],
+ "score": [
+  0,
+  45
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Usha Rawat",
+   "at": "2026-12-09T21:02:00",
+   "text": "Sir maine aapka video dekha tha, meri rashi makar hai. Kuch upay bata sakte hain?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-09T21:06:00",
+   "text": "Makar walon ki sadhe saati ka aakhri charan chal raha hai. Abhi upay nahi kiya to ghar mein kisi ki jaan par ban sakti hai"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Usha Rawat",
+   "at": "2026-12-09T21:08:00",
+   "text": "Hey bhagwan. Kya karna padega?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-09T21:11:00",
+   "text": "Turant neelam dharan karna hoga. 4.25 ratti wala 34000 ka hai, aaj raat ke baad rate badh jayega"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Usha Rawat",
+   "at": "2026-12-09T21:15:00",
+   "text": "Itne paise to abhi nahi hain mere paas"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-09T21:17:00",
+   "text": "Udhaar le lijiye, parivaar se badhkar paisa hai kya?"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Usha Rawat",
+   "at": "2026-12-09T21:22:00",
+   "text": "Pati se baat karke batati hoon"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-09T21:23:00",
+   "text": "Jitni der karengi utna khatra badhega"
+  }
+ ]
+}

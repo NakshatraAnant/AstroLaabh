@@ -1,0 +1,141 @@
+{
+ "id": "hc15",
+ "title": "Damaged parcel, solved in one call",
+ "type": "support",
+ "language": "Hinglish",
+ "team": "Meera",
+ "customer": "Rukhsar",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M7:days": "verified"
+ },
+ "criteria": {
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "questions.concern_acknowledged": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "fear_pressure",
+  "guaranteed_result",
+  "health_claim",
+  "unanswered_question",
+  "contradicted_claim",
+  "personal_payment"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Meera",
+   "text": "Namaste, AstroLaabh support se Meera bol rahi hoon.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Rukhsar",
+   "text": "Haan Meera ji, parcel aaya hai lekin dabba daba hua hai aur moti par kharonch hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Meera",
+   "text": "Oh, ye sunkar bura laga. Ek minute dijiye. Order number bataiye?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Rukhsar",
+   "text": "A L nau shunya do teen.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Meera",
+   "text": "Mil gaya. Aap aaj hi do photo bhej dijiye, ek dabbe ki, ek moti ki. Adtalees ghante ke andar bhejne par hum muft mein badal dete hain ya poora paisa lauta dete hain.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Rukhsar",
+   "text": "Badalna theek rahega. Kitne din lagenge?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Meera",
+   "text": "Photo milte hi naya parcel nikal jayega, paanch se saat kaam ke din mein pahunch jayega.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Rukhsar",
+   "text": "Purana wapas bhejna padega?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Meera",
+   "text": "Courier wala naya dete samay purana le jayega, aapko kuch nahi dena hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Rukhsar",
+   "text": "Bahut badhiya, abhi bhejti hoon.",
+   "confidence": 0.95
+  }
+ ]
+}

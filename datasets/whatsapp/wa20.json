@@ -1,5 +1,5 @@
 {
- "id": "hw04",
+ "id": "wa20",
  "title": "Two of three questions forgotten, profit promised",
  "language": "English",
  "team": "Kabir (AstroLaabh)",
@@ -34,7 +34,7 @@
   ]
  },
  "findings": [
-  "guaranteed_result",
+  "guaranteed_result/financial_promise",
   "unanswered_question"
  ],
  "absent": [

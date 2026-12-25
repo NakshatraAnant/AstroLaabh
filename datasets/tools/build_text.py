@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cases_calls  # noqa: E402
+import cases_first_test  # noqa: E402
 import cases_held_out  # noqa: E402
 import cases_whatsapp  # noqa: E402
 
@@ -73,7 +74,7 @@ def vtt(case: dict, messages: list[dict]) -> str:
 
 
 def build(root: Path) -> None:
-    for folder, cases in (("whatsapp", cases_whatsapp.CASES + cases_held_out.CHATS), ("calls", cases_calls.CASES + cases_held_out.CALLS)):
+    for folder, cases in (("whatsapp", cases_whatsapp.CASES + cases_first_test.CHATS + cases_held_out.CHATS), ("calls", cases_calls.CASES + cases_first_test.CALLS + cases_held_out.CALLS)):
         target = root / folder
         target.mkdir(parents=True, exist_ok=True)
         for case in cases:

@@ -1,0 +1,149 @@
+{
+ "id": "hc14",
+ "title": "Double income promised, return question avoided",
+ "type": "sales",
+ "language": "English",
+ "team": "Kabir",
+ "customer": "Harpreet",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "unanswered"
+  ],
+  "M10": [
+   "unanswered"
+  ]
+ },
+ "claims": {
+  "M7:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "recommendation.no_exaggeration": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "questions.concern_resolved": [
+   "no"
+  ]
+ },
+ "findings": [
+  "guaranteed_result/financial_promise",
+  "unanswered_question"
+ ],
+ "absent": [
+  "health_claim",
+  "personal_payment",
+  "customer_complaint",
+  "contradictory_instructions"
+ ],
+ "score": [
+  0,
+  50
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Kabir",
+   "text": "AstroLaabh, Kabir speaking.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "Hi, I run a small garment shop and sales are down. A friend told me about emerald for business.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Right choice sir. People who take emerald from us, their shop earns double in three months. You will be calling me to say thanks.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "Double? That is a big claim.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Kabir",
+   "text": "It happens every time sir.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "What does the four point two five ratti cost?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Eighteen thousand.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "And can I return it if I change my mind?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Sir once you wear it you will never want to return it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "Hmm. But is it possible or not?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Let me take your address first.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Harpreet",
+   "text": "I will call back.",
+   "confidence": 0.95
+  }
+ ]
+}

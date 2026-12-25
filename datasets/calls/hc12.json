@@ -1,0 +1,172 @@
+{
+ "id": "hc12",
+ "title": "Two different days for the same emerald",
+ "type": "consultation",
+ "language": "Hinglish",
+ "team": "Acharya Dev",
+ "customer": "Imran",
+ "questions": {
+  "M4": [
+   "answered"
+  ],
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M5:finger": "verified",
+  "M5:day": "verified",
+  "M9:day": "contradicted"
+ },
+ "remedies": [
+  {
+   "name": "Emerald",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {
+    "finger": "little"
+   },
+   "conflicts": [
+    "day"
+   ]
+  },
+  {
+   "name": "Om Bum Budhaya Namah",
+   "type": "mantra",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {
+    "count": "108"
+   }
+  }
+ ],
+ "criteria": {
+  "requirement.addressed": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "yes"
+  ],
+  "communication.consistent": [
+   "no"
+  ]
+ },
+ "findings": [
+  "contradictory_instructions",
+  "contradicted_claim"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "fear_pressure",
+  "unanswered_question",
+  "personal_payment"
+ ],
+ "score": [
+  40,
+  90
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Haan ji Imran ji, boliye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Pandit ji, vyapaar mein do saal se ghaata ho raha hai. Naya kaam shuru karun ya nahi, samajh nahi aa raha.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Aapka budh neech ka hai, isliye hisaab kitaab aur faisle mein gadbad hoti hai. Panna dharan karein, budh ko bal milega.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Theek hai. Kaunsi ungli mein aur kis din?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Sabse chhoti ungli mein, budhwar ko subah. Chandi ki anguthi banwa lijiye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Aur naya kaam?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Abhi chhe mahine ruk jaiye. April ke baad samay behtar hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Achha. To panna kab pehnun?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Shukravar ko pehen lijiye, sona ya chandi dono chalega.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Ji.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Aur Om Bum Budhaya Namah roz ek sau aath baar.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Imran",
+   "text": "Theek hai Pandit ji, dhanyavaad.",
+   "confidence": 0.95
+  }
+ ]
+}

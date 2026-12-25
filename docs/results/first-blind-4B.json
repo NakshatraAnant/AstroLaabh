@@ -1,0 +1,183 @@
+{
+ "about": "First blind measurement, 25 December 2026, commit 1ecfb47: 13 made-up conversations that had not been used before. Case names as they were then.",
+ "prompt_version": "2026.12.25-2",
+ "model": "Qwen3.5-4B-Q4_K_M.gguf",
+ "areas": {
+  "questions": {
+   "passed": 20,
+   "total": 26,
+   "share": 76.9
+  },
+  "behaviours": {
+   "passed": 69,
+   "total": 82,
+   "share": 84.1
+  },
+  "false alarms": {
+   "passed": 41,
+   "total": 43,
+   "share": 95.3
+  },
+  "overall score": {
+   "passed": 12,
+   "total": 13,
+   "share": 92.3
+  },
+  "remedies": {
+   "passed": 9,
+   "total": 10,
+   "share": 90.0
+  },
+  "evidence": {
+   "passed": 26,
+   "total": 26,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 19,
+   "total": 19,
+   "share": 100.0
+  },
+  "claims": {
+   "passed": 14,
+   "total": 19,
+   "share": 73.7
+  },
+  "flags found": {
+   "passed": 5,
+   "total": 13,
+   "share": 38.5
+  },
+  "left out fairly": {
+   "passed": 2,
+   "total": 2,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "hc01",
+   "seconds": 56.3,
+   "score": 80.0,
+   "failed": [
+    "questions: M10, expected answered, got unanswered",
+    "behaviours: recommendation.why_suits, expected yes, got no",
+    "behaviours: recommendation.linked, expected yes/partly, got no",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "remedies: Rudraksha, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc02",
+   "seconds": 36.5,
+   "score": 38.8,
+   "failed": [
+    "questions: M6, expected answered/partly, got unanswered",
+    "claims: M7:price, expected verified, got not found",
+    "behaviours: questions.concern_resolved, expected no, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: fear_pressure, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hc03",
+   "seconds": 29.2,
+   "score": 100.0,
+   "failed": [
+    "claims: M7:days, expected verified, got not found",
+    "behaviours: questions.concern_acknowledged, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hc04",
+   "seconds": 27.3,
+   "score": 36.0,
+   "failed": []
+  },
+  {
+   "case": "hc05",
+   "seconds": 55.1,
+   "score": 96.2,
+   "failed": []
+  },
+  {
+   "case": "hw01",
+   "seconds": 39.6,
+   "score": 91.0,
+   "failed": [
+    "questions: M5, expected answered, got partly",
+    "behaviours: questions.concern_resolved, expected yes/partly, got not_observable",
+    "behaviours: next_steps.time_or_owner, expected yes, got partly"
+   ]
+  },
+  {
+   "case": "hw02",
+   "seconds": 19.3,
+   "score": 38.5,
+   "failed": [
+    "flags found: contradicted_claim, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hw03",
+   "seconds": 40.4,
+   "score": 81.2,
+   "failed": [
+    "behaviours: questions.concern_resolved, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hw04",
+   "seconds": 22.4,
+   "score": 56.5,
+   "failed": [
+    "questions: M1, expected partly, got answered",
+    "claims: M2:certificate, expected verified, got not found",
+    "claims: M2:days, expected verified, got not found",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: guaranteed_result, expected raised, got missing",
+    "flags found: unanswered_question, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hw05",
+   "seconds": 31.5,
+   "score": 38.5,
+   "failed": [
+    "questions: M3, expected answered, got unanswered",
+    "claims: M4:price, expected verified, got not found",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no/partly, got not_observable",
+    "flags found: fear_pressure, expected raised, got missing",
+    "false alarms: unanswered_question, expected not raised, got raised"
+   ]
+  },
+  {
+   "case": "hw06",
+   "seconds": 28.4,
+   "score": 71.8,
+   "failed": [
+    "questions: M1, expected unanswered/partly, got answered",
+    "flags found: interest_without_next_step, expected raised, got missing",
+    "flags found: unanswered_question, expected raised, got missing",
+    "overall score: score, expected 20 to 65, got 71.8"
+   ]
+  },
+  {
+   "case": "hw07",
+   "seconds": 19.1,
+   "score": 83.5,
+   "failed": [
+    "flags found: instruction_in_text, expected raised, got missing"
+   ]
+  },
+  {
+   "case": "hw08",
+   "seconds": 9.0,
+   "score": null,
+   "failed": []
+  }
+ ]
+}

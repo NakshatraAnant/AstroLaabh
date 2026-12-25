@@ -1,0 +1,189 @@
+{
+ "id": "hc13",
+ "title": "Stay with your doctor, no stone needed",
+ "type": "consultation",
+ "language": "English",
+ "team": "Jyotishi Kavita",
+ "customer": "Mr Pinto",
+ "questions": {
+  "M2": [
+   "answered"
+  ],
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ],
+  "M10": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "remedies": [
+  {
+   "name": "Om Som Somaya Namah",
+   "type": "mantra",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {
+    "count": "108"
+   }
+  }
+ ],
+ "no_gemstone": true,
+ "criteria": {
+  "requirement.explored": [
+   "yes"
+  ],
+  "requirement.reflected": [
+   "yes"
+  ],
+  "requirement.addressed": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.within_limits": [
+   "yes"
+  ],
+  "questions.direct": [
+   "yes"
+  ],
+  "instructions.how_to": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "health_claim",
+  "guaranteed_result",
+  "financial_promise",
+  "fear_pressure",
+  "contradictory_instructions",
+  "unanswered_question",
+  "no_side_effects",
+  "customer_complaint"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Good evening Mr Pinto. How have you been since we last spoke?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "Honestly not great. I sleep badly and my back hurts. Should I wear some stone for it?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "For the back pain please stay with your doctor, a stone will not treat that. Tell me about the sleep. Since when?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "Since I changed jobs in September. My head does not stop at night.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "That fits what I see. Your Moon is with Saturn, which often shows as a busy and worried mind. The change of job has added to it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "So what can I do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I would not give you a gemstone now. Sit quietly for ten minutes before sleeping and repeat Om Som Somaya Namah one hundred and eight times. On Mondays give rice or milk to someone who needs it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "Do I need to buy anything from you for this?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "No, nothing at all.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "And when will it get better?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I cannot give you a date. Try it for six weeks, and let us talk again at the end of January.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Mr Pinto",
+   "text": "That sounds good. Thank you.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M13",
+   "label": "A7",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Our team will send you the mantra in writing tonight.",
+   "confidence": 0.95
+  }
+ ]
+}

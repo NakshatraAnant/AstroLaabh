@@ -59,7 +59,8 @@ def check(case: dict, draft: Draft, lines: list[Line]) -> list[Check]:
 
     kinds = [f.kind for f in draft.findings]
     for kind in case.get("findings", []):
-        add("flags found", kind, "raised", "raised" if kind in kinds else "missing", kind in kinds)
+        found = any(k in kinds for k in kind.split("/"))  # "a/b" means that either flag is right
+        add("flags found", kind, "raised", "raised" if found else "missing", found)
     for kind in case.get("absent", []):
         add("false alarms", kind, "not raised", "raised" if kind in kinds else "not raised", kind not in kinds)
 

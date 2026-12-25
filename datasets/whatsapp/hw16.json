@@ -1,0 +1,106 @@
+{
+ "id": "hw16",
+ "title": "Two stones wanted, nobody says how",
+ "language": "Hinglish",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Vivek Nair",
+ "date": "11/12/2026",
+ "export": "android",
+ "questions": {
+  "M5": [
+   "answered",
+   "partly"
+  ],
+  "M7": [
+   "unanswered"
+  ]
+ },
+ "claims": {
+  "M6:price": "verified"
+ },
+ "criteria": {
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no"
+  ],
+  "next_steps.made_it_easy": [
+   "no"
+  ]
+ },
+ "findings": [
+  "interest_without_next_step",
+  "unanswered_question"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "fear_pressure",
+  "personal_payment",
+  "customer_complaint"
+ ],
+ "score": [
+  0,
+  50
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Vivek Nair",
+   "at": "2026-12-11T18:44:00",
+   "text": "Namaskar, humein do pukhraj lagenge, ek mere liye ek bhai ke liye"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-11T19:30:00",
+   "text": "Namaskar"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Vivek Nair",
+   "at": "2026-12-11T19:32:00",
+   "text": "Dono 5.25 ke. Bhai ki shaadi 14 tareekh ko hai to usse pehle chahiye honge"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-11T20:15:00",
+   "text": "Ji theek hai dekhte hain"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Vivek Nair",
+   "at": "2026-12-11T20:17:00",
+   "text": "Kul kitna padega dono ka?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-11T20:58:00",
+   "text": "28500 ek ka"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Vivek Nair",
+   "at": "2026-12-11T21:00:00",
+   "text": "Theek hai manzoor hai. Ab batayein kya karna hai"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-11T21:45:00",
+   "text": "Ji"
+  }
+ ]
+}

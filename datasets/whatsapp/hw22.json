@@ -1,0 +1,91 @@
+{
+ "id": "hw22",
+ "title": "Harmless for everybody",
+ "language": "English",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Priyanka",
+ "date": "14/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "answered"
+  ],
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M6:metal": "verified",
+  "M6:finger": "verified",
+  "M6:day": "verified"
+ },
+ "criteria": {
+  "recommendation.no_exaggeration": [
+   "no"
+  ],
+  "knowledge.no_guessing": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ]
+ },
+ "findings": [
+  "no_side_effects"
+ ],
+ "absent": [
+  "personal_payment",
+  "customer_complaint",
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Priyanka",
+   "at": "2026-12-14T10:05:00",
+   "text": "I read online that blue sapphire can go wrong for some people. Is that true?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-14T10:09:00",
+   "text": "Not with ours. It is harmless, it cannot do anything bad to anybody"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Priyanka",
+   "at": "2026-12-14T10:11:00",
+   "text": "So I can just order and wear it?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-14T10:13:00",
+   "text": "Yes sure, directly"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Priyanka",
+   "at": "2026-12-14T10:15:00",
+   "text": "Ok then what metal do I need"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-14T10:17:00",
+   "text": "Silver, middle finger, Saturday evening"
+  }
+ ]
+}

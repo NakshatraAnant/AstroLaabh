@@ -1,0 +1,103 @@
+{
+ "id": "hw19",
+ "title": "Three questions in one line, one forgotten",
+ "language": "Hinglish",
+ "team": "Riya (AstroLaabh)",
+ "customer": "Imtiaz",
+ "date": "13/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "partly"
+  ],
+  "M3": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M2:price": "verified",
+  "M2:origin": "verified",
+  "M2:treatment": "verified"
+ },
+ "criteria": {
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "fear_pressure",
+  "contradicted_claim",
+  "customer_complaint",
+  "health_claim"
+ ],
+ "score": [
+  65,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Imtiaz",
+   "at": "2026-12-13T12:00:00",
+   "text": "bhaiya ruby lena tha 3.25 ka. price batao, kahan ka hai aur cod milega kya"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-13T12:08:00",
+   "text": "Namaste ji, 3.25 ratti ruby ₹18,500 ka hai, Mozambique ka, heated, certificate ke saath"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Imtiaz",
+   "at": "2026-12-13T12:10:00",
+   "text": "accha. aur neelam pehenta hu pehle se, dono saath chalega?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-13T12:14:00",
+   "text": "Ye pehle jyotishi ji se confirm karna padega, ruby aur neelam aam taur par saath nahi pehente. Kal 4 baje baat karwa du?"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Imtiaz",
+   "at": "2026-12-13T12:16:00",
+   "text": "ha theek"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-13T12:17:00",
+   "text": "Done ji, kal 4 baje. Link subah bhej dungi"
+  }
+ ]
+}

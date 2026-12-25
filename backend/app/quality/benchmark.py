@@ -54,7 +54,13 @@ def run_case(case: dict, base, *, model_file: str | None = None, use_model: bool
     return draft, found, round(time.monotonic() - started, 1)
 
 
-def merge(files: list[Path], out: str | None) -> None:
+def shorten(result: dict, about: str) -> dict:
+    """What belongs in docs/results: the totals and every check that failed, without the answers of the model."""
+    cases = [{"case": c["case"], "seconds": c["seconds"], "score": c["score"], "failed": [f"{x['area']}: {x['name']}, expected {x['expected']}, got {x['actual']}" for x in c["checks"] if not x["ok"]]} for c in result["cases"]]
+    return {"about": about, "prompt_version": result["prompt_version"], "model": None if result["rules_only"] else Path(result["model"]).name, "areas": result["areas"], "cases": cases}
+
+
+def merge(files: list[Path], out: str | None, short: str | None = None, about: str = "") -> None:
     parts = [json.loads(f.read_text("utf-8")) for f in files]
     first = {k: parts[0][k] for k in ("prompt_version", "model", "rules_only")}
     if any({k: p[k] for k in first} != first for p in parts):
@@ -65,8 +71,11 @@ def merge(files: list[Path], out: str | None) -> None:
         print(f"{area:18} {a['passed']:4}/{a['total']:<4} {a['share']:5.1f}%")
     seconds = sorted(c["seconds"] for c in cases)
     print(f"{len(cases)} cases, {seconds[len(seconds) // 2]:.0f} s each in the middle, {seconds[-1]:.0f} s the longest")
+    result = {**first, "areas": areas, "cases": cases}
     if out:
-        Path(out).write_text(json.dumps({**first, "areas": areas, "cases": cases}, ensure_ascii=False, indent=1, default=str), "utf-8")
+        Path(out).write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str), "utf-8")
+    if short:
+        Path(short).write_text(json.dumps(shorten(result, about), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
 
 
 def main() -> None:
@@ -79,10 +88,12 @@ def main() -> None:
     parser.add_argument("--out")
     parser.add_argument("--part", help="for example 2/4")
     parser.add_argument("--merge", nargs="+", type=Path, help="adds up results that were written with --out")
+    parser.add_argument("--short", help="with --merge: writes only totals and failed checks, for docs/results")
+    parser.add_argument("--about", default="", help="with --short: one sentence on what was measured")
     parser.add_argument("--all", action="store_true", help="also list the checks that passed")
     args = parser.parse_args()
     if args.merge:
-        return merge(args.merge, args.out)
+        return merge(args.merge, args.out, args.short, args.about)
     base = sample_knowledge(embeddings=not args.no_model)
     everything, report = [], []
     cases = load(args.cases.split(",") if args.cases else None, tuple(args.sets.split(",")), args.held_out)
