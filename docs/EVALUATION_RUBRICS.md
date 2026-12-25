@@ -14,6 +14,8 @@ Three things decide a behaviour:
 | Fixed rule, then language model | The wording usually settles it. The model decides only when the rule finds nothing clear. |
 | Language model | It needs understanding, for example whether a reply was on topic. The model chooses from the four answers and cannot write its own score. |
 
+The model's answer counts as **yes** only from a certainty of 75%, and as **no** only when it leans clearly that way (below 40%). Everything between is **partly**. The smaller model for computers with little memory needs 80%, and counts as **no** below 60%, because it says yes too easily.
+
 ## From answers to a parameter score
 
 Yes counts 1, partly counts ½ and no counts 0. Some behaviours count twice or half, as the tables below show. The result is the share of the observable behaviours that were shown.

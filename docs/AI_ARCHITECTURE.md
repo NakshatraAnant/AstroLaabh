@@ -53,13 +53,18 @@ Speakers are only numbered. A suggestion of who belongs to AstroLaabh comes from
 
 The language model reads the conversation once. Then it gets many short questions, and each starts again from that same point. Answers cannot influence each other, and the order does not matter.
 
-- **Choices**, such as “answered, partly or unanswered”: only the first word is read, together with the probability the model gave to each option. That probability becomes the confidence shown in the report.
+- **Choices**, such as “answered, partly or unanswered”: only the first word is read, together with the probability the model gave to each option. That probability becomes the certainty shown in the report. A verdict needs a minimum certainty. Below it, the result is the cautious one, for example “partly” instead of “yes”.
 - **Short lists**, such as the customer's needs: a grammar forces the form “message numbers, text” while the model writes. An entry is kept only if the numbers exist and every figure and gemstone in it also appears in those messages.
+- **Reasons**: the model only names the message that holds the reason for a remedy. The report quotes that message, never the model's wording.
 - Long conversations are read in overlapping parts.
+
+The limits were set with the development cases and differ between the two model sizes, because the smaller model says “yes” too easily. They are in `behaviours.py`, `analysis.py`, `signals.py` and `verification.py`. The same question can give a slightly different certainty on another processor, so results close to a limit can change between computers ([TESTING_REPORT.md](TESTING_REPORT.md)).
 
 ### 5. Customer questions
 
 Rules split a message into the details asked for: “What is the price, is it from Zambia, and do you accept returns?” is three questions. They look for each answer in later replies. Only what the rules cannot settle goes to the model.
+
+The model is asked twice, in different words and with the answers in the opposite order, because small models lean towards the option they read first. The average decides: from 60% on the question counts as answered, below 50% as not answered, and in between as partly answered. A message with several open questions is judged part by part.
 
 ### 6. Checking product statements
 
@@ -81,16 +86,27 @@ flowchart TD
 ```
 
 - The language model may only say whether an approved passage supports or contradicts a statement. It is never asked whether the statement is true.
-- It must be at least 60% sure. It can never confirm a statement that has other numbers or another planet than the passage.
+- Its most likely answer counts only from 45% certainty on. In the development pairs the right answer always had at least 46%, a wrong one never more than 25%.
+- It can never confirm a statement that has other numbers or another planet than the passage.
 - The 2B model does not take part. In the tests it said “supports” about nearly every passage. On a small computer the closest passage is therefore only shown, for a person to compare.
 - A chant is checked against the stone of the planet it names, not against the stone mentioned last.
 - “Not verifiable” is not a fault and does not lower a score.
 
-### 7. Behaviours and score
+### 7. Risky wording
+
+Rules find typical promises, pressure, health promises, payment requests to personal accounts, complaints and instructions meant for an AI. Wording that no rule knows is found in three steps:
+
+1. Messages with related words are collected. For promises, pressure and worries, the model is also asked once whether the conversation contains something of the kind, and where.
+2. It is then asked about each of these messages alone, at most three per topic.
+3. A flag appears only above a certainty that was set for each topic and model size. Messages without related words need more certainty.
+
+Harmless neighbours, such as “I hope it helps you”, are part of the test set, so that a change which causes false alarms is noticed.
+
+### 8. Behaviours and score
 
 See [EVALUATION_RUBRICS.md](EVALUATION_RUBRICS.md).
 
-### 8. Customer summary
+### 9. Customer summary
 
 The summary is assembled from checked parts, not written freely by a model. Names of remedies come from a vocabulary. Reasons are the astrologer's own words. Fingers, metals, days, weights and repetitions are read from the transcript by rules. If the astrologer gave two different instructions, the summary says that this needs clarification. What was not discussed is listed as not discussed.
 
@@ -121,7 +137,7 @@ The brief lists 15 possible agents and asks for no unnecessary ones. Each respon
 | Speech intelligence | `audio`, `speech` | speech |
 | Speaker attribution | `speech.separate`, `speakers` | voice model, rules |
 | Consultation intelligence | `consultation` | rules first, then language model |
-| Risk detection | `analysis` (findings) | no |
+| Risk detection | `language`, `signals` | rules first, then language model |
 | Customer summary | `consultation.customer_report` | no |
 | Management intelligence | `analytics` | no |
 | Follow-up recommendation | `analysis` (follow-ups) | no |

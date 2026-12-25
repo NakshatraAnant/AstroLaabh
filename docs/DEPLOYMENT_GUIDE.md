@@ -12,7 +12,7 @@ There are three environments. They use the same code and the same database chang
 | Certificate | Its own, compared once in the app | Its own, compared once in the app | Let's Encrypt, for a domain name |
 | API description page | `/api/docs` | `/api/docs` | Switched off |
 
-**What was really tested** is listed in [TESTING_REPORT.md](TESTING_REPORT.md). In short: the Windows setup runs on the development PC, and the container setup is built, started, used, backed up and restored by an automatic check on GitHub. No production server exists yet, because that needs a hosting account and a domain name of AstroLaabh. The graphics card option has never run, because no such card was available.
+**What was really tested** is listed in [TESTING_REPORT.md](TESTING_REPORT.md). In short: the Windows scripts for starting, stopping, sample data and backups were used on the development PC, and the container setup is built, started, used, backed up and restored by an automatic check on GitHub. No production server exists yet, because that needs a hosting account and a domain name of AstroLaabh. The graphics card option has never run, because no such card was available.
 
 ## 1. What the server needs
 
