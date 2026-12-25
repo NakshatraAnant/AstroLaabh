@@ -52,6 +52,19 @@ def test_consent_is_required(as_):
     assert answer["error"]["code"] == "consent_required"
 
 
+def test_the_request_to_confirm_speakers_ends_when_somebody_did(as_, worker):
+    c = as_("astrologer")
+    made = c.post("/conversations", {"source": "transcript", "type": "consultation", "pasted_text": VTT, "consent_confirmed": True, "allow_duplicate": True}, 201)["conversation"]["id"]
+    assert worker() == ["succeeded"]
+
+    def codes() -> list[set]:
+        return [{n["code"] for n in c.get(f"/conversations/{made}")["quality"]["notes"]}, {n["code"] for n in c.get(f"/conversations/{made}/messages")["notes"]}]
+
+    assert all("confirm_speakers" in found for found in codes())
+    c.put(f"/conversations/{made}/speakers", {"assignments": [{"speaker": "Alias astrologer", "role": "team"}, {"speaker": "Meera Test", "role": "customer"}]})
+    assert not any("confirm_speakers" in found for found in codes())
+
+
 def test_transcript_keeps_speakers_and_times(as_, session):
     items = as_("astrologer").get(f"/conversations/{session}/messages")["items"]
     assert items[0]["start_ms"] == 1000 and items[0]["role"] == "team" and items[1]["role"] == "customer"

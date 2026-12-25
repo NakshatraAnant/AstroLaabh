@@ -1,0 +1,205 @@
+{
+ "id": "hc01",
+ "title": "Hinglish consultation with a rudraksha, well explained",
+ "type": "consultation",
+ "language": "Hinglish",
+ "team": "Pandit Nilesh",
+ "customer": "Farida",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ],
+  "M10": [
+   "answered"
+  ],
+  "M12": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "remedies": [
+  {
+   "name": "Rudraksha",
+   "type": "rudraksha",
+   "status": "recommended",
+   "reason": true,
+   "instructions": {
+    "day": "monday"
+   }
+  },
+  {
+   "name": "Om Namah Shivaya",
+   "type": "mantra",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {
+    "count": "108"
+   }
+  }
+ ],
+ "criteria": {
+  "requirement.explored": [
+   "yes"
+  ],
+  "requirement.reflected": [
+   "yes"
+  ],
+  "requirement.addressed": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "yes"
+  ],
+  "recommendation.linked": [
+   "yes",
+   "partly"
+  ],
+  "questions.direct": [
+   "yes"
+  ],
+  "instructions.how_to": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Namaste Farida ji, kaise hain aap?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Theek hoon Pandit ji. Bas mann bahut bechain rehta hai, ghar mein jhagde ho rahe hain.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Samajh sakta hoon, ghar ki ashanti mann par seedha asar karti hai. Ye kab se chal raha hai?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Lagbhag chhe mahine se. Jab se naya ghar liya hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Aapki kundli mein chandra kamzor hai aur shani ki drishti us par hai, isliye mann jaldi ashant hota hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Farida",
+   "text": "To iska kya upay hai?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Main aapko paanch mukhi rudraksha ki mala ki salah doonga, kyunki rudraksha mann ko shant rakhne ke liye pehna jaata hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Isko kaise pehenna hai?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Somwar ki subah snaan ke baad pehniye, aur Om Namah Shivaya ek sau aath baar japiye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Kya isse jhagde pakka khatam ho jayenge?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Ye main nahi keh sakta. Ye sirf mann ko sahara deta hai, baat-cheet bhi zaroori hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Ji theek hai. Aage kya karna hoga?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M13",
+   "label": "A7",
+   "role": "team",
+   "name": "Pandit Nilesh",
+   "text": "Team aaj shaam tak aapko mala ki jaankari bhej degi. Ek mahine baad hum phir baat karenge.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M14",
+   "label": "C7",
+   "role": "customer",
+   "name": "Farida",
+   "text": "Bahut dhanyavaad Pandit ji.",
+   "confidence": 0.95
+  }
+ ]
+}

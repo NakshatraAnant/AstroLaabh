@@ -2,6 +2,7 @@
 
     python -m app.worker.runner            keeps running
     python -m app.worker.runner --drain    finishes the waiting jobs, then stops
+    python -m app.worker.runner --check    says whether a worker is running (for health checks)
 """
 from __future__ import annotations
 
@@ -14,7 +15,7 @@ import socket
 import threading
 import time
 import uuid
-from datetime import timedelta
+from datetime import datetime, timedelta
 
 from sqlalchemy import case, select, update
 from sqlalchemy.exc import OperationalError
@@ -225,7 +226,7 @@ class Worker:
         from ..quality import runs
 
         with session_scope() as s:
-            if runs.cases("development") and (reason := runs.due(s)):
+            if runs.cases("development", s) and (reason := runs.due(s)):
                 run, _ = runs.start(s, "development", trigger=f"Automatic, {reason}", rules_only=True)
                 log.info("quality tests queued: %s", reason)
 
@@ -259,10 +260,20 @@ class Worker:
             log.info("worker %s stopped", self.name)
 
 
+def alive() -> bool:
+    """Whether a worker has reported lately. Used by health checks."""
+    with session_scope() as s:
+        row = s.get(m.SystemSetting, "worker_heartbeat")
+        return bool(row and (now() - datetime.fromisoformat(row.value["at"])).total_seconds() < 90)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--drain", action="store_true")
+    parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
+    if args.check:
+        raise SystemExit(0 if alive() else "No worker has reported in the last 90 seconds.")
     weblog.setup(PROJECT_ROOT / ".runtime" / "logs", get_settings().log_level, "worker")
     worker = Worker()
     for name in ("SIGINT", "SIGTERM", "SIGBREAK"):

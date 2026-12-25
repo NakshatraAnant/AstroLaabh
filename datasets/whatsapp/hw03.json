@@ -1,0 +1,115 @@
+{
+ "id": "hw03",
+ "title": "Hindi enquiry about hessonite, last question still open",
+ "language": "Hindi",
+ "team": "Riya (AstroLaabh)",
+ "customer": "Vinod Tiwari",
+ "date": "03/12/2026",
+ "export": "android",
+ "questions": {
+  "M5": [
+   "answered"
+  ],
+  "M7": [
+   "unanswered",
+   "unclear"
+  ]
+ },
+ "claims": {
+  "M4:origin": "verified",
+  "M4:price": "verified",
+  "M6:day": "verified",
+  "M6:finger": "verified",
+  "M6:metal": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "not_observable"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "fear_pressure"
+ ],
+ "score": [
+  60,
+  95
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Vinod Tiwari",
+   "at": "2026-12-03T10:31:00",
+   "text": "नमस्ते, गोमेद के बारे में पूछना था। ज्योतिषी जी ने राहु के लिए बताया है"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-03T10:36:00",
+   "text": "नमस्ते विनोद जी। कितने रत्ती का बताया है और आपका बजट क्या है?"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Vinod Tiwari",
+   "at": "2026-12-03T10:38:00",
+   "text": "6 रत्ती का। बजट की चिंता नहीं है, बस असली होना चाहिए"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-03T10:41:00",
+   "text": "हमारे पास 6.25 रत्ती का गोमेद है, श्रीलंका का, बिना किसी ट्रीटमेंट के। कीमत ₹5,400 है और लैब सर्टिफिकेट साथ मिलेगा, जिसका नंबर आप खुद लैब में जाँच सकते हैं"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Vinod Tiwari",
+   "at": "2026-12-03T10:44:00",
+   "text": "पहनना किस दिन है?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Riya (AstroLaabh)",
+   "at": "2026-12-03T10:46:00",
+   "text": "शनिवार शाम को, मध्यमा उंगली में, चाँदी की अंगूठी में"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Vinod Tiwari",
+   "at": "2026-12-03T10:48:00",
+   "text": "ठीक है, अंगूठी भी आप बना देंगे?"
+  }
+ ]
+}

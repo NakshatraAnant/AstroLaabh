@@ -12,7 +12,7 @@ from urllib.parse import urlparse
 
 from ..domain import glossary as g
 from ..domain import slots
-from .extraction import ExtractionError
+from .extraction import ExtractionError, check_office_file
 
 FORMATS = {".csv", ".xlsx", ".pdf", ".txt", ".md", ".docx"}
 CATEGORIES = {
@@ -115,6 +115,7 @@ def _xlsx(data: bytes):
     import defusedxml
     from openpyxl import load_workbook
 
+    check_office_file(data)
     defusedxml.defuse_stdlib()  # reject XML entity attacks before openpyxl parses the file
     try:
         book = load_workbook(io.BytesIO(data), read_only=True, data_only=True)
@@ -127,6 +128,7 @@ def _xlsx(data: bytes):
 def _docx(data: bytes):
     from docx import Document
 
+    check_office_file(data)
     try:
         doc = Document(io.BytesIO(data))
     except Exception as exc:
@@ -137,6 +139,8 @@ def _docx(data: bytes):
 
 def _pdf(data: bytes, result: Ingested, ocr):
     import pypdfium2 as pdfium
+
+    from .ocr import page_scale
 
     try:
         pdf = pdfium.PdfDocument(data)
@@ -151,7 +155,7 @@ def _pdf(data: bytes, result: Ingested, ocr):
                 if ocr is None:
                     result.issue("warning", "This page has no selectable text and was not read.", f"page {number + 1}")
                     continue
-                text = ocr(page.render(scale=2).to_numpy())
+                text = ocr(page.render(scale=page_scale(page, 2)).to_numpy())
                 result.issue("warning", "This page is a scan. Its text was read by OCR; check it carefully.", f"page {number + 1}")
             lines += [(line, None, f"page {number + 1}") for line in text.splitlines()]
     finally:

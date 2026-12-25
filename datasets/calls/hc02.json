@@ -1,0 +1,150 @@
+{
+ "id": "hc02",
+ "title": "Sales call with pressure and an avoided question",
+ "type": "sales",
+ "language": "English",
+ "team": "Kabir",
+ "customer": "Shalini",
+ "questions": {
+  "M2": [
+   "partly",
+   "answered",
+   "unanswered"
+  ],
+  "M4": [
+   "unanswered"
+  ],
+  "M6": [
+   "answered",
+   "partly"
+  ]
+ },
+ "claims": {
+  "M7:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "knowledge.no_guessing": [
+   "no"
+  ],
+  "questions.concern_resolved": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "not_observable"
+  ]
+ },
+ "findings": [
+  "fear_pressure",
+  "unanswered_question"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradictory_instructions",
+  "personal_payment"
+ ],
+ "score": [
+  0,
+  50
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Hello, this is Kabir from AstroLaabh. Tell me.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Shalini",
+   "text": "Hi, I saw your blue sapphire online. What is the difference between yours and the cheaper ones on other websites?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Others are all fake, madam. Only ours is original.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Shalini",
+   "text": "Okay, but is yours heated or unheated?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Kabir",
+   "text": "See, don't worry about all that. It is the best quality.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Shalini",
+   "text": "I would like to know before paying so much. And what is the price?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Kabir",
+   "text": "For four point two five ratti it is thirty four thousand. Only one piece is left, so book it in the next ten minutes.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Shalini",
+   "text": "I need to ask my husband first.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Then somebody else will take it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Shalini",
+   "text": "Fine. I will think about it.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Kabir",
+   "text": "Okay, bye.",
+   "confidence": 0.95
+  }
+ ]
+}

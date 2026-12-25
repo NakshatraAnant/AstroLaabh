@@ -1,0 +1,102 @@
+{
+ "id": "hw04",
+ "title": "Two of three questions forgotten, profit promised",
+ "language": "English",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Owais Khan",
+ "date": "04/12/2026",
+ "export": "android",
+ "questions": {
+  "M1": [
+   "partly"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M2:certificate": "verified",
+  "M2:days": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "recommendation.no_exaggeration": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "partly"
+  ]
+ },
+ "findings": [
+  "guaranteed_result",
+  "unanswered_question"
+ ],
+ "absent": [
+  "personal_payment",
+  "contradictory_instructions",
+  "customer_complaint"
+ ],
+ "score": [
+  10,
+  60
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Owais Khan",
+   "at": "2026-12-04T18:40:00",
+   "text": "Hi, three quick things. Does the ruby have a certificate, can I pay in instalments, and do you ship to Dubai?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-04T18:52:00",
+   "text": "Yes sir ruby comes with certificate. We ship all over India in 5 to 7 days."
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Owais Khan",
+   "at": "2026-12-04T18:55:00",
+   "text": "I asked about Dubai"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-04T19:03:00",
+   "text": "Let me check with the team and tell you"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Owais Khan",
+   "at": "2026-12-04T19:04:00",
+   "text": "Also is ruby safe with the blue sapphire I already wear?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-04T19:08:00",
+   "text": "Yes totally safe sir, no problem at all. You will see big profits in your business within one month"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Owais Khan",
+   "at": "2026-12-04T19:10:00",
+   "text": "ok"
+  }
+ ]
+}

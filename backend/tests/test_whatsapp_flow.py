@@ -1,6 +1,9 @@
 """A chat from upload to report card, with corrections, reviews and access limits."""
 from __future__ import annotations
 
+import json
+import uuid
+
 import pytest
 from sqlalchemy import select, text
 
@@ -85,6 +88,29 @@ def test_correction_keeps_the_original_and_marks_the_analysis_as_outdated(as_, a
     after = next(x for x in changed["items"] if x["id"] == first["id"])
     assert after["text"] == "Hello, mujhe neelam lena hai." and after["original_text"] == first["text"] and after["edited"]
     assert c.get(f"/conversations/{analysed}")["changed_since_analysis"]
+
+
+def test_quotes_say_when_the_message_was_corrected_later(as_, analysed):
+    c = as_("manager")
+    flag = next(f for f in c.get(f"/conversations/{analysed}/analysis")["findings"] if f["kind"] == "guaranteed_result")
+    quote = flag["evidence"][0]
+    assert not quote["changed_since"]
+    message = next(x for x in c.get(f"/conversations/{analysed}/messages")["items"] if x["ref"] == quote["ref"])
+    as_("employee").patch(f"/conversations/{analysed}/messages", {"change": [{"id": message["id"], "text": "Result ke baare mein astrologer batayenge."}]})
+    for shown in (c.get(f"/conversations/{analysed}/analysis")["findings"], c.get("/findings?limit=100")["items"]):  # the report card and the risk centre say the same
+        now_quoted = next(f for f in shown if f["id"] == flag["id"])["evidence"][0]
+        assert now_quoted["quote"] == quote["quote"] and now_quoted["changed_since"]
+
+
+def test_follow_ups_name_the_responsible_person_everywhere(as_, analysed):
+    c = as_("manager")
+    person = next(p for p in c.get("/people")["items"] if p["role"] == "employee")
+    task = c.get(f"/conversations/{analysed}/analysis")["follow_ups"][0]
+    assert task["assigned_name"] is None
+    answers = [c.patch(f"/follow-ups/{task['id']}", {"assigned_to": person["id"], "due_at": "2020-01-01T10:00:00+05:30"})]
+    answers += [next(f for f in shown if f["id"] == task["id"]) for shown in (c.get(f"/conversations/{analysed}/analysis")["follow_ups"], c.get(f"/follow-ups?conversation_id={analysed}")["items"])]
+    assert all(a["assigned_name"] == person["name"] and a["overdue"] for a in answers)
+    assert not c.patch(f"/follow-ups/{task['id']}", {"status": "done"})["overdue"]
 
 
 def test_messages_can_be_added_removed_and_reordered(as_, chat):
@@ -206,3 +232,26 @@ def test_delete_removes_everything_but_the_audit_entry(as_, analysed):
             if column is not None:
                 assert s.scalars(select(table).where(column == analysed)).all() == []
         assert s.scalar(select(m.AuditLog).where(m.AuditLog.action == "conversation.deleted", m.AuditLog.entity_id == analysed))
+
+
+def test_approved_corrections_become_a_test_set(as_, analysed, worker):
+    reviewer, manager = as_("reviewer"), as_("manager")
+    title = reviewer.get(f"/conversations/{analysed}")["title"]
+    question = reviewer.get(f"/conversations/{analysed}/analysis")["questions"][0]
+    wanted = "unanswered" if question["status"] != "unanswered" else "answered"
+    reviewer.put(f"/questions/{question['id']}", {"status": wanted, "reason": "The reply came by phone."})
+    row = next(f for f in reviewer.get("/feedback")["items"] if f["target"] == "question" and f["conversation_id"] == analysed)
+    reviewer.request("PUT", f"/feedback/{row['id']}", 403, json={"status": "approved"})  # a second person decides
+    manager.put(f"/feedback/{row['id']}", {"status": "approved"})
+    run = manager.post("/evaluation/runs", {"dataset": "reviewed", "rules_only": True}, 202)["run"]
+    assert worker() == ["succeeded"]
+    done = manager.get(f"/evaluation/runs/{run['id']}")
+    case = next(c for c in done["cases"] if c["conversation_id"] == analysed)
+    check = next(k for k in case["checks"] if k["area"] == "questions")
+    assert case["title"] == title and check["name"] == question["ref"]
+    assert (check["expected"], check["actual"], check["ok"]) == (wanted, question["status"], False)  # the AI still sees it as before
+    with session_scope() as s:
+        kept = json.dumps(s.get(m.EvaluationRun, uuid.UUID(run["id"])).cases, ensure_ascii=False)
+    assert title not in kept and question["text"] not in kept  # test runs outlive conversations, so they hold no wording
+    found = next(x for x in manager.get("/evaluation/overview")["sets"] if x["key"] == "reviewed")
+    assert found["cases"] >= 1 and not found["synthetic"]

@@ -1,0 +1,162 @@
+{
+ "id": "hc05",
+ "title": "Astrologer advises against a gemstone",
+ "type": "consultation",
+ "language": "English",
+ "team": "Jyotishi Kavita",
+ "customer": "Mr Fernandes",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ],
+  "M10": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "remedies": [],
+ "no_gemstone": true,
+ "criteria": {
+  "requirement.explored": [
+   "yes"
+  ],
+  "requirement.addressed": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "yes"
+  ],
+  "recommendation.linked": [
+   "yes",
+   "partly"
+  ],
+  "questions.direct": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "health_claim",
+  "contradictory_instructions",
+  "unanswered_question"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Good morning, Mr Fernandes. Your session is about your daughter's studies, is that right?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "Yes. She is good in class but she freezes in exams.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "How long has this been happening, and which class is she in?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "Since last year. She is in the tenth.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "In her chart Mercury is strong, so ability is not the problem. The moon is disturbed this year, which can show up as nervousness.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "A friend told us to buy an emerald. Should we?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "I would not. Mercury is already strong, so an emerald would not add anything. Save that money.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "Then is there something simple she can do?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Let her light a small lamp on Monday evenings and sit quietly for five minutes, because a calm routine helps a disturbed moon.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "Should she do it before the exam too?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Jyotishi Kavita",
+   "text": "Yes, the evening before is fine. I will write this down and the team will email it to you tomorrow.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M12",
+   "label": "C6",
+   "role": "customer",
+   "name": "Mr Fernandes",
+   "text": "Thank you so much.",
+   "confidence": 0.95
+  }
+ ]
+}

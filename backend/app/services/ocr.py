@@ -113,7 +113,7 @@ class OcrEngine:
                     weak.append(i)
             if weak:
                 second = self._hindi.recognize_txt([crops[i] for i in weak])
-                for i, text, score in zip(weak, second.txts, second.scores):
+                for i, text, score in zip(weak, second.txts, second.scores, strict=True):
                     text = (text or "").strip()
                     share = len(_HINDI.findall(text)) / max(1, len(re.findall(r"[^\W\d_]|[\u0900-\u097f]", text)))
                     if text and share >= 0.35 and score > lines[i].score - 0.12:
@@ -135,6 +135,11 @@ class OcrEngine:
 engine = OcrEngine()
 
 
+def page_scale(page, wanted: float, longest: int = 4000) -> float:
+    """A PDF can declare pages of any size. The picture of a page never gets longer than `longest` pixels."""
+    return min(wanted, longest / max(*page.get_size(), 1))
+
+
 def decode_image(data: bytes, max_side: int = 6000) -> np.ndarray:
     """Decodes with Pillow so phone rotation is respected and oversized images are refused before use."""
     import io
@@ -145,8 +150,8 @@ def decode_image(data: bytes, max_side: int = 6000) -> np.ndarray:
 
     Image.MAX_IMAGE_PIXELS = 60_000_000
     try:
-        with Image.open(io.BytesIO(data)) as im:
-            if max(im.size) > 20_000:
+        with Image.open(io.BytesIO(data), formats=("PNG", "JPEG", "WEBP")) as im:  # no other reader is ever started for uploaded files
+            if max(im.size) > 20_000 or im.size[0] * im.size[1] > Image.MAX_IMAGE_PIXELS:
                 raise ExtractionError("image_too_large", "This image is too large. Upload a normal screenshot.")
             im = ImageOps.exif_transpose(im).convert("RGB")
             if max(im.size) > max_side:

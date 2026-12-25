@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from ..domain import glossary as g
 from ..domain import language, slots
+from ..domain.wording import many
 from .prompts import Line
 
 INSTRUCTIONS = {
@@ -137,7 +138,7 @@ def _mentions(lines: list[Line]) -> list[_Mention]:
             continue
         taken: list[tuple[int, int]] = []
 
-        def add(key: tuple, name: str, kind: str, start: int, end: int, gem: str | None = None) -> None:
+        def add(key: tuple, name: str, kind: str, start: int, end: int, gem: str | None = None, taken=taken) -> None:
             if any(start < e and s < end for s, e in taken):
                 return
             taken.append((start, end))
@@ -372,7 +373,7 @@ def customer_report(facts: dict, remedies: list[Remedy], lines: list[Line], base
     return {
         "overview": facts.get("summary") or "", "observations": [{"text": o["text"], "refs": o["refs"]} for o in facts.get("observations", [])],
         "gemstones": gemstones, "mantras_rituals": practices, "other_remedies": others,
-        "next_steps": [{"text": s["text"], "refs": s["refs"]} for s in facts.get("next_steps", [])], "clarifications": clarify,
+        "next_steps": [{"text": f"Your astrologer said: “{s['text']}”", "refs": s["refs"]} for s in facts.get("next_steps", [])], "clarifications": clarify,
     }
 
 
@@ -431,7 +432,7 @@ def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies
         if c["status"] == "contradicted" and c.get("subject") in stones:
             checks.append({"severity": "confirm", "code": "differs_from_reference", "place": "Gemstones", "message": f"{c['explanation']} ({c['ref']})"})
     if content.get("clarifications"):
-        checks.append({"severity": "confirm", "code": "open_clarifications", "place": "To confirm", "message": f"{len(content['clarifications'])} point(s) still need confirming with the astrologer."})
+        checks.append({"severity": "confirm", "code": "open_clarifications", "place": "Open points", "message": f"{many(len(content['clarifications']), 'point still needs', 'points still need')} confirming with the astrologer."})
     for item in content.get("gemstones", []):
         if not item.get("instructions"):
             checks.append({"severity": "info", "code": "no_instructions", "place": "Gemstones", "message": f"No wearing instructions were found for {item.get('name')}. The summary says so."})

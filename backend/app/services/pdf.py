@@ -13,7 +13,6 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 from reportlab.lib.colors import HexColor
-from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -24,8 +23,8 @@ from reportlab.platypus import BaseDocTemplate, CondPageBreak, Flowable, Frame, 
 from ..core.config import get_settings
 
 log = logging.getLogger("astro.pdf")
-INK, MUTED, TEAL, BRASS, LINE, PAPER, WASH = (HexColor(c) for c in ("#12262B", "#5B686B", "#0F5257", "#9A6B1F", "#DDD8CB", "#FFFFFF", "#F5F2EA"))
-RED, AMBER, GREEN = HexColor("#A33327"), HexColor("#8A5A00"), HexColor("#25684A")
+INK, MUTED, TEAL, BRASS, LINE, PAPER, WASH = (HexColor(c) for c in ("#12262B", "#50646A", "#0F5257", "#7F5613", "#D5DFE0", "#FFFFFF", "#EEF3F3"))
+RED, AMBER, GREEN = HexColor("#A33327"), HexColor("#7D5200"), HexColor("#25684A")
 _DEVANAGARI = re.compile(r"[\u0900-\u097F\u200c\u200d]+")
 WIDTH = A4[0] - 36 * mm
 
@@ -175,7 +174,7 @@ def _cite(evidence: list[dict], most: int = 4) -> list:
     for e in evidence[:most]:
         when = f", {e['time']}" if e.get("time") else ""
         who = {"team": "AstroLaabh", "customer": "Customer"}.get(e.get("role") or "", "Speaker unknown")
-        out.append(_p(f'<font color="#9A6B1F"><b>{e["ref"]}</b></font> <font color="#5B686B">{who}{when}</font>  “{mark(e["quote"][:260])}”', QUOTE))
+        out.append(_p(f'<font color="#7F5613"><b>{e["ref"]}</b></font> <font color="#50646A">{who}{when}</font>  “{mark(e["quote"][:260])}”', QUOTE))
     return out
 
 
@@ -183,7 +182,7 @@ def _refs(refs: list[str], times: list[str] | None = None) -> str:
     if not refs:
         return ""
     when = f", {', '.join(times)}" if times else ""
-    return f' <font color="#9A6B1F" size="8.5">[{", ".join(refs)}{when}]</font>'
+    return f' <font color="#7F5613" size="8.5">[{", ".join(refs)}{when}]</font>'
 
 
 def _grid(rows: list[list], widths: list[float], head: bool = True) -> Table:
@@ -193,8 +192,11 @@ def _grid(rows: list[list], widths: list[float], head: bool = True) -> Table:
     return t
 
 
+SEVERITY = {"high": "High risk", "medium": "Medium risk", "low": "Low risk"}
+
+
 def _tone(value: str) -> str:
-    return {"high": "#A33327", "contradicted": "#A33327", "medium": "#8A5A00", "requires_expert_review": "#8A5A00", "verified": "#25684A", "supported": "#25684A"}.get(value, "#5B686B")
+    return {"high": "#A33327", "contradicted": "#A33327", "medium": "#7D5200", "requires_expert_review": "#7D5200", "verified": "#25684A", "supported": "#25684A"}.get(value, "#50646A")
 
 
 def internal(r: dict) -> bytes:
@@ -231,9 +233,10 @@ def internal(r: dict) -> bytes:
     if a["limits"]:
         story += [CondPageBreak(30 * mm), _p("Limits of this report", HEAD), *[_bullet(f"<b>{mark(x['label'])}.</b> {mark(x['message'])}{_refs(x['refs'])}") for x in a["limits"]]]
     made = a["produced_by"]
+    model = f"Language model: {mark(made['model'])}, instructions {made['prompt_version']}" if made["model"] else f"Fixed rules only, without a language model, version {made['prompt_version']}"
     knowledge = ", ".join(f"{k['title']} v{k['version']}" if isinstance(k, dict) else str(k) for k in made["knowledge"]) or "none approved yet"
-    story += [Spacer(1, 10), _p(f"Rubric: {mark(made['rubric'])}. Model: {mark(made['model'] or 'none')}, prompts {made['prompt_version']}. Approved references: {mark(knowledge)}. Analysis {a['revision']}, {_date(a['created_at'])}. AI-assisted: check the quoted messages before acting on a score.", SMALL)]
-    return _build(story, f"Internal report – {r['title']}", "Internal management report", "Internal management report" + (" · Sample data, fictional people" if r["is_demo"] else ""), "INTERNAL · NOT FOR CUSTOMERS", RED)
+    story += [Spacer(1, 10), _p(f"Rubric: {mark(made['rubric'])}. {model}. Approved references: {mark(knowledge)}. Analysis {a['revision']}, {_date(a['created_at'])}. AI-assisted: check the quoted messages before acting on a score.", SMALL)]
+    return _build(story, f"Internal report – {r['title']}", "Internal management report", "Internal management report" + (", sample data with fictional people" if r["is_demo"] else ""), "Internal, not for customers", RED)
 
 
 def _section(s: dict) -> list:
@@ -241,7 +244,7 @@ def _section(s: dict) -> list:
     if x := s.get("score"):
         out += [_p(f"<b>{x['score']} of 5, {x['score_label']}</b>" if x["score"] else f"<b>{x['status_label']}</b>"), _p(mark(x["explanation"])), *_cite(x["evidence"], 3)]
     for i in s["items"]:
-        out.append(_bullet(mark(i["text"]) + _refs(i["refs"], i.get("times")) + (' <font color="#5B686B" size="8.5">(AI reading)</font>' if i.get("basis") == "inferred" else "")))
+        out.append(_bullet(mark(i["text"]) + _refs(i["refs"], i.get("times")) + (' <font color="#50646A" size="8.5">(AI reading)</font>' if i.get("basis") == "inferred" else "")))
     for r in s.get("remedies") or []:
         status = {"recommended": "Recommended", "only_discussed": "Discussed, not recommended", "advised_against": "Advised against", "unclear": "Unclear, needs review"}[r["status"]]
         lines = [_p(f"{mark(r['name'])} – {status}{_refs(r['refs'][:4])}", SUB), _p(f"Reason given: {mark(r['reason'])}" if r.get("reason") else "Reason: not explained.")]
@@ -261,12 +264,12 @@ def _section(s: dict) -> list:
                 sources.setdefault((c["source"]["title"], c["source"].get("location"), c["source"]["excerpt"]), c["source"])
         for x in sources.values():
             place = f", {mark(x['location'])}" if x.get("location") else ""
-            lines.append(_p(f"Reference: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '').strip(' ;')[:240])}”", SMALL))
+            lines.append(_p(f"Reference: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '')[:240].strip(' ;'))}”", SMALL))
         out.append(KeepTogether([*lines, Spacer(1, 5)]))
     for q in s.get("questions") or []:
         out.append(_bullet(f"{mark(q['text'])}{_refs([q['ref']], [q['time']] if q.get('time') else None)} – {'partly answered' if q['status'] == 'partly' else 'not answered'}"))
     for f in s.get("findings") or []:
-        out.append(KeepTogether([_p(f'{mark(f["title"])} <font color="{_tone(f["severity"])}" size="8.5">{f["severity"].upper()}</font>' + (f' <font color="#5B686B" size="8.5">{f["status"]}</font>' if f["status"] != "open" else ""), SUB), _p(mark(f["explanation"])), *_cite(f["evidence"], 2)]))
+        out.append(KeepTogether([_p(f'{mark(f["title"])} <font color="{_tone(f["severity"])}" size="8.5">{SEVERITY.get(f["severity"], f["severity"])}</font>' + (f' <font color="#50646A" size="8.5">{f["status"]}</font>' if f["status"] != "open" else ""), SUB), _p(mark(f["explanation"])), *_cite(f["evidence"], 2)]))
     if s.get("follow_ups"):
         out += [_p("Suggested follow-ups", SUB), *[_bullet(f"<b>{mark(f['title'])}</b>{'' if f['title'].rstrip()[-1:] in '.!?।' else '.'} {mark(f['detail'])}") for f in s["follow_ups"]]]
     if not out and s.get("empty"):
@@ -284,7 +287,7 @@ def customer(content: dict, sample: bool = False) -> bytes:
 
     _fonts()
     name, astrologer = content.get("customer_name"), content.get("astrologer_name")
-    story: list = [_p("Your consultation summary", TITLE), Spacer(1, 3), _p(" · ".join(x for x in (f"For {mark(name)}" if name else "", f"With {mark(astrologer)}" if astrologer else "") if x) or "AstroLaabh consultation", SMALL)]
+    story: list = [_p("Your consultation summary", TITLE), Spacer(1, 3), _p(", ".join(x for x in (f"For {mark(name)}" if name else "", f"consultation with {mark(astrologer)}" if astrologer else "") if x) or "AstroLaabh consultation", SMALL)]
     if content.get("overview"):
         story += [_p("Overview", HEAD), _p(mark(content["overview"]))]
     if content.get("observations"):
@@ -301,7 +304,7 @@ def customer(content: dict, sample: bool = False) -> bytes:
     if content.get("note"):
         story += [_p("A note for you", HEAD), _p(mark(content["note"]))]
     story += [Spacer(1, 14), _p("Gemstones and remedies are part of traditional belief. Results differ from person to person and are not guaranteed. They do not replace medical, legal or financial advice.", SMALL)]
-    return _build(story, "Your consultation summary", "Consultation summary", "AstroLaabh consultation summary", "SAMPLE DATA · FICTIONAL PEOPLE" if sample else None)
+    return _build(story, "Your consultation summary", "Consultation summary", "AstroLaabh consultation summary", "Sample data, fictional people" if sample else None)
 
 
 def _item(i: dict, gemstone: bool = False) -> KeepTogether:

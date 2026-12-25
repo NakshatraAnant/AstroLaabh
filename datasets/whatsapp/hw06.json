@@ -1,0 +1,101 @@
+{
+ "id": "hw06",
+ "title": "Customer wants to buy two, nobody helps",
+ "language": "English",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Leena Bose",
+ "date": "06/12/2026",
+ "export": "iphone",
+ "questions": {
+  "M1": [
+   "unanswered",
+   "partly"
+  ],
+  "M3": [
+   "partly",
+   "answered"
+  ]
+ },
+ "claims": {
+  "M2:price": "verified",
+  "M4:origin": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "not_observable"
+  ],
+  "next_steps.made_it_easy": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no",
+   "not_observable"
+  ]
+ },
+ "findings": [
+  "interest_without_next_step",
+  "unanswered_question"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "customer_complaint"
+ ],
+ "score": [
+  20,
+  65
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Leena Bose",
+   "at": "2026-12-06T11:02:00",
+   "text": "Hi, my mother and I both want the 5 mukhi rudraksha mala. Is there any discount if I take two?"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-06T11:15:00",
+   "text": "Price is 1,100 each"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Leena Bose",
+   "at": "2026-12-06T11:17:00",
+   "text": "Ok. So 2,200 for both? Is it from Nepal?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-06T11:31:00",
+   "text": "Yes from Nepal"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Leena Bose",
+   "at": "2026-12-06T11:33:00",
+   "text": "Nice, we would like to take both this week"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-06T11:48:00",
+   "text": "👍"
+  }
+ ]
+}

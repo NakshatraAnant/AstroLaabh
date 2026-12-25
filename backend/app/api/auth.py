@@ -108,17 +108,20 @@ def refresh(body: Refresh, request: Request) -> dict:
 
 @router.post("/logout", status_code=204)
 def logout(user: User, s: Db) -> None:
+    """Ends this session on the server."""
     s.execute(update(m.RefreshToken).where(m.RefreshToken.session_id == user.session_id, m.RefreshToken.revoked_at.is_(None)).values(revoked_at=now()))
     log(s, user, "auth.logout", "user", user.id)
 
 
 @router.get("/me")
 def me(user: User, s: Db) -> dict:
+    """The signed-in person and what they may do."""
     return profile(s, s.get(m.User, user.id))
 
 
 @router.post("/password", status_code=204)
 def change_password(body: NewPassword, user: User, s: Db) -> None:
+    """Sets a new password and ends all other sessions."""
     account = s.get(m.User, user.id)
     limiter.check("password", str(user.id), 5)
     if not verify_password(account.password_hash, body.current_password.get_secret_value()):
@@ -142,5 +145,6 @@ def sessions(user: User, s: Db) -> list[dict]:
 
 @router.delete("/sessions/{session_id}", status_code=204)
 def end_session(session_id: uuid.UUID, user: User, s: Db) -> None:
+    """Signs one device out."""
     s.execute(update(m.RefreshToken).where(m.RefreshToken.user_id == user.id, m.RefreshToken.session_id == session_id, m.RefreshToken.revoked_at.is_(None)).values(revoked_at=now()))
     log(s, user, "auth.session_ended", "user", user.id)

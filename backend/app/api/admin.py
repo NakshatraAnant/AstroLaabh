@@ -35,6 +35,7 @@ def user_view(u: m.User, staff: m.Staff | None = None) -> dict:
 
 @router.get("/users", tags=["users"])
 def users(user: User, s: Db) -> dict:
+    """Accounts and the roles they can have."""
     user.need("users.manage")
     rows = s.execute(select(m.User, m.Staff).outerjoin(m.Staff, m.Staff.id == m.User.staff_id).order_by(m.User.full_name)).all()
     roles = {r.id: r for r in s.scalars(select(m.Role))}
@@ -77,6 +78,7 @@ def _set_password(u: m.User, password: SecretStr) -> None:
 
 @router.post("/users", status_code=201, tags=["users"])
 def add_user(body: NewUser, user: User, s: Db) -> dict:
+    """Creates an account. The first password is chosen by the administrator and must be changed at the first sign-in."""
     user.need("users.manage")
     if s.scalar(select(m.User.id).where(m.User.email == body.email.lower())):
         raise conflict("email_in_use", "An account with this email already exists.")
@@ -92,6 +94,7 @@ def add_user(body: NewUser, user: User, s: Db) -> dict:
 
 @router.patch("/users/{user_id}", tags=["users"])
 def change_user(user_id: uuid.UUID, body: UserChange, user: User, s: Db) -> dict:
+    """Changes a name, role or team member, resets a password, or switches an account off. Switching off ends its sessions at once."""
     user.need("users.manage")
     u = s.scalar(select(m.User).where(m.User.id == user_id).with_for_update())
     if u is None:
@@ -154,6 +157,7 @@ def staff(user: User, s: Db, kind: Literal["employee", "astrologer"] | None = No
 
 @router.post("/staff", status_code=201, tags=["staff"])
 def add_staff(body: NewStaff, user: User, s: Db) -> dict:
+    """Adds a team member whose conversations can be analysed. This is not an account."""
     user.need("users.manage")
     p = m.Staff(kind=body.kind, display_name=body.name, team=(body.team or "").strip() or None, aliases=body.aliases)
     s.add(p)
@@ -164,6 +168,7 @@ def add_staff(body: NewStaff, user: User, s: Db) -> dict:
 
 @router.patch("/staff/{staff_id}", tags=["staff"])
 def change_staff(staff_id: uuid.UUID, body: StaffChange, user: User, s: Db) -> dict:
+    """Changes a team member. Other names, such as the one used in WhatsApp, help to suggest who is who."""
     user.need("users.manage")
     p = s.get(m.Staff, staff_id)
     if p is None:
@@ -191,12 +196,14 @@ def rubric_view(r: m.RubricVersion, full: bool = False) -> dict:
 
 @router.get("/rubrics", tags=["rubrics"])
 def list_rubrics(user: User, s: Db) -> dict:
+    """Every version of the scoring rules, with the weights."""
     user.need("internal_reports.view")
     return {"items": [rubric_view(r) for r in s.scalars(select(m.RubricVersion).order_by(m.RubricVersion.rubric_key, m.RubricVersion.version.desc()))]}
 
 
 @router.get("/rubrics/{rubric_id}", tags=["rubrics"])
 def rubric(rubric_id: uuid.UUID, user: User, s: Db) -> dict:
+    """One version in full: what is observed, what strong and weak look like, and how many results were scored with it."""
     user.need("internal_reports.view")
     r = s.get(m.RubricVersion, rubric_id)
     if r is None:
@@ -296,6 +303,7 @@ DEFAULT_SEVERITY = {
 
 @router.get("/settings", tags=["settings"])
 def read_settings(user: User, s: Db) -> dict:
+    """Settings that can be changed while the server runs, with their allowed values."""
     user.need("settings.manage")
     saved = {r.key: r.value for r in s.scalars(select(m.SystemSetting))}
     default = {"retention_days": get_settings().default_retention_days, "approval_needs_second_person": False, "risk_severity": {}}
@@ -310,6 +318,7 @@ class SettingValue(Body):
 
 @router.put("/settings/{key}", tags=["settings"])
 def write_setting(key: str, body: SettingValue, user: User, s: Db) -> dict:
+    """Changes one setting. The old and new value are kept in the audit history."""
     user.need("settings.manage")
     rule = SETTINGS.get(key)
     if rule is None:
@@ -355,6 +364,7 @@ def _job(s, user, job_id: uuid.UUID) -> m.Job:
 
 @router.get("/jobs/{job_id}", tags=["jobs"])
 def job(job_id: uuid.UUID, user: User, s: Db) -> dict:
+    """The progress of one job."""
     return jobs.view(_job(s, user, job_id))
 
 
@@ -377,6 +387,7 @@ def cancel(job_id: uuid.UUID, user: User, s: Db) -> dict:
 
 @router.get("/notifications", tags=["notifications"])
 def notifications(user: User, s: Db, unread: bool = False, offset: Offset = 0, limit: Limit = 25) -> dict:
+    """Notices for the signed-in person."""
     where = [m.Notification.user_id == user.id] + ([m.Notification.read_at.is_(None)] if unread else [])
     total = s.scalar(select(func.count()).select_from(m.Notification).where(*where))
     rows = s.scalars(select(m.Notification).where(*where).order_by(m.Notification.created_at.desc()).offset(offset).limit(limit))
@@ -390,6 +401,7 @@ class MarkRead(Body):
 
 @router.post("/notifications/read", tags=["notifications"])
 def mark_read(body: MarkRead, user: User, s: Db) -> dict:
+    """Marks some or all notices as read."""
     query = update(m.Notification).where(m.Notification.user_id == user.id, m.Notification.read_at.is_(None))
     changed = s.execute(query.where(m.Notification.id.in_(body.ids)).values(read_at=now()) if body.ids else query.values(read_at=now())).rowcount
     return {"marked": changed}
@@ -397,6 +409,7 @@ def mark_read(body: MarkRead, user: User, s: Db) -> dict:
 
 @router.get("/audit", tags=["audit"])
 def audit_list(user: User, s: Db, action: str | None = None, actor: str | None = None, entity_id: str | None = None, since: datetime | None = None, until: datetime | None = None, offset: Offset = 0, limit: Limit = 50) -> dict:
+    """Who did what and when, newest first."""
     user.need("audit.view")
     where = []
     if action:

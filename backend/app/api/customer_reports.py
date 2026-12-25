@@ -33,12 +33,14 @@ def _analysed(s, conversation_id: uuid.UUID) -> tuple[m.Conversation, m.Analysis
 
 @router.get("/conversations/{conversation_id}/internal-report")
 def internal_report(conversation_id: uuid.UUID, user: User, s: Db) -> dict:
+    """The internal management report. Never part of anything a customer receives."""
     user.need("internal_reports.view")
     return reports.internal(s, *_analysed(s, conversation_id))
 
 
 @router.get("/conversations/{conversation_id}/internal-report.pdf")
 def internal_pdf(conversation_id: uuid.UUID, user: User, s: Db) -> Response:
+    """The internal management report as a PDF."""
     user.need("internal_reports.view")
     c, analysis = _analysed(s, conversation_id)
     log(s, user, "internal_report.exported", "conversation", c.id, revision=analysis.revision)
@@ -130,6 +132,7 @@ def listing(user: User, s: Db, status: Literal["draft", "in_review", "approved",
 
 @router.get("/conversations/{conversation_id}/customer-report")
 def latest(conversation_id: uuid.UUID, user: User, s: Db) -> dict:
+    """The newest customer summary of a consultation, with its safety checks and history."""
     return view(s, _latest(s, conversation_id), user)
 
 
@@ -164,6 +167,7 @@ def _unblocked(r: m.CustomerReport) -> None:
 
 @router.post("/customer-reports/{report_id}/submit")
 def submit(report_id: uuid.UUID, user: User, s: Db) -> dict:
+    """Hands a draft over for approval. Places that must be fixed block this."""
     user.need("customer_reports.edit")
     r = _report(s, report_id)
     if r.status not in ("draft", "rejected"):
@@ -210,6 +214,7 @@ class Back(Body):
 
 @router.post("/customer-reports/{report_id}/reject")
 def reject(report_id: uuid.UUID, body: Back, user: User, s: Db) -> dict:
+    """Sends a summary back with a reason."""
     user.need("customer_reports.approve")
     r = _report(s, report_id)
     if r.status != "in_review":
@@ -254,6 +259,7 @@ def _approved(s, report_id: uuid.UUID) -> m.CustomerReport:
 
 @router.get("/customer-reports/{report_id}/pdf")
 def customer_pdf(report_id: uuid.UUID, user: User, s: Db) -> Response:
+    """The approved summary as a PDF. Refused while it is not approved."""
     r = _approved(s, report_id)
     log(s, user, "customer_report.exported", "customer_report", r.id, format="pdf", revision=r.revision)
     return _file(pdf.customer(r.content, sample=s.get(m.Conversation, r.conversation_id).is_demo), f"astrolaabh-summary-{str(r.id)[:8]}.pdf")
@@ -261,6 +267,7 @@ def customer_pdf(report_id: uuid.UUID, user: User, s: Db) -> Response:
 
 @router.get("/customer-reports/{report_id}/text")
 def customer_text(report_id: uuid.UUID, user: User, s: Db) -> dict:
+    """The approved summary as text for WhatsApp or email. Refused while it is not approved."""
     r = _approved(s, report_id)
     log(s, user, "customer_report.exported", "customer_report", r.id, format="text", revision=r.revision)
     return {"text": reports.customer_text(r.content)}

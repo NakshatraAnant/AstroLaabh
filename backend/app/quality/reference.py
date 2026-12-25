@@ -27,7 +27,7 @@ def sample_knowledge(files: tuple[str, ...] = APPROVED, embeddings: bool = False
             if p.gemstone:
                 base.products.setdefault(p.gemstone, []).append(CatalogueItem(p.sku, p.name, p.gemstone, p.price_inr, p.price_unit, p.url, p.attributes, version, name, True))
         vectors = embedder.encode([x.text for x in found.passages], "passage") if embeddings and embedder.available and found.passages else [None] * len(found.passages)
-        entries += [Entry(uuid.uuid4(), version, name, "sample", x.heading, x.location, x.text, True, v) for x, v in zip(found.passages, vectors)]
+        entries += [Entry(uuid.uuid4(), version, name, "sample", x.heading, x.location, x.text, True, v) for x, v in zip(found.passages, vectors, strict=True)]
         base.versions.append({"id": str(version), "title": name, "version": 1, "sample": True})
     base.index = Index(entries)
     return base

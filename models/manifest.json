@@ -16,7 +16,7 @@
     {
       "id": "asr-hinglish-apex-src", "role": "Speech recognition, Hindi and Hinglish (source weights, converted locally to CTranslate2 int8)", "stage": "build", "license": "Apache-2.0",
       "base_model": "openai/whisper-large-v3-turbo", "publisher": "Oriserve", "quantisation": "none (float16 source)",
-      "repo": "Oriserve/Whisper-Hindi2Hinglish-Apex", "revision": "f3214eed20b4e4d4144e739982d911f87b9cb223", "target": "src/hinglish-apex",
+      "repo": "Oriserve/Whisper-Hindi2Hinglish-Apex", "revision": "f3214eed20b4e4d4144e739982d911f87b9cb223", "target": "src/hinglish-apex", "converted": "asr/hinglish-apex",
       "files": [
         {"path": "model.safetensors", "size": 1617825448, "sha256": "5560830fe8fa09b8cdf1b5926d0cc39a2586eadaad685d809e156432c4ebca80"},
         {"path": "config.json", "size": 1194, "git_sha1": "c30d3e0c55150162e6e46365bd400085b32630a0"},
@@ -28,7 +28,7 @@
     {
       "id": "asr-hinglish-swift-src", "role": "Speech recognition, Hinglish (fast, low-memory; source weights)", "stage": "build", "license": "Apache-2.0",
       "base_model": "openai/whisper-base", "publisher": "Oriserve", "quantisation": "none (float32 source)",
-      "repo": "Oriserve/Whisper-Hindi2Hinglish-Swift", "revision": "cd0d4d013062d542569135460a79025337df1982", "target": "src/hinglish-swift",
+      "repo": "Oriserve/Whisper-Hindi2Hinglish-Swift", "revision": "cd0d4d013062d542569135460a79025337df1982", "target": "src/hinglish-swift", "converted": "asr/hinglish-swift",
       "files": [
         {"path": "model.safetensors", "size": 290403936, "sha256": "235b2a5dfee28f64da3659954f8f644decc82dada8a07971b9a2246ded9594cb"},
         {"path": "config.json", "size": 1193, "git_sha1": "e32f1dc7b3cdd7fabb0fc20a9ebb8792b9694be6"},
@@ -70,7 +70,7 @@
     {
       "id": "diar-segmentation", "role": "Speaker change detection", "stage": "runtime", "license": "MIT",
       "base_model": "pyannote/segmentation-3.0", "publisher": "pyannote; ONNX export by k2-fsa", "quantisation": "none", "target": "diar", "archive": true,
-      "files": [{"path": "sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "sha256": null}]
+      "files": [{"path": "sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2", "size": 6958444, "sha256": "24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488"}]
     },
     {
       "id": "diar-embedding", "role": "Speaker voice embeddings", "stage": "runtime", "license": "Apache-2.0",

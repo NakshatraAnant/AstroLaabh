@@ -7,7 +7,8 @@ from __future__ import annotations
 import io
 import re
 
-from .extraction import Extraction, ExtractionError, Item
+from ..domain.wording import many
+from .extraction import Extraction, ExtractionError, Item, check_office_file
 from .whatsapp_export import decode
 
 FORMATS = {".vtt", ".srt", ".txt", ".docx"}
@@ -34,6 +35,7 @@ def parse(data: bytes, suffix: str, max_messages: int = 1500) -> Extraction:
     if suffix == ".docx":
         from docx import Document
 
+        check_office_file(data)
         try:
             blocks = [p.text for p in Document(io.BytesIO(data)).paragraphs]
         except Exception as exc:
@@ -54,11 +56,11 @@ def parse(data: bytes, suffix: str, max_messages: int = 1500) -> Extraction:
     timed = sum(i.start_ms is not None for i in items)
     result.quality.update(source="transcript_file", participants=[{"name": n, "messages": sum(i.speaker == n for i in items)} for n in speakers], messages=len(items), timed_passages=timed)
     if unknown:
-        result.note("speakers_missing", f"{unknown} passage(s) have no speaker name. They are marked as unknown.", "warning")
+        result.note("speakers_missing", f"{many(unknown, 'passage has', 'passages have')} no speaker name, which is marked as unknown.", "warning")
     if timed < len(items):
-        result.note("times_missing", f"{len(items) - timed} passage(s) have no exact time in this file, so none is shown.", "info")
+        result.note("times_missing", f"{many(len(items) - timed, 'passage has', 'passages have')} no exact time in this file, so none is shown.", "info")
     if left:
-        result.note("text_left_out", f"{left} line(s) before the first passage, such as the title and attendee list, were left out. The original file is kept.", "info")
+        result.note("text_left_out", f"{many(left, 'line', 'lines')} before the first passage, such as the title and attendee list, {'was' if left == 1 else 'were'} left out. The original file is kept.", "info")
     if len(speakers) == 1 and not unknown:
         result.note("one_sided", "Only one speaker is present in this transcript.", "warning")
     result.note("confirm_speakers", "Confirm which speaker is from AstroLaabh before analysis.", "action")

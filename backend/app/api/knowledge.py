@@ -34,6 +34,7 @@ def version_view(v: m.KnowledgeVersion) -> dict:
 
 @router.get("/documents")
 def documents(user: User, s: Db, category: Category | None = None, archived: bool = False) -> dict:
+    """Reference documents with their approved and newest version."""
     user.need("knowledge.view")
     where = [m.KnowledgeDocument.archived_at.is_not(None) if archived else m.KnowledgeDocument.archived_at.is_(None)]
     if category:
@@ -61,6 +62,7 @@ class NewDocument(Body):
 
 @router.post("/documents", status_code=201)
 def add_document(body: NewDocument, user: User, s: Db) -> dict:
+    """Adds a document, or a new version of one, and starts reading it. Nothing becomes a reference before a person approves it."""
     user.need("knowledge.upload")
     settings = get_settings()
     limiter.check("knowledge", str(user.id), settings.rate_upload)
@@ -145,6 +147,7 @@ class Rejection(Body):
 
 @router.post("/versions/{version_id}/reject")
 def reject(version_id: uuid.UUID, body: Rejection, user: User, s: Db) -> dict:
+    """Declines a version with a reason."""
     user.need("knowledge.approve")
     v = _version(s, user, version_id)
     if v.status != "in_review":

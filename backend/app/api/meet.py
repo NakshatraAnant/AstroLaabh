@@ -42,13 +42,14 @@ def status(user: User, s: Db) -> dict:
         "routes": [
             {"key": "upload", "title": "Upload a Meet recording or transcript", "available": True, "note": "Works now with any Google account."},
             {"key": "import", "title": "Import finished meetings from Google", "available": ready, "note": "Ready to use once connected." if ready else "Needs a Google Cloud project and a Workspace plan that includes recording or transcripts."},
-            {"key": "live", "title": "Capture a running meeting", "available": False, "note": "Not available. Google's Meet Media API is in developer preview and needs every participant to be enrolled."},
+            {"key": "live", "title": "Capture a running meeting", "available": False, "note": "Not available. Google is closing its live interface, the Meet Media API, on 15 January 2027. Use the recording or transcript instead."},
         ],
     }
 
 
 @router.post("/connect")
 def connect(user: User, s: Db) -> dict:
+    """Starts the sign-in with Google for the company account. Returns the address to open."""
     user.need("settings.manage")
     url = google_meet.begin(s, user.id)
     log(s, user, "meet.connect_started", "integration", google_meet.KEY)
@@ -76,6 +77,7 @@ def callback(client: Http, state: str = "", code: str = "", error: str = "") -> 
 
 @router.post("/disconnect")
 def disconnect(user: User, s: Db, client: Http) -> dict:
+    """Forgets the Google sign-in and withdraws it at Google."""
     user.need("settings.manage")
     google_meet.disconnect(s, client)
     log(s, user, "meet.disconnected", "integration", google_meet.KEY)
@@ -85,7 +87,7 @@ def disconnect(user: User, s: Db, client: Http) -> dict:
 
 @router.get("/conferences")
 def conferences(user: User, s: Db, client: Http, days: Annotated[int, Query(ge=1, le=30)] = 14) -> dict:
-    """Finished meetings of the connected account, and whether each was already imported."""
+    """Finished meetings of the connected account, and whether each was already imported. Only for people who may see all conversations."""
     user.need("conversations.upload")
     if not user.can("conversations.view_all"):
         raise invalid("ask_reviewer", "Meetings are imported by a reviewer or manager, because the connected account can see everyone's meetings. You can upload your own recording.")
@@ -108,6 +110,7 @@ class Import(Body):
 
 @router.post("/import", status_code=202)
 def start_import(body: Import, user: User, s: Db) -> dict:
+    """Brings the recording or transcript of a finished meeting into the platform. Needs confirmed consent, and the right to see all conversations."""
     user.need("conversations.upload")
     if not user.can("conversations.view_all"):
         raise invalid("ask_reviewer", "Meetings are imported by a reviewer or manager.")
@@ -117,7 +120,7 @@ def start_import(body: Import, user: User, s: Db) -> dict:
         raise conflict("not_configured", "Google Meet import is not set up on this server.")
     if s.scalar(select(m.MeetSession.id).where(m.MeetSession.conference_record == body.conference_record, m.MeetSession.conversation_id.is_not(None))):
         raise conflict("already_imported", "This meeting was already imported.")
-    staff = _staff(s, body.staff_id) if body.staff_id else None
+    staff = _staff(s, body.staff_id, demo=False) if body.staff_id else None
     c = m.Conversation(channel="meet_recording" if body.use == "recording" else "meet_transcript", type=body.type, title=body.title.strip(), staff=staff, staff_attribution="confirmed" if staff else "unknown", staff_label=staff.display_name if staff else None, customer_label=body.customer_label,
                        consent_confirmed=True, consent_note=body.consent_note, created_by=user.id, retain_until=now() + timedelta(days=_retention(s)), options={"speakers": body.speakers})
     s.add(c)

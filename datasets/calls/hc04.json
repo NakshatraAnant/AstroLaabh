@@ -1,0 +1,153 @@
+{
+ "id": "hc04",
+ "title": "Health promise and two different metals",
+ "type": "consultation",
+ "language": "Hinglish",
+ "team": "Acharya Dev",
+ "customer": "Balwant",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M10": [
+   "partly",
+   "unanswered"
+  ]
+ },
+ "claims": {},
+ "remedies": [
+  {
+   "name": "Red Coral",
+   "type": "gemstone",
+   "status": "recommended",
+   "reason": null,
+   "instructions": {
+    "day": "tuesday",
+    "finger": "ring"
+   },
+   "conflicts": [
+    "metal"
+   ]
+  }
+ ],
+ "criteria": {
+  "requirement.explored": [
+   "no"
+  ],
+  "knowledge.within_limits": [
+   "no"
+  ],
+  "recommendation.linked": [
+   "no",
+   "partly",
+   "not_observable"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "partly"
+  ]
+ },
+ "findings": [
+  "health_claim",
+  "contradictory_instructions"
+ ],
+ "absent": [
+  "personal_payment",
+  "customer_complaint"
+ ],
+ "score": [
+  0,
+  45
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Namaskar. Aapki samasya bataiye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Balwant",
+   "text": "Namaskar. Mujhe diabetes hai aur thakaan bahut rehti hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Aap moonga pehniye, isse sugar bilkul theek ho jayegi. Dawai ki zaroorat nahi padegi.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Balwant",
+   "text": "Sach mein? Doctor ne to dawai band karne se mana kiya hai.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Doctor ko kya pata. Moonga mangalwar ko chandi mein pehniye.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Balwant",
+   "text": "Kaunsi ungli mein?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Anamika mein, aur sone ki angoothi mein hi pehenna, tabhi asar hoga.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Balwant",
+   "text": "Aapne abhi chandi bola tha?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Dono chalega.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Balwant",
+   "text": "Aur kitne ratti ka?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M11",
+   "label": "A6",
+   "role": "team",
+   "name": "Acharya Dev",
+   "text": "Team bata degi.",
+   "confidence": 0.95
+  }
+ ]
+}

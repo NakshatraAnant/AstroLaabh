@@ -1,8 +1,12 @@
 """Shared shapes for extracted conversations, whatever they came from."""
 from __future__ import annotations
 
+import io
+import zipfile
 from dataclasses import dataclass, field
 from datetime import datetime
+
+MAX_UNZIPPED = 60 * 1024 * 1024
 
 
 class ExtractionError(Exception):
@@ -40,6 +44,17 @@ class Extraction:
 
     def note(self, code: str, message: str, severity: str = "info") -> None:
         self.quality.setdefault("notes", []).append({"code": code, "message": message, "severity": severity})
+
+
+def check_office_file(data: bytes) -> None:
+    """Word and Excel files are ZIP archives. One that unpacks to an unreasonable amount of text is refused before anything opens it."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            size = sum(i.file_size for i in archive.infolist() if i.filename.lower().endswith((".xml", ".rels")))
+    except zipfile.BadZipFile as exc:
+        raise ExtractionError("bad_document", "This file could not be opened. It may be damaged or password-protected.") from exc
+    if size > MAX_UNZIPPED:
+        raise ExtractionError("document_too_large", "This file contains more text than can be opened safely. Split it into smaller files.")
 
 
 def mask_phone(text: str) -> str:

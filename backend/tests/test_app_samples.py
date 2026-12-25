@@ -50,7 +50,7 @@ def samples(as_, worker, knowledge):
         "internal_report": get(f"/conversations/{session}/internal-report"), "customer_report": report, "customer_reports": get("/customer-reports"), "findings": get("/findings"), "claims": get("/claims"), "follow_ups": get("/follow-ups"),
         "feedback": get("/feedback"), "documents": get("/knowledge/documents"), "document": get(f"/knowledge/versions/{version}"), "products": get("/knowledge/products?q=sapphire"), "search": get("/knowledge/search?q=delivery days"),
         "dashboard": get("/analytics/dashboard"), "staff_analytics": get("/analytics/staff"), "person_analytics": get(f"/analytics/staff/{staff}"), "customers": get("/analytics/customers"), "opportunities": get("/analytics/opportunities"), "gaps": get("/analytics/gaps"),
-        "evaluation": get("/evaluation/overview"), "runs": get("/evaluation/runs"), "run": get(f"/evaluation/runs/{run}"), "meet_status": get("/meet/status"), "meet_sessions": get("/meet/sessions"), "users": admin("/users"), "people": get("/people"), "staff": get("/staff"),
+        "evaluation": get("/evaluation/overview"), "runs": get("/evaluation/runs"), "run": get(f"/evaluation/runs/{run}"), "meet_status": get("/meet/status"), "meet_sessions": get("/meet/sessions"), "users": admin("/users"), "people": get("/people"), "staff": admin("/staff"),
         "rubrics": get("/rubrics"), "rubric": get(f"/rubrics/{rubric}"), "audit_check": get("/audit/verify"), "settings": admin("/settings"), "jobs": get("/jobs"), "notifications": get("/notifications"), "audit": get("/audit"), "limits": get("/system/limits"), "status": get("/system/status"),
     }
 

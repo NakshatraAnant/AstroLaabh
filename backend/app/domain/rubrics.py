@@ -8,6 +8,7 @@ the same score and a reviewer can see exactly why.
 from __future__ import annotations
 
 from copy import deepcopy
+from itertools import pairwise
 
 SCALE = {"1": "Poor", "2": "Below expectations", "3": "Satisfactory", "4": "Good", "5": "Excellent"}
 # Share of observed behaviours shown -> score
@@ -248,6 +249,6 @@ def validate(definition: dict) -> list[str]:
             if c.get("source") != "model" and str(c.get("source", "")) not in RULES:
                 problems.append(f"{p.get('name')} has a behaviour with an unknown source.")
     bands = definition.get("bands") or []
-    if [b[1] for b in bands] != [5, 4, 3, 2, 1] or any(a[0] <= b[0] for a, b in zip(bands, bands[1:])) or not bands or bands[-1][0] != 0:
+    if [b[1] for b in bands] != [5, 4, 3, 2, 1] or any(a[0] <= b[0] for a, b in pairwise(bands)) or not bands or bands[-1][0] != 0:
         problems.append("Score bands must run from 5 down to 1 with falling thresholds, ending at 0.")
     return problems

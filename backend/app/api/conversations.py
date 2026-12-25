@@ -19,6 +19,7 @@ from ..core.errors import AppError, conflict, invalid, not_found
 from ..core.ratelimit import limiter
 from ..core.security import now
 from ..domain import rubrics
+from ..domain.wording import many
 from ..services import files, jobs, pipeline, reports
 from . import uploads
 from .deps import Db, Principal, User, log
@@ -46,6 +47,7 @@ class NewConversation(Body):
     consent_confirmed: bool = False
     consent_note: str | None = Field(default=None, max_length=300)
     allow_duplicate: bool = False
+    is_demo: bool = False  # sample data: shown and counted separately from real conversations
 
     @model_validator(mode="after")
     def _one_source(self):
@@ -66,7 +68,9 @@ def create(body: NewConversation, user: User, s: Db) -> dict:
         return {"conversation": summary(s, existing, user), "job": jobs.view(jobs.active(s, existing.id))}
     if body.source != "whatsapp" and not body.consent_confirmed:
         raise invalid("consent_required", "Confirm that everyone in this recording agreed to it being recorded and analysed.")
-    staff = _staff(s, body.staff_id) if body.staff_id else (s.get(m.Staff, user.staff_id) if user.staff_id else None)
+    staff = _staff(s, body.staff_id, body.is_demo) if body.staff_id else (s.get(m.Staff, user.staff_id) if user.staff_id else None)
+    if staff and staff.is_demo != body.is_demo:
+        staff = None  # someone who works with sample data only is not the person in a real conversation, and the other way round
     stored: list[tuple] = []
     if body.pasted_text:
         data = body.pasted_text.encode()
@@ -75,23 +79,23 @@ def create(body: NewConversation, user: User, s: Db) -> dict:
         stored.append(uploads.finish(s, user, upload_id, *_accepts(body.source)))
     try:
         channel, kinds = _channel(body, stored)
-        if not body.allow_duplicate and (twin := s.scalar(select(m.Conversation).join(m.Media).where(m.Media.sha256.in_([x[2].sha256 for x in stored])).limit(1))):
+        if not body.allow_duplicate and (twin := s.scalar(select(m.Conversation).join(m.Media).where(m.Media.sha256.in_([x[2].sha256 for x in stored]), m.Conversation.is_demo == body.is_demo).limit(1))):
             raise AppError(409, "duplicate_upload", f"This file was already uploaded as “{twin.title}”.", {"conversation_id": str(twin.id), "title": twin.title})
         name = stored[0][1]
         conversation = m.Conversation(
             channel=channel, type=body.type, title=(body.title or "").strip()[:200] or _title(body, name, channel), staff=staff, staff_attribution="confirmed" if body.staff_id else "suggested" if staff else "unknown", staff_label=staff.display_name if staff else None,
             customer_label=(body.customer_label or "").strip() or None, occurred_at=body.occurred_at, consent_confirmed=body.consent_confirmed, consent_note=body.consent_note, created_by=user.id, retain_until=now() + timedelta(days=_retention(s)),
-            options={"phone_owner": body.phone_owner, "speakers": body.speakers, "speech_model": body.speech_model},
+            is_demo=body.is_demo, options={"phone_owner": body.phone_owner, "speakers": body.speakers, "speech_model": body.speech_model},
         )
         s.add(conversation)
         s.flush()
-        for n, ((found, file_name, saved, note), kind) in enumerate(zip(stored, kinds)):
+        for n, ((found, file_name, saved, note), kind) in enumerate(zip(stored, kinds, strict=True)):
             s.add(m.Media(conversation_id=conversation.id, kind=kind, original_name=file_name, mime=found.mime, size=saved.size, sha256=saved.sha256, storage_key=saved.key, position=n, meta={"virus_scan": note}))
         uploads.link(s, body.upload_ids, conversation.id)
         if channel.startswith("meet"):
             s.add(m.MeetSession(title=conversation.title, route="uploaded_recording" if channel == MEET_RECORDING else "uploaded_transcript", conversation_id=conversation.id, status="imported", created_by=user.id))
         job = jobs.enqueue(s, {"whatsapp": "extract_whatsapp", "recording": "transcribe", "transcript": "import_transcript"}[body.source], conversation_id=conversation.id, user_id=user.id, key=f"read:{conversation.id}")
-        log(s, user, "conversation.uploaded", "conversation", conversation.id, channel=channel, type=body.type, files=len(stored), consent=body.consent_confirmed)
+        log(s, user, "conversation.uploaded", "conversation", conversation.id, channel=channel, type=body.type, files=len(stored), consent=body.consent_confirmed, sample=body.is_demo)
         s.flush()
         return {"conversation": summary(s, conversation, user), "job": jobs.view(job)}
     except BaseException:
@@ -136,9 +140,9 @@ def _title(body: NewConversation, name: str, channel: str) -> str:
     return f"{reports.TYPES[body.type]} – {reports.CHANNELS[channel]}, {(body.occurred_at or now()).astimezone().strftime('%d %b %Y')}"
 
 
-def _staff(s: Session, staff_id: uuid.UUID) -> m.Staff:
+def _staff(s: Session, staff_id: uuid.UUID, demo: bool) -> m.Staff:
     found = s.get(m.Staff, staff_id)
-    if found is None or not found.is_active:
+    if found is None or not found.is_active or found.is_demo != demo:
         raise invalid("unknown_staff", "This team member does not exist or is no longer active.")
     return found
 
@@ -179,6 +183,7 @@ def listing(
     attention: bool | None = None, risk: Literal["high", "medium", "low"] | None = None, q: Annotated[str | None, Query(max_length=100)] = None, since: datetime | None = None, until: datetime | None = None, demo: bool = False,
     offset: Annotated[int, Query(ge=0)] = 0, limit: Annotated[int, Query(ge=1, le=100)] = 25,
 ) -> dict:
+    """Conversations the caller may see, newest first. Scores are included only with the right to see internal reports."""
     when = func.coalesce(m.Conversation.occurred_at, m.Conversation.created_at)
     where = [m.Conversation.is_demo == demo]
     if source:
@@ -212,25 +217,33 @@ def listing(
 
 @router.get("/conversations/{conversation_id}")
 def detail(conversation_id: uuid.UUID, user: User, s: Db) -> dict:
+    """One conversation: its files, processing state, input quality, consent and reports."""
     c = visible(s, conversation_id)
     media = s.scalars(select(m.Media).where(m.Media.conversation_id == c.id).order_by(m.Media.position))
     transcript = s.scalar(select(m.Transcript).where(m.Transcript.conversation_id == c.id).order_by(m.Transcript.created_at.desc()).limit(1))
     last = s.scalar(select(m.Job).where(m.Job.conversation_id == c.id).order_by(m.Job.created_at.desc()).limit(1))
     report = s.scalar(select(m.CustomerReport).where(m.CustomerReport.conversation_id == c.id).order_by(m.CustomerReport.revision.desc()).limit(1))
     return {
-        **summary(s, c, user), "last_job": jobs.view(last), "quality": c.input_quality, "consent": {"confirmed": c.consent_confirmed, "note": c.consent_note}, "retain_until": iso(c.retain_until),
+        **summary(s, c, user), "last_job": jobs.view(last), "quality": {**(c.input_quality or {}), "notes": _notes(c)}, "consent": {"confirmed": c.consent_confirmed, "note": c.consent_note}, "retain_until": iso(c.retain_until),
         "media": [{"id": str(x.id), "kind": x.kind, "name": x.original_name, "mime": x.mime, "size": x.size, "duration_ms": x.duration_ms, "position": x.position} for x in media],
         "transcript": {"source": transcript.source, "language": transcript.language, "duration_ms": transcript.duration_ms, "speech_model": transcript.asr_model, "speaker_method": transcript.diarization, "timings": transcript.timings} if transcript else None,
         "customer_report": {"id": str(report.id), "status": report.status, "revision": report.revision} if report else None, "rubric": rubrics.rubric_key(c.channel, c.type),
     }
 
 
+def _notes(c: m.Conversation) -> list[dict]:
+    """What the reader noticed about the file. The request to confirm the speakers ends when somebody has done it."""
+    done = (c.options or {}).get("speakers_confirmed")
+    return [n for n in (c.input_quality or {}).get("notes", []) if not (done and n.get("code") == "confirm_speakers")]
+
+
 @router.get("/conversations/{conversation_id}/messages")
 def messages(conversation_id: uuid.UUID, user: User, s: Db) -> dict:
+    """The messages or transcript passages, with uncertain places marked and suggestions for who is who."""
     c = visible(s, conversation_id)
     rows = pipeline.utterances(s, c.id)
     images = {x.id: x.position for x in s.scalars(select(m.Media).where(m.Media.conversation_id == c.id))}
-    return {"items": [_message(u, images) for u in rows], "suggestions": (c.input_quality or {}).get("speaker_suggestions", {}), "notes": (c.input_quality or {}).get("notes", []), "unplaced_text": (c.input_quality or {}).get("unplaced_text", [])}
+    return {"items": [_message(u, images) for u in rows], "suggestions": (c.input_quality or {}).get("speaker_suggestions", {}), "notes": _notes(c), "unplaced_text": (c.input_quality or {}).get("unplaced_text", [])}
 
 
 def _message(u: m.Utterance, images: dict) -> dict:
@@ -382,7 +395,7 @@ def set_speakers(conversation_id: uuid.UUID, body: Speakers, user: User, s: Db) 
     if body.phone_owner:
         c.options = {**(c.options or {}), "phone_owner": body.phone_owner}
     if body.staff_id:
-        staff = _staff(s, body.staff_id)
+        staff = _staff(s, body.staff_id, c.is_demo)
         c.staff, c.staff_label, c.staff_attribution = staff, staff.display_name, "confirmed"
     if body.customer_label:
         c.customer_label = body.customer_label.strip()
@@ -402,6 +415,7 @@ class Details(Body):
 
 @router.patch("/conversations/{conversation_id}")
 def update_details(conversation_id: uuid.UUID, body: Details, user: User, s: Db) -> dict:
+    """Changes the title, type, customer, date or team member."""
     user.need("conversations.edit")
     c = editable(s, conversation_id)
     if body.title:
@@ -412,7 +426,7 @@ def update_details(conversation_id: uuid.UUID, body: Details, user: User, s: Db)
     if body.clear_staff:
         c.staff, c.staff_label, c.staff_attribution = None, None, "unknown"
     elif body.staff_id:
-        staff = _staff(s, body.staff_id)
+        staff = _staff(s, body.staff_id, c.is_demo)
         c.staff, c.staff_label, c.staff_attribution = staff, staff.display_name, "confirmed"
     if body.customer_label is not None:
         c.customer_label = body.customer_label.strip() or None
@@ -461,7 +475,7 @@ def analyse(conversation_id: uuid.UUID, body: Start, user: User, s: Db) -> dict:
         raise conflict("speakers_unconfirmed", "Say who is from AstroLaabh before starting the analysis.")
     unknown = len(rows) - len(known)
     if unknown and not body.accept_unknown_speakers:
-        raise AppError(409, "speakers_unconfirmed", f"The speaker of {unknown} message(s) is unknown. Set them, or continue without using them as evidence.", {"unknown": unknown})
+        raise AppError(409, "speakers_unconfirmed", f"The speaker of {many(unknown, 'message', 'messages')} is unknown. Say who it was, or continue without using this as evidence.", {"unknown": unknown})
     job = jobs.enqueue(s, "analyse", conversation_id=c.id, user_id=user.id, payload={"user_id": str(user.id)})
     c.status = "analysing"
     c.options = {**(c.options or {}), "changed_since_analysis": False}

@@ -4,14 +4,13 @@ from __future__ import annotations
 import csv
 import io
 import uuid
-from functools import partial
 
 import pytest
 from sqlalchemy import select
 
 from app import models as m
+from app.core.config import get_settings
 from app.core.db import session_scope
-from app.services import analysis as analysis_service
 from app.worker.runner import Worker
 
 CHATS = [
@@ -24,7 +23,7 @@ CHATS = [
 def team(as_, knowledge):
     """Three analysed chats of one new team member, in a team of their own."""
     patch = pytest.MonkeyPatch()
-    patch.setattr(analysis_service, "analyse", partial(analysis_service.analyse, use_model=False))
+    patch.setattr(get_settings(), "language_model", False)
     staff = as_("admin").post("/staff", {"kind": "employee", "name": "Figures Person", "team": "Figures team", "aliases": ["Fig"]}, 201)
     c, w, ids = as_("manager"), Worker("figures"), []
     for n, (kind, question, reply) in enumerate(CHATS):
@@ -45,6 +44,7 @@ def test_dashboard_matches_the_stored_results(as_, team):
     scores = [c["overall_score"] for c in cards if c["overall_score"] is not None]
     assert d["totals"]["analysed"] == 3 and d["totals"]["whatsapp"] == 3 and d["totals"]["consultations"] == 0
     assert d["quality"]["conversations"]["average"] == (round(sum(scores) / len(scores), 1) if scores else None)
+    assert (d["quality"]["conversations"]["coverage"] is None) == (not scores) and d["quality"]["consultations"]["coverage"] is None
     assert d["attention"]["conversations"] == sum(c["needs_attention"] for c in cards)
     assert d["attention"]["unanswered_questions"] == sum(q["status"] == "unanswered" for c in cards for q in c["questions"])
     assert d["attention"]["pending_follow_ups"] == sum(len(c["follow_ups"]) for c in cards)

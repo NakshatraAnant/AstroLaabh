@@ -21,7 +21,8 @@ from . import benchmark, checks
 
 SETS = {
     "development": ("Development set", "Labelled synthetic conversations used while the rules and prompts were written. Results here are optimistic.", ("wa", "ca")),
-    "held_out": ("Held-out set", "Labelled synthetic conversations written after the rules were frozen. The fairer measure of new material.", ("hw", "hc")),
+    "held_out": ("Held-out set", "Labelled synthetic conversations that were not used while the rules and prompts were written. The fairer measure of new material.", ("hw", "hc")),
+    "reviewed": ("Reviewed examples", "Conversations in which a reviewer corrected the AI and a second person approved the correction. Shows whether the current version now comes to the same result.", ()),
 }
 WATCHED = ("domain/asks.py", "domain/glossary.py", "domain/language.py", "domain/rubrics.py", "domain/scoring.py", "domain/slots.py", "services/analysis.py", "services/behaviours.py", "services/consultation.py", "services/context.py", "services/prompts.py", "services/verification.py",
            "services/whatsapp_export.py", "services/whatsapp_screenshot.py", "services/transcript_files.py", "services/speech.py", "domain/spelling.py", "services/isolated.py")
@@ -39,19 +40,43 @@ def versions() -> dict[str, str]:
     return {"prompts": prompts.PROMPT_VERSION, "model": get_settings().llm_model_id, "speech_model": speech.standard(), "rules": code.hexdigest()[:12]}
 
 
-def cases(name: str) -> list[dict]:
-    return [c for c in benchmark.load(None) if c["id"][:2] in SETS[name][2]]
+def cases(name: str, s: Session) -> list[dict]:
+    """The labelled sets come with the product. Reviewed examples grow in the database."""
+    return reviewed(s) if name == "reviewed" else [c for c in benchmark.load(held_out=name == "held_out") if c["id"][:2] in SETS[name][2]]
+
+
+def reviewed(s: Session) -> list[dict]:
+    """Conversations with corrections that a second person approved. A later correction of the same thing replaces an earlier one."""
+    rows = s.execute(
+        select(m.ReviewerFeedback, m.Conversation.title, m.Conversation.type).join(m.Conversation, m.Conversation.id == m.ReviewerFeedback.conversation_id)
+        .where(m.ReviewerFeedback.dataset_status == "approved").order_by(m.ReviewerFeedback.created_at, m.ReviewerFeedback.id))
+    found: dict[uuid.UUID, dict] = {}
+    for f, title, kind in rows:
+        case = found.setdefault(f.conversation_id, {"id": f"r-{f.conversation_id.hex[:12]}", "conversation_id": str(f.conversation_id), "title": title, "type": kind, "corrections": {}})
+        subject = tuple(str(f.original.get(k, "")) for k in ("parameter", "ref", "text", "statement", "kind", "title"))
+        case["corrections"][f.target_type, subject] = {"target": f.target_type, "about": f.original, "want": f.corrected}
+    return [{**c, "corrections": list(c["corrections"].values()), "tests": f"{len(c['corrections'])} approved correction{'s' if len(c['corrections']) > 1 else ''}"} for c in found.values()]
+
+
+def _content(name: str, case: dict, s: Session) -> dict:
+    """What the analysis needs for one case: the lines, what is known about the source, and the rubric that applies."""
+    if name != "reviewed":
+        return {"lines": checks.lines_of(case), "quality": {}, "rubric": rubrics.rubric_key("call" if case["id"][:2] in ("ca", "hc") else "whatsapp", case["type"])}
+    from ..services import pipeline
+
+    c = s.get(m.Conversation, uuid.UUID(case["conversation_id"]))
+    return {"lines": pipeline.lines_from(pipeline.utterances(s, c.id)), "quality": dict(c.input_quality or {}), "rubric": rubrics.rubric_key(c.channel, c.type)}
 
 
 def sync_datasets(s: Session) -> None:
     """Registers the labelled sets that come with the product. A changed set becomes a new version."""
     for key, (title, description, _) in SETS.items():
-        found = cases(key)
+        found = cases(key, s)
         if not found:
             continue
-        version = hashlib.sha256(json.dumps(found, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
+        version = hashlib.sha256(json.dumps([{**c, "title": None} if key == "reviewed" else c for c in found], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:12]
         if not s.scalar(select(m.EvaluationDataset.id).where(m.EvaluationDataset.name == key, m.EvaluationDataset.version == version)):
-            s.add(m.EvaluationDataset(name=key, version=version, description=f"{title}. {description}", is_synthetic=True, case_count=len(found)))
+            s.add(m.EvaluationDataset(name=key, version=version, description=f"{title}. {description}", is_synthetic=key != "reviewed", case_count=len(found)))
     s.flush()
 
 
@@ -62,7 +87,7 @@ def latest(s: Session, name: str) -> m.EvaluationDataset | None:
 def start(s: Session, name: str, *, trigger: str, rules_only: bool, only: list[str] | None = None, user_id: uuid.UUID | None = None) -> tuple[m.EvaluationRun, m.Job]:
     sync_datasets(s)
     dataset = latest(s, name)
-    chosen = [c["id"] for c in cases(name) if not only or c["id"] in only]
+    chosen = [c["id"] for c in cases(name, s) if not only or c["id"] in only]
     run = m.EvaluationRun(dataset_id=dataset.id, status="queued", trigger=trigger[:60], config={**versions(), "rules_only": rules_only, "cases": chosen}, created_by=user_id)
     s.add(run)
     s.flush()
@@ -79,7 +104,8 @@ def due(s: Session, name: str = "development") -> str | None:
 
 
 def execute(run_id: uuid.UUID, progress: Callable[[int, str], None]) -> dict:
-    """Runs the labelled cases through the same analysis code that customers' conversations use."""
+    """Runs the labelled cases through the same analysis code that customers' conversations use. Nothing about the conversations themselves is changed."""
+    from ..services import verification
     from .reference import sample_knowledge
 
     with session_scope() as s:
@@ -87,19 +113,21 @@ def execute(run_id: uuid.UUID, progress: Callable[[int, str], None]) -> dict:
         run.status, run.started_at = "running", now()
         config, name = dict(run.config), s.get(m.EvaluationDataset, run.dataset_id).name
         active = {r.rubric_key: r.definition for r in s.scalars(select(m.RubricVersion).where(m.RubricVersion.status == "active"))}
-    chosen = [c for c in cases(name) if c["id"] in config["cases"]]
-    rules_only = config["rules_only"]
-    base = sample_knowledge(embeddings=not rules_only)
+        chosen = [c for c in cases(name, s) if c["id"] in config["cases"]]
+        content = {c["id"]: _content(name, c, s) for c in chosen}
+        rules_only = config["rules_only"]
+        base = verification.load(s) if name == "reviewed" else sample_knowledge(embeddings=not rules_only)
     if not rules_only:
-        benchmark.remember(base, chosen)
+        benchmark.remember(base, [(content[c["id"]]["lines"], c["type"]) for c in chosen])
     everything, rows = [], []
     try:
         for n, case in enumerate(chosen):
             progress(2 + 95 * n // len(chosen), f"Case {n + 1} of {len(chosen)}: {case['id']}")
-            key = rubrics.rubric_key("call" if case["id"][:2] in ("ca", "hc") else "whatsapp", case["type"])
-            draft, found, seconds = benchmark.run_case(case, base, use_model=not rules_only, rubric=active.get(key))
+            c = content.pop(case["id"])
+            draft, found, seconds = benchmark.run_case(case, base, use_model=not rules_only, lines=c["lines"], quality=c["quality"], rubric=active.get(c["rubric"]))
             everything += found
-            rows.append({"case": case["id"], "title": case.get("title"), "type": case["type"], "seconds": seconds, "score": draft.overall.score, "checks": checks.as_rows(found)})
+            about = {"conversation_id": case["conversation_id"]} if name == "reviewed" else {"title": case.get("title")}
+            rows.append({"case": case["id"], **about, "type": case["type"], "seconds": seconds, "score": draft.overall.score, "checks": checks.as_rows(found)})
             with session_scope() as s:  # partial results survive a stopped run
                 s.get(m.EvaluationRun, run_id).cases = rows
     except BaseException:

@@ -93,6 +93,7 @@ def requires(*permissions: str):
             user.need(p)
         return user
 
+    check.permissions = permissions  # read by app.reference for the API document
     return Depends(check)
 
 

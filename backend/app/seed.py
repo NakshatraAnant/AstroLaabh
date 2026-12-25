@@ -3,7 +3,8 @@
     python -m app.seed --admin-email you@example.com --admin-name "Your Name"
     python -m app.seed --demo      fictional team, demo accounts and sample knowledge, all marked as sample data
 
-First passwords are random, are written to .runtime/first-logins.txt and must be changed at the first sign-in.
+First passwords are random and are written to .runtime/first-logins.txt. The administrator must choose a new one at the
+first sign-in; the demo accounts keep theirs.
 """
 from __future__ import annotations
 
@@ -20,13 +21,14 @@ from .core.db import session_scope
 from .core.permissions import PERMISSIONS, ROLES
 from .core.security import hash_password, now
 from .domain import rubrics
+from .domain.wording import many
 
 LOGINS = PROJECT_ROOT / ".runtime" / "first-logins.txt"
-DEMO_TEAM = [  # fictional people
-    ("employee", "Riya Sharma", "Sales", ["Riya"]), ("employee", "Kabir Mehta", "Sales", ["Kabir"]), ("employee", "Neha Joshi", "Support", ["Neha"]), ("employee", "Arjun Nair", "Support", ["Arjun"]),
-    ("astrologer", "Acharya Devansh", "Consultations", ["Devansh", "Acharya ji"]), ("astrologer", "Pandita Ira", "Consultations", ["Ira"]),
+DEMO_TEAM = [  # fictional people, the same as in the sample conversations
+    ("employee", "Riya Sharma", "Sales", ["Riya"]), ("employee", "Kabir Mehta", "Sales", ["Kabir"]), ("employee", "Meera Pillai", "Sales", ["Meera"]), ("employee", "Arjun Nair", "Support", ["Arjun"]),
+    ("astrologer", "Acharya Dev", "Consultations", ["Dev"]), ("astrologer", "Pandit Nilesh", "Consultations", ["Nilesh"]), ("astrologer", "Jyotishi Kavita", "Consultations", ["Kavita"]),
 ]
-DEMO_USERS = [("manager", "Demo Manager", None), ("reviewer", "Demo Reviewer", None), ("expert", "Demo Expert", None), ("employee", "Riya Sharma", "Riya Sharma"), ("astrologer", "Acharya Devansh", "Acharya Devansh")]
+DEMO_USERS = [("manager", "Demo Manager", None), ("reviewer", "Demo Reviewer", None), ("expert", "Demo Expert", None), ("employee", "Riya Sharma", "Riya Sharma"), ("astrologer", "Acharya Dev", "Acharya Dev")]
 KNOWLEDGE = [  # file, title, category
     ("sample_catalogue.csv", "Sample gemstone catalogue", "catalogue"), ("sample_wearing_guide.docx", "Sample wearing guide", "wearing"),
     ("sample_policies.txt", "Sample store policies", "policy"), ("sample_approved_claims.md", "Sample approved claims", "claims"),
@@ -56,12 +58,14 @@ def base(s) -> None:
     s.flush()
 
 
-def account(s, email: str, name: str, role: str, staff_id=None) -> str | None:
-    """Creates an account with a random first password. Returns the password, or None when the account exists."""
+def account(s, email: str, name: str, role: str, staff_id=None, demo: bool = False) -> str | None:
+    """Creates an account with a random first password. Returns the password, or None when the account exists.
+
+    Real people must choose their own password at the first sign-in. Demo accounts keep the random one."""
     if s.scalar(select(m.User.id).where(m.User.email == email.lower())):
         return None
     password = "-".join(secrets.token_hex(3) for _ in range(3)) + "-Al"
-    user = m.User(email=email.lower(), full_name=name, role_id=role, staff_id=staff_id, password_hash=hash_password(password), must_change_password=True)
+    user = m.User(email=email.lower(), full_name=name, role_id=role, staff_id=staff_id, password_hash=hash_password(password), must_change_password=not demo)
     s.add(user)
     s.flush()
     audit.record(s, "user.created", entity_type="user", entity_id=user.id, role=role, by="setup")
@@ -115,6 +119,8 @@ def main() -> None:
     parser.add_argument("--admin-name", default="Administrator")
     parser.add_argument("--demo", action="store_true")
     args = parser.parse_args()
+    if args.demo and get_settings().environment == "production":
+        raise SystemExit("Demo accounts and sample data belong on a test server, not on the production server.")
     created: list[tuple[str, str, str]] = []
     with session_scope() as s:
         base(s)
@@ -124,16 +130,16 @@ def main() -> None:
             team = demo_people(s)
             for role, name, staff in DEMO_USERS:
                 email = f"demo.{role}@example.com"
-                if password := account(s, email, name, role, team[staff].id if staff else None):
+                if password := account(s, email, name, role, team[staff].id if staff else None, demo=True):
                     created.append((ROLES[role][0], email, password))
     if created:
         LOGINS.parent.mkdir(parents=True, exist_ok=True)
         with LOGINS.open("a", encoding="utf-8") as fh:
-            fh.write("# First sign-in details. Each password must be changed at the first sign-in. Delete this file afterwards.\n")
+            fh.write("# First sign-in details. The administrator chooses a new password at the first sign-in. Delete this file when it is no longer needed.\n")
             fh.writelines(f"{role:15} {email:32} {password}\n" for role, email, password in created)
-        print(f"{len(created)} account(s) created. Their first passwords are in {LOGINS}")
+        print(f"{many(len(created), 'account', 'accounts')} created. First passwords: {LOGINS}")
     if args.demo:
-        print(f"{sample_knowledge()} sample knowledge document(s) added")
+        print(f"{many(sample_knowledge(), 'sample knowledge document', 'sample knowledge documents')} added")
     print("Setup finished")
 
 

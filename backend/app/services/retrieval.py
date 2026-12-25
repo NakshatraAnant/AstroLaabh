@@ -55,7 +55,7 @@ class Embedder:
                 self._session = ort.InferenceSession(str(folder / "onnx" / "model_quantized.onnx"), options, providers=["CPUExecutionProvider"])
                 self._tokenizer = Tokenizer.from_file(str(folder / "tokenizer.json"))
                 self._tokenizer.enable_truncation(384)
-                self._tokenizer.enable_padding(pad_id=1, pad_token="<pad>")
+                self._tokenizer.enable_padding(pad_id=1, pad_token="<pad>")  # noqa: S106
         vectors = []
         needed = {i.name for i in self._session.get_inputs()}
         for i in range(0, len(texts), 4):
@@ -117,7 +117,7 @@ class Index:
         wanted = terms(query)
         lexical = np.array([
             sum(self.idf.get(t, 0) * d[t] * 2.2 / (d[t] + 1.2 * (0.25 + 0.75 * n / self.average)) for t in wanted if t in d)
-            for d, n in zip(self.documents, self.lengths)
+            for d, n in zip(self.documents, self.lengths, strict=True)
         ])
         best = sum(sorted((self.idf.get(t, 0) * 2.2 for t in set(wanted)), reverse=True)[:8]) or 1.0
         lexical = np.clip(lexical / best, 0, 1)

@@ -1,7 +1,7 @@
 """Self-hosted language model access.
 
 Runs llama.cpp's server as a child process on this machine, bound to localhost with a random key, and stops
-it when idle so its memory is released. Set ASTRO_LLM_URL to use a llama.cpp or vLLM server on your own GPU
+it when idle so its memory is released. Set ASTRO_LLM_URL to use a llama.cpp server on your own GPU
 machine instead. There is deliberately no fallback to any commercial AI service.
 """
 from __future__ import annotations
@@ -46,7 +46,7 @@ class LlamaServer:
     def endpoint(self, model_file: str | None = None) -> tuple[str, dict[str, str]]:
         settings = get_settings()
         if settings.llm_url:
-            key = os.environ.get("ASTRO_LLM_API_KEY", "")
+            key = settings.llm_api_key.get_secret_value() if settings.llm_api_key else ""
             return settings.llm_url.rstrip("/"), {"Authorization": f"Bearer {key}"} if key else {}
         with self._lock:
             wanted = model_file or settings.llm_model_file

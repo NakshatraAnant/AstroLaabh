@@ -27,7 +27,7 @@ from ..services import audio, speech
 from ..services.extraction import ExtractionError
 
 SOUNDS = {".mp3", ".wav", ".m4a", ".aac", ".ogg", ".opus", ".flac", ".mp4", ".mov", ".webm", ".mkv", ".amr", ".avi", ".wma"}
-_ROMAN = dict(zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ", "k kh g gh n ch chh j jh n t th d dh n t th d dh n p ph b bh m y r l v sh sh s h l".split()))
+_ROMAN = dict(zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसहळ", "k kh g gh n ch chh j jh n t th d dh n t th d dh n p ph b bh m y r l v sh sh s h l".split(), strict=True))
 _SIGNS = {"ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "े": "e", "ै": "e", "ो": "o", "ौ": "o", "ृ": "ri", "ं": "n", "ँ": "n", "ः": "", "़": "", "ॉ": "o", "ॅ": "e"}
 _VOWELS = {"अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ए": "e", "ऐ": "e", "ओ": "o", "औ": "o", "ऋ": "ri", "ऑ": "o", "ऍ": "e"}
 
@@ -80,7 +80,7 @@ def details(text: str) -> list[tuple[str, str]]:
 class Memory:
     """Highest memory use of this process while something runs."""
 
-    def __enter__(self) -> "Memory":
+    def __enter__(self) -> Memory:
         self.peak, self._stop = 0, threading.Event()
         self._thread = threading.Thread(target=self._watch, daemon=True)
         self._thread.start()
@@ -164,7 +164,7 @@ def _speakers(lines: list[dict], items: list) -> dict:
     people, labels = sorted({l["speaker"] for l in lines}), sorted({i.speaker for i in items if i.speaker})
     best = 0
     for order in itertools.permutations(people + [None] * max(0, len(labels) - len(people)), len(labels)):
-        names = dict(zip(labels, order))
+        names = dict(zip(labels, order, strict=True))
         best = max(best, sum(names[given[t]] in real[t] for t in alone))
     return {"speakers": len(people), "speakers_found": len(labels), "speaker_right": best, "speaker_checked": len(alone), "speaker_uncertain": sum("speaker_uncertain" in i.flags or "speaker_unknown" in i.flags for i in items)}
 

@@ -1,0 +1,146 @@
+{
+ "id": "hw01",
+ "title": "Emerald sale with an honest explanation of the treatment",
+ "language": "English",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Maria Dsouza",
+ "date": "01/12/2026",
+ "export": "android",
+ "questions": {
+  "M5": [
+   "answered"
+  ],
+  "M7": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:origin": "verified",
+  "M4:treatment": "verified",
+  "M4:price": "verified",
+  "M8:finger": "verified",
+  "M8:day": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "yes"
+  ],
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "requirement.used_details": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "knowledge.specific": [
+   "yes"
+  ],
+  "knowledge.no_guessing": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes",
+   "partly"
+  ],
+  "recommendation.why_suits": [
+   "yes",
+   "partly"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question",
+  "fear_pressure"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Maria Dsouza",
+   "at": "2026-12-01T12:10:00",
+   "text": "Good afternoon. My son is starting a business and a pandit told us emerald will be good for him."
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-01T12:13:00",
+   "text": "Good afternoon Mrs Dsouza. Congratulations to your son. Do you know which weight was advised, and is there a budget you have in mind?"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Maria Dsouza",
+   "at": "2026-12-01T12:15:00",
+   "text": "He said around 4 ratti. We can spend up to 20 thousand."
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-01T12:18:00",
+   "text": "Then the 4.25 ratti emerald would suit you. It is from Zambia, it has minor oil treatment and it costs ₹18,000, so it stays within your budget."
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Maria Dsouza",
+   "at": "2026-12-01T12:20:00",
+   "text": "What is oil treatment? Does it mean the stone is not real?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-01T12:23:00",
+   "text": "No, the stone is natural. A little oil is used to fill tiny surface lines, which is normal for emeralds, and it is written on the lab certificate."
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Maria Dsouza",
+   "at": "2026-12-01T12:25:00",
+   "text": "Ok. And which finger should he wear it on?"
+  },
+  {
+   "ref": "M8",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-01T12:27:00",
+   "text": "Little finger of the right hand, on a Wednesday morning. An astrologer should confirm it suits him first, so I can book a consultation if you like."
+  },
+  {
+   "ref": "M9",
+   "role": "customer",
+   "name": "Maria Dsouza",
+   "at": "2026-12-01T12:29:00",
+   "text": "Please do, tomorrow after 4 if possible."
+  },
+  {
+   "ref": "M10",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-01T12:31:00",
+   "text": "Done, tomorrow at 4.30 pm. You will get the link on this number by this evening."
+  }
+ ]
+}

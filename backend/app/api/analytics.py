@@ -27,6 +27,7 @@ Chosen = Annotated[analytics.Filter, Depends(filters)]
 
 @router.get("/dashboard")
 def dashboard(f: Chosen, s: Db) -> dict:
+    """Totals, averages, open work, weekly trend and recurring gaps, counted from stored results only."""
     return analytics.dashboard(s, f)
 
 
@@ -38,6 +39,7 @@ def staff(f: Chosen, s: Db, kind: Literal["employee", "astrologer"] | None = Non
 
 @router.get("/staff/{staff_id}")
 def person(staff_id: uuid.UUID, f: Chosen, s: Db) -> dict:
+    """One person's results, with the conversations behind each recurring gap and the coaching advice that follows from it."""
     found = s.get(m.Staff, staff_id)
     if found is None:
         raise not_found("This person")
@@ -46,21 +48,25 @@ def person(staff_id: uuid.UUID, f: Chosen, s: Db) -> dict:
 
 @router.get("/customers")
 def customers(f: Chosen, s: Db) -> dict:
+    """What customers ask about, where answers are missing, their objections and complaints."""
     return analytics.customers(s, f)
 
 
 @router.get("/opportunities")
 def opportunities(f: Chosen, s: Db) -> dict:
+    """Possible missed opportunities. These are signals in conversations, never an amount of money."""
     return analytics.opportunities(s, f)
 
 
 @router.get("/gaps")
 def gaps(f: Chosen, s: Db) -> dict:
+    """Behaviours that are often missing, with how many conversations could be judged."""
     return {"items": analytics.gaps(s, f), "parameters": analytics.parameters(s, f)}
 
 
 @router.get("/export.csv")
 def export(f: Chosen, user: User, s: Db) -> Response:
+    """The filtered conversations as a table for a spreadsheet."""
     text = analytics.export_csv(s, f)
     log(s, user, "analytics.exported", None, None, demo=f.demo, rows=text.count("\n") - 1)
     return Response(text, media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="astrolaabh-conversations.csv"', "Cache-Control": "private, no-store"})

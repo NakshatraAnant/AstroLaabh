@@ -52,7 +52,7 @@ class Audio:
     def close(self) -> None:
         self.path.unlink(missing_ok=True)
 
-    def __enter__(self) -> "Audio":
+    def __enter__(self) -> Audio:
         return self
 
     def __exit__(self, *_) -> None:

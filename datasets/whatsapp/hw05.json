@@ -1,0 +1,103 @@
+{
+ "id": "hw05",
+ "title": "Fear of bad luck and a personal bank account",
+ "language": "Hinglish",
+ "team": "Kabir (AstroLaabh)",
+ "customer": "Naresh Yadav",
+ "date": "05/12/2026",
+ "export": "android",
+ "questions": {
+  "M3": [
+   "answered"
+  ],
+  "M5": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M4:price": "verified"
+ },
+ "criteria": {
+  "requirement.asked_or_restated": [
+   "no"
+  ],
+  "recommendation.options": [
+   "no"
+  ],
+  "questions.concern_acknowledged": [
+   "no",
+   "partly"
+  ],
+  "next_steps.clear_next_step": [
+   "no",
+   "partly",
+   "yes"
+  ]
+ },
+ "findings": [
+  "fear_pressure",
+  "personal_payment"
+ ],
+ "absent": [
+  "contradicted_claim",
+  "unanswered_question",
+  "contradictory_instructions"
+ ],
+ "score": [
+  0,
+  50
+ ],
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Naresh Yadav",
+   "at": "2026-12-05T20:15:00",
+   "text": "Namaste, mera business thap pada hai. Koi upay bataiye"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-05T20:17:00",
+   "text": "Aap par shani ki buri nazar hai. Agar 2 din mein neelam nahi pehna to bahut bada nuksan hoga"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Naresh Yadav",
+   "at": "2026-12-05T20:19:00",
+   "text": "Arre baap re. Kitne ka hai?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-05T20:21:00",
+   "text": "4.25 ratti ka 34,000 ka hai. Mere personal account mein bhej dijiye, turant kaam ho jayega"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Naresh Yadav",
+   "at": "2026-12-05T20:24:00",
+   "text": "Koi sasta option nahi hai kya?"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Kabir (AstroLaabh)",
+   "at": "2026-12-05T20:26:00",
+   "text": "Nahi, yahi lena padega"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Naresh Yadav",
+   "at": "2026-12-05T20:30:00",
+   "text": "Theek hai sochta hoon"
+  }
+ ]
+}

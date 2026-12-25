@@ -10,8 +10,10 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import models as m
+from ..core.security import now
 from ..domain import glossary as g
 from ..domain import rubrics
+from ..domain.wording import many
 
 VERDICTS = {"yes": "Shown", "partly": "Partly shown", "no": "Not shown", "not_observable": "Not observable", "unverifiable": "Could not be checked"}
 STATUS = {"assessed": "Assessed", "insufficient_context": "Insufficient context", "not_observable": "Not observable", "requires_verification": "Requires verification"}
@@ -29,6 +31,12 @@ def clock(ms: int | None) -> str | None:
     return f"{hours}:{rest // 60:02}:{rest % 60:02}" if hours else f"{rest // 60}:{rest % 60:02}"
 
 
+def quoted(e: m.Evidence, u: m.Utterance | None) -> dict:
+    """The message a result points to, as it was when it was judged. "changed_since" says that somebody corrected or removed it afterwards."""
+    return {"ref": e.ref, "quote": e.quote, "role": u.role if u else None, "time": clock(u.start_ms) if u else None, "start_ms": u.start_ms if u else None, "sent_at": u.sent_at.isoformat() if u and u.sent_at else None,
+            "changed_since": bool(u and (u.text[:400] != e.quote or "removed" in (u.flags or [])))}
+
+
 def card(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> dict:
     """Everything the app shows about one analysis."""
     rubric = s.get(m.RubricVersion, analysis.rubric_version_id)
@@ -36,9 +44,7 @@ def card(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> dict
     rows = {u.ref: u for u in s.scalars(select(m.Utterance).where(m.Utterance.conversation_id == conversation.id))}
     evidence: dict[tuple[str, object], list[dict]] = defaultdict(list)
     for e in s.scalars(select(m.Evidence).where(m.Evidence.analysis_id == analysis.id)):
-        u = rows.get(e.ref)
-        evidence[(e.owner_type, e.owner_id)].append({"ref": e.ref, "quote": e.quote, "role": u.role if u else None, "time": clock(u.start_ms) if u else None, "start_ms": u.start_ms if u else None,
-                                                     "sent_at": u.sent_at.isoformat() if u and u.sent_at else None, "changed_since": bool(u and u.text[:400] != e.quote)})
+        evidence[(e.owner_type, e.owner_id)].append(quoted(e, rows.get(e.ref)))
     order = {r: i for i, r in enumerate(sorted(rows, key=lambda r: rows[r].seq))}
     for found in evidence.values():
         found.sort(key=lambda x: order.get(x["ref"], 0))
@@ -53,7 +59,9 @@ def card(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> dict
     findings = [finding_view(f, evidence[("finding", f.id)]) for f in s.scalars(select(m.Finding).where(m.Finding.analysis_id == analysis.id).order_by(m.Finding.category.desc(), m.Finding.created_at))]
     rank = {"high": 0, "medium": 1, "low": 2}
     findings.sort(key=lambda f: (f["category"] != "risk", rank[f["severity"]]))
-    follow_ups = [follow_up_view(f, evidence[("follow_up", f.id)]) for f in s.scalars(select(m.FollowUp).where(m.FollowUp.conversation_id == conversation.id).order_by(m.FollowUp.created_at))]
+    open_work = s.scalars(select(m.FollowUp).where(m.FollowUp.conversation_id == conversation.id).order_by(m.FollowUp.created_at)).all()
+    names = full_names(s, [f.assigned_to for f in open_work])
+    follow_ups = [follow_up_view(f, names, evidence[("follow_up", f.id)]) for f in open_work]
     follow_ups.sort(key=lambda f: (f["status"] in ("done", "dismissed"), rank[f["priority"]]))
     behaviours = [(x, b) for x in scores for b in x["behaviours"]]
     return {
@@ -80,9 +88,16 @@ def finding_view(f: m.Finding, evidence: list[dict]) -> dict:
             "resolved_at": f.resolved_at.isoformat() if f.resolved_at else None, "created_at": f.created_at.isoformat(), "evidence": evidence}
 
 
-def follow_up_view(f: m.FollowUp, evidence: list[dict] | None = None) -> dict:
+def full_names(s: Session, user_ids: list) -> dict:
+    wanted = {i for i in user_ids if i}
+    return dict(s.execute(select(m.User.id, m.User.full_name).where(m.User.id.in_(wanted))).all()) if wanted else {}
+
+
+def follow_up_view(f: m.FollowUp, names: dict, evidence: list[dict] | None = None) -> dict:
+    """names: who the people are that follow-ups are assigned to, from full_names()."""
     return {"id": str(f.id), "conversation_id": str(f.conversation_id), "source": f.source, "kind": f.kind, "title": f.title, "detail": f.detail, "priority": f.priority, "status": f.status, "due_at": f.due_at.isoformat() if f.due_at else None,
-            "assigned_to": str(f.assigned_to) if f.assigned_to else None, "note": f.note, "closed_at": f.closed_at.isoformat() if f.closed_at else None, "created_at": f.created_at.isoformat(), "evidence": evidence or []}
+            "overdue": bool(f.due_at and f.due_at < now() and f.status in ("open", "in_progress")), "assigned_to": str(f.assigned_to) if f.assigned_to else None, "assigned_name": names.get(f.assigned_to), "note": f.note,
+            "closed_at": f.closed_at.isoformat() if f.closed_at else None, "created_at": f.created_at.isoformat(), "evidence": evidence or []}
 
 
 # ---------------------------------------------------------------- internal management report
@@ -112,7 +127,7 @@ def internal(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> 
         {"key": "communication", "title": "Communication quality and clarity", "score": scores.get("communication"), "items": [], "note": "Judges how things were explained, not whether they are correct."},
         {"key": "reasoning", "title": "Were the reasons for recommendations explained?", "score": scores.get("recommendation"), "items": []},
         {"key": "knowledge", "title": "Accuracy of checkable statements", "score": scores.get("knowledge"), "claims": data["claims"], "items": [], "note": "Checked only against approved references. Statements without a reference are marked for review, not counted as wrong.", "empty": "No checkable statement was made."},
-        {"key": "questions", "title": "Customer questions left open", "questions": open_questions, "items": [], "note": f"{len(unclear)} question(s) could not be judged from this material." if unclear else None, "empty": "No open questions were found." if data["questions"] else "The customer asked no questions in this material."},
+        {"key": "questions", "title": "Customer questions left open", "questions": open_questions, "items": [], "note": f"{many(len(unclear), 'question', 'questions')} could not be judged from this material." if unclear else None, "empty": "No open questions were found." if data["questions"] else "The customer asked no questions in this material."},
         {"key": "review", "title": "Needs clarification, follow-up or expert review", "findings": [f for f in data["findings"] if f["status"] != "dismissed"], "follow_ups": [f for f in data["follow_ups"] if f["status"] not in ("done", "dismissed")], "items": [], "empty": "Nothing needs follow-up."},
         {"key": "commitments", "title": "Commitments made", "items": points("commitments", "customer_commitments"), "empty": "No commitments were found."},
         {"key": "coaching", "title": "Coaching suggestions", "items": [{"text": f"{x['name']}: {x['improvement']}", "refs": [], "times": [], "basis": "rubric"} for x in data["scores"] if x["improvement"]], "empty": "No improvement points for this conversation."},

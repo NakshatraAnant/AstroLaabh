@@ -114,10 +114,10 @@ def build(out: Path) -> None:
     doc.add_paragraph("Invented for testing. A senior astrologer must replace this with AstroLaabh's approved guide.")
     table = doc.add_table(rows=1, cols=len(GUIDE_HEADER))
     table.style = "Light Grid Accent 1"
-    for cell, title in zip(table.rows[0].cells, GUIDE_HEADER):
+    for cell, title in zip(table.rows[0].cells, GUIDE_HEADER, strict=True):
         cell.text = title
     for row in GUIDE:
-        for cell, value in zip(table.add_row().cells, row):
+        for cell, value in zip(table.add_row().cells, row, strict=True):
             cell.text = value
     doc.save(out / "sample_wearing_guide.docx")
 

@@ -13,6 +13,7 @@ import cv2
 import numpy as np
 from rapidfuzz import fuzz
 
+from ..domain.wording import many
 from .extraction import Extraction, ExtractionError, Item, mask_phone
 from .ocr import TextLine, sharpness
 from .whatsapp_export import IST
@@ -94,7 +95,7 @@ def _regions(image: np.ndarray, lines: list[TextLine], top: int, bottom: int) ->
     groups: dict[tuple[int, int], list[TextLine]] = {}
     boxes: dict[tuple[int, int], tuple[int, int, int, int]] = {}
     for index, colour in enumerate(colours):
-        members = [l for l, o in zip(lines, owner) if o == index]
+        members = [l for l, o in zip(lines, owner, strict=True) if o == index]
         low, high = np.clip(colour - 11, 0, 255), np.clip(colour + 11, 0, 255)
         mask = cv2.inRange(smooth, low.astype(np.uint8), high.astype(np.uint8))
         for l in members:  # letters are holes in the patch; fill them so one bubble stays one piece
@@ -147,7 +148,7 @@ def read_page(image: np.ndarray, lines: list[TextLine], index: int, today: date 
     bubbles: list[Bubble] = []
     loose: list[TextLine] = outside + box_hint
     body = float(np.median([l.height for l in lines])) if lines else 20
-    for (x0, y0, x1, y1), members, colour in regions:
+    for (x0, y0, x1, y1), members, _colour in regions:
         w, h = x1 - x0, y1 - y0
         whole_width = w > 0.94 * width
         inner = h > 0.75 * height or (whole_width and h > 0.05 * height) or w < 1.2 * body
@@ -312,7 +313,7 @@ def combine(pages: list[Page], owner: str = "unknown") -> Extraction:
         body = [i for i in items if i.role != "system"]
         if previous and body:
             for k in range(min(len(previous), len(body), 12), 0, -1):
-                if all(_same(a, b) for a, b in zip(previous[-k:], body[:k])):
+                if all(_same(a, b) for a, b in zip(previous[-k:], body[:k], strict=True)):
                     drop = set(map(id, body[:k]))
                     first = items.index(body[k]) if k < len(body) else len(items)
                     items = [i for j, i in enumerate(items) if id(i) not in drop and not (i.role == "system" and j < first)]
@@ -365,19 +366,19 @@ def combine(pages: list[Page], owner: str = "unknown") -> Extraction:
     if any(p.sharpness < 0.26 or p.average < 0.80 for p in pages):
         note("blurred", "At least one screenshot is blurred or low quality. Check the extracted text carefully.", "warning")
     if weak:
-        note("unclear_messages", f"{len(weak)} message(s) were hard to read and are marked for checking.", "warning")
+        note("unclear_messages", f"{many(len(weak), 'message was hard to read and is', 'messages were hard to read and are')} marked for checking.", "warning")
     if any("check_numbers" in i.flags for i in messages):
         note("check_numbers", "Two reading passes disagree about a number in at least one message. Compare it with the screenshot.", "warning")
     if undated:
         note("dates_missing", "Only the time of day is visible for some messages, so their dates are left blank.", "info")
     if any("no_timestamp" in i.flags for i in messages):
-        note("times_missing", f"{sum('no_timestamp' in i.flags for i in messages)} message(s) have no readable time.", "info")
+        note("times_missing", f"{many(sum('no_timestamp' in i.flags for i in messages), 'message has', 'messages have')} no readable time.", "info")
     if pages[0].cut_top:
         note("starts_mid_conversation", "The first message is cut off at the top, so earlier messages are missing.", "warning")
     if pages[-1].cut_bottom:
         note("ends_mid_conversation", "The last message is cut off at the bottom, so later messages are missing.", "warning")
     if merged:
-        note("overlap_merged", f"{merged} message(s) repeated across screenshots were merged.")
+        note("overlap_merged", f"{many(merged, 'message that appears on two screenshots was', 'messages that appear on two screenshots were')} merged.")
     if result.quality["unplaced_text"]:
-        note("unplaced_text", f"{len(result.quality['unplaced_text'])} piece(s) of text could not be matched to a message. They are listed below the messages.", "warning")
+        note("unplaced_text", f"{many(len(result.quality['unplaced_text']), 'piece', 'pieces')} of text could not be matched to a message. See the list below the messages.", "warning")
     return result

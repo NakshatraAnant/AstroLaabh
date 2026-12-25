@@ -19,7 +19,7 @@ import re
 import shutil
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -27,6 +27,7 @@ from .core import storage
 from .core.config import PROJECT_ROOT, get_settings
 
 BLOCK = 1024 * 1024
+DUMP = ["--format=custom", "--no-owner"]  # everything in the database; tests that share one add their own schema
 
 
 def _tool(name: str) -> str:
@@ -60,13 +61,13 @@ def _files(folder: Path) -> list[Path]:
 
 def create(target: Path, keep: int = 0) -> Path:
     settings = get_settings()
-    name = datetime.now(timezone.utc).strftime("astrolaabh-%Y%m%d-%H%M%SZ")
+    name = datetime.now(UTC).strftime("astrolaabh-%Y%m%d-%H%M%SZ")
     part, final = target / f"{name}.part", target / name
     part.mkdir(parents=True)
     try:
         # The database first: a file that is uploaded meanwhile is then an extra copy, never a missing one.
         connect, env = _connection()
-        dump = subprocess.Popen([_tool("pg_dump"), "--format=custom", "--no-owner", *connect], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        dump = subprocess.Popen([_tool("pg_dump"), *DUMP, *connect], env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         sealed = storage.seal(iter(lambda: dump.stdout.read(BLOCK), b""), part / "database.dump.enc", "database.dump")
         problem = dump.stderr.read().decode("utf-8", "replace")
         if dump.wait() != 0:
@@ -81,7 +82,7 @@ def create(target: Path, keep: int = 0) -> Path:
             except FileNotFoundError:
                 continue  # deleted by the retention rules while the backup was running
             listing[key] = _checksum(copy)
-        manifest = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "app_version": settings.app_version, "database": {"bytes": sealed.size, "sha256": sealed.sha256, "file_sha256": _checksum(part / "database.dump.enc")}, "files": listing}
+        manifest = {"created_at": datetime.now(UTC).isoformat(timespec="seconds"), "app_version": settings.app_version, "database": {"bytes": sealed.size, "sha256": sealed.sha256, "file_sha256": _checksum(part / "database.dump.enc")}, "files": listing}
         (part / "manifest.json").write_text(json.dumps(manifest, indent=1), "utf-8")
         part.rename(final)
     except BaseException:

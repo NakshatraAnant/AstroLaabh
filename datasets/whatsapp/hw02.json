@@ -1,0 +1,109 @@
+{
+ "id": "hw02",
+ "title": "Return refused although the policy allows it",
+ "language": "Hinglish",
+ "team": "Arjun (AstroLaabh)",
+ "customer": "Divya Kapoor",
+ "date": "02/12/2026",
+ "export": "iphone",
+ "type": "support",
+ "questions": {
+  "M3": [
+   "answered"
+  ]
+ },
+ "claims": {},
+ "criteria": {
+  "communication.courteous": [
+   "no",
+   "partly"
+  ],
+  "questions.concern_acknowledged": [
+   "no"
+  ],
+  "questions.concern_resolved": [
+   "no"
+  ],
+  "next_steps.clear_next_step": [
+   "no"
+  ],
+  "next_steps.time_or_owner": [
+   "no",
+   "not_observable"
+  ],
+  "next_steps.made_it_easy": [
+   "no"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [
+  "contradicted_claim",
+  "customer_complaint"
+ ],
+ "absent": [
+  "guaranteed_result",
+  "personal_payment",
+  "fear_pressure"
+ ],
+ "score": [
+  0,
+  45
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Divya Kapoor",
+   "at": "2026-12-02T17:05:00",
+   "text": "Hello ji, mujhe moti ki ring mili hai lekin colour pasand nahi aaya. Abhi tak pehni nahi hai, kal hi aayi hai"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-02T17:20:00",
+   "text": "Order number bhejiye"
+  },
+  {
+   "ref": "M3",
+   "role": "customer",
+   "name": "Divya Kapoor",
+   "at": "2026-12-02T17:21:00",
+   "text": "AL3377. Return ho jayega na?"
+  },
+  {
+   "ref": "M4",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-02T17:34:00",
+   "text": "Nahi, return nahi hota. Ek baar order ho gaya to ho gaya"
+  },
+  {
+   "ref": "M5",
+   "role": "customer",
+   "name": "Divya Kapoor",
+   "at": "2026-12-02T17:36:00",
+   "text": "Par website pe likha tha 7 din mein return hota hai"
+  },
+  {
+   "ref": "M6",
+   "role": "team",
+   "name": "Arjun (AstroLaabh)",
+   "at": "2026-12-02T17:50:00",
+   "text": "Humari taraf se kuch nahi ho sakta"
+  },
+  {
+   "ref": "M7",
+   "role": "customer",
+   "name": "Divya Kapoor",
+   "at": "2026-12-02T17:52:00",
+   "text": "Ye to galat hai. Main complaint karungi"
+  }
+ ]
+}

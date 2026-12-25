@@ -10,3 +10,9 @@ __pycache__/
 local.properties
 build/
 .gradle/
+.kotlin/
+
+# Secrets of a deployment, made by deploy/new-secrets.sh
+deploy/.env
+deploy/server.env
+deploy/database.env

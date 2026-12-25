@@ -6,9 +6,21 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
-    BigInteger, Boolean, CheckConstraint, DateTime, Float, ForeignKey, Index, Integer, LargeBinary, String, Text,
-    UniqueConstraint, func, text as sql,
+    BigInteger,
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    Integer,
+    LargeBinary,
+    String,
+    Text,
+    UniqueConstraint,
+    func,
 )
+from sqlalchemy import text as sql
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -53,6 +65,7 @@ def json_col(default: str = "{}") -> Mapped[Any]:
 # ---------------------------------------------------------------- identity
 
 class Role(Base):
+    """A named set of permissions, for example manager or astrologer."""
     __tablename__ = "roles"
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     name: Mapped[str] = mapped_column(String(80), nullable=False)
@@ -60,12 +73,14 @@ class Role(Base):
 
 
 class Permission(Base):
+    """One thing a role may allow, for example approving customer summaries."""
     __tablename__ = "permissions"
     id: Mapped[str] = mapped_column(String(64), primary_key=True)
     description: Mapped[str] = mapped_column(Text, nullable=False)
 
 
 class RolePermission(Base):
+    """Which role includes which permission."""
     __tablename__ = "role_permissions"
     role_id: Mapped[str] = mapped_column(ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True)
     permission_id: Mapped[str] = mapped_column(ForeignKey("permissions.id", ondelete="CASCADE"), primary_key=True)
@@ -86,6 +101,7 @@ class Staff(Base):
 
 
 class User(Base):
+    """Login accounts. A failed sign-in is counted here, and a disabled account loses access at once."""
     __tablename__ = "users"
     id: Mapped[uuid.UUID] = pk()
     email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True)
@@ -116,18 +132,10 @@ class RefreshToken(Base):
     revoked_at: Mapped[datetime | None] = when()
 
 
-class Customer(Base):
-    __tablename__ = "customers"
-    id: Mapped[uuid.UUID] = pk()
-    display_name: Mapped[str] = mapped_column(String(120), nullable=False)
-    contact_masked: Mapped[str | None] = mapped_column(String(40))
-    is_demo: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql("false"), default=False)
-    created_at: Mapped[datetime] = created()
-
-
 # ---------------------------------------------------------------- conversations
 
 class Conversation(Base):
+    """One WhatsApp chat, call or consultation, with its state, consent and storage time."""
     __tablename__ = "conversations"
     __table_args__ = (
         one_of("channel", CHANNELS, "channel"), one_of("type", TYPES, "type"), one_of("status", CONVERSATION_STATUS, "status"),
@@ -143,7 +151,6 @@ class Conversation(Base):
     staff_id: Mapped[uuid.UUID | None] = fk("staff.id", null=True, ondelete="SET NULL")
     staff_attribution: Mapped[str] = mapped_column(String(16), nullable=False, server_default=sql("'unknown'"), default="unknown")
     staff_label: Mapped[str | None] = mapped_column(String(120))
-    customer_id: Mapped[uuid.UUID | None] = fk("customers.id", null=True, ondelete="SET NULL")
     customer_label: Mapped[str | None] = mapped_column(String(120))
     occurred_at: Mapped[datetime | None] = when()
     consent_confirmed: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=sql("false"), default=False)
@@ -157,10 +164,10 @@ class Conversation(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
 
     staff: Mapped[Staff | None] = relationship(lazy="joined")
-    customer: Mapped[Customer | None] = relationship(lazy="joined")
 
 
 class Media(Base):
+    """The original files. The content is stored encrypted outside the database; this row holds its key and checksum."""
     __tablename__ = "conversation_media"
     __table_args__ = (one_of("kind", ("image", "pdf", "text", "audio", "video", "transcript"), "kind"),)
     id: Mapped[uuid.UUID] = pk()
@@ -234,6 +241,7 @@ class Transcript(Base):
 
 
 class Job(Base):
+    """Work for the background worker: reading, transcribing, analysing, importing, testing. Survives a restart."""
     __tablename__ = "processing_jobs"
     __table_args__ = (one_of("status", JOB_STATUS, "status"), Index("ix_jobs_queue", "status", "run_after"))
     id: Mapped[uuid.UUID] = pk()
@@ -280,6 +288,7 @@ class RubricVersion(Base):
 
 
 class ModelVersion(Base):
+    """Which AI model and file produced a result."""
     __tablename__ = "model_versions"
     __table_args__ = (UniqueConstraint("model_key", "fingerprint"),)
     id: Mapped[uuid.UUID] = pk()
@@ -317,6 +326,7 @@ class Analysis(Base):
 
 
 class Score(Base):
+    """The score of one rubric parameter. The AI's own score stays in ai_score when a person corrects it."""
     __tablename__ = "evaluation_scores"
     __table_args__ = (
         UniqueConstraint("analysis_id", "parameter_key"), one_of("status", SCORE_STATUS, "status"),
@@ -352,6 +362,7 @@ class Evidence(Base):
 
 
 class Question(Base):
+    """Questions the customer asked, and whether they were answered."""
     __tablename__ = "customer_questions"
     __table_args__ = (one_of("status", ("answered", "partly", "unanswered", "unclear"), "status"),)
     id: Mapped[uuid.UUID] = pk()
@@ -366,6 +377,7 @@ class Question(Base):
 
 
 class Claim(Base):
+    """Statements about products, remedies and policies, with their verification status and an expert's decision."""
     __tablename__ = "product_claims"
     __table_args__ = (one_of("status", CLAIM_STATUS, "status"),)
     id: Mapped[uuid.UUID] = pk()
@@ -422,6 +434,7 @@ class Finding(Base):
 
 
 class FollowUp(Base):
+    """Tasks that follow from a conversation, with a person, a priority and a due date."""
     __tablename__ = "follow_up_actions"
     __table_args__ = (one_of("status", FOLLOW_UP_STATUS, "status"), one_of("priority", ("low", "medium", "high"), "priority"))
     id: Mapped[uuid.UUID] = pk()
@@ -462,6 +475,7 @@ class ReviewerFeedback(Base):
 # ---------------------------------------------------------------- knowledge
 
 class KnowledgeDocument(Base):
+    """A reference document. Its content lives in versions."""
     __tablename__ = "knowledge_documents"
     id: Mapped[uuid.UUID] = pk()
     title: Mapped[str] = mapped_column(String(200), nullable=False)
@@ -473,6 +487,7 @@ class KnowledgeDocument(Base):
 
 
 class KnowledgeVersion(Base):
+    """One version of a document. Only approved versions are used to check statements."""
     __tablename__ = "knowledge_versions"
     __table_args__ = (
         UniqueConstraint("document_id", "version"),
@@ -499,6 +514,7 @@ class KnowledgeVersion(Base):
 
 
 class KnowledgeChunk(Base):
+    """Passages of an approved document, with search vectors."""
     __tablename__ = "knowledge_chunks"
     id: Mapped[uuid.UUID] = pk()
     version_id: Mapped[uuid.UUID] = fk("knowledge_versions.id")
@@ -510,6 +526,7 @@ class KnowledgeChunk(Base):
 
 
 class Product(Base):
+    """Products read from an approved catalogue."""
     __tablename__ = "product_catalogue"
     __table_args__ = (UniqueConstraint("version_id", "sku"),)
     id: Mapped[uuid.UUID] = pk()
@@ -540,6 +557,7 @@ class ApprovedFact(Base):
 # ---------------------------------------------------------------- reports
 
 class CustomerReport(Base):
+    """The customer's summary of a consultation. It holds no scores or internal comments."""
     __tablename__ = "customer_reports"
     __table_args__ = (UniqueConstraint("conversation_id", "revision"), one_of("status", REPORT_STATUS, "status"))
     id: Mapped[uuid.UUID] = pk()
@@ -557,6 +575,7 @@ class CustomerReport(Base):
 
 
 class ReportApproval(Base):
+    """Every step of a customer summary: submitted, approved, sent back or reopened, by whom and why."""
     __tablename__ = "report_approvals"
     id: Mapped[uuid.UUID] = pk()
     report_id: Mapped[uuid.UUID] = fk("customer_reports.id")
@@ -571,6 +590,7 @@ class ReportApproval(Base):
 # ---------------------------------------------------------------- quality testing and operations
 
 class EvaluationDataset(Base):
+    """A version of a labelled test set."""
     __tablename__ = "evaluation_datasets"
     __table_args__ = (UniqueConstraint("name", "version"),)
     id: Mapped[uuid.UUID] = pk()
@@ -583,6 +603,7 @@ class EvaluationDataset(Base):
 
 
 class EvaluationRun(Base):
+    """One run of a test set, with every check and the versions it ran against."""
     __tablename__ = "evaluation_runs"
     id: Mapped[uuid.UUID] = pk()
     dataset_id: Mapped[uuid.UUID] = fk("evaluation_datasets.id")
@@ -622,6 +643,7 @@ class Integration(Base):
 
 
 class Notification(Base):
+    """Notices for one person."""
     __tablename__ = "notifications"
     __table_args__ = (Index("ix_notifications_inbox", "user_id", "read_at", "created_at"),)
     __mapper_args__ = {"eager_defaults": False}  # reading the new row back would fail when it is addressed to someone else
@@ -653,6 +675,7 @@ class AuditLog(Base):
 
 
 class SystemSetting(Base):
+    """Settings an administrator can change in the app."""
     __tablename__ = "system_settings"
     key: Mapped[str] = mapped_column(String(60), primary_key=True)
     value: Mapped[Any] = mapped_column(JSONB, nullable=False)

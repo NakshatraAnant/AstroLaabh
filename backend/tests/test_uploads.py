@@ -2,6 +2,11 @@
 from __future__ import annotations
 
 import io
+import socketserver
+import struct
+import threading
+import zipfile
+import zlib
 from pathlib import Path
 
 import pytest
@@ -105,3 +110,81 @@ def test_pasted_picture_of_random_noise_is_handled(as_, worker):
     assert worker() == ["failed"]
     seen = c.get(f"/conversations/{made}")
     assert seen["status"] == "failed" and seen["last_job"]["error"]["message"]
+
+
+class PretendScanner(socketserver.StreamRequestHandler):
+    """Speaks ClamAV's INSTREAM protocol and calls every file with the word below infected."""
+    MARK = b"pretend-virus"
+
+    def handle(self):
+        assert self.rfile.read(10) == b"zINSTREAM\0"
+        data = b""
+        while size := struct.unpack(">I", self.rfile.read(4))[0]:
+            data += self.rfile.read(size)
+        self.wfile.write(b"stream: Pretend.Test FOUND\0" if self.MARK in data else b"stream: OK\0")
+
+
+@pytest.fixture
+def scanner(monkeypatch):
+    with socketserver.ThreadingTCPServer(("127.0.0.1", 0), PretendScanner) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        monkeypatch.setattr(get_settings(), "clamav_host", "127.0.0.1")
+        monkeypatch.setattr(get_settings(), "clamav_port", server.server_address[1])
+        yield server
+        server.shutdown()
+
+
+def test_every_upload_passes_the_virus_scanner(as_, scanner):
+    c = as_("employee")
+    send = lambda text, expect: c.post("/conversations", {"source": "whatsapp", "type": "sales", "allow_duplicate": True, "upload_ids": [c.upload("chat.txt", text)]}, expect)  # noqa: E731
+    line = b"12/11/26, 10:03 am - A: hello\n"
+    assert send(line * 3, 201)["conversation"]["id"]
+    assert send(line * 300_000 + PretendScanner.MARK, 422)["error"]["code"] == "malware_found"  # also at the end of a file sent in parts
+
+
+def test_nothing_is_accepted_while_the_scanner_is_away(as_, monkeypatch):
+    monkeypatch.setattr(get_settings(), "clamav_host", "127.0.0.1")
+    monkeypatch.setattr(get_settings(), "clamav_port", 9)  # nobody answers here
+    c = as_("employee")
+    answer = c.post("/conversations", {"source": "whatsapp", "type": "sales", "upload_ids": [c.upload("chat.txt", b"12/11/26, 10:03 am - A: hi\n")]}, 503)
+    assert answer["error"]["code"] == "scanner_unavailable"
+
+
+@pytest.mark.parametrize("name", ["xl/worksheets/sheet1.xml", "word/document.xml"])
+def test_office_files_that_unpack_to_gigabytes_are_refused(name):
+    from app.services import extraction, ingest
+
+    packed = io.BytesIO()
+    with zipfile.ZipFile(packed, "w", zipfile.ZIP_DEFLATED) as z, z.open(name, "w") as f:
+        for _ in range(extraction.MAX_UNZIPPED // 2**20 + 1):
+            f.write(b" " * 2**20)
+    assert len(packed.getvalue()) < 200_000
+    with pytest.raises(extraction.ExtractionError) as e:
+        ingest.ingest(packed.getvalue(), ".xlsx" if name.startswith("xl") else ".docx")
+    assert e.value.code == "document_too_large"
+
+
+def test_pictures_with_absurd_dimensions_are_refused_before_decoding():
+    from app.services.extraction import ExtractionError
+    from app.services.ocr import decode_image
+
+    chunk = lambda kind, data: struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))  # noqa: E731
+    for width, height in ((30_000, 10), (9_000, 9_000)):
+        png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"")) + chunk(b"IEND", b"")
+        with pytest.raises(ExtractionError) as e:
+            decode_image(png)
+        assert e.value.code == "image_too_large"
+
+
+def test_pdf_pages_of_any_size_become_pictures_of_a_sensible_size():
+    from app.services.ocr import page_scale
+
+    class Page:
+        def __init__(self, *size):
+            self.size = size
+
+        def get_size(self):
+            return self.size
+
+    assert page_scale(Page(595, 842), 2) == 2
+    assert page_scale(Page(14_400, 14_400), 2) * 14_400 == pytest.approx(4_000)

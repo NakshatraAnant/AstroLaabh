@@ -45,9 +45,9 @@ def holders(s: Session, permission: str) -> list[uuid.UUID]:
 
 # ---------------------------------------------------------------- reading the material
 
-def known_staff(s: Session) -> dict[str, str]:
+def known_staff(s: Session, demo: bool = False) -> dict[str, str]:
     out: dict[str, str] = {}
-    for p in s.scalars(select(m.Staff).where(m.Staff.is_active)):
+    for p in s.scalars(select(m.Staff).where(m.Staff.is_active, m.Staff.is_demo == demo)):
         for name in (p.display_name, *(p.aliases or [])):
             if name and len(name) >= 3:
                 out[name.lower()] = str(p.id)
@@ -57,7 +57,7 @@ def known_staff(s: Session) -> dict[str, str]:
 def save_extraction(s: Session, conversation: m.Conversation, found: Extraction, media: list[m.Media]) -> None:
     """Replaces the extracted messages. The uploaded file itself is never changed."""
     s.execute(delete(m.Utterance).where(m.Utterance.conversation_id == conversation.id))
-    guesses = speakers.suggest(found.items, known_staff(s))
+    guesses = speakers.suggest(found.items, known_staff(s, conversation.is_demo))
     placed = any(i.role in ("team", "customer") for i in found.items)
     for n, i in enumerate(found.items, 1):
         guess = guesses.get(i.speaker or "")
@@ -69,6 +69,7 @@ def save_extraction(s: Session, conversation: m.Conversation, found: Extraction,
             speaker=(i.speaker or "")[:120] or None, speaker_confidence=sure, text=i.text, original_text=i.text, confidence=i.confidence, sent_at=i.sent_at, time_text=(i.time_text or "")[:40] or None, start_ms=i.start_ms, end_ms=i.end_ms, flags=flags, meta=i.meta,
         ))
     conversation.input_quality = {**found.quality, "speaker_suggestions": guesses}
+    conversation.options = {k: v for k, v in (conversation.options or {}).items() if k != "speakers_confirmed"}  # these messages are new, so nobody has confirmed them yet
     conversation.status = "needs_review"
     if not conversation.occurred_at:
         conversation.occurred_at = next((i.sent_at for i in found.items if i.sent_at), None)
@@ -126,8 +127,9 @@ def _images(media: m.Media):
     if media.kind != "pdf":
         yield data
         return
-    import cv2
     import pypdfium2 as pdfium
+
+    from .ocr import page_scale
 
     try:
         pdf = pdfium.PdfDocument(data)
@@ -136,8 +138,8 @@ def _images(media: m.Media):
     try:
         for number in range(min(len(pdf), get_settings().max_images_per_upload + 1)):
             page = pdf[number]
-            width, _ = page.get_size()
-            yield cv2.cvtColor(page.render(scale=min(4.0, 1100 / max(1.0, width))).to_numpy()[:, :, :3].copy(), cv2.COLOR_BGR2RGB)[:, :, ::-1].copy()
+            wanted = min(4.0, 1100 / max(1.0, page.get_width()))  # about as wide as a phone's screenshot
+            yield page.render(scale=page_scale(page, wanted, 12_000)).to_numpy()[:, :, :3].copy()
     finally:
         pdf.close()
 
@@ -228,7 +230,7 @@ def analyse(conversation_id: uuid.UUID, progress: Progress, user_id: uuid.UUID |
             raise ExtractionError("no_rubric", "No active scoring rubric was found for this kind of conversation.")
         base = verification.load(s)
         kind, quality = conversation.type, dict(conversation.input_quality or {})
-    draft = run(lines, kind, rubric.definition, base, quality=quality, progress=progress)
+    draft = run(lines, kind, rubric.definition, base, quality=quality, progress=progress, use_model=get_settings().language_model)
     progress(97, "Saving the report")
     with session_scope() as s:
         conversation = s.get(m.Conversation, conversation_id)
@@ -244,7 +246,7 @@ def save_analysis(s: Session, conversation: m.Conversation, draft, rubric: m.Rub
         s.flush()
     revision = (s.scalar(select(func.max(m.Analysis.revision)).where(m.Analysis.conversation_id == conversation.id)) or 0) + 1
     analysis = m.Analysis(
-        conversation_id=conversation.id, revision=revision, rubric_version_id=rubric.id, model_version_id=model_version(s).id, prompt_version=prompts.PROMPT_VERSION, overall_score=draft.overall.score, evidence_coverage=draft.overall.coverage,
+        conversation_id=conversation.id, revision=revision, rubric_version_id=rubric.id, model_version_id=None if draft.rules_only else model_version(s).id, prompt_version=prompts.PROMPT_VERSION, overall_score=draft.overall.score, evidence_coverage=draft.overall.coverage,
         confidence=draft.confidence, needs_attention=bool(draft.attention), attention_reasons=draft.attention, facts={**draft.facts, "score_note": draft.overall.note}, limits=draft.limits, timings={**draft.timings, "knowledge": base.versions}, created_by=user_id,
     )
     s.add(analysis)
@@ -397,7 +399,7 @@ def ingest_knowledge(version_id: uuid.UUID, progress: Progress) -> dict:
         version = s.get(m.KnowledgeVersion, version_id)
         for table in (m.KnowledgeChunk, m.Product, m.ApprovedFact):
             s.execute(delete(table).where(table.version_id == version_id))
-        s.add_all(m.KnowledgeChunk(version_id=version_id, seq=n, heading=(p.heading or "")[:300] or None, location=(p.location or "")[:80] or None, text=p.text, embedding=v) for n, (p, v) in enumerate(zip(found.passages, vectors)))
+        s.add_all(m.KnowledgeChunk(version_id=version_id, seq=n, heading=(p.heading or "")[:300] or None, location=(p.location or "")[:80] or None, text=p.text, embedding=v) for n, (p, v) in enumerate(zip(found.passages, vectors, strict=True)))
         s.add_all(m.Product(version_id=version_id, sku=p.sku[:60], name=p.name[:200], gemstone=p.gemstone, price_inr=p.price_inr, price_unit=(p.price_unit or "")[:24] or None, availability=(p.availability or "")[:40] or None, url=(p.url or "")[:500] or None, attributes=p.attributes) for p in found.products)
         s.add_all(m.ApprovedFact(version_id=version_id, subject=f.subject, attribute=f.attribute, values=f.values, source_text=f.source_text, location=(f.location or "")[:80] or None) for f in found.facts)
         version.issues, version.status = found.issues, "in_review"

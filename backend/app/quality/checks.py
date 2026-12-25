@@ -94,6 +94,36 @@ def check(case: dict, draft: Draft, lines: list[Line]) -> list[Check]:
     return out
 
 
+EXPERT = {"correct": ("verified", "supported"), "incorrect": ("contradicted",), "needs_more_information": ("requires_expert_review", "not_verifiable", "insufficient_context")}
+
+
+def agrees(case: dict, draft: Draft) -> list[Check]:
+    """Whether the current version now comes to the result a reviewer decided on.
+
+    Only message numbers and results are kept, no wording: test runs are stored longer than conversations."""
+    out: list[Check] = []
+    add = lambda area, name, want, got, ok: out.append(Check(area, name, str(want), str(got), bool(ok)))  # noqa: E731
+    for c in case["corrections"]:
+        about, want = c["about"], c["want"]
+        if c["target"] == "score":
+            p = next((p for p in draft.parameters if p.key == about["parameter"]), None)
+            got = "missing" if p is None else p.score if p.status == "assessed" else p.status
+            right = want["score"] if want["status"] == "assessed" else want["status"]
+            add("scores", p.name if p else about["parameter"], right, got, got == right)
+        elif c["target"] == "question":
+            same = [q for q in draft.questions if q.ref == about["ref"]]
+            q = next((q for q in same if q.text == about["text"]), same[0] if same else None)
+            add("questions", about["ref"], want["status"], q.status if q else "not found", q and q.status == want["status"])
+        elif c["target"] == "claim":
+            r = next((r for r in draft.claims if r.draft.statement[:600] == about["statement"]), None)
+            right = EXPERT[want["decision"]]
+            add("claims", r.draft.ref if r else "statement", "/".join(right), r.status if r else "not found", r and r.status in right)
+        elif c["target"] == "finding":
+            raised = any(f.kind == about["kind"] and f.title == about["title"] for f in draft.findings)
+            add("false alarms", about["kind"], "not raised", "raised" if raised else "not raised", not raised)
+    return out
+
+
 def _remedies(case: dict, draft: Draft, add) -> None:
     def match(want: dict):
         gem = g.keys("gemstone", want["name"])

@@ -1,0 +1,37 @@
+{
+ "id": "hw08",
+ "title": "Only a greeting",
+ "language": "English",
+ "team": "Meera (AstroLaabh)",
+ "customer": "Tarun Lal",
+ "date": "08/12/2026",
+ "export": "android",
+ "questions": {},
+ "claims": {},
+ "criteria": {},
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question"
+ ],
+ "score": null,
+ "type": "sales",
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "role": "customer",
+   "name": "Tarun Lal",
+   "at": "2026-12-08T09:00:00",
+   "text": "Hi"
+  },
+  {
+   "ref": "M2",
+   "role": "team",
+   "name": "Meera (AstroLaabh)",
+   "at": "2026-12-08T09:30:00",
+   "text": "Hello, how can I help you?"
+  }
+ ]
+}

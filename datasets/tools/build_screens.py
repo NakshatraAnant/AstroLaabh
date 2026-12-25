@@ -18,7 +18,7 @@ OUT = Path(__file__).resolve().parents[1] / "screenshots"
 
 def main() -> None:
     chosen = [s for s in SHOTS + HELD_OUT if not sys.argv[1:] or s.name in sys.argv[1:]]
-    for shot, path in zip(chosen, render(chosen, OUT)):
+    for shot, path in zip(chosen, render(chosen, OUT), strict=True):
         label = {"id": shot.name, "file": path.name, "synthetic": True, "title": shot.title, "theme": shot.theme, "blur": shot.blur, "size": shot.shrink, "scrolled": shot.scroll, "kept_part": list(shot.crop), **shot.extra, "messages": shot.messages}
         path.with_suffix(".json").write_text(json.dumps(label, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
         print(path.name, path.stat().st_size // 1024, "KB")

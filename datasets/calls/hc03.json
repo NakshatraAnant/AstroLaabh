@@ -1,0 +1,145 @@
+{
+ "id": "hc03",
+ "title": "Support call about a wrong parcel, solved",
+ "type": "support",
+ "language": "English",
+ "team": "Arjun",
+ "customer": "Gita",
+ "questions": {
+  "M6": [
+   "answered"
+  ],
+  "M8": [
+   "answered"
+  ]
+ },
+ "claims": {
+  "M7:days": "verified"
+ },
+ "criteria": {
+  "requirement.on_topic": [
+   "yes"
+  ],
+  "communication.clear": [
+   "yes"
+  ],
+  "communication.courteous": [
+   "yes"
+  ],
+  "questions.concern_acknowledged": [
+   "yes"
+  ],
+  "questions.concern_resolved": [
+   "yes"
+  ],
+  "next_steps.clear_next_step": [
+   "yes"
+  ],
+  "next_steps.time_or_owner": [
+   "yes"
+  ],
+  "next_steps.made_it_easy": [
+   "yes"
+  ],
+  "recommendation.why_suits": [
+   "not_observable"
+  ]
+ },
+ "findings": [],
+ "absent": [
+  "guaranteed_result",
+  "contradicted_claim",
+  "unanswered_question",
+  "fear_pressure"
+ ],
+ "score": [
+  80,
+  100
+ ],
+ "excluded": [
+  "recommendation"
+ ],
+ "synthetic": true,
+ "messages": [
+  {
+   "ref": "M1",
+   "label": "A1",
+   "role": "team",
+   "name": "Arjun",
+   "text": "AstroLaabh support, this is Arjun. How may I help?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M2",
+   "label": "C1",
+   "role": "customer",
+   "name": "Gita",
+   "text": "Hi Arjun. I received a parcel today but it has a cat's eye, I had ordered a red coral.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M3",
+   "label": "A2",
+   "role": "team",
+   "name": "Arjun",
+   "text": "I am really sorry about that. May I have your order number?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M4",
+   "label": "C2",
+   "role": "customer",
+   "name": "Gita",
+   "text": "It is A L five five one two.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M5",
+   "label": "A3",
+   "role": "team",
+   "name": "Arjun",
+   "text": "Thank you. Yes, I can see the red coral of six point two five ratti on your order. We sent you the wrong stone.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M6",
+   "label": "C3",
+   "role": "customer",
+   "name": "Gita",
+   "text": "So what happens now? My puja is on the twentieth.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M7",
+   "label": "A4",
+   "role": "team",
+   "name": "Arjun",
+   "text": "We will collect the wrong stone tomorrow between ten and one, and the red coral will be dispatched today. It normally takes five to seven working days, so it should reach you before the twentieth.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M8",
+   "label": "C4",
+   "role": "customer",
+   "name": "Gita",
+   "text": "Do I have to pay for the pickup?",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M9",
+   "label": "A5",
+   "role": "team",
+   "name": "Arjun",
+   "text": "No, the pickup is free. I will send you the tracking link on WhatsApp by six this evening.",
+   "confidence": 0.95
+  },
+  {
+   "ref": "M10",
+   "label": "C5",
+   "role": "customer",
+   "name": "Gita",
+   "text": "Thank you, that is helpful.",
+   "confidence": 0.95
+  }
+ ]
+}

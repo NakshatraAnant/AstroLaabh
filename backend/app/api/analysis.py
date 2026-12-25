@@ -80,6 +80,7 @@ class QuestionChange(Body):
 
 @router.put("/questions/{question_id}")
 def change_question(question_id: uuid.UUID, body: QuestionChange, user: User, s: Db) -> dict:
+    """Corrects whether a customer question was answered."""
     user.need("analysis.review")
     row = s.get(m.Question, question_id)
     if row is None:
@@ -105,7 +106,7 @@ def claims(user: User, s: Db, state: Literal["to_review", "decided", "contradict
     total = s.scalar(select(func.count()).select_from(base.subquery()))
     rows = s.execute(base.order_by(m.Analysis.created_at.desc(), m.Claim.position).offset(offset).limit(limit)).unique().all()
     checks = {v.claim_id: v for v in s.scalars(select(m.Verification).where(m.Verification.claim_id.in_([c.id for c, _ in rows])))}
-    return page([{**reports.claim_view(c, checks.get(c.id), _evidence(s, c.id)), "conversation": {"id": str(v.id), "title": v.title, "type": v.type, "staff": reports.staff_name(v)}} for c, v in rows], total, offset, limit)
+    return page([{**reports.claim_view(c, checks.get(c.id), _evidence(s, c.id)), "conversation": _conversation(v)} for c, v in rows], total, offset, limit)
 
 
 class Decision(Body):
@@ -133,8 +134,12 @@ def decide_claim(claim_id: uuid.UUID, body: Decision, user: User, s: Db) -> dict
 
 
 def _evidence(s, owner_id: uuid.UUID) -> list[dict]:
-    rows = s.execute(select(m.Evidence, m.Utterance).outerjoin(m.Utterance, m.Utterance.id == m.Evidence.utterance_id).where(m.Evidence.owner_id == owner_id))
-    return [{"ref": e.ref, "quote": e.quote, "role": u.role if u else None, "time": reports.clock(u.start_ms) if u else None, "start_ms": u.start_ms if u else None, "sent_at": iso(u.sent_at) if u else None} for e, u in rows]
+    rows = s.execute(select(m.Evidence, m.Utterance).outerjoin(m.Utterance, m.Utterance.id == m.Evidence.utterance_id).where(m.Evidence.owner_id == owner_id).order_by(m.Utterance.seq))
+    return [reports.quoted(e, u) for e, u in rows]
+
+
+def _conversation(c: m.Conversation) -> dict:
+    return {"id": str(c.id), "title": c.title, "type": c.type, "staff": reports.staff_name(c), "customer": c.customer_label}
 
 
 # ---------------------------------------------------------------- risks and opportunities
@@ -144,6 +149,7 @@ def findings(
     user: User, s: Db, category: Literal["risk", "opportunity"] | None = None, status: Literal["open", "resolved", "dismissed", "escalated", "all"] = "open", severity: Literal["high", "medium", "low"] | None = None, kind: str | None = None,
     staff_id: uuid.UUID | None = None, demo: bool = False, offset: Offset = 0, limit: Limit = 25,
 ) -> dict:
+    """Risks and possible opportunities in the current analyses, most serious first."""
     user.need("internal_reports.view")
     where = [m.Analysis.is_current, m.Conversation.is_demo == demo]
     if status != "all":
@@ -155,7 +161,7 @@ def findings(
     total = s.scalar(select(func.count()).select_from(base.subquery()))
     rows = s.execute(base.order_by(SEVERITY, m.Finding.created_at.desc()).offset(offset).limit(limit)).unique().all()
     counts = s.execute(select(m.Finding.severity, func.count()).join(m.Analysis, m.Analysis.id == m.Finding.analysis_id).join(m.Conversation, m.Conversation.id == m.Finding.conversation_id).where(m.Analysis.is_current, m.Conversation.is_demo == demo, m.Finding.status.in_(("open", "escalated")), m.Finding.category == "risk").group_by(m.Finding.severity)).all()
-    return {**page([{**reports.finding_view(f, _evidence(s, f.id)), "conversation": {"id": str(c.id), "title": c.title, "type": c.type, "staff": reports.staff_name(c), "customer": c.customer_label}} for f, c in rows], total, offset, limit), "open_risks": {"high": 0, "medium": 0, "low": 0, **dict(counts)}}
+    return {**page([{**reports.finding_view(f, _evidence(s, f.id)), "conversation": _conversation(c)} for f, c in rows], total, offset, limit), "open_risks": {"high": 0, "medium": 0, "low": 0, **dict(counts)}}
 
 
 class Resolution(Body):
@@ -188,6 +194,7 @@ def resolve(finding_id: uuid.UUID, body: Resolution, user: User, s: Db) -> dict:
 
 @router.get("/follow-ups")
 def follow_ups(user: User, s: Db, status: Literal["open", "in_progress", "active", "done", "dismissed", "all"] = "active", mine: bool = False, overdue: bool = False, conversation_id: uuid.UUID | None = None, demo: bool = False, offset: Offset = 0, limit: Limit = 25) -> dict:
+    """Open tasks, most urgent first. People without access to all conversations see only their own."""
     where = [m.Conversation.is_demo == demo]
     if status == "active":
         where.append(m.FollowUp.status.in_(("open", "in_progress")))
@@ -202,8 +209,8 @@ def follow_ups(user: User, s: Db, status: Literal["open", "in_progress", "active
     base = select(m.FollowUp, m.Conversation).join(m.Conversation, m.Conversation.id == m.FollowUp.conversation_id).where(*where)
     total = s.scalar(select(func.count()).select_from(base.subquery()))
     rows = s.execute(base.order_by(m.FollowUp.status.in_(("done", "dismissed")), PRIORITY, m.FollowUp.due_at.asc().nulls_last(), m.FollowUp.created_at.desc()).offset(offset).limit(limit)).unique().all()
-    names = dict(s.execute(select(m.User.id, m.User.full_name).where(m.User.id.in_([f.assigned_to for f, _ in rows if f.assigned_to]))).all())
-    return page([{**reports.follow_up_view(f, _evidence(s, f.id)), "assigned_name": names.get(f.assigned_to), "overdue": bool(f.due_at and f.due_at < now() and f.status in ("open", "in_progress")), "conversation": {"id": str(c.id), "title": c.title, "type": c.type, "staff": reports.staff_name(c), "customer": c.customer_label}} for f, c in rows], total, offset, limit)
+    names = reports.full_names(s, [f.assigned_to for f, _ in rows])
+    return page([{**reports.follow_up_view(f, names, _evidence(s, f.id)), "conversation": _conversation(c)} for f, c in rows], total, offset, limit)
 
 
 class NewFollowUp(Body):
@@ -233,6 +240,7 @@ def _assignee(s, user_id: uuid.UUID) -> m.User:
 
 @router.post("/follow-ups", status_code=201)
 def add_follow_up(body: NewFollowUp, user: User, s: Db) -> dict:
+    """Adds a task to a conversation."""
     user.need("followups.manage")
     c = visible(s, body.conversation_id)
     person = _assignee(s, body.assigned_to) if body.assigned_to else None
@@ -242,11 +250,12 @@ def add_follow_up(body: NewFollowUp, user: User, s: Db) -> dict:
     if person and person.id != user.id:
         pipeline.notify(s, [person.id], "assigned", "Follow-up assigned to you", row.title, c.id)
     log(s, user, "follow_up.created", "conversation", c.id, title=row.title)
-    return reports.follow_up_view(row)
+    return reports.follow_up_view(row, reports.full_names(s, [row.assigned_to]))
 
 
 @router.patch("/follow-ups/{follow_up_id}")
 def update_follow_up(follow_up_id: uuid.UUID, body: FollowUpChange, user: User, s: Db) -> dict:
+    """Assigns, plans, finishes or dismisses a task. Dismissing needs a note."""
     user.need("followups.manage")
     row = s.get(m.FollowUp, follow_up_id)
     if row is None:
@@ -273,7 +282,7 @@ def update_follow_up(follow_up_id: uuid.UUID, body: FollowUpChange, user: User, 
         row.note = body.note.strip() or None
     log(s, user, "follow_up.updated", "conversation", row.conversation_id, title=row.title, before=before, after=row.status)
     s.flush()
-    return reports.follow_up_view(row, _evidence(s, row.id))
+    return reports.follow_up_view(row, reports.full_names(s, [row.assigned_to]), _evidence(s, row.id))
 
 
 # ---------------------------------------------------------------- learning from corrections

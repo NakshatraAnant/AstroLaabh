@@ -15,4 +15,8 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "ASYNC"]
-ignore = ["E501", "E701", "E702", "S101", "S311", "S603", "S607", "B008", "UP007"]
+ignore = ["E501", "E701", "E702", "E741", "S101", "S311", "S603", "S607", "B008", "UP007"] # E741: "l" is one line of a conversation
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"] # passwords that exist only in the tests
+"migrations/*" = ["S608"] # table names from a fixed list

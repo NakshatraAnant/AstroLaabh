@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cases_calls  # noqa: E402
+import cases_held_out  # noqa: E402
 import cases_whatsapp  # noqa: E402
 
 _LINE = re.compile(r"^([CT]) (?:(\d{2}/\d{2}/\d{4}) )?(\d{2}:\d{2}) (.*)$")
@@ -58,8 +59,21 @@ def relabel(case: dict, turns: list[dict]) -> dict:
     return out
 
 
+def vtt(case: dict, messages: list[dict]) -> str:
+    """The transcript format that Google Meet and other tools export. Times fit a calm speaking pace."""
+    def clock(seconds: float) -> str:
+        return f"{int(seconds // 3600):02d}:{int(seconds % 3600 // 60):02d}:{seconds % 60:06.3f}"
+
+    lines, at = ["WEBVTT", "", "NOTE Sample data. Every person here is invented.", ""], 2.0
+    for m in messages:
+        length = max(1.2, len(m["text"].split()) / 2.4)
+        lines += [f"{clock(at)} --> {clock(at + length)}", f"<v {m['name']}>{m['text']}" if m.get("name") else m["text"], ""]
+        at += length + 0.7
+    return "\n".join(lines)
+
+
 def build(root: Path) -> None:
-    for folder, cases in (("whatsapp", cases_whatsapp.CASES), ("calls", cases_calls.CASES)):
+    for folder, cases in (("whatsapp", cases_whatsapp.CASES + cases_held_out.CHATS), ("calls", cases_calls.CASES + cases_held_out.CALLS)):
         target = root / folder
         target.mkdir(parents=True, exist_ok=True)
         for case in cases:
@@ -68,10 +82,10 @@ def build(root: Path) -> None:
             labels = {k: v for k, v in (case if chat else relabel(case, messages)).items() if k not in ("chat", "talk")}
             labels.setdefault("type", "sales")
             labels["synthetic"] = True
-            (target / f"{case['id']}.json").write_text(json.dumps({**labels, "messages": messages}, ensure_ascii=False, indent=1), encoding="utf-8")
-            if chat:
-                (target / f"{case['id']}.txt").write_text(export(case, messages), encoding="utf-8")
-    print(f"wrote {len(cases_whatsapp.CASES)} chats and {len(cases_calls.CASES)} call transcripts")
+            (target / f"{case['id']}.json").write_text(json.dumps({**labels, "messages": messages}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+            name, text = (f"{case['id']}.txt", export(case, messages)) if chat else (f"{case['id']}.vtt", vtt(case, messages))
+            (target / name).write_text(text, encoding="utf-8", newline="\n")
+        print(f"{folder}: {len(cases)} conversations")
 
 
 if __name__ == "__main__":

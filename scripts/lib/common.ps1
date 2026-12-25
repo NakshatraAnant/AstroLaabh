@@ -54,3 +54,16 @@ function Expand-Into {
     New-Item -ItemType File -Path (Join-Path $Target '.installed') | Out-Null
     Write-Host "unpacked $(Split-Path $Target -Leaf)"
 }
+
+function Get-RunningParts {
+    # The server and worker that scripts\start.ps1 started. A saved number only counts when it still belongs to that program.
+    $found = @{}
+    foreach ($part in @(@('server', 'app.server'), @('worker', 'app.worker.runner'))) {
+        $file = Join-Path $Runtime "$($part[0]).pid"
+        if (-not (Test-Path -LiteralPath $file)) { continue }
+        $id = (Get-Content -LiteralPath $file -TotalCount 1).Trim()
+        $process = Get-CimInstance Win32_Process -Filter "ProcessId = $id" -ErrorAction SilentlyContinue
+        if ($process -and $process.CommandLine -like "*$($part[1])*") { $found[$part[0]] = $id }
+    }
+    return $found
+}

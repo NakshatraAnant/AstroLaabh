@@ -9,8 +9,10 @@ import re
 import zipfile
 from collections import Counter
 from datetime import datetime, timedelta, timezone
+from itertools import pairwise
 
-from .extraction import Extraction, ExtractionError, Item, mask_phone
+from ..domain.wording import many
+from .extraction import MAX_UNZIPPED, Extraction, ExtractionError, Item, mask_phone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 _DATE = r"(\d{1,4})[/.\-](\d{1,2})[/.\-](\d{1,4})"
@@ -29,7 +31,6 @@ _SYSTEM = re.compile(
 # iPhone exports print notices as if a person had sent them.
 _NOTICE = re.compile(r"^(?:messages and calls are end-to-end encrypted|this chat is with a business account|(?:missed )?(?:voice|video) call\b|you (?:created|added|removed|changed|turned|blocked|unblocked)\b|.{1,60} (?:created|changed|turned (?:on|off)|joined using|added) (?:this |the |disappearing )?(?:group|subject|icon|messages|invite))", re.IGNORECASE)
 SESSION_GAP = timedelta(hours=24)
-MAX_UNZIPPED = 60 * 1024 * 1024
 
 
 def decode(data: bytes) -> str:
@@ -73,7 +74,7 @@ def _date_order(parts: list[tuple[int, int, int]]) -> tuple[str, bool]:
 
     def disorder(order: str) -> tuple[int, int]:
         days = [d for p in parts if (d := _to_date(p, order))]
-        back = sum(1 for x, y in zip(days, days[1:]) if y < x)
+        back = sum(1 for x, y in pairwise(days) if y < x)
         return back, (max(days) - min(days)).days if days else 0
 
     dmy, mdy = disorder("dmy"), disorder("mdy")
@@ -111,7 +112,7 @@ def parse(data: bytes, max_messages: int = 1500) -> Extraction:
     order, certain = _date_order([r["date"] for r in raw])
     result = Extraction([])
     if preamble:
-        result.note("text_before_first_message", f"{preamble} line(s) before the first dated message could not be placed and were left out. The original file is kept.", "warning")
+        result.note("text_before_first_message", f"{many(preamble, 'line', 'lines')} before the first dated message could not be placed and {'was' if preamble == 1 else 'were'} left out. The original file is kept.", "warning")
     previous: datetime | None = None
     sessions: list[dict] = []
     for r in raw:
@@ -149,7 +150,7 @@ def parse(data: bytes, max_messages: int = 1500) -> Extraction:
     if result.quality["out_of_order"]:
         result.note("timestamps_out_of_order", "Some timestamps go backwards. The order in the file was kept; please check it.", "warning")
     if result.quality["media_missing"]:
-        result.note("media_missing", f"{result.quality['media_missing']} photo, voice or document message(s) are not in the export, so their content cannot be assessed.", "warning")
+        result.note("media_missing", f"{many(result.quality['media_missing'], 'photo, voice or document message is', 'photo, voice or document messages are')} not in the export, so the content cannot be assessed.", "warning")
     if len(sessions) > 1:
         result.note("several_sessions", f"This export covers {len(sessions)} separate conversations (gaps of more than 24 hours).")
     if len(people) > 2:

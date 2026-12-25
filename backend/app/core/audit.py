@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import UTC
 from typing import Any
 
 from sqlalchemy import select, text
@@ -37,11 +38,10 @@ def record(session: Session, action: str, *, actor: str = "system", actor_id=Non
 
 def verify(session: Session) -> dict:
     """Recalculates every hash. Reports the first entry that does not fit."""
-    from datetime import timezone
 
     previous, checked = GENESIS, 0
     for row in session.scalars(select(AuditLog).order_by(AuditLog.id).execution_options(yield_per=500)):
-        expected = _digest(previous, row.at.astimezone(timezone.utc).isoformat(), row.actor, row.action, row.entity_type, row.entity_id, row.detail)
+        expected = _digest(previous, row.at.astimezone(UTC).isoformat(), row.actor, row.action, row.entity_type, row.entity_id, row.detail)
         if row.previous_hash != previous or row.hash != expected:
             return {"intact": False, "entries_checked": checked, "first_problem_id": row.id, "message": f"Entry {row.id} was changed, or an entry before it is missing."}
         previous, checked = row.hash, checked + 1

@@ -4,7 +4,6 @@ from __future__ import annotations
 import os
 import shutil
 import tempfile
-from functools import partial
 from pathlib import Path
 
 os.environ.setdefault("PYTHONUTF8", "1")
@@ -12,11 +11,11 @@ from app.localenv import read_env  # noqa: E402
 
 _env = read_env()
 _worker = os.environ.get("PYTEST_XDIST_WORKER", "")
-_schema = f"t_{_worker or 'main'}"
+SCHEMA = f"t_{_worker or 'main'}"
 _storage = Path(tempfile.mkdtemp(prefix="astro-tests-"))
 for _key in ("ASTRO_DATABASE_URL", "ASTRO_DATABASE_OWNER_URL"):
     _url = os.environ.get(_key) or _env.get(_key, "")
-    os.environ[_key] = _url.rsplit("/", 1)[0] + f"/astrolaabh_test?options=-csearch_path%3D{_schema}"
+    os.environ[_key] = _url.rsplit("/", 1)[0] + f"/astrolaabh_test?options=-csearch_path%3D{SCHEMA}"
 os.environ.update({"ASTRO_ENVIRONMENT": "testing", "ASTRO_STORAGE_DIR": str(_storage / "files"), "ASTRO_TEMP_DIR": str(_storage / "tmp"), "ASTRO_RETRIEVAL_DENSE": "false", "ASTRO_RATE_DEFAULT": "100000", "ASTRO_RATE_UPLOAD": "10000", "ASTRO_RATE_LOGIN": "10000"})
 
 import pytest  # noqa: E402
@@ -25,10 +24,10 @@ from fastapi.testclient import TestClient  # noqa: E402
 
 from app import models as m  # noqa: E402
 from app import seed  # noqa: E402
+from app.core.config import get_settings  # noqa: E402
 from app.core.db import engine, session_scope  # noqa: E402
 from app.core.security import hash_password  # noqa: E402
 from app.main import app as application  # noqa: E402
-from app.services import analysis as analysis_service  # noqa: E402
 from app.worker.runner import Worker  # noqa: E402
 
 PASSWORD = "Test-only-passphrase-9"
@@ -42,9 +41,9 @@ def database():
 
     owner = sa.create_engine(os.environ["ASTRO_DATABASE_OWNER_URL"])
     with owner.begin() as c:
-        c.execute(sa.text(f'drop schema if exists "{_schema}" cascade'))
-        c.execute(sa.text(f'create schema "{_schema}"'))
-        c.execute(sa.text(f'grant usage on schema "{_schema}" to astro_app'))
+        c.execute(sa.text(f'drop schema if exists "{SCHEMA}" cascade'))
+        c.execute(sa.text(f'create schema "{SCHEMA}"'))
+        c.execute(sa.text(f'grant usage on schema "{SCHEMA}" to astro_app'))
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
     config.set_main_option("script_location", str(Path(__file__).parents[1] / "migrations"))
     command.upgrade(config, "head")
@@ -53,7 +52,7 @@ def database():
     yield
     engine().dispose()
     with owner.begin() as c:
-        c.execute(sa.text(f'drop schema if exists "{_schema}" cascade'))
+        c.execute(sa.text(f'drop schema if exists "{SCHEMA}" cascade'))
     owner.dispose()
     shutil.rmtree(_storage, ignore_errors=True)
 
@@ -130,7 +129,7 @@ def as_(http):
 @pytest.fixture
 def worker(monkeypatch):
     """Runs waiting jobs in this process, with the rules only: the language model has its own benchmark."""
-    monkeypatch.setattr(analysis_service, "analyse", partial(analysis_service.analyse, use_model=False))
+    monkeypatch.setattr(get_settings(), "language_model", False)
     w = Worker("test-worker")
 
     def drain() -> list[str]:

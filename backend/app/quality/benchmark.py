@@ -3,6 +3,9 @@
     python -m app.quality.benchmark --no-model                     rules only, a few seconds
     python -m app.quality.benchmark --cases wa01,wa02              chosen cases with the default model
     python -m app.quality.benchmark --model llm/Qwen3.5-4B-Q4_K_M.gguf --out results.json
+    python -m app.quality.benchmark --held-out                     the cases never used while writing rules and prompts
+
+Held-out cases are left out unless they are asked for, so that nobody tunes the rules on them by accident.
 """
 from __future__ import annotations
 
@@ -20,31 +23,32 @@ from . import checks
 from .reference import sample_knowledge
 
 
-def load(names: list[str] | None = None, sets: tuple[str, ...] = ("whatsapp", "calls")) -> list[dict]:
+def load(names: list[str] | None = None, sets: tuple[str, ...] = ("whatsapp", "calls"), held_out: bool = False) -> list[dict]:
     root = Path(get_settings().datasets_dir)
     found = [json.loads(f.read_text(encoding="utf-8")) for s in sets for f in sorted((root / s).glob("*.json"))]
-    return [c for c in found if names is None or c["id"] in names]
+    return [c for c in found if (c["id"] in names if names else c["id"].startswith("h") == held_out)]
 
 
-def remember(base, cases: list[dict]) -> None:
-    """Looks up the references for every case once and keeps the answers, so the search model can be unloaded."""
+def remember(base, conversations: list[tuple[list, str]]) -> None:
+    """Looks up the references for every conversation (its lines and type) once and keeps the answers, so the search model can be unloaded."""
     from ..services.verification import from_wording
 
     found, search = {}, base.index.search
-    for case in cases:
-        for d in from_wording(checks.lines_of(case), case["type"]):
+    for lines, kind in conversations:
+        for d in from_wording(lines, kind):
             found.setdefault(d.statement, search(d.statement, 1))
     base.index.search = lambda query, limit=5, category=None, dense=True: found[query] if query in found and limit == 1 else search(query, limit, category, dense)
     embedder.release()
 
 
 def run_case(case: dict, base, *, model_file: str | None = None, use_model: bool = True, lines=None, quality: dict | None = None, rubric: dict | None = None):
+    """Analyses one case and compares the result with its labels, or with the corrections of a reviewer."""
     lines = lines or checks.lines_of(case)
     channel = "call" if case["id"].startswith(("ca", "hc")) else "whatsapp"
     rubric = rubric or rubrics.DEFAULTS[rubrics.rubric_key(channel, case["type"])]()
     started = time.monotonic()
     draft = analyse(lines, case["type"], rubric, base, quality=quality or {}, model_file=model_file, use_model=use_model)
-    found = checks.check(case, draft, lines)
+    found = checks.agrees(case, draft) if "corrections" in case else checks.check(case, draft, lines)
     return draft, found, round(time.monotonic() - started, 1)
 
 
@@ -54,14 +58,15 @@ def main() -> None:
     parser.add_argument("--sets", default="whatsapp,calls")
     parser.add_argument("--model")
     parser.add_argument("--no-model", action="store_true")
+    parser.add_argument("--held-out", action="store_true")
     parser.add_argument("--out")
     parser.add_argument("--all", action="store_true", help="also list the checks that passed")
     args = parser.parse_args()
     base = sample_knowledge(embeddings=not args.no_model)
     everything, report = [], []
-    cases = load(args.cases.split(",") if args.cases else None, tuple(args.sets.split(",")))
+    cases = load(args.cases.split(",") if args.cases else None, tuple(args.sets.split(",")), args.held_out)
     if not args.no_model:  # search first for all cases, then let the language model have the memory
-        remember(base, cases)
+        remember(base, [(checks.lines_of(c), c["type"]) for c in cases])
     for case in cases:
         draft, found, seconds = run_case(case, base, model_file=args.model, use_model=not args.no_model)
         everything += found

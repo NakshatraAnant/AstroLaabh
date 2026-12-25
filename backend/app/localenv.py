@@ -164,7 +164,7 @@ def ensure_certificate() -> str:
         name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "AstroLaabh Intelligence local server")])
         names: list[x509.GeneralName] = [x509.DNSName("localhost"), x509.IPAddress(ipaddress.ip_address("10.0.2.2"))]
         names += [x509.IPAddress(ipaddress.ip_address(a)) for a in lan_addresses()]
-        start = dt.datetime.now(dt.timezone.utc) - dt.timedelta(minutes=5)
+        start = dt.datetime.now(dt.UTC) - dt.timedelta(minutes=5)
         cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key()).serial_number(x509.random_serial_number())
                 .not_valid_before(start).not_valid_after(start + dt.timedelta(days=825)).add_extension(x509.SubjectAlternativeName(names), False)
                 .add_extension(x509.BasicConstraints(ca=False, path_length=None), True).sign(key, hashes.SHA256()))

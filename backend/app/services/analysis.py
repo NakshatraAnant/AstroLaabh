@@ -14,10 +14,11 @@ from dataclasses import dataclass, field
 
 from ..domain import asks, language, scoring, slots
 from ..domain import glossary as g
+from ..domain.wording import many
 from . import behaviours, consultation, prompts, verification
 from .behaviours import Material, Seen, conflict_text
 from .context import Context, QuestionResult
-from .llm import Chat, LlmError, count_tokens
+from .llm import Chat, count_tokens
 from .prompts import Line
 from .verification import ClaimDraft, ClaimResult, Fact, KnowledgeBase
 
@@ -62,6 +63,7 @@ class Draft:
     customer_report: dict | None = None
     usage: dict = field(default_factory=dict)
     timings: dict = field(default_factory=dict)
+    rules_only: bool = False
 
 
 class Reader:
@@ -95,7 +97,7 @@ class Reader:
 
 def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, quality: dict | None = None, model_file: str | None = None,
             progress: Progress = lambda p, s: None, use_model: bool = True) -> Draft:
-    """kind: sales | support | consultation. use_model=False runs only the rules; tests use it for exact, fast checks."""
+    """kind: sales | support | consultation. use_model=False runs only the rules, and the result says so."""
     started = time.monotonic()
     lines = [l for l in lines if l.role != "system" and "deleted" not in l.flags]
     quality = quality or {}
@@ -128,7 +130,7 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     findings = _findings(ctx, questions, claims, conflicts, facts, remedies, parameters)
     follow_ups = _follow_ups(ctx, questions, claims, findings, facts, conflicts)
     known = [p.confidence for p in parameters if p.confidence is not None]
-    draft = Draft(facts, questions, claims, parameters, overall, findings, follow_ups, _limits(ctx, overall), _attention(findings, overall), round(sum(known) / len(known), 2) if known else None, remedies, usage=reader.usage)
+    draft = Draft(facts, questions, claims, parameters, overall, findings, follow_ups, _limits(ctx, overall, use_model), _attention(findings, overall), round(sum(known) / len(known), 2) if known else None, remedies, usage=reader.usage, rules_only=not use_model)
     if kind == "consultation":
         draft.customer_report = consultation.customer_report(facts, remedies, lines, base, conflicts)
     draft.timings = {"total_seconds": round(time.monotonic() - started, 1), "model_seconds": reader.usage["seconds"], "model_calls": reader.usage["calls"], "parts": len(reader.windows)}
@@ -485,14 +487,16 @@ def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> 
     return unique
 
 
-def _limits(ctx: Context, overall: scoring.Overall) -> list[dict]:
+def _limits(ctx: Context, overall: scoring.Overall, use_model: bool) -> list[dict]:
     out = []
+    if not use_model:
+        out.append({"code": "rules_only", "label": "Language model not used", "message": "Only the fixed rules read this conversation. What needs the language model was left out of the score, not counted as missing.", "refs": []})
     unknown = [l.ref for l in ctx.lines if l.role == "unknown"]
     weak = [l.ref for l in ctx.lines if (l.confidence or 0) < 0.6]
     if unknown:
-        out.append({"code": "uncertain_attribution", "label": "Uncertain attribution", "message": f"The speaker of {len(unknown)} message(s) is not known. They were not used as evidence about the team member.", "refs": unknown[:10]})
+        out.append({"code": "uncertain_attribution", "label": "Uncertain attribution", "message": f"The speaker of {many(len(unknown), 'message', 'messages')} is not known. Messages without a known speaker were not used as evidence about the team member.", "refs": unknown[:10]})
     if weak:
-        out.append({"code": "unclear_text", "label": "Requires verification", "message": f"{len(weak)} passage(s) were hard to read or hear. Findings that rely on them have lower confidence.", "refs": weak[:10]})
+        out.append({"code": "unclear_text", "label": "Requires verification", "message": f"{many(len(weak), 'passage was', 'passages were')} hard to read or hear. Findings that rely on this have lower confidence.", "refs": weak[:10]})
     if ctx.starts_mid:
         out.append({"code": "start_missing", "label": "Insufficient context", "message": "The conversation starts part-way through. Earlier messages may change these findings.", "refs": []})
     if ctx.ends_mid:

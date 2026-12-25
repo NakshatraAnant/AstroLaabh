@@ -74,8 +74,9 @@ def dashboard(s: Session, f: Filter) -> dict:
     states = dict(s.execute(select(m.Conversation.status, func.count()).where(*_where(f)).group_by(m.Conversation.status)).all())
 
     def average(keep) -> dict:
-        scores = [r.overall_score for r in rows if keep(r) and r.overall_score is not None]
-        return {"average": _mean(scores), "scored": len(scores), "analysed": sum(1 for r in rows if keep(r)), "enough_data": len(scores) >= ENOUGH}
+        group = [r for r in rows if keep(r)]
+        scores = [r.overall_score for r in group if r.overall_score is not None]
+        return {"average": _mean(scores), "coverage": _mean([r.evidence_coverage for r in group if r.overall_score is not None]), "scored": len(scores), "analysed": len(group), "enough_data": len(scores) >= ENOUGH}
 
     risks = dict(s.execute(select(m.Finding.severity, func.count(func.distinct(m.Finding.conversation_id))).where(m.Finding.analysis_id.in_(ids), m.Finding.category == "risk", m.Finding.status.in_(("open", "escalated"))).group_by(m.Finding.severity)).all())
     questions = dict(s.execute(select(m.Question.status, func.count()).where(m.Question.analysis_id.in_(ids)).group_by(m.Question.status)).all())

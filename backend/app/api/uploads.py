@@ -36,6 +36,7 @@ def _view(u: m.Upload) -> dict:
 
 @router.post("", status_code=201)
 def start(body: NewUpload, user: User, s: Db) -> dict:
+    """Announces a file. It is then sent in parts, so a lost connection does not mean starting again."""
     settings = get_settings()
     if not (user.can("conversations.upload") or user.can("knowledge.upload")):
         user.need("conversations.upload")
