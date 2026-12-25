@@ -30,6 +30,8 @@ _FUTURE = re.compile(r"\b(ja|jaa|aa|kha|laa?|bataa?|banaa?|karvaa?|dikhaa?|paa?|
 _STEM = {"pahan": "pehen", "poochh": "pooch", "puchh": "pooch", "banva": "banwa", "karva": "karwa", "mangva": "mangwa", "kah": "keh", "batla": "batla", "batlaa": "batla", "jaa": "ja", "laa": "la", "bataa": "bata", "banaa": "bana", "karvaa": "karwa", "dikhaa": "dikha", "paa": "pa", "milaa": "mila", "sunaa": "suna", "bulaa": "bula", "banvaa": "banwa", "mangvaa": "mangwa",
          "pahunchaa": "pahuncha"}
 _WORD = re.compile(r"[A-Za-z]+")
+# Speech models write many names in small letters. "sun" and "moon" stay as they are, "may" and "march" are also other words.
+_NAMES = {n.lower(): n for n in "Mercury Venus Mars Jupiter Saturn Rahu Ketu Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February April June July August September October November December WhatsApp Google Hanuman Ganga Lakshmi Diwali India Hindi English".split()}
 # After a number and before anything else these can only be the weight unit, which English models do not know.
 _RATTI = re.compile(r"(?<=\d )(?:vetti|vetty|retti|rakti|raktee|rati|ratty|rutty|ruttie|rutti|rathi|rattie|ratthi|ratee|rothy)\b(?!\s+(?:devi|kumar|ji|agnihotri)\b)|(?<=paanch )(?:rakti|rati|retti|vetti)\b|(?<=saat )(?:rakti|rati|retti|vetti)\b|(?<=chhe )(?:rakti|rati|retti|vetti)\b", re.IGNORECASE)
 _BRAND = re.compile(r"\bastro\s*(?:laabh|labh|lab|lap|laab|love|lav)\b", re.IGNORECASE)
@@ -45,7 +47,8 @@ def usual(text: str) -> str:
     text = _POLITE.sub(lambda m: f"{m[1]}jiye{m[2] or ''}", text)
     text = _REQUEST.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}iye{m[2] or ''}"), text)
     text = _FUTURE.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}ye{m[2]}"), text)
-    return _WORD.sub(lambda m: _like(m[0], _WORDS[m[0].lower()]) if m[0].lower() in _WORDS else m[0], text)
+    text = _WORD.sub(lambda m: _like(m[0], _WORDS[m[0].lower()]) if m[0].lower() in _WORDS else m[0], text)
+    return _WORD.sub(lambda m: _NAMES.get(m[0].lower(), m[0]), text)
 
 
 def weights(text: str) -> tuple[str, bool]:

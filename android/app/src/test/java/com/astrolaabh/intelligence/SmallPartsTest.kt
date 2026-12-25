@@ -2,6 +2,7 @@ package com.astrolaabh.intelligence
 
 import com.astrolaabh.intelligence.core.data.Session
 import com.astrolaabh.intelligence.core.net.Criterion
+import com.astrolaabh.intelligence.core.net.Feedback
 import com.astrolaabh.intelligence.core.net.RubricDefinition
 import com.astrolaabh.intelligence.core.net.RubricParameter
 import com.astrolaabh.intelligence.core.net.Scope
@@ -18,10 +19,12 @@ import com.astrolaabh.intelligence.core.ui.whole
 import com.astrolaabh.intelligence.feature.admin.changes
 import com.astrolaabh.intelligence.feature.admin.temporaryPassword
 import com.astrolaabh.intelligence.feature.admin.weight
+import com.astrolaabh.intelligence.feature.quality.correction
 import com.astrolaabh.intelligence.feature.report.fileName
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
+import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -79,6 +82,18 @@ class SmallPartsTest {
         assertTrue(changes(before, before).isEmpty())
         val after = before.copy(parameters = listOf(before.parameters[0].copy(weight = 55.0, criteria = listOf(Criterion("x", "new text", "yes", "no"), Criterion("y", "other"))), before.parameters[1]))
         assertEquals(listOf(body("key" to "a", "weight" to 55.0, "criteria" to listOf(body("key" to "x", "text" to "new text")))), changes(before, after))
+    }
+
+    /** The page once showed "score 5, status assessed, ai score 5, parameter communication". */
+    @Test fun correctionsAreWrittenInTheWordsOfTheReport() {
+        fun read(target: String, original: String, corrected: String) = correction(Feedback("x", target = target, original = Json.parseToJsonElement(original), corrected = Json.parseToJsonElement(corrected))).run { listOf(about, quote, before, after) }
+        assertEquals(listOf("Score for communication", null, "5 of 5", "4 of 5"), read("score", """{"score":3,"status":"assessed","ai_score":5,"parameter":"communication"}""", """{"score":4,"status":"assessed"}"""))
+        assertEquals(listOf("Score for next steps", null, "Too little context", "2 of 5"), read("score", """{"score":null,"status":"insufficient_context","ai_score":null,"parameter":"next_steps"}""", """{"score":2,"status":"assessed"}"""))
+        assertEquals(listOf("Score for product knowledge", null, "2 of 5", "Not observable"), read("score", """{"score":2,"status":"assessed","ai_score":2,"parameter":"knowledge"}""", """{"score":null,"status":"not_observable"}"""))
+        assertEquals(listOf("Customer question", "When will it arrive?", "Not answered", "Answered in part"), read("question", """{"status":"unanswered","text":"When will it arrive?","ref":"M4"}""", """{"status":"partly"}"""))
+        assertEquals(listOf("Statement about a product or remedy", "Wear it on Sunday.", "Contradicted by available source", "Needs more information"), read("claim", """{"status":"contradicted","statement":"Wear it on Sunday.","earlier_decision":null}""", """{"decision":"needs_more_information"}"""))
+        assertEquals(listOf("Promises a guaranteed result", null, "Needs attention", "Dismissed"), read("finding", """{"kind":"guarantee","title":"Promises a guaranteed result","status":"open"}""", """{"status":"dismissed"}"""))
+        assertEquals(listOf("Something new", null, "a 1", "b 2"), read("something_new", """{"a":1}""", """{"b":2}"""))
     }
 
     @Test fun filtersAreSentToTheServer() {

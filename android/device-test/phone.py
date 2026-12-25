@@ -139,7 +139,9 @@ class Phone:
         if self.level != 28:
             return False
         self.hide_keyboard()
-        self.shell("input keyevent 261")  # "next field", which no text field takes for a letter
+        # After a touch only text fields can have the focus. "End of the line" is a harmless key that ends this state.
+        # "Next field" then goes on to a button, or to another text field, and then the next attempt moves on from there.
+        self.shell("input keyevent 123 261")
         return True
 
     def texts(self) -> list[str]:
@@ -281,7 +283,10 @@ class Phone:
     def typed(self, label: str, text: str, clear: bool = True, secret: bool = False, end: bool = False, below: str | None = None) -> None:
         """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb."""
         field = self.field(label, below)
-        self.touch(field)
+        if end:  # the cursor goes where the finger is
+            self.shell(f"input tap {field.box[2] - 24} {field.box[3] - 24}")
+        else:
+            self.touch(field)
         if self.level == 28:
             self.wait_keyboard(label)
         else:
@@ -298,7 +303,7 @@ class Phone:
         if secret:
             if len(shown) != len(text):
                 raise Missing(f"The field “{label}” holds {len(shown)} characters instead of {len(text)}")
-        elif (" ".join(text.split()) != shown) if clear else (" ".join(text.split()) not in shown):
+        elif (" ".join(text.split()) != shown) if clear else not shown.endswith(" ".join(text.split())) if end else (" ".join(text.split()) not in shown):
             raise Missing(f"The field “{label}” shows “{shown}” instead of “{text}”")
 
     def wait_focus(self, label: str) -> None:

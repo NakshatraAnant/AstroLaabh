@@ -204,7 +204,8 @@ fun AuditScreen() {
 
 @Composable
 private fun AuditLine(a: AuditEntry) = Strip(spacing = 3.dp) {
-    Text(EVENTS[a.action] ?: a.action.replace('.', ' ').replace('_', ' ').capital(), color = Astro.colors.ink, style = Type.strong)
+    val event = EVENTS[a.action] ?: a.action.replace('.', ' ').replace('_', ' ').capital()
+    Text(if (a.entityType == "setting" && a.entityId != null) "$event: ${a.entityId.replace('_', ' ')}" else event, color = Astro.colors.ink, style = Type.strong)
     Note(listed(dateTime(a.at), a.actor ?: "the server", a.ip))
     if (a.detail.isNotEmpty()) Note(a.detail.entries.joinToString(", ") { (key, value) -> "${key.replace('_', ' ')}: ${plain(value)}" }.take(400))
 }

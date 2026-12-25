@@ -18,7 +18,10 @@ from .prompts import Line
 
 INSTRUCTIONS = {
     "weight_ratti": "Weight", "weight_carat": "Weight", "metal": "Metal", "finger": "Finger", "hand": "Hand", "day": "Day to start wearing", "time": "Time", "count": "Repetitions", "duration": "Duration",
+    "before": "Before wearing",
 }
+# "Before that, keep it in raw milk and Ganga water for ten minutes"
+_PREPARE = re.compile(r"\b(?:raw milk|kachch?[ae] doodh|ganga ?(?:jal|water)|panchamrit|panchamrut|energi[sz]\w+|purif(?:y|ied|ication)|cleans\w+|abhimantrit|shuddh|pran ?prat\w+)\b|कच्चे दूध|गंगाजल|गंगा जल|अभिमंत्रित|शुद्ध", re.IGNORECASE)
 TIMES = {"morning": "Morning", "evening": "Evening", "bath": "after bathing"}
 _WEAR = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|ring|angoothi|anguthi|locket|pendant|ungli|finger|पहन|धारण|अंगूठी", re.IGNORECASE)
 _DURATION = re.compile(r"trial|try|test|wear|pehn|pahen|tak|continue|lagatar|continuous|for|के लिए|तक", re.IGNORECASE)
@@ -92,6 +95,12 @@ _RITUALS = {f"{name} shanti puja": rf"\b(?:{said})(?:\s+(?:dosh|dosha|graha?))?\
     "Mangal": "mangal|mars", "Rahu": "rahu", "Ketu": "ketu", "Guru": "guru|brihaspati|jupiter", "Budh": "budh|mercury", "Shukra": "shukra|venus", "Surya": "surya", "Chandra": "chandra"}.items()} | _RITUALS
 _FAST = re.compile(r"\b(?:fast(?:ing|s)?|vrat|upvas|upwas)\b|व्रत|उपवास", re.IGNORECASE)
 _GIVE = re.compile(r"\b(?:donate|feed)\s+((?:[a-z]+\s+){0,3}?[a-z]+)(?=\s+(?:on|to|every|in|at|for|as|once|daily|also)\b|\s*[.,;!?]|\s*$)|((?:[a-z]+\s+){1,3}?)(?:ka |ki |ke )?(?:daan|dan)\b(?!\w)|([\u0900-\u097f]+(?:\s+[\u0900-\u097f]+)?)\s+(?:का )?दान", re.IGNORECASE)
+_GIVE_TO = re.compile(r"\bgive\s+((?:[a-z]+\s+){0,4}?[a-z]+)\s+to\s+(?:(?:a|an|the|some)\s+)?(?:(?:poor|needy|hungry|blind|old)\b|some(?:one|body) (?:who|in need|poor|needy)|people (?:who|in need)|temple\b|orphanage\b|beggars?\b|charity\b)", re.IGNORECASE)
+# "Give green fodder to a cow on Wednesdays", "gaay ko roti khilaiye". The food is named only when the word is a food, because speech recognition mishears it easily.
+_ANIMALS = {"a cow": r"cows?|gaa?y|gaai|gau|गाय", "birds": r"birds?|pigeons?|pakshi\w*|chidiy\w*|kabutar\w*|पक्षि\S*|चिड़िय\S*|कबूतर\S*", "dogs": r"dogs?|kutt[aeo]\w*|कुत्त\S*", "crows": r"crows?|kau[wv]?[aeo]\w*|कौ[एव]\S*", "ants": r"ants?|chee?nt\w*|चींटि\S*", "fish": r"fish(?:es)?|mach?hl\w*|मछल\S*"}
+_FEEDS = {name: re.compile(rf"\bgive\s+([^.?!]{{0,40}}?)\s*\bto\s+(?:(?:a|an|the|some|one)\s+)?(?:\w+\s+)?(?:{said})(?![\w\u0900-\u097f])|(?<![\w\u0900-\u097f])(?:{said})\s+(?:ko|को)\s+([^.?!।]{{0,40}}?)\s*(?:khila\w*|di(?:jiye|jie)\w*|daa?l\w*|dena|de(?:n|in)?\b|do\b|खिला\S*|दीजिए|दें|डाल\S*)", re.IGNORECASE) for name, said in _ANIMALS.items()}
+_FOOD = re.compile(r"^(?:(?:some|a|an|the|green|fresh|dry|hara|hari|thodi|thoda|ek)\s+)*(?:fodder|grass|roti|rotis|chapatis?|bread|jaggery|gud|rice|grains?|seeds?|milk|spinach|palak|bananas?|fruits?|vegetables?|sabzi|chana|dal|flour|aa?ta|sugar|water|paani|wheat|bajra|leaves|chaa?ra|ghaas|daana|dana|चारा|रोटी|गुड़|दाना|आटा|पानी|घास)$", re.IGNORECASE)
+_GIVES_ADVICE = re.compile(r"(?<!\bi )(?<!\bwe )(?<!\bthey )(?<!\bhe )(?<!\bshe )(?<!people )(?<!\bnot )(?<!n't )(?<!\bto )\bgive\b|\b(?:khila(?:iye|o|na|en|ein)|daa?l(?:iye|o|na|en|ein)|di(?:jiye|jie)|dena)\b|खिला(?:इए|एं|एँ|ओ|ना)|डाल(?:िए|ें|ना)|दीजिए|दें", re.IGNORECASE)
 _YANTRA = re.compile(r"((?:[a-z]+\s+)?yantra)\b|यंत्र", re.IGNORECASE)
 _DO = re.compile(
     r"\b(?:i (?:would )?(?:recommend|suggest|advise)|recommend\w*|suggest\w*|you (?:should|can|may|need to|must|have to)|(?:he|she|they) (?:should|can|must)|should (?:wear|take|do|chant|keep)|please (?:wear|chant|do|keep|donate)|wear (?:a |an |the |it|this)|take (?:a |an |the )?\w+|chant|recite|donate|feed|offer|light|keep a|also keep|do the|perform|(?:salah|sujhav|sujhaav|raay)\s+(?:d(?:unga|ungi|oonga|oongi|eta|eti|enge|ena|i|iya)|hai|yahi|yeh|ye)|(?:meri|mera|hamari|hamara)\s+(?:salah|sujhav|sujhaav|raay)"
@@ -223,6 +232,13 @@ def _mentions(lines: list[Line], mantras: list[str]) -> list[_Mention]:
             if thing and not re.fullmatch(r"(?:it|them|this|that|also|please|aap|is|ki|ka)", thing, re.IGNORECASE):
                 verb = "Feed" if m.group().lower().startswith("feed") else "Donate"
                 add(("donation", g.fold(thing.split()[-1])), f"{verb} {thing}", "donation", m.start(), m.end())
+        for m in _GIVE_TO.finditer(text):
+            thing = re.sub(r"^(?:also|some|a|an|the)\s+", "", " ".join(m.group(1).split()), flags=re.IGNORECASE)
+            add(("donation", g.fold(thing.split()[-1])), f"Donate {thing}", "donation", m.start(), m.end())
+        for animal, pattern in _FEEDS.items():
+            for m in pattern.finditer(text):
+                food = " ".join((m.group(1) or m.group(2) or "").split())
+                add(("donation", animal), f"Feed {food} to {animal}" if _FOOD.match(food) else f"Feed {animal}", "donation", m.start(), m.end())
         for m in _FAST.finditer(text):
             if re.search(r"(?:very|so|too|how)\s*$", text[:m.start()], re.IGNORECASE):
                 continue
@@ -244,7 +260,7 @@ def _stance(text: str, mention: _Mention) -> str | None:
     clause = _clause(text[low:high], mention.gem) if mention.gem else text[low:high]
     if _AGAINST.search(clause):
         return "advised_against"
-    if _DO.search(clause) or (_TO_DO.search(clause) and not _OWN_PLAN.search(clause)) or (mention.type == "mantra" and _SAY.search(clause) and not _WE_SAY.search(clause)):
+    if _DO.search(clause) or (mention.type == "donation" and _GIVES_ADVICE.search(clause)) or (_TO_DO.search(clause) and not _OWN_PLAN.search(clause)) or (mention.type == "mantra" and _SAY.search(clause) and not _WE_SAY.search(clause)):
         return "recommended"
     return None
 
@@ -325,7 +341,7 @@ def _practice(remedy: Remedy, mentions: list[_Mention], lines: list[Line], at: d
         low, high = _sentence_at(x.line.text, x.start)
         for s in slots.extract(x.line.text[low:high]):
             if s.attribute in ("count", "day", "time") and s.attribute not in details and not (remedy.type == "fast" and s.attribute == "day"):
-                shown = re.sub(r"\s+", " ", s.text) if s.attribute == "count" else _value(s.attribute, s.value)
+                shown = _times(s) if s.attribute == "count" else _value(s.attribute, s.value)
                 details[s.attribute] = {"attribute": s.attribute, "label": "Day" if s.attribute == "day" else INSTRUCTIONS[s.attribute], "value": shown[0].upper() + shown[1:], "refs": [x.line.ref], "conflict": False}
         when = re.search(r"\b(?:before (?:sleeping|bed|sunrise|eating)|every (?:day|morning|evening|night)|daily|roz|once a (?:day|week)|sone se pehle)\b", x.line.text[low:high], re.IGNORECASE)
         if when and "time" not in details:
@@ -416,6 +432,9 @@ def _instructions(lines: list[Line]) -> dict[str, list[dict]]:
             if gem is None or (attribute in ("day", "time") and not _WEAR.search(" ".join(l.text for l in lines[max(0, i - 2):i + 1]))):
                 continue
             per.setdefault((gem, attribute), []).append(s.text if attribute == "duration" else s.value)
+        for sentence in language.sentences(line.text):
+            if (found := _PREPARE.search(sentence)) and not sentence.endswith("?") and (gem := subject_at(lines, i, line.text.find(sentence) + found.start(), window=10)):
+                per.setdefault((gem, "before"), []).append(short(sentence.strip(" .!।"), 200))
         for (gem, attribute), values in per.items():
             unique = list(dict.fromkeys(values))
             gathered.setdefault(gem, {}).setdefault(attribute, []).append((unique, line.ref, bool(_OR.search(line.text)) or attribute == "metal"))
@@ -426,11 +445,18 @@ def _instructions(lines: list[Line]) -> dict[str, list[dict]]:
             if not mentions:
                 continue
             sets = [set(map(str, v)) for v, _, _ in mentions]
-            conflict = any(not (a & b) for i, a in enumerate(sets) for b in sets[i + 1:]) or any(len(v) > 1 and not either and attribute in ("finger", "hand", "day") for v, _, either in mentions)
+            conflict = attribute != "before" and any(not (a & b) for i, a in enumerate(sets) for b in sets[i + 1:]) or any(len(v) > 1 and not either and attribute in ("finger", "hand", "day") for v, _, either in mentions)
             values = list(dict.fromkeys(v for vs, _, _ in mentions for v in vs))
-            shown = [v if attribute == "duration" else _value(attribute, v) for v in values]
-            out.setdefault(gem, []).append({"attribute": attribute, "label": INSTRUCTIONS[attribute], "value": (" / " if conflict else ", " if attribute == "time" else " or ").join(shown), "refs": list(dict.fromkeys(r for _, r, _ in mentions)), "conflict": conflict})
+            shown = [v if attribute == "duration" else f"“{v}”" if attribute == "before" else _value(attribute, v) for v in values]
+            out.setdefault(gem, []).append({"attribute": attribute, "label": INSTRUCTIONS[attribute], "value": (" / " if conflict else ", " if attribute in ("time", "before") else " or ").join(shown), "refs": list(dict.fromkeys(r for _, r, _ in mentions)), "conflict": conflict})
     return out
+
+
+def _times(count) -> str:
+    """"one hundred and eight times" -> "108 times"."""
+    text = " ".join(count.text.split())
+    spoken = next(iter(g.numbers(text)), None)
+    return f"{spoken[0]:g}{text[spoken[2]:]}" if spoken and spoken[1] == 0 else text
 
 
 def _repetitions(remedy: Remedy, lines: list[Line], at: dict[str, int]) -> list[dict]:
@@ -439,7 +465,7 @@ def _repetitions(remedy: Remedy, lines: list[Line], at: dict[str, int]) -> list[
             if line.role == "team":
                 counts = [s for s in slots.extract(line.text) if s.attribute == "count"]
                 if counts:
-                    return [{"attribute": "count", "label": "Repetitions", "value": re.sub(r"\s+", " ", counts[0].text), "refs": [line.ref], "conflict": False}]
+                    return [{"attribute": "count", "label": "Repetitions", "value": _times(counts[0]), "refs": [line.ref], "conflict": False}]
     return []
 
 
@@ -513,7 +539,7 @@ def customer_report(facts: dict, remedies: list[Remedy], lines: list[Line], base
         else:
             others.append(item)
     return {
-        "overview": _overview(facts, remedies, any(c.get("about") == "gemstones" for c in clarify)), "observations": [{"text": o["text"], "refs": o["refs"]} for o in facts.get("observations", []) if not language.team_risks(o["text"])],
+        "overview": _overview(facts, remedies, any(c.get("about") == "gemstones" for c in clarify)), "observations": [{"text": o["text"][:1].upper() + o["text"][1:], "refs": o["refs"]} for o in facts.get("observations", []) if not language.team_risks(o["text"])],
         "gemstones": gemstones, "mantras_rituals": practices, "other_remedies": others,
         "next_steps": [{"text": f"Your astrologer said: “{s['text']}”", "refs": s["refs"]} for s in facts.get("next_steps", [])], "clarifications": clarify,
     }

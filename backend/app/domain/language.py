@@ -4,9 +4,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from . import glossary as g
+
 _Q_WORDS = (
     r"\b(?:what|when|where|which|why|who|how|can (?:you|i|we)|could you|is (?:it|this|there)|are (?:you|these|there)|do (?:you|i)|does (?:it|this)|will (?:it|this|you|i)|should i|"
-    r"kya|kaise|kaisa|kaisi|kitn[aei]|kab|kahan|kahaan|kaha|kaun ?s[aei]|kon ?s[aei]|kaun|kyun|kyu|kyon|kis ?(?:din|ungli|finger|metal|dhatu)|konsa)\b|(?:क्या|कैसे|कैसा|कितन[ाेी]|कब|कहाँ|कहां|कौन|क्यों|किस)"
+    r"kya|kaise|kaisa|kaisi|kitn[aei]|kab|kahan|kahaan|(?<!ne )kaha(?!\s+(?:ki|tha|thi|gaya|jaa?|jaa?ta)\b)|kaun ?s[aei]|kon ?s[aei]|kaun|kyun|kyu|kyon|kis ?(?:din|ungli|finger|metal|dhatu)|konsa)\b|(?:क्या|कैसे|कैसा|कितन[ाेी]|कब|कहाँ|कहां|कौन|क्यों|किस)"
 )
 _QUESTION = re.compile(_Q_WORDS, re.IGNORECASE)
 _NOT_QUESTION = re.compile(r"^(?:ok(?:ay)?|thik hai|theek hai|haan|ji|yes|no|nahi|thanks?|thank you|shukriya|dhanyavaad|great|good)\b[\s.!]*$", re.IGNORECASE)
@@ -52,6 +54,31 @@ def is_chaser(text: str) -> bool:
     return bool(_CHASER.match(text.strip()))
 
 
+# "On Tuesdays, when the shop is closed, we go to the temple": without a question mark, these words mostly join two parts of a statement
+_JOINING = re.compile(r"(?:what|when|where|which|why|who|how)$", re.IGNORECASE)
+_VERB_FIRST = r"(?:is|are|was|were|will|would|shall|should|can|could|do|does|did|has|have|may)\b"
+_OPENS = r"^\W*(?:(?:and|but|so|then|also|or|now|well|actually|please|pls|plz|kindly|ok(?:ay)?|hi+|hello+|hey|dear|sir|madam|ma'?am|ji|bhaiya|yes|no|haan|nahi|acc?ha|theek hai|aur|to|toh|great|nice|fine|thanks?|thank you|good (?:morning|afternoon|evening))\b\W*)*"
+_ASKS_FIRST = re.compile(_OPENS + r"(?:what|when|where|which|why|who|how)\b", re.IGNORECASE)
+_THEN_TELLS = re.compile(_OPENS + rf"(?:when|where|what|who|how)\s+(?!{_VERB_FIRST}|(?:much|many|long|soon|far|about)\b)[^,]*,\s*(?!(?:what|when|where|which|why|who|how|{_VERB_FIRST}))\S", re.IGNORECASE)
+_ASKS_LATER = re.compile(
+    rf"(?:[,;:–-]\s*|\b(?:and|but|so|then|or|also|sir|madam|ma'?am|ji|please)\s+)(?:(?:what|when|where|why|how|who)\s+{_VERB_FIRST}|(?:what|which)\s+(?!{_VERB_FIRST}|(?:i|you|we|he|she|it|they|the|my|your|his|her|our|often|also|means?)\b)\w+(?:\s+\w+)?\s+{_VERB_FIRST}|what about\b)"
+    r"|\bhow (?:much|many|long|soon|far)\b|\b(?:how|when|where|why|what)\W*$"
+    rf"|(?<!\bat)(?<!\bup)(?<!\bof)(?<!\bis)(?<!\bto)(?<!\bget)(?<!\bsee)(?<!\bknow)(?<!\bthat)(?<!\babout)\s(?:what (?:is|are|will be) (?:the|your|its|this|that)|when (?:will|can|do|does|is|are) (?:i|you|we|it|this|that|they|the|my|your))\b"
+    r"|\b(?:tell me|let me know|(?:want|wanted|like|need) to (?:know|ask|understand)|not (?:sure|clear)|no idea|(?:don'?t|do not|didn'?t|did not) (?:know|understand)|confus\w+|wonder\w*|asking|my question|doubt|please (?:explain|clarify|confirm|advise|guide|suggest))\b[^.?!]{0,40}\b(?:what(?! to do\b)|when|where|which|why|who|how)\b", re.IGNORECASE)
+_THAT_IS_IT = re.compile(r"\b(?:that|this|it|thing|problem|point|reason|issue|matter|idea|plan) is (?:it|this|there)$", re.IGNORECASE)
+
+
+def _really_asks(text: str, word: re.Match) -> bool:
+    """Whether a question word asks something in a text that has no question mark."""
+    if _THAT_IS_IT.search(text[:word.end()]):
+        return False
+    if not _JOINING.match(word.group()) or "[" in text[max(0, word.start() - 2):word.end() + 2]:
+        return True
+    if first := _ASKS_FIRST.match(text):
+        return not _THEN_TELLS.match(text) or bool(_ASKS_LATER.search(text, first.end()))
+    return bool(_ASKS_LATER.search(text))
+
+
 def is_question(text: str) -> bool:
     clean = text.strip()
     if _SMALL_TALK.match(clean) or is_chaser(clean):
@@ -62,7 +89,7 @@ def is_question(text: str) -> bool:
         return False
     if _RHETORICAL.search(clean) and len(clean) < 40:
         return False
-    return "?" in clean or bool(_QUESTION.search(clean))
+    return "?" in clean or any(_really_asks(clean, m) for m in _QUESTION.finditer(clean))
 
 
 _LEAD = re.compile(r"^\W*(?:(?:ok(?:ay)?|h+i+|hello+|hey|dear|namaste|namaskar|good (?:morning|afternoon|evening)|thanks?|thank you|sir|madam|ma'?am|ji|bhaiya|great|nice|fine|yes|haan|(?:theek|thik) hai|ach?h?a)\b\W*)+", re.IGNORECASE)
@@ -118,7 +145,7 @@ _TEAM_RULES: list[tuple[str, str, str, str, str]] = [
     ("guaranteed_result", "high", "Promises a guaranteed result", rf"{_SURE}[^.!?\n]{{0,60}}{_OUTCOME}|{_OUTCOME}[^.!?\n]{{0,60}}{_SURE}|{_DATED}|{_MY_WORD}",
      "Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled."),
     ("health_claim", "high", "Makes a health or medical claim",
-     r"\b(?:cure|cures|cured|heal|heals|treats?)\b[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)|\b(?:does not|doesn'?t|do not|don'?t|no longer|never|not) (?:even )?(?:need|require|take)s? (?:(?:any|his|her|the|my|your|their) )?(?:more )?(?:insulin|medicines?|tablets?|doctors?|surgery|operation|injections?|dawai|dawa)\b",
+     r"\b(?:cure|cures|cured|heal|heals)\b[^.!?\n]{0,50}|\btreats?\b(?!\s+(?:him|her|them|you|me|us|people|others|everybody|everyone|each other|one another|yourself|(?:your|the|my|our|all) (?:\w+ )?(?:workers?|staff|employees?|girls?|boys?|children|kids|family|wife|husband|mother|father|parents|in-laws|customers?|guests?|people|neighbou?rs?))\b[^.!?\n]{0,20}\b(?:well|nicely|kindly|gently|fairly|equally|badly|better|right|respect\w*|love|care|like|as)\b)[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)|\b(?:does not|doesn'?t|do not|don'?t|no longer|never|not) (?:even )?(?:need|require|take)s? (?:(?:any|his|her|the|my|your|their) )?(?:more )?(?:insulin|medicines?|tablets?|doctors?|surgery|operation|injections?|dawai|dawa)\b",
      "Gemstones and remedies must not be presented as medical treatment."),
     ("financial_promise", "high", "Promises a financial outcome", r"(?:lottery|share market|stock market|satta|crorepati|karodpati|loan|karz|karza|double)[^.!?\n]{0,50}(?:profit|jeet|win|khatam|clear|pakka|sure|ho jayega|ban jaoge|milega)|\b(?:loans?|karz\w*|debts?|emis?|udhaa?r)\b[^.!?\n]{0,40}(?:\b(?:will|shall)\b[^.!?\n]{0,25}\b(?:gone|paid|over|finish\w*|end\w*|vanish\w*|disappear\w*)|\b(?:utar|chuk|khatam ho|poora ho|pura ho)\s*ja(?:ye|e)?g[aei]\b)",
      "Financial results cannot be promised."),
@@ -157,18 +184,18 @@ NEXT_STEP = re.compile(
     r"|\b(?:bhej|bata|book kar|call kar|check kar\w*|confirm kar\w*|update kar|dispatch kar|share kar|arrange kar|test kar\w*|bana|dila|kar|baat kar|mil|le)\s*(?:dunga|dungi|denge|doonga|doongi|raha hoon|rahi hoon|raha hun|rahi hun|rahe hain|raha hu|rahi hu|diya hai|di hai|dijiye|dijiyega|dena|lijiye|lijiyega|lenge|lunga|lungi|loonga|loongi|sakte hain|deta hoon|deti hoon|karunga|karungi|karenge)\b"
     r"|\b(?:karunga|karungi|karenge|bhejunga|bhejungi|bhejenge|bataunga|bataungi|batayenge)\b"
     r"|(?:भेज|बता|कर|बुक कर|दे|मिल)\s*(?:दूँगी|दूँगा|दूंगी|दूंगा|देंगे|रहा हूँ|रही हूँ|रहा हूं|रही हूं|दीजिए|दीजिएगा|दिया है|लीजिए|लेंगे)|(?:करूँगा|करूँगी|करेंगे|भेजेंगे)"
-    r"|\b(?:next (?:session|call|step|consultation|appointment)|follow[- ]?up|(?:speak|talk|meet|connect) again|phir (?:se )?baat|dobara baat|agli (?:baar|call))\b", _IC)
+    r"|\b(?:next (?:sessions?|calls?|steps?|consultations?|appointments?)|follow[- ]?up|(?:speak|talk|meet|connect) again|phir (?:se )?baat|dobara baat|agli (?:baar|call))\b", _IC)
 COMMITMENT = re.compile(
     r"\b(?:i|we)(?:'m| am|'re| are) (?:also |now |just |already |right now )?(?:sending|sharing|booking|arranging|dispatching|shipping|preparing|replacing|refunding|registering|scheduling|forwarding)\b|"
-    rf"\b(?:i|we)(?:'ll| will| shall| am going to| are going to|'m going to)\s+(?:also |then |now |just |personally |surely |definitely |certainly )?(?:{_STEP}|pay|order|buy|wear|try|think|do|start|look|ask|come|bring|keep|write|note|chant)\b"
+    rf"\b(?:i|we)(?:'ll| will| shall| am going to| are going to|'m going to)\s+(?:also |then |now |just |personally |surely |definitely |certainly )?(?:{_STEP}|pay|order|buy|wear|try|think|do|start|begin|look|ask|come|bring|keep|write|note|chant|make|visit|meet|go(?! (?:through|over|into|on|ahead|to (?:the |a )?(?:consumer|police|court|lawyer))))\b"
     r"|\b(?:bhej|bata|book kar|call kar|check kar|confirm kar|update kar|dispatch kar|share kar|arrange kar|test kar\w*|bana|dila|baat kar|kar|le|order kar|pehn|pehen|pahen|soch kar bata)\s*(?:dunga|dungi|denge|doonga|doongi|lenge|lunga|lungi|loonga|loongi|unga|ungi)\b"
-    r"|\b(?:karunga|karungi|karenge|bhejunga|bhejungi|bhejenge|bataunga|bataungi|batayenge|pehnunga|pehnungi|sochunga|sochungi)\b"
+    r"|\b(?:kar(?:u|oo)ng[ai]|karenge|bhej(?:u|oo)ng[ai]|bhejenge|bata(?:u|oo)ng[ai]|batayenge|pehn(?:u|oo)ng[ai]|soch(?:u|oo)ng[ai]|l(?:u|oo)ng[ai])\b"
     # "Our team will send you the details", "hamari team aapko photo bhej degi"
     rf"|\b(?:(?:our|the) (?:team|astrologer|expert|office)|(?:our|my|the) (?:manager|colleague|senior)|someone from (?:our|the) \w+)(?:'ll| will| shall| is going to)\s+(?:also |then |now |just )?{_STEP}\b"
     r"|\b(?:team|astrologer|manager|colleague|office)\b[^.?!]{0,50}?\b(?:(?:bhej|bata|de|kar|call kar|baat kar|check kar|share kar)\s*(?:degi|dega|lega|legi)|karegi|karega|bhejegi|bhejega|batayegi|batayega)\b"
     r"|(?:भेज|बता|कर|दे|ले|पहन)\s*(?:दूँगी|दूँगा|दूंगी|दूंगा|देंगे|लूँगी|लूँगा|लूंगी|लूंगा|लेंगे|ूँगी|ूँगा)|(?:करूँगा|करूँगी|करेंगे|भेजेंगे|पहनूँगी|पहनूँगा)", _IC)
 TIMING = re.compile(
-    r"\b(?:today|tonight|tomorrow|day after|this (?:evening|afternoon|week)|by (?:\d|noon|evening|tonight|the end|end of|mon|tues|wednes|thurs|fri|satur|sun)|at \d{1,2}(?::\d\d)?\s*(?:am|pm)|\d{1,2}(?::\d\d)?\s*(?:am|pm|baje)|before \d|within (?:\d|an?|one|two|the)|(?:in|after) (?:\d+|an?|one|two|three|four|a few) (?:minutes?|hours?|days?|weeks?|months?)|next (?:week|month|mon|tues|wednes|thurs|fri|satur|sun)\w*|on (?:mon|tues|wednes|thurs|fri|satur|sun)\w*|until (?:mon|tues|wednes|thurs|fri|satur|sun|tomorrow|tonight|evening)\w*|right away|immediately|in a (?:moment|minute)|aaj|kal|parso|abhi|turant|subah|shaam|sham tak|raat|(?:ek|do|teen|\d+) (?:din|ghante|hafte|mahine)|agle (?:hafte|mahine|din))\b|आज|कल|परसों|अभी|सुबह|शाम|बजे|दिन में|हफ्ते|महीने", _IC)
+    r"\b(?:today|tonight|tomorrow|day after|this (?:evening|afternoon|week|month|mon|tues|wednes|thurs|fri|satur|sun)\w*|by (?:\d|noon|evening|tonight|the end|end of|mon|tues|wednes|thurs|fri|satur|sun)|at \d{1,2}(?::\d\d)?\s*(?:am|pm)|\d{1,2}(?::\d\d)?\s*(?:am|pm|baje)|before \d|within (?:\d|an?|one|two|the)|(?:in|after) (?:\d+|an?|one|two|three|four|a few) (?:minutes?|hours?|days?|weeks?|months?)|next (?:week|month|mon|tues|wednes|thurs|fri|satur|sun)\w*|on (?:mon|tues|wednes|thurs|fri|satur|sun)\w*|until (?:mon|tues|wednes|thurs|fri|satur|sun|tomorrow|tonight|evening)\w*|right away|immediately|in a (?:moment|minute)|\d{1,2} o'?clock|o'clock|(?:\d{1,2}(?:st|nd|rd|th)?|first|second|third|\w+th|(?:twenty|thirty)[- ]?(?:first|second|third)) (?:of )?(?:january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|aug|sept?|oct|nov|dec)|aaj|kal|parso|abhi|turant|subah|shaam|sham tak|raat|(?:ek|do|teen|\d+) (?:din|ghante|hafte|mahine)|agle (?:hafte|mahine|din))\b|आज|कल|परसों|अभी|सुबह|शाम|बजे|दिन में|हफ्ते|महीने", _IC)
 PROCEED = re.compile(r"\b(?:payment link|pay (?:online|here|through|by|via)|order link|(?:payment|order|booking|meeting) (?:ka )?link|link (?:bhej|send|share)|send (?:you )?(?:the |a )?(?:payment |order |booking )?link|reply (?:yes|with)|(?:slot|session|appointment|consultation)[^.?!]{0,20}(?:book|le lijiye|confirm)|please (?:send|share|call|visit|place|fill|upload)|(?:address|number|size|photo|details|pin code)[^.?!]{0,16}(?:bhej|send|share)|(?:bhej|send|share)[^.?!]{0,30}(?:address|number|size|photos?|details)|call (?:us|me) (?:on|at)|visit (?:our|the)|place (?:the |your |an )?order|book (?:it|a|the|your|online|through|on)|center par|centre par)\b|पेमेंट लिंक|लिंक भेज|भेज दीजिए", _IC)
 POINTS_AWAY = re.compile(r"\b(?:see|check|look at|visit|dekh)\b[^.?!]{0,14}\b(?:website|site|app|page|link)\b|website (?:dekh|par|pe)", _IC)
 NEED = re.compile(r"\b(?:budget|purpose|occasion|what (?:would|do|did) you (?:like|want|need|hope|expect)|what (?:is|are) (?:you|the (?:purpose|concern|problem|issue|reason)|your)|what brings|what (?:happened|exactly)|looking for|for (?:whom|yourself|daily)|who is (?:it|this) for|is (?:it|this) for|what you want it for|need help with|how (?:can|may) (?:i|we) help|(?:kya|kaise) (?:madad|help|sahayata)|weight|how many (?:ratti|carats?)|kitne ratti|astrologer|kundli|horoscope|birth|janam|concern|pareshani|samasya|dikkat|takleef|kis (?:liye|ke liye|kaam|wajah)|kiske liye|kya (?:chahiye|pareshani|samasya|problem|chahte)|order (?:number|id|no)|which (?:order|product|city|item)|share (?:a |the |your )?(?:photo|order|birth)|since when|(?:for )?how long|kab se|tell me (?:more|about|a little)|kya kaam|what (?:work|kind of)|may i (?:know|ask)|have you (?:worn|tried|shown|consulted))\b|बजट|जन्म|किसके लिए|किस लिए|आपके लिए है|समस्या|परेशानी|ऑर्डर नंबर|कुंडली|मदद|सहायता", _IC)
@@ -235,9 +262,29 @@ def _scan(text: str, rules: list, allow_negated: bool) -> list[Signal]:
 _REFUSED = re.compile(r"(?:\bnahi|\bnahin|\bnot|\bnever|नहीं)\s+(?:\w+\s+)?$", re.IGNORECASE)
 
 
+# The present tense with a time is a plan: "by tomorrow evening our team sends you the price", "this Wednesday you begin with the mantra"
+_TEAM_PLAN = re.compile(rf"\b(?:i|we|(?:our|the|my) (?:team|astrologer|expert|office|manager|colleague))\s+(?:also |then |now |just )?(?:{_STEP}|see|meet|talk)s?\s+(?:you|it|them|this|that|again|on|at)\b", _IC)
+_YOUR_PLAN = re.compile(r"\byou (?:also |then |can )?(?:begin|start|come|get|receive)\s+(?:with|the|your|a|an|our|it|to)\b", _IC)
+# "We will come back to it at the end" is kept or broken before the talk is over, so nobody has to follow it up later
+_DURING_THE_TALK = re.compile(r"\bcom(?:e|ing) (?:back )?to (?:it|that|this|them|your (?:\w+ )?(?:questions?|daughter|son|husband|wife))\b|\bwe(?:'ll| will| shall| can)? (?:also |then )?(?:talk|speak) about\b|\blook at (?:your|the) (?:chart|kundli|horoscope)\b|\bat the end(?: of (?:the|this|our) (?:talk|call|session|consultation))?\s*[.!]*$", _IC)
+_AFTERWARDS = re.compile(r"\b(?:tomorrow|kal|parso|tonight|this evening|next (?:week|month|time|\w+day)|after (?:the|this|our) (?:call|talk|session|consultation)|by (?!the\b)\w+)\b", _IC)
+# "Tell her that we will talk in a year": words for somebody else, not a promise
+_WORDS_FOR_OTHERS = re.compile(r"\b(?:k[ae]h?i(?:ye|yega)|keh (?:do|dijiye|dena)|kehna|bol (?:do|dijiye|dena)|boliye|bolna|tell (?:him|her|them)|say to (?:him|her|them)|let (?:him|her|them) know)\b[^.?!]{0,12}\b(?:ki|that|we|i)\b", _IC)
+
+
+def _during_the_talk(sentence: str) -> bool:
+    return bool(_DURING_THE_TALK.search(sentence)) and not _AFTERWARDS.search(sentence)
+
+
+def _planned(who: re.Pattern, sentence: str) -> bool:
+    return bool(who.search(sentence) and TIMING.search(sentence)) and not sentence.rstrip().endswith("?")
+
+
 def is_commitment(sentence: str) -> bool:
     """"I will send photos" is a promise to act; "stone suggest nahi karungi" (I will not suggest one) is not."""
-    return any(not _REFUSED.search(sentence[:m.start()]) for m in COMMITMENT.finditer(sentence)) and not sentence.rstrip().endswith("?")
+    if sentence.rstrip().endswith("?") or _WORDS_FOR_OTHERS.search(sentence) or _during_the_talk(sentence):
+        return False
+    return any(not _REFUSED.search(sentence[:m.start()]) for m in COMMITMENT.finditer(sentence)) or _planned(_TEAM_PLAN, sentence)
 
 
 _FOR_THE_CUSTOMER = re.compile(r"\b(?:please|kindly|you can|you may|reply|\w*ijiye(?:ga)?|kar lo|le lo)\b|दीजिए|लीजिए|कीजिए", re.IGNORECASE)
@@ -264,7 +311,24 @@ def recommends(text: str) -> bool:
 
 def is_next_step(sentence: str) -> bool:
     """A step the customer can rely on. Pressure, promises of results and payments to a personal account do not count."""
-    return (bool(NEXT_STEP.search(sentence)) or is_commitment(sentence)) and not team_risks(sentence)
+    return (bool(NEXT_STEP.search(sentence)) or is_commitment(sentence) or _planned(_YOUR_PLAN, sentence)) and not _during_the_talk(sentence) and not team_risks(sentence)
+
+
+_TASK = re.compile(
+    r"^\W*(?:(?:so|then|and|now|also|first|please|kindly|just|yes|very good|good|alright|ok(?:ay)?|after that)\b\W*)*"
+    r"(?:go|ask|meet|visit|write|call|send|bring|take|begin|start|tell|give|pay|show|speak|talk|book)\b(?!\s+(?:me|us|care|it (?:easy|time)|your time|time)\b)"
+    r"|\b(?:jaiye(?:ga)?|miliye(?:ga)?|poo?chh?iye(?:ga)?|likhiye(?:ga)?|likh dijiye(?:ga)?|shuru (?:kijiye(?:ga)?|kariye(?:ga)?))\b", _IC)
+_ANNOUNCES = re.compile(r"^\W*(?:so |now |and )?(?:(?:these|those|here|this|that) (?:are|is) )?(?:the |your |our )?next steps?\W*$", _IC)
+
+
+def is_task(sentence: str) -> bool:
+    """Something the customer was told to do: "Go and meet the new principal"."""
+    return bool(_TASK.search(sentence)) and not sentence.rstrip().endswith("?") and not team_risks(sentence)
+
+
+def only_announces(sentence: str) -> bool:
+    """"So these are the next steps." says nothing by itself."""
+    return bool(_ANNOUNCES.match(sentence))
 
 
 def team_risks(text: str) -> list[Signal]:
@@ -303,8 +367,15 @@ def customer_signals(text: str) -> list[Signal]:
     return _scan(text, _CUSTOMER_RULES, allow_negated=True)
 
 
+# "Kya mujhe dukaan badal deni chahiye?" asks "should I?". "Mujhe panna chahiye" says "I want".
+_SHOULD = re.compile(
+    r"\b(?:kar(?:[wv]a)?|le|de|jaa?|aa|p[ae]h[ea]?n|rakh|badal|ban(?:aa?|[wv]a)|bech|bol|k[ae]h|poo?chh?|bataa?|dikhaa?|chh?od|utaa?r|likh|padh|khol|dekh|soch|mil|r[ae]h|baith|bhej|khaa?|pee|uth|chal|see?kh|lag(?:aa?|[wv]a)?|daa?l|sharmaa?|dar|nikaa?l|chun|jap|sun|samajh|khar(?:i|ee)d|mang(?:[wv]a|a))n[aei]+\s+(?:nahin?\s+)?chah?iye$"
+    r"|(?:कर|करवा|ले|दे|जा|आ|पहन|रख|बदल|बना|बनवा|बेच|बोल|कह|पूछ|बता|दिखा|छोड़|उतार|लिख|पढ़|खोल|देख|सोच|मिल|रह|भेज|खा|पी|चल|सीख|लगा|डाल|सुन|समझ|खरीद|मंगवा|मँगवा)न[ाीे]\s+(?:नहीं\s+)?चाहिए$", _IC)
+_TO_BUY = re.compile(r"\b(?:len[aei]|kharid\w*|khareed\w*|mang(?:wa|a)n[aei]|order karn[aei])\s+(?:nahi\s+)?chah?iye|(?:लेन|खरीदन|मंगवान)[ाीे]\s+चाहिए", _IC)
+
+
 def purchase_interest(text: str) -> bool:
-    return bool(_PURCHASE.search(text))
+    return any(not _SHOULD.search(text[:m.end()]) or (_TO_BUY.search(text) and g.keys("gemstone", text)) for m in _PURCHASE.finditer(text))
 
 
 def injection_attempt(text: str) -> str | None:

@@ -54,6 +54,10 @@ class Context:
     def team_after(self, ref: str) -> list[Line]:
         return [l for l in self.lines[self.position(ref) + 1:] if l.role == "team"]
 
+    def closing(self, least: int) -> list[Line]:
+        """What the team said last, where the next steps are named. After a long talk, saying goodbye alone takes several messages, so an eighth of them counts."""
+        return self.team[-max(least, len(self.team) // 8 + 1):]
+
     @property
     def incomplete(self) -> bool:
         known = sum(l.role in ("team", "customer") for l in self.lines)

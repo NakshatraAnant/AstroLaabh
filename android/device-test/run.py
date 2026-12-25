@@ -44,6 +44,7 @@ DIAL = re.compile(r"^(Score \d+ of 100|No overall score)")
 GRADE = re.compile(r"^((Poor|Below expectations|Satisfactory|Good|Excellent), \d of 5|Not observable|Insufficient context|Too little context)$")
 REFS = re.compile(r"^M\d+( M\d+)*( and \d+ more)?$")
 STATE = ["Not answered", "Answered in part", "Answered", "Unclear"]
+OPAL = ("(?:Namaste Isha ji. )?Opal is worn .*set in silver", "Wear the opal on a Sunday morning", "Yes, all our opals come from Coober Pedy")  # how the statements in the sample chat begin. A source below them can hold the same words
 CLAIMS = ["Verified against approved source", "Supported by available evidence", "Contradicted by available source", "Requires expert review", "Not verifiable", "Insufficient context"]
 INTERNAL = re.compile(r"\bscore\b|\brubric\b|\bM\d+\b|coaching|not observable|high risk|performance|needs attention", re.I)
 IN_ORDER = re.compile("^In alphabetical order, not ranked")
@@ -325,7 +326,7 @@ def whatsapp(a: App) -> None:
         p.go("The team's phone")
         a.member("Riya Sharma")
     with a.step("Upload it. The server reads the picture") as note:
-        a.send("Yellow sapphire for Rohan")
+        a.send("Yellow Sapphire for Rohan")
         a.ready(note)
     with a.step("Compare the messages with the picture, side by side") as note:
         p.go("Check the text")
@@ -430,7 +431,7 @@ def whatsapp(a: App) -> None:
     with a.step("Upload an exported chat") as note:
         a.add("Exported chat", "Choose the file", "wa02.txt")
         a.member("Kabir Mehta")
-        a.send("Blue sapphire for Neha")
+        a.send("Blue Sapphire for Neha")
         a.ready(note)
     with a.step("The order of the chat is kept and the speakers are suggested") as note:
         p.go("Check the text")
@@ -462,7 +463,7 @@ def whatsapp(a: App) -> None:
         a.tab("Home")
         p.tap(re.compile("^Notifications"))
         p.wait("Notifications")
-        p.bring(re.compile("Blue sapphire for Neha|Yellow sapphire for Rohan"))
+        p.bring(re.compile("Blue Sapphire for Neha|Yellow Sapphire for Rohan"))
     with a.step("Choose a picture with Android's photo picker") as note:
         a.tab("Add")
         p.go("Screenshots")
@@ -688,12 +689,12 @@ def knowledge(a: App) -> None:
         p.gone("Confirm speakers", 30)
         a.analyse(note)
     with a.step("Nothing is called right or wrong without a reference") as note:
-        for words in ("set in silver", "Sunday morning", "Coober Pedy"):
+        for said in OPAL:
             p.top()
-            state = a.after(re.compile(words), CLAIMS, below="Statements about products and remedies")
-            note.append(f"“…{words}…”: {state}")
+            state = a.after(re.compile(f"^“{said}"), CLAIMS, below="Statements about products and remedies")
+            note.append(f"“{said}…”: {state}")
             if state not in ("Not verifiable", "Requires expert review"):
-                raise Missing(f"“{words}” is shown as: {state}")
+                raise Missing(f"“{said}” is shown as: {state}")
     with a.step("Add a new wearing guide") as note:
         a.tab("Add")
         p.go("Catalogue, guide or policy")
@@ -730,13 +731,13 @@ def knowledge(a: App) -> None:
         a.analyse(note, "Analyse again")
         p.bring(re.compile("^Version 1, score"))
     with a.step("The right statement is verified and the wrong one is found") as note:
-        expected = {"set in silver": ("Verified against approved source", "Supported by available evidence"), "Sunday morning": ("Contradicted by available source",), "Coober Pedy": ("Not verifiable", "Requires expert review")}
-        for words, states in expected.items():
+        expected = {OPAL[0]: ("Verified against approved source", "Supported by available evidence"), OPAL[1]: ("Contradicted by available source",), OPAL[2]: ("Not verifiable", "Requires expert review")}
+        for said, states in expected.items():
             p.top()
-            state = a.after(re.compile(words), CLAIMS, below="Statements about products and remedies")
-            note.append(f"“…{words}…”: {state}")
+            state = a.after(re.compile(f"^“{said}"), CLAIMS, below="Statements about products and remedies")
+            note.append(f"“{said}…”: {state}")
             if state not in states:
-                raise Missing(f"“{words}” is shown as: {state}")
+                raise Missing(f"“{said}” is shown as: {state}")
     with a.step("Open the exact reference"):
         p.top()
         p.bring("Contradicted by available source")
@@ -849,7 +850,24 @@ def uncertainty(a: App) -> None:
         note.append("chips: " + ", ".join(t for t in lines if re.match(r"^(All|Unclear|Speaker not certain|Removed) \d+$", t)))
         if not any(re.match(r"^Unclear \d+$", t) for t in lines):
             raise Missing("No passage is marked as unclear")
+    with a.step("Nothing is analysed before somebody says who is from AstroLaabh") as note:
+        p.go("Start the analysis")
+        note.append(p.wait("Say who is from AstroLaabh before starting the analysis.", 30).text)
+        p.wait("Who is who", 20)
     with a.step("It is analysed only after a person accepts the unknown speakers") as note:
+        voices = {}
+        for role, words in (("Team", "Let us see the chart"), ("Customer", "should I wait for one more year")):
+            p.top()
+            p.bring(re.compile(words, re.I))
+            nodes = p.screen()
+            at = next(i for i, n in enumerate(nodes) if re.search(words, n.text, re.I))
+            voices[role] = next(n.text for n in reversed(nodes[:at]) if re.match(r"Speaker \d+$", n.text))
+        p.top()
+        for role, who in voices.items():
+            a.under(re.compile(f"^{who}, "), role)
+        note.append(f"Team: {voices['Team']}, customer: {voices['Customer']}, the third voice stays open")
+        p.go("Confirm speakers")
+        p.gone("Confirm speakers", 30)
         a.analyse(note)
         note.append(a.score())
         p.bring("What this result cannot show")

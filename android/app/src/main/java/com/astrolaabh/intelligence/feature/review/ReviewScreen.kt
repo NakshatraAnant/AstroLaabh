@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -65,7 +66,17 @@ fun ReviewScreen(id: String, ref: String?) {
     val player = if (audio != null) playback(audio) else null
     LaunchedEffect(ref, all.isNotEmpty()) { if (ref != null && all.isNotEmpty()) all.indexOfFirst { it.ref == ref }.takeIf { it >= 0 }?.let { list.scrollToItem((it + 2).coerceAtLeast(0)) } }
 
-    fun start(accept: Boolean) = act.run("Analysis started", failed = { e -> (e.code == "speakers_unconfirmed" && e.details != null).also { if (it) unknown = e.message } }) {
+    /** Counts how often the analysis was refused because nobody from AstroLaabh is known. Each time the page moves to the place where a person can say it. */
+    var nobody by remember { mutableIntStateOf(0) }
+    LaunchedEffect(nobody) { if (nobody > 0) list.animateScrollToItem(listOf(player != null, model.problem != null, true, model.value?.notes.orEmpty().any { it.severity != "info" }).count { it }) }
+
+    fun start(accept: Boolean) = act.run("Analysis started", failed = { e ->
+        when {
+            e.code != "speakers_unconfirmed" -> false
+            e.details != null -> { unknown = e.message; true }
+            else -> { view = "all"; search = null; nobody++; false }
+        }
+    }) {
         api.analyse(id, accept)
         nav.back()
     }

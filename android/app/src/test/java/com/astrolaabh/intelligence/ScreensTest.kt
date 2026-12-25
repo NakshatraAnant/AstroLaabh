@@ -5,17 +5,21 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
 import com.astrolaabh.intelligence.core.data.SignIn
+import com.astrolaabh.intelligence.navigation.AnalysisPlace
 import com.astrolaabh.intelligence.navigation.AnalyticsPlace
 import com.astrolaabh.intelligence.navigation.CorrectionsPlace
 import com.astrolaabh.intelligence.navigation.HomePlace
 import com.astrolaabh.intelligence.navigation.PeoplePlace
 import com.astrolaabh.intelligence.navigation.PersonPlace
+import com.astrolaabh.intelligence.navigation.ReviewPlace
 import com.astrolaabh.intelligence.navigation.RubricPlace
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -106,6 +110,23 @@ class ScreensTest : AppTest() {
         }
         open(AnalyticsPlace())
         assertTrue("the next page keeps the period", "All time" in texts() && !says("Nothing in the last"))
+    }
+
+    /** Nobody has said yet who is from AstroLaabh. The message alone left people at the end of a long text without the place where they can say it. */
+    @Test @Config(qualifiers = "w360dp-h560dp-320dpi") fun withoutKnownSpeakersThePageLeadsToWhoIsWho() {
+        val chat = (places.first { it.first == "report-card" }.second as AnalysisPlace).id
+        val refusal = "Say who is from AstroLaabh before starting the analysis."
+        special["conversations/$chat"] = { answer(sample("conversation").replace(Regex("\"status\": ?\"analysed\""), "\"status\": \"needs_review\"")) }
+        special["conversations/$chat/analyse"] = { problem(409, "speakers_unconfirmed", refusal) }
+        launch()
+        open(ReviewPlace(chat))
+        rule.onNode(hasScrollToKeyAction()).performScrollToKey(Regex("\"id\": ?\"([0-9a-f-]{36})\"").findAll(sample("messages")).last().groupValues[1])
+        assertFalse("Who is who" in texts())
+        rule.onNodeWithText("Start the analysis").performClick()
+        rule.waitUntil(15_000) { "Who is who" in texts() && refusal in texts() }
+        rule.waitForIdle()
+        picture("review-nobody-known")
+        assertTrue("still on the page", "Start the analysis" in texts())
     }
 
     @Test fun nobodyApprovesTheirOwnCorrection() {

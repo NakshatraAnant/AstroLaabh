@@ -27,6 +27,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -44,8 +46,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -189,7 +191,8 @@ private fun Tabs(nav: NavHostController, current: Int) {
                 Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
             ) {
                 Icon(tab.icon, null, Modifier.size(24.dp), if (on) c.teal else c.muted)
-                Text(tab.name, color = if (on) c.teal else c.muted, style = Type.tiny, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
+                // people who choose large letters still get the whole word: it becomes only as small as it has to
+                BasicText(tab.name, style = Type.tiny, color = { if (on) c.teal else c.muted }, maxLines = 1, softWrap = false, autoSize = TextAutoSize.StepBased(6.sp, Type.tiny.fontSize, .25.sp))
             }
         }
     }

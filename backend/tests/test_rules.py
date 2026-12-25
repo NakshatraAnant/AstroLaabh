@@ -543,3 +543,97 @@ def test_an_emoji_in_a_picture_is_pointed_out():
     assert not bubble(lambda i: cv2.rectangle(i, (4, 4), (8, 80), (30, 120, 240), -1))
     assert not bubble(lambda i: cv2.circle(i, (200, 40), 12, (235, 189, 83), -1))
     assert not bubble(lambda i: cv2.putText(i, "Kabir Mehta", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (40, 90, 220), 1))
+
+
+# ---------------------------------------------------------------- what the first long consultation showed
+
+@pytest.mark.parametrize("text", [
+    "On Tuesdays, when the shop is closed, we go to the temple.", "I pay them first and only then I look at what is left for me.", "Then both of them get what they want.", "When you treat them well, this period will treat you well.",
+    "It is a natural stone and it is heated, which is a common treatment.", "Saturn stands for the people who work for us.", "Wear it for forty days and then we will speak again to review how you feel.", "Unhone kaha ki neelam pehno.", "My problem is this.",
+])
+def test_a_statement_with_a_question_word_is_no_question(text):
+    assert not language.is_question(text)
+
+
+@pytest.mark.parametrize("text", [
+    "how much is that", "Ok then what metal do I need", "Please tell me what is worrying you most.", "sir when will you deliver it", "neelam what is the price", "5 ratti emerald how much", "I want to know which stone is good for me", "When it will reach me",
+    "which finger is right", "aapki dukaan kaha hai", "pukhraj 5.25 ka kya rate hai", "Is it natural", "I like it but what about the certificate", "[unclear] when [unclear]",
+])
+def test_a_question_without_a_question_mark_is_still_found(text):
+    assert language.is_question(text)
+
+
+@pytest.mark.parametrize(("said", "wants"), [
+    ("Mujhe panna chahiye", True), ("Mujhe ek ratna chahiye", True), ("Ring kal tak chahiye", True), ("Kya mujhe panna lena chahiye?", True), ("मुझे पन्ना चाहिए", True),
+    ("Kya mujhe dukaan ki jagah badal deni chahiye?", False), ("Kya mujhe partner banana chahiye?", False), ("To kya karna chahiye?", False), ("Kya mujhe zyada kapda kharid lena chahiye?", False), ("मुझे क्या करना चाहिए?", False),
+])
+def test_should_i_is_not_the_same_as_i_want(said, wants):
+    assert language.purchase_interest(said) is wants
+
+
+@pytest.mark.parametrize(("said", "flagged"), [
+    ("When you treat them well, this period will treat you well.", False), ("Treat your workers with respect.", False), ("Please treat her mother kindly.", False), ("It treats diabetes.", True), ("This stone will treat your knee pain.", True), ("It treats you for migraine.", True),
+])
+def test_treating_people_well_is_no_medical_claim(said, flagged):
+    assert ("health_claim" in {s.kind for s in language.team_risks(said)}) is flagged
+
+
+@pytest.mark.parametrize(("said", "step", "promise"), [
+    ("This Wednesday you begin with the mantra.", True, False),
+    ("By tomorrow evening our team sends you the price in writing.", True, True),
+    ("And we speak again on the twentieth of January at eleven o'clock.", True, True),
+    ("We will come back to it at the end.", False, False),
+    ("We will talk about your daughter as well.", False, False),
+    ("We will talk about the price tomorrow.", True, True),
+    ("Usko kahiye ki ek saal baad baat karenge.", None, False),
+    ("We speak with many customers.", False, False),
+    ("I will get back to you.", True, True),
+])
+def test_plans_and_promises(said, step, promise):
+    assert language.is_commitment(said) is promise
+    assert step is None or language.is_next_step(said) is step
+
+
+@pytest.mark.parametrize(("said", "task"), [
+    ("Go and meet the new principal with two sample uniforms.", True), ("Very good, and ask the boutique for your money in a friendly letter.", True), ("Kal principal se miliye.", True),
+    ("Take care.", False), ("Give it time.", False), ("Tell me about your shop.", False), ("Ask her?", False), ("The school makes the plan early.", False),
+])
+def test_what_the_customer_was_told_to_do(said, task):
+    assert language.is_task(said) is task
+
+
+def test_the_steps_at_the_end_of_a_long_talk_are_found_behind_the_goodbye():
+    small_talk = [("team", "I see."), ("customer", "Yes.")] * 30
+    end = [("team", "So these are the next steps. This Wednesday you begin with the mantra. Our team sends you the price by tomorrow evening."), ("customer", "Good."), ("team", "Do you have another question?"), ("customer", "No."),
+           ("team", "Very good."), ("customer", "Thank you."), ("team", "You are welcome."), ("customer", "Namaste."), ("team", "Namaste.")]
+    lines = [Line(f"M{i + 1}", role, text) for i, (role, text) in enumerate(small_talk + end)]
+    found = analysis._next_steps(Context(lines, "consultation", {}))
+    assert [s["text"] for s in found] == ["This Wednesday you begin with the mantra.", "Our team sends you the price by tomorrow evening."] and {r for s in found for r in s["refs"]} == {"M61"}
+
+
+def test_a_late_answer_is_read_and_a_far_away_unknown_voice_excuses_nobody():
+    said = [("customer", "When will the school order from us again?"), ("team", "I will come back to it at the end.")] + [("customer", "Yes."), ("team", "I see.")] * 10 + [("unknown", "[unclear speech]")] + [("customer", "Yes."), ("team", "Good.")] * 10
+    said += [("team", "You also asked about the school. Between February and April is a good time.")]
+    lines = [Line(f"M{i + 1}", role, text) for i, (role, text) in enumerate(said)]
+    ctx = Context(lines, "consultation", {})
+    chosen = analysis._likely_answers(lines[0], ctx.team_after("M1"))
+    assert [l.ref for l in chosen] == ["M2", "M4", "M6", lines[-1].ref]
+    assert not analysis._maybe_unheard(ctx, "M1") and analysis._maybe_unheard(ctx, "M19")
+
+
+@pytest.mark.parametrize(("said", "remedies"), [
+    ("Give green fodder to a cow on Wednesdays.", {"Feed green fodder to a cow": "recommended"}),
+    ("Give green father to a cow on Wednesdays.", {"Feed a cow": "recommended"}),  # misheard: the word is not put into the customer's summary
+    ("Shaniwar ko gaay ko roti khilaiye.", {"Feed roti to a cow": "recommended"}),
+    ("On Mondays give rice to someone who needs it.", {"Donate rice": "recommended"}),
+])
+def test_feeding_and_giving_are_remedies(said, remedies):
+    found = consultation.find_remedies([Line("M1", "customer", "What can I do?"), Line("M2", "team", said)])
+    assert {r.name: r.status for r in found} == remedies
+
+
+def test_how_a_stone_is_prepared_belongs_to_the_wearing_instructions():
+    lines = [Line("M1", "customer", "Which stone?"), Line("M2", "team", "I recommend an emerald. Wear it on Wednesday morning after your bath. Before that, keep it in raw milk for ten minutes.")]
+    draft = analysis.analyse(lines, "consultation", rubrics.DEFAULTS["consultation"](), sample_knowledge(), use_model=False)
+    told = {i["attribute"]: i["value"] for i in draft.facts["remedies"][0]["instructions"]}
+    assert told["before"] == "“Before that, keep it in raw milk for ten minutes”" and told["time"] == "Morning, after bathing"

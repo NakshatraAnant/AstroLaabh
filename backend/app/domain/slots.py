@@ -50,7 +50,7 @@ def price_alone(text: str) -> Slot | None:
 
 
 _MANTRA = re.compile(r"((?:\bom\b|\baum\b|ॐ|ओम)\s+(?:nam(?:ah|aha|a|o)\s+(?:shivaya?|bhagv\w+\s+\w+|bhagav\w+\s+\w+|narayan\w*)|नम[ःो:]?\s*(?:शिवाय|भगवते\s+\S+|नारायणाय))|(?:\bom\b|\baum\b|ॐ|ओम)[^.,;!?\n]{2,70}?(?:namah(?:a)?|namaha|namo|swaha|svaha|नमः|नम:|स्वाहा))", re.IGNORECASE)
-_TIME = {"morning": r"morning|subah|savere|सुबह|sunrise|suryoday|sooryoday", "evening": r"evening|shaam|sham ko|शाम|sunset", "bath": r"after (?:a )?bath|nahane ke baad|snan ke baad|nahakar|स्नान"}
+_TIME = {"morning": r"morning|subah|savere|सुबह|sunrise|suryoday|sooryoday", "evening": r"evening|shaam|sham ko|शाम|sunset", "bath": r"after (?:a |your |the |taking (?:a |your )?)?bath(?:ing)?|nahane ke baad|snan ke baad|nahakar|स्नान"}
 
 
 _UNTREATED = re.compile(r"\bun-?(?:heated|treated)\b|\b(?:not|no|non|never|without|bina|zero)[\s-]+(?:been\s+|any\s+|kisi\s+|koi\s+)?(?:heat|treat)\w*|\bheat(?:ed)?\s+nah[i]n?\b|बिना हीट", re.IGNORECASE)

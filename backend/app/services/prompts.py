@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.25-7"
+PROMPT_VERSION = "2026.12.26-8"
 READY = "Ready."
 
 
@@ -186,7 +186,7 @@ def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "") -> 
 def question(line: Line, asked: str, replies: list[Line], missing: list[str], kind: str) -> tuple[Task, Task]:
     """The same question in two wordings, with the answers in opposite order. The average is used, so that no single wording can blame somebody."""
     team, _ = names(kind)
-    later = "\n".join(f"{r.ref}: {plain(r.text)[:220]}" for r in replies[:4])
+    later = "\n".join(f"{r.ref}: {plain(r.text)[:220]}" for r in replies[:5])
     about = f" In particular: {', '.join(missing)}." if missing else ""
     head = f"""The customer asked in {line.ref}: "{plain(asked)[:260]}"
 Later replies from the {team}:

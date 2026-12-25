@@ -175,7 +175,7 @@ def options(m: Material) -> Seen | None:
 
 def _step_lines(ctx: Context) -> list:
     """Closing messages that say what happens next."""
-    closing = ctx.team[-3:] if ctx.kind == "consultation" else ctx.team[-4:]
+    closing = ctx.closing(3 if ctx.kind == "consultation" else 4)
     pushed = {s.match.lower() for found in ctx.risks.values() for s in found}
     return [l for l in closing if any(language.is_next_step(s) and " ".join(s.split()).lower() not in pushed for s in language.sentences(l.text))]
 

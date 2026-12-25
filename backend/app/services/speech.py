@@ -535,7 +535,7 @@ def _build(words: list[Word], silent: list[tuple[float, float, int | None]], rec
         label = None if speaker is None else f"Speaker {numbers.setdefault(speaker, len(numbers) + 1)}"
         items.append(Item(text=text, role="unknown", speaker=label, speaker_confidence=round(share, 2) if speaker is not None else 0.0, confidence=round(confidence, 2),
                           start_ms=int(group[0].start * 1000), end_ms=int(group[-1].end * 1000), flags=flags,
-                          meta=({"weak_words": weak[:12]} if weak else {}) | ({"as_heard": heard} if heard != text else {})))
+                          meta=({"weak_words": weak[:12]} if weak else {}) | ({"as_heard": heard} if heard.lower() != text.lower() else {})))
     for start, end, channel in silent:
         known = channel is not None  # with one channel for each person the voice is known even when the words are not
         items.append(Item(text=UNCLEAR, role="unknown", speaker=f"Speaker {numbers.setdefault(channel, len(numbers) + 1)}" if known else None, speaker_confidence=0.95 if known else 0.0, confidence=0.0,

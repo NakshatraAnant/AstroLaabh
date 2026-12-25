@@ -22,12 +22,14 @@ import com.astrolaabh.intelligence.core.net.Feedback
 import com.astrolaabh.intelligence.core.net.Run
 import com.astrolaabh.intelligence.core.net.TestSet
 import com.astrolaabh.intelligence.core.ui.*
+import com.astrolaabh.intelligence.feature.conversations.answerTone
 import com.astrolaabh.intelligence.navigation.*
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 
 private val RUN = mapOf("queued" to ("Waiting" to Tone.Plain), "running" to ("Running" to Tone.Action), "succeeded" to ("Finished" to Tone.Good), "failed" to ("Failed" to Tone.Bad))
 
@@ -172,10 +174,39 @@ fun CorrectionsScreen() {
     }
 }
 
+internal data class Correction(val about: String, val quote: String?, val before: String, val after: String)
+
+private val SCORED = mapOf(
+    "requirement" to "understanding the customer", "communication" to "communication", "knowledge" to "product knowledge", "questions" to "customer questions",
+    "recommendation" to "the recommendation", "instructions" to "practical instructions", "next_steps" to "next steps",
+)
+private val CHECKED = mapOf(
+    "verified" to "Verified against approved source", "supported" to "Supported by available evidence", "contradicted" to "Contradicted by available source",
+    "requires_expert_review" to "Requires expert review", "not_verifiable" to "Not verifiable", "insufficient_context" to "Insufficient context",
+)
+
+/** What a correction is about, what the AI had said and what the reviewer says instead, in the words of the report. */
+internal fun correction(f: Feedback): Correction {
+    fun read(from: JsonElement?, key: String) = ((from as? JsonObject)?.get(key) as? JsonPrimitive)?.contentOrNull
+    fun words(key: String?) = key?.replace('_', ' ')?.capital() ?: "Nothing"
+    fun score(points: String?, status: String?) = if (points != null) "$points of 5" else if (status == "insufficient_context") "Too little context" else "Not observable"
+    val was = read(f.original, "status")
+    val now = read(f.corrected, "status")
+    return when (f.target) {
+        "score" -> Correction(read(f.original, "parameter")?.let { "Score for ${SCORED[it] ?: words(it).lowercase()}" } ?: "Score", null, score(read(f.original, "ai_score") ?: read(f.original, "score"), was), score(read(f.corrected, "score"), now))
+        "question" -> Correction("Customer question", read(f.original, "text"), answerTone(was.orEmpty()).first, answerTone(now.orEmpty()).first)
+        "claim" -> Correction("Statement about a product or remedy", read(f.original, "statement"), CHECKED[was] ?: words(was), words(read(f.corrected, "decision")))
+        "finding" -> Correction(read(f.original, "title") ?: "Risk", null, "Needs attention", words(now))
+        else -> Correction(words(f.target), null, plain(f.original), plain(f.corrected))
+    }
+}
+
 @Composable
 private fun CorrectionBlock(f: Feedback, may: Boolean, open: (Place) -> Unit, decide: (Boolean) -> Unit) = Strip(spacing = 8.dp) {
-    Text(f.target.replace('_', ' ').capital(), color = Astro.colors.ink, style = Type.strong)
-    Column { Detail("The AI said", plain(f.original)); Detail("Corrected to", plain(f.corrected)); Detail("Reason", f.reason); Detail("By", listed(f.reviewer, dateTime(f.createdAt))) }
+    val c = correction(f)
+    Text(c.about, color = Astro.colors.ink, style = Type.strong)
+    c.quote?.let { Body("“$it”") }
+    Column { Detail("The AI said", c.before); Detail("Corrected to", c.after); Detail("Reason", f.reason); Detail("By", listed(f.reviewer, dateTime(f.createdAt))) }
     if (f.conversationId != null) Entry(f.conversation ?: "Open the conversation", icon = Icons.Chats) { open(ConversationPlace(f.conversationId)) }
     if (may && f.own) {
         Note("This is your own correction. Someone else has to approve it before it is used as an example.")

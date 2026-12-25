@@ -226,10 +226,44 @@ def _facts(ctx: Context, reader: Reader, tick) -> dict:
     facts["interest"] = _quotes(ctx.customer, language.purchase_interest)
     worries = [ctx.by_ref[r] for r in ctx.concerns]
     facts["objections"] = [q for l in worries for q in (_quotes([l], language.CONCERN) or _quotes([l], lambda s: True))][:5]
-    facts["commitments"] = _quotes(ctx.team, language.is_commitment)
-    facts["customer_commitments"] = _quotes(ctx.customer, language.is_commitment)
-    facts["next_steps"] = _quotes(ctx.team[-4:], language.is_next_step)
+    facts["commitments"] = _promises(ctx.team)
+    facts["customer_commitments"] = _promises(ctx.customer)
+    facts["next_steps"] = _next_steps(ctx)
     return facts
+
+
+_CHANNEL = re.compile(r"\b(?:whats ?app|e-?mail|sms|in writing|call you|link)\b", re.IGNORECASE)
+
+
+def _promises(lines: list[Line], most: int = 8) -> list[dict]:
+    """What was promised, in the order it was said. When there is too much of it, promises with a time or a way to deliver them come first."""
+    found = _quotes(lines, language.is_commitment, len(lines))
+    first = sorted(found, key=lambda q: not (language.TIMING.search(q["text"]) or _CHANNEL.search(q["text"])))[:most]
+    return [q for q in found if q in first]
+
+
+def _once(promised: list[dict]) -> list[dict]:
+    """The same promise made twice is followed up once, in its fuller wording. What has a date comes first, because it can be late."""
+    kept: list[dict] = []
+    for p in sorted(promised, key=lambda q: -len(q["text"])):
+        words = {w.rstrip("s") for w in _meaning(p["text"])}
+        same = next((k for k in kept if len(words) > 2 and len(words & k["words"]) >= 0.7 * len(words)), None)
+        if same:
+            same["refs"] = list(dict.fromkeys([*p["refs"], *same["refs"]]))
+        else:
+            kept.append({**p, "words": words, "at": promised.index(p)})
+    return sorted(kept, key=lambda k: (not language.TIMING.search(k["text"]), k["at"]))
+
+
+def _next_steps(ctx: Context, most: int = 6) -> list[dict]:
+    """The steps named at the end, each sentence by itself. An astrologer also says there what the customer should do."""
+    planned, tasks = [], []
+    for at, l in enumerate(ctx.closing(4)):
+        for s in (" ".join(s.split()) for s in language.sentences(l.text)):
+            if not language.only_announces(s) and (step := language.is_next_step(s)) or ctx.kind == "consultation" and language.is_task(s):
+                (planned if step else tasks).append((at, {"text": short(s, 300), "refs": [l.ref], "basis": "quoted"}))
+    kept = (planned[-most:] + tasks)[:most]
+    return [q for _, q in sorted(kept, key=lambda x: x[0])]
 
 
 _SMALL_WORDS = frozenset("a an the and or of for in on at to is are was were be been being has have had with about their they them customer customers s its it that this who which very own since from by".split())
@@ -328,9 +362,16 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
             result.note = "This needs the language model or a person to judge."
         if result.status == "partly" and result.missing:
             result.note = f"Not answered: {', '.join(result.missing)}."
-        if result.status == "unanswered" and any(l.role == "unknown" for l in ctx.lines[ctx.position(line.ref) + 1:]):
+        if result.status == "unanswered" and _maybe_unheard(ctx, line.ref):
             result.status, result.note = "unclear", "Some later messages have no known speaker, so this could not be judged."
     return out
+
+
+def _maybe_unheard(ctx: Context, ref: str) -> bool:
+    """Whether the answer may be in what an unknown voice said: soon after the question, or because many of the later messages have no known speaker."""
+    later = ctx.lines[ctx.position(ref) + 1:]
+    unknown = [l for l in later if l.role == "unknown"]
+    return any(l in unknown for l in later[:8]) or len(unknown) > len(later) / 10
 
 
 def _illegible(text: str) -> bool:
@@ -342,6 +383,7 @@ def _illegible(text: str) -> bool:
 def _ask_about(result: QuestionResult, line: Line, later: list[Line], found: asks.Judgement, parts: int, reader: Reader, kind: str) -> None:
     """Lets the model judge what the rules could not. Several questions in one message are judged one by one."""
     window = reader.window_of(line.ref)
+    later = _likely_answers(line, later)
     if len(found.undecided) > MOST_PARTS:
         found.undecided, parts = [asks.Part(line.text)], 1
     several = parts > 1
@@ -360,6 +402,23 @@ def _ask_about(result: QuestionResult, line: Line, later: list[Line], found: ask
     result.confidence = round(min(sure), 2)
     result.missing = (*found.missing, *open_parts)
     result.answer_ref = (found.ref or _closest(line, later).ref) if result.status != "unanswered" else None
+
+
+# "You also asked about the school at the beginning": a question that was put off is taken up again
+_COMES_BACK = re.compile(r"\byou (?:also |had |have |just |first |earlier )*(?:asked|wanted to know|mentioned|told me)\b|\bback to (?:your|the)\b|\babout your (?:\w+ )?question\b|\bas (?:i|you) (?:promised|said|asked)\b|\baapne\b[^.?!]{0,40}\b(?:poo?chh?a|kaha|bataya)\b|\baapka (?:\w+ )?sawa?al\b|आपने[^.?!।]{0,40}(?:पूछा|कहा|बताया)|आपका सवाल", re.IGNORECASE)
+_COMMON = frozenset("about again also another because before between could does doing done from give going good have here into just know like long make many more much must need only other please really same shall should some such take tell than that their them then there these they thing think this those time very want well were what when where which while will with would your yours aapka aapki aapko hota hoti karna karni kaise kitna kitne lekin mera mere meri mujhe nahi raha rahe rahi wala wale liye".split())
+
+
+def _likely_answers(question: Line, later: list[Line], first: int = 3) -> list[Line]:
+    """The first replies and, in a longer talk, up to two later ones that come back to a rare word of the question."""
+    if len(later) <= first + 1:
+        return later
+    words = {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", question.text.lower()) if w not in _COMMON}
+    said = {l.ref: words & {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", l.text.lower())} for l in later}
+    rare = {w for w in words if sum(w in s for s in said.values()) <= max(3, len(later) // 25)}
+    back = [l for l in later[first:] if said[l.ref] & rare]
+    back = sorted(back, key=lambda l: (not _COMES_BACK.search(l.text), -len(said[l.ref] & rare)))[:2]
+    return [l for l in later if l in later[:first] or l in back] if back else later[:first + 1]
 
 
 def _closest(question: Line, replies: list[Line]) -> Line:
@@ -599,7 +658,7 @@ def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> 
     if expert:
         out.append(FollowUpDraft("expert_review", f"Expert to review {len(expert)} statement{'s' if len(expert) > 1 else ''}", "; ".join(short(c.draft.statement, 160 if len(expert) == 1 else 110) for c in expert[:3]), "medium", list(dict.fromkeys(r for c in expert for r in (c.draft.ref, *c.draft.also)))[:5], 72))
     promised = facts.get("commitments") or _quotes(ctx.team[-4:], language.is_own_step)
-    for c in promised[:3]:
+    for c in _once(promised)[:3]:
         out.append(FollowUpDraft("keep_promise", short(f"Check this was done: {c['text'].rstrip(' .!।')}"), "The team member said this would happen.", "medium", c["refs"], 48))
     unique, seen = [], set()
     for f in out:

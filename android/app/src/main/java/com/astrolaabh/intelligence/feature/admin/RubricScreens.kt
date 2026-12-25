@@ -98,7 +98,7 @@ private fun ParameterBlock(p: RubricParameter) {
         Row(verticalAlignment = Alignment.CenterVertically) { Text(p.name, Modifier.weight(1f), Astro.colors.ink, style = Type.section); Text("${weight(p.weight)}%", color = Astro.colors.ink, style = Type.section) }
         p.why?.let { Body(it) }
         Column { Detail("Strong", p.strong); Detail("Weak", p.weak) }
-        if (p.criteria.isNotEmpty()) Quiet(if (open) "Hide the behaviours" else "Show ${count(p.criteria.size, "behaviour")} that are looked for") { open = !open }
+        if (p.criteria.isNotEmpty()) Quiet(if (open) "Hide the behaviours" else if (p.criteria.size == 1) "Show the behaviour that is looked for" else "Show the ${p.criteria.size} behaviours that are looked for") { open = !open }
         if (open) p.criteria.forEach { c ->
             Line()
             Text(c.text, color = Astro.colors.ink, style = Type.strong)
