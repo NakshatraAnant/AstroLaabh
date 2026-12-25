@@ -25,6 +25,7 @@ from .verification import ClaimDraft, ClaimResult, Fact, KnowledgeBase
 log = logging.getLogger("astro.analysis")
 Progress = Callable[[int, str], None]
 WINDOW_TOKENS = 5200
+NEAREST = 6  # references looked at for one statement
 
 
 @dataclass
@@ -316,25 +317,31 @@ def _remedy_asker(reader: Reader):
     return ask
 
 
-def _references(ctx: Context, base: KnowledgeBase) -> list[tuple[ClaimDraft, Fact | None]]:
+def _references(ctx: Context, base: KnowledgeBase) -> list[tuple[ClaimDraft, Fact | None, str]]:
     """Statements made in words, each with the approved sentence closest to it, if one is close enough."""
-    out = []
-    for d in verification.from_wording(ctx.lines, ctx.kind):
-        fact = None
-        if d.attribute != "chart" and base.index:
-            hits = base.index.search(d.statement, 1)
-            if hits and (hits[0].lexical >= 0.18 or (hits[0].dense or 0) >= 0.55):
-                e = hits[0].entry
-                fact = Fact(d.subject or "", d.topic, (), verification.best_sentence(d.statement, e.text), e.location, e.version_id, e.title, e.is_sample)
-        out.append((d, fact))
-    return out
+    return [(d, *closest(d, base)) for d in verification.from_wording(ctx.lines, ctx.kind)]
 
 
-def _verify(ctx: Context, base: KnowledgeBase, reader: Reader, statements: list[tuple[ClaimDraft, Fact | None]]) -> list[ClaimResult]:
+_TABLE_ROW = re.compile(r"(?:^|, )row \d+$")
+
+
+def closest(d: ClaimDraft, base: KnowledgeBase) -> tuple[Fact | None, str]:
+    """The approved sentence for a statement, and the text around it for the model."""
+    if d.attribute == "chart" or not base.index:
+        return None, ""
+    hits = [h for h in base.index.search(d.statement, NEAREST) if not _TABLE_ROW.search(h.entry.location or "")]  # rows of a table are compared exactly, by the rules
+    if not hits or (hits[0].lexical < 0.18 and (hits[0].dense or 0) < 0.55):
+        return None, ""
+    e = hits[0].entry
+    sentence, around = verification.best_sentence(d.statement, e.text)
+    return Fact(d.subject or "", d.topic, (), sentence, e.location, e.version_id, e.title, e.is_sample), around
+
+
+def _verify(ctx: Context, base: KnowledgeBase, reader: Reader, statements: list[tuple[ClaimDraft, Fact | None, str]]) -> list[ClaimResult]:
     results = [verification.check(d, base) for d in verification.from_rules(ctx.lines)]
     results += verification.promises(ctx.lines, base)
-    for d, fact in statements:
-        reply = reader.ask(prompts.compare(d.statement, fact.source_text), reader.window_of(d.ref)) if fact and reader.enabled else None
+    for d, fact, around in statements:
+        reply = reader.ask(prompts.compare(d.statement, around), reader.window_of(d.ref)) if fact and reader.enabled else None
         results.append(verification.from_text(d, reply.odds if reply else None, fact))
     unique: dict[tuple, ClaimResult] = {}
     for r in results:

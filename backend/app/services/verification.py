@@ -386,13 +386,36 @@ def _check_price(draft: ClaimDraft, base: KnowledgeBase) -> ClaimResult:
     return ClaimResult(draft, "not_verifiable", f"The weight was not stated and ₹{amount:,.0f} matches no listed {label} (₹{min(prices):,.0f} to ₹{max(prices):,.0f}). Confirm which piece was meant.", "structured", source(pieces[0]), 0.8)
 
 
-def best_sentence(statement: str, passage: str) -> str:
-    """The part of an approved passage closest to the statement, so the source shown is short and exact."""
+_CONNECTING = {g.fold(w) for w in "not no once after before if can has have been was will do does you your our we us they then than so only also all any every each per about when who which nahi nahin baad pehle agar bhi har jo ho hota hoti jaaye jaata milta milega".split()}
+
+
+def best_sentence(statement: str, passage: str, room: int = 480) -> tuple[str, str]:
+    """The sentence of an approved passage that is closest to the statement, and that sentence with its neighbours.
+
+    The first is shown as the source, so it is short and exact. The second is what the model reads, because a sentence
+    alone can be misleading: "arranges a full refund" means something else without "if a parcel arrives damaged"."""
     from .retrieval import terms
 
     options = language.sentences(passage)
-    wanted = set(terms(statement))
-    return max(options, key=lambda o: (len(wanted & set(terms(o))), -len(o))) if options else passage
+    if not options:
+        return passage, passage[:room]
+    wanted = [t for t in dict.fromkeys(terms(statement)) if t not in _CONNECTING]
+
+    def shared(option: str) -> float:
+        there = set(terms(option))
+        starts = {t[:5] for t in there if len(t) >= 5}
+        return sum(1 if t in there else 0.8 if len(t) >= 5 and t[:5] in starts else 0 for t in wanted)
+
+    at = max(range(len(options)), key=lambda i: (shared(options[i]), -len(options[i])))
+    first = last = at
+    while True:
+        size = sum(len(o) + 1 for o in options[first:last + 1])
+        if last + 1 < len(options) and size + len(options[last + 1]) <= room:
+            last += 1
+        elif first > 0 and size + len(options[first - 1]) <= room:
+            first -= 1
+        else:
+            return options[at], " ".join(options[first:last + 1])
 
 
 NEEDS_EXPERT = {"benefit", "astrology"}

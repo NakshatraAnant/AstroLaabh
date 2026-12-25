@@ -41,6 +41,12 @@ runs:
         echo "da24a3feb72fefded66cdf2f5ba6c397bcd859836ab17a051cf8606a58c2a532  $RUNNER_TEMP/llama.tar.gz" | sha256sum --check
         mkdir -p .toolchain/llama && tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C .toolchain/llama --strip-components=1
         echo "ASTRO_LLAMA_SERVER=$PWD/.toolchain/llama/llama-server" >> "$GITHUB_ENV"
+    - name: Make secrets that exist only for this run
+      if: inputs.database != 'true'
+      shell: bash
+      run: |
+        echo "ASTRO_JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+        echo "ASTRO_STORAGE_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
     - name: Start PostgreSQL
       if: inputs.database == 'true'
       shell: bash

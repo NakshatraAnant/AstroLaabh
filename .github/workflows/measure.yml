@@ -1,0 +1,90 @@
+# Measures the AI parts on labelled, made-up conversations. It starts when a branch named measure/... is pushed:
+#   git push -f origin HEAD:measure/development     the cases used while writing rules and prompts
+#   git push -f origin HEAD:measure/held-out        the cases that are only ever used for measuring
+# The results are on the branch results/development or results/held-out.
+name: Measure the AI
+
+on:
+  push:
+    branches: ["measure/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: measure-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+  HELD_OUT: ${{ contains(github.ref_name, 'held-out') && '--held-out' || '' }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  conversations:
+    name: Conversations, ${{ matrix.model }}, part ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [2B, 4B]
+        part: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with:
+          database: "false"
+          language-model: "true"
+          models: embed-e5-small ${{ matrix.model == '2B' && 'llm-qwen3.5-2b' || 'llm-qwen3.5-4b' }}
+      - name: Analyse the labelled conversations
+        working-directory: backend
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          ../.toolchain/venv/bin/python -m app.quality.benchmark $HELD_OUT --part ${{ matrix.part }}/5 --model llm/Qwen3.5-${{ matrix.model }}-Q4_K_M.gguf --out "$RUNNER_TEMP/out/conversations-${{ matrix.model }}-${{ matrix.part }}.json" 2>&1 | tee "$RUNNER_TEMP/out/conversations-${{ matrix.model }}-${{ matrix.part }}.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "conversations-${{ matrix.model }}-${{ matrix.part }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
+
+  references:
+    name: Statements and references, ${{ matrix.model }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [2B, 4B]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with:
+          database: "false"
+          language-model: "true"
+          models: embed-e5-small ${{ matrix.model == '2B' && 'llm-qwen3.5-2b' || 'llm-qwen3.5-4b' }}
+      - name: Compare statements with approved passages
+        working-directory: backend
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          ../.toolchain/venv/bin/python -m app.quality.compare_eval $HELD_OUT --model llm/Qwen3.5-${{ matrix.model }}-Q4_K_M.gguf --out "$RUNNER_TEMP/out/references-${{ matrix.model }}.json" 2>&1 | tee "$RUNNER_TEMP/out/references-${{ matrix.model }}.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "references-${{ matrix.model }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
+
+  results:
+    name: Keep the results
+    needs: [conversations, references]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/results
+        with: {name: "${{ contains(github.ref_name, 'held-out') && 'held-out' || 'development' }}", token: "${{ github.token }}"}
