@@ -133,93 +133,107 @@ def label(kind: str, key: str) -> str:
 
 # ---------------------------------------------------------------- numbers
 
-UNITS = {fold(w): n for n, ws in {
-    0: ["zero", "shunya"], 1: ["one", "ek", "एक"], 2: ["two", "do", "दो"], 3: ["three", "teen", "तीन"], 4: ["four", "char", "chaar", "चार"], 5: ["five", "paanch", "panch", "पांच", "पाँच"],
-    6: ["six", "chhe", "chhah", "chah", "छह", "छः"], 7: ["seven", "saat", "सात"], 8: ["eight", "aath", "आठ"], 9: ["nine", "nau", "नौ"], 10: ["ten", "das", "दस"],
-    11: ["eleven", "gyarah", "ग्यारह"], 12: ["twelve", "barah", "बारह"], 13: ["thirteen", "terah"], 14: ["fourteen", "chaudah"], 15: ["fifteen", "pandrah", "पंद्रह"], 16: ["sixteen", "solah"],
-    17: ["seventeen", "satrah"], 18: ["eighteen", "atharah"], 19: ["nineteen", "unnis"], 20: ["twenty", "bees", "बीस"], 21: ["ikkis", "इक्कीस"], 25: ["pachees", "pachis", "पच्चीस"],
-    30: ["thirty", "tees", "तीस"], 40: ["forty", "chalis", "chalees"], 43: ["taintalis"], 45: ["paintalis"], 50: ["fifty", "pachas", "pachaas", "पचास"], 60: ["sixty", "saath"], 70: ["seventy", "sattar"],
-    80: ["eighty", "assi"], 90: ["ninety", "nabbe"],
-}.items() for w in ws}
-SCALES = {fold(w): n for n, ws in {100: ["hundred", "sau", "सौ"], 1000: ["thousand", "hazaar", "hazar", "hajar", "k", "हजार", "हज़ार"], 100000: ["lakh", "lac", "लाख"], 10000000: ["crore", "करोड़"]}.items() for w in ws}
-QUARTERS = {fold(w): v for w, v in {"sava": 0.25, "sawa": 0.25, "saadhe": 0.5, "sadhe": 0.5, "paune": -0.25, "सवा": 0.25, "साढ़े": 0.5, "पौने": -0.25}.items()}
+_SPOKEN = {
+    0: "zero shunya शून्य ज़ीरो", 1: "one ek एक", 2: "two do दो", 3: "three teen तीन", 4: "four char चार", 5: "five paanch पाँच पांच", 6: "six chhe chhah chah che छह छः छे", 7: "seven saat सात", 8: "eight aath आठ", 9: "nine nau नौ",
+    10: "ten das dus दस", 11: "eleven gyarah gyara ग्यारह", 12: "twelve barah बारह", 13: "thirteen terah तेरह", 14: "fourteen chaudah चौदह", 15: "fifteen pandrah पंद्रह पन्द्रह", 16: "sixteen solah सोलह", 17: "seventeen satrah सत्रह", 18: "eighteen atharah अठारह अट्ठारह", 19: "nineteen unnis उन्नीस",
+    20: "twenty bees बीस", 21: "ikkis इक्कीस", 22: "bais baees बाईस बाइस", 23: "teis teyis तेईस तेइस", 24: "chaubis chobis चौबीस", 25: "pachis pacchis pachchis पच्चीस", 26: "chhabbis chabbis छब्बीस", 27: "sattais satais सत्ताईस सत्ताइस", 28: "atthais athais atthaees अट्ठाईस अठाईस अट्ठाइस", 29: "untis unatis उनतीस",
+    30: "thirty tees तीस", 31: "ikattis iktis ikatis इकतीस इकत्तीस", 32: "battis बत्तीस", 33: "taintis tentis taitis तैंतीस तेंतीस", 34: "chauntis chautis चौंतीस चौतीस", 35: "paintis paitis पैंतीस पैतीस", 36: "chhattis chattis छत्तीस", 37: "saintis saitis सैंतीस", 38: "adtis artis adatis अड़तीस", 39: "untalis unchalis उनतालीस उनचालीस",
+    40: "forty fourty chalis चालीस", 41: "iktalis ikatalis इकतालीस", 42: "bayalis byalis biyalis बयालीस", 43: "taintalis tetalis tentalis तैंतालीस तेतालीस", 44: "chauvalis chavalis चौवालीस चवालीस", 45: "paintalis paitalis पैंतालीस पैतालीस", 46: "chhiyalis chiyalis छियालीस", 47: "saintalis saitalis सैंतालीस", 48: "adtalis artalis adatalis अड़तालीस", 49: "unchas unanchas उनचास",
+    50: "fifty pachas पचास", 51: "ikyavan ikkyavan ikavan इक्यावन", 52: "bavan बावन", 53: "tirpan tirepan trepan तिरपन तिरेपन", 54: "chauvan चौवन", 55: "pachpan पचपन", 56: "chhappan chappan छप्पन", 57: "sattavan satavan सत्तावन", 58: "atthavan athavan अट्ठावन अठावन", 59: "unsath उनसठ",
+    60: "sixty साठ", 61: "iksath इकसठ", 62: "basath बासठ", 63: "tirsath tiresath तिरसठ तिरेसठ", 64: "chausath chaunsath चौंसठ चौसठ", 65: "painsath paisath पैंसठ पैसठ", 66: "chhiyasath chiyasath छियासठ", 67: "sadsath sarsath सड़सठ", 68: "adsath arsath अड़सठ", 69: "unhattar उनहत्तर",
+    70: "seventy sattar सत्तर", 71: "ikhattar ikahattar इकहत्तर", 72: "bahattar बहत्तर", 73: "tihattar तिहत्तर", 74: "chauhattar चौहत्तर", 75: "pachattar pachhattar pichattar pachahattar पचहत्तर पिचहत्तर", 76: "chhihattar chihattar छिहत्तर", 77: "satattar satahattar सतहत्तर", 78: "athattar athahattar अठहत्तर", 79: "unasi unyasi उन्यासी उनासी",
+    80: "eighty assi अस्सी", 81: "ikyasi इक्यासी", 82: "bayasi byasi बयासी", 83: "tirasi तिरासी", 84: "chaurasi चौरासी", 85: "pachasi pichasi पचासी पिचासी", 86: "chhiyasi chiyasi छियासी", 87: "sattasi satasi सत्तासी सतासी", 88: "atthasi athasi अट्ठासी अठासी", 89: "navasi नवासी",
+    90: "ninety nabbe navve नब्बे", 91: "ikyanve ikyanave इक्यानवे", 92: "banve banave बानवे", 93: "tiranve tiranave तिरानवे", 94: "chauranve chauranave चौरानवे", 95: "pachanve pachanave panchanve पंचानवे पचानवे", 96: "chhiyanve chiyanve छियानवे", 97: "sattanve sattanave सत्तानवे", 98: "atthanve athanve अट्ठानवे अठानवे", 99: "ninyanve ninyanave निन्यानवे",
+}
+UNITS = {fold(w): n for n, ws in _SPOKEN.items() for w in ws.split()}
+SCALES = {fold(w): n for n, ws in {100: ["hundred", "sau", "सौ"], 1000: ["thousand", "hazaar", "hazar", "hajar", "k", "हजार", "हज़ार"], 100000: ["lakh", "lakhs", "lac", "lacs", "लाख"], 10000000: ["crore", "crores", "करोड़"]}.items() for w in ws}
+QUARTERS = {fold(w): v for w, v in {"sava": 0.25, "sawa": 0.25, "saadhe": 0.5, "sadhe": 0.5, "saade": 0.5, "paune": -0.25, "pauna": -0.25, "सवा": 0.25, "साढ़े": 0.5, "साढे": 0.5, "पौने": -0.25, "पौन": -0.25}.items()}
 HALVES = {fold(w): v for w, v in {"dedh": 1.5, "dhai": 2.5, "adhai": 2.5, "डेढ़": 1.5, "ढाई": 2.5}.items()}
 _AND, _POINT = {fold("and"), fold("aur")}, {fold("point"), fold("dashamlav"), fold("पॉइंट"), fold("दशमलव")}
-_NUMERAL = re.compile(r"\d[\d,]*(?:\.\d+)?|[\u0966-\u096f]+")
+_NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?|[\u0966-\u096f]+")
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
-# "do", "saath" and "das" are common words, so a lone small word-number only counts next to a unit or another number.
-_AMBIGUOUS = {fold("do"), fold("saath"), fold("one"), fold("ek"), fold("एक"), fold("दो")}
+# "do" (do), "ek" (a), "saat" (sat) and "one" are ordinary words too. Alone they only count right before something that is counted.
+_AMBIGUOUS = {fold(w) for w in ("do", "saat", "one", "ek", "एक", "दो")}
+_COUNTED = re.compile(r"\s*(?:-\s*)?(?:(?:working|business|calendar|hi|ही)\s+)?(?:days?|din(?:on|o)?|weeks?|hafte|hafton|hafta|months?|mahine|mahino|mahina|years?|saal|hours?|ghante|minutes?|ratt?i|carats?|kairat|mala|times|baar|percent|दिन|दिनों|हफ्ते|हफ्ता|महीने|महीना|साल|घंटे|रत्ती|कैरेट|माला|बार)(?![a-z])", re.IGNORECASE)
+_ONCE = re.compile(r"\s*(?:days?|din|baar|times?|दिन|बार)(?![a-z])", re.IGNORECASE)  # "ek din" is some day, "ek baar" is once
+
+
+def _unit(word: tuple[str, int, int], text: str) -> int | None:
+    if word[0] == "sat":  # saat is 7, saath is 60, and saath also means "with"
+        return 60 if text[word[1]:word[2]].lower().endswith("h") else 7
+    return UNITS.get(word[0])
+
+
+def _spoken(words: list[tuple[str, int, int]], i: int, text: str) -> tuple[float, int] | None:
+    """Reads the number that starts at word i. Returns its value and the word after it."""
+    total, current, quarter, scaled, j = 0.0, None, 0.0, False, i
+    while j < len(words):
+        w, start, _ = words[j]
+        if j > i and re.search(r"[.;?!,]", text[words[j - 1][2]:start]):
+            break
+        n = _unit(words[j], text)
+        if w in QUARTERS and current is None and not quarter and not scaled:
+            quarter = QUARTERS[w]
+        elif w in _AND and j > i and ((current and current % 100 == 0) or (current is None and scaled)) and j + 1 < len(words) and (_unit(words[j + 1], text) or 100) < 100:
+            pass  # one hundred and eight
+        elif w in HALVES and current is None and not quarter:
+            current = HALVES[w]
+        elif n is not None and (current is None or (current and current % 100 == 0 and n < 100) or (current >= 20 and current % 10 == 0 and n < 10)):
+            current = float(n) if current is None else current + n
+        elif w in SCALES and w != "k" and (current is not None or (quarter and not scaled)):
+            value = (1 if current is None else current) + quarter  # sava lakh is 1.25 lakh, saadhe teen hazaar is 3,500
+            quarter = 0.0
+            if SCALES[w] == 100:
+                current = value * 100
+            else:
+                total, current, scaled = total + value * SCALES[w], None, True
+        else:
+            break
+        j += 1
+    if current is None and not scaled:
+        return None
+    value = total + (current or 0.0)
+    if current is not None and j < len(words) and words[j][0] in _POINT:  # five point two five
+        digits, k = "", j + 1
+        while k < len(words) and _unit(words[k], text) is not None and len(digits) < 3 and not re.search(r"[.;?!,]", text[words[k - 1][2]:words[k][1]]):
+            n = _unit(words[k], text)
+            if n >= 10 and digits:
+                break
+            digits = str(int(digits) + n) if len(digits) == 2 and digits.endswith("0") and n < 10 else digits + str(n)
+            k += 1
+        if digits:
+            return float(f"{int(value)}.{digits}") + quarter, k
+    return value + quarter, j
 
 
 def numbers(text: str) -> list[tuple[float, int, int]]:
-    """Numbers in digits or words: '5.25', '4,500', 'sava paanch', 'ek sau aath', 'पांच'."""
+    """Numbers in digits or words: '5.25', '4,500', 'sava paanch', 'ek sau aath', 'saadhe teen hazaar', 'पांच'."""
     text = unicodedata.normalize("NFC", text)
-    found = [(float(m.group().translate(_DEVANAGARI_DIGITS).replace(",", "")), m.start(), m.end()) for m in _NUMERAL.finditer(text)]
-    # digits followed by a scale word: 5 hazaar, 2 lakh, 5k
     out: list[tuple[float, int, int]] = []
-    for value, start, end in found:
+    for m in _NUMERAL.finditer(text):
+        value, start, end = float(m.group().translate(_DEVANAGARI_DIGITS).replace(",", "")), m.start(), m.end()
         nxt = re.match(r"\s*([A-Za-z\u0900-\u097f]+)", text[end:])
         scale = SCALES.get(fold(nxt.group(1))) if nxt else None
-        if scale and scale >= 1000:
-            value, end = value * scale, end + nxt.end()
         before = re.search(r"([A-Za-z\u0900-\u097f]+)\s*$", text[:start])
         if before and fold(before.group(1)) in QUARTERS and value < 100:
             value, start = value + QUARTERS[fold(before.group(1))], before.start(1)
+        if scale and scale >= 1000:  # 5 hazaar, 2 lakh, 5k
+            value, end = value * scale, end + nxt.end()
         out.append((value, start, end))
     words = [w for w in tokens(text) if not w[0].isdigit()]
     i = 0
     while i < len(words):
-        total, current, used, start = 0.0, None, 0, words[i][1]
-        j = i
-        quarter = 0.0
-        while j < len(words):
-            w = words[j][0]
-            if used and re.search(r"[.;?!,]", text[words[j - 1][2]:words[j][1]]):
-                break
-            if w in QUARTERS and not used:
-                quarter = QUARTERS[w]
-            elif w in _AND and current and current % 100 == 0 and j + 1 < len(words) and UNITS.get(words[j + 1][0], 100) < 100:
-                pass  # one hundred and eight
-            elif w in HALVES and current is None:
-                current = HALVES[w]
-            elif w in UNITS:
-                if current is not None and current % 100 == 0 and UNITS[w] < 100 and current:
-                    current += UNITS[w]
-                elif current is None or (current == 0 and total):  # after "thousand": eighteen thousand | five hundred
-                    current = float(UNITS[w])
-                elif current >= 20 and current % 10 == 0 and UNITS[w] < 10:
-                    current += UNITS[w]
-                else:
-                    break
-            elif w in SCALES and w != "k" and (current is not None):
-                if SCALES[w] == 100:
-                    current *= 100
-                else:
-                    total += current * SCALES[w]
-                    current = 0.0
-            else:
-                break
-            used += 1
-            j += 1
-        if current is not None and j < len(words) and words[j][0] in _POINT:  # five point two five
-            digits, k = "", j + 1
-            while k < len(words) and words[k][0] in UNITS and len(digits) < 3 and not re.search(r"[.;?!,]", text[words[k - 1][2]:words[k][1]]):
-                n = UNITS[words[k][0]]
-                if n >= 10 and digits:
-                    break
-                digits = str(int(digits) + n) if len(digits) == 2 and digits.endswith("0") and n < 10 else digits + str(n)
-                k += 1
-            if digits:
-                current, used, j = float(f"{int(total + current)}.{digits}"), used + 1, k
-                total = 0.0
-        if current is not None and used:
-            lone = used == 1 and words[i][0] in _AMBIGUOUS
-            overlaps = any(s < words[j - 1][2] and start < e for _, s, e in out)
-            if not lone and not overlaps:
-                out.append((total + current + quarter, start, words[j - 1][2]))
-            i = max(j, i + 1)
-        else:
+        found = _spoken(words, i, text)
+        if not found:
             i += 1
+            continue
+        value, j = found
+        start, end = words[i][1], words[j - 1][2]
+        rest = text[end:]
+        ordinary = j == i + 1 and words[i][0] in _AMBIGUOUS and (not _COUNTED.match(rest) or (value == 1 and _ONCE.match(rest)) or value == 60)
+        if not ordinary and not any(s < end and start < e for _, s, e in out):
+            out.append((value, start, end))
+        i = j
     return sorted(out, key=lambda n: n[1])
 
 

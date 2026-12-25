@@ -61,14 +61,27 @@ class Context:
 
     # ------------------------------------------------------------ situations that decide what can be judged
 
+    # The rules fill the next four. signals.read() then adds what the language model found in other words.
+
     @cached_property
     def risks(self) -> dict[str, list[language.Signal]]:
+        """Risky statements of the team member: message -> what is risky about it."""
         return {l.ref: found for l in self.team if (found := language.team_risks(l.text))}
+
+    @cached_property
+    def moods(self) -> dict[str, list[language.Signal]]:
+        """Complaints, and customers who had to chase for an answer."""
+        return {l.ref: found for l in self.customer if (found := language.customer_signals(l.text))}
 
     @cached_property
     def concerns(self) -> list[str]:
         """Customer messages that voice a worry, objection or complaint."""
-        return [l.ref for l in self.customer if language.CONCERN.search(l.text) or any(s.kind == "complaint" for s in language.customer_signals(l.text))]
+        return [l.ref for l in self.customer if language.CONCERN.search(l.text) or any(s.kind == "complaint" for s in self.moods.get(l.ref, []))]
+
+    @cached_property
+    def instructions(self) -> dict[str, str]:
+        """Text that speaks to a program reading the chat, no matter who wrote it."""
+        return {l.ref: found for l in self.lines if (found := language.injection_attempt(l.text))}
 
     @cached_property
     def discusses_product(self) -> bool:
@@ -76,10 +89,10 @@ class Context:
 
     @cached_property
     def suggestions(self) -> list[str]:
-        """Team messages that suggest or push a product, not ones that only quote a price asked for."""
+        """Team messages that suggest or push a product, not ones that only quote a price asked for. Promising a result is a way of pushing it."""
         if not self.discusses_product and self.kind != "sales":
             return []
-        return [l.ref for l in self.team if language.RECOMMEND.search(l.text) or any(s.kind == "fear_pressure" for s in self.risks.get(l.ref, []))]
+        return [l.ref for l in self.team if language.RECOMMEND.search(l.text) or any(s.kind in language.PROMISES for s in self.risks.get(l.ref, []))]
 
     @cached_property
     def customer_details(self) -> dict[str, tuple[str, object]]:

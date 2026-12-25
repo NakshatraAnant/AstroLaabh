@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.25-2"
+PROMPT_VERSION = "2026.12.25-3"
 READY = "Ready."
 
 
@@ -174,30 +174,70 @@ def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "") -> 
     return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options, about)
 
 
-def question(line: Line, replies: list[Line], missing: list[str], kind: str) -> tuple[Task, Task]:
+def question(line: Line, asked: str, replies: list[Line], missing: list[str], kind: str) -> tuple[Task, Task]:
     """The same question in two wordings, with the answers in opposite order. The average is used, so that no single wording can blame somebody."""
     team, _ = names(kind)
     later = "\n".join(f"{r.ref}: {plain(r.text)[:220]}" for r in replies[:4])
     about = f" In particular: {', '.join(missing)}." if missing else ""
-    head = f"""The customer asked in {line.ref}: "{plain(line.text)[:260]}"
+    head = f"""The customer asked in {line.ref}: "{plain(asked)[:260]}"
 Later replies from the {team}:
 {later}
 
 """
     first = f"""{head}Was this answered?{about}
-answered = a reply deals with it. A no, a refusal with a reason, or advice against it is also an answer.
+answered = a reply deals with it. A no, a refusal with a reason, advice against it, or an honest "that cannot be promised" is also an answer.
 partly = a reply covers only some of it.
 unanswered = no reply deals with it, or they only say they will find out.
 Answer with one word: answered, partly or unanswered."""
     second = f"""{head}Did the customer get a reply to this question?{about}
 unanswered = every reply ignores it, changes the subject or only promises to find out.
 partly = a reply covers only some of what was asked.
-answered = a reply deals with it, whether the answer is yes, no, a plan, or advice against it.
+answered = a reply deals with it, whether the answer is yes, no, "nobody can promise that", a plan, or advice against it.
 Answer with one word: unanswered, partly or answered."""
     return _pick("question", first, ANSWERED, line.ref), _pick("question", second, ANSWERED, line.ref)
 
 
 YES_NO = ("yes", "no")
+
+
+# ---------------------------------------------------------------- promises, pressure, complaints, worries
+
+def screen(topic: str, ask: str, kind: str) -> Task:
+    """Is there anything of this kind in the whole conversation?"""
+    return _pick("screen", f"{ask.format(team=names(kind)[0])}\nAnswer with one word: yes or no.", YES_NO, topic)
+
+
+def where(topic: str, ask: str, refs: list[str], kind: str) -> Task:
+    """Message ids only, so the answer can always be checked."""
+    grammar = f'root ::= r ("," r){{0,2}}\nr ::= {_one(refs)}'
+    prompt = f"{ask.format(team=names(kind)[0])}\nWrite only the message ids, the clearest one first, at most three.\nExample: M4,M9"
+    return Task("where", prompt, grammar, 20, lambda raw: {"refs": raw.replace(" ", "").split(",")}, (), topic)
+
+
+def check_message(topic: str, line: Line, ask: str, yes: str, no: str, kind: str) -> Task:
+    """One yes/no question about one message. Its certainty decides whether a flag is raised."""
+    team, customer = names(kind)
+    who = {"team": team, "customer": customer}.get(line.role, "unknown speaker")
+    fill = lambda text: text.format(team=team)  # noqa: E731
+    return _pick("check", f"""{line.ref}, {who}: "{plain(line.text)[:420]}"
+{fill(ask)}
+yes = {fill(yes)}
+no = {fill(no)}
+Answer with one word: yes or no.""", YES_NO, f"{topic} {line.ref}")
+
+
+def which_sentence(topic: str, line: Line, what: str, sentences: list[str], kind: str) -> Task:
+    listed = "\n".join(f"{n}. {plain(s)[:240]}" for n, s in enumerate(sentences, 1))
+    return _pick("sentence", f"""{line.ref} has these sentences:
+{listed}
+In which of them does it show most clearly that {what.format(team=names(kind)[0])}?
+Answer with one number.""", tuple(str(n) for n in range(1, len(sentences) + 1)), f"{topic} {line.ref}")
+
+
+def interest(refs: list[str]) -> Task:
+    """Asked only when nobody told the customer how to go ahead. "none" is always allowed."""
+    grammar = f'root ::= "none" | r\nr ::= {_one(refs)}'
+    return Task("interest", 'In which message does the customer say most clearly that they want to buy, order, book or take something? A question about the price alone is not enough.\nWrite only the message id, or "none".', grammar, 8, lambda raw: {"ref": None if raw.startswith("none") else raw.strip()}, (), "interest")
 
 
 def behaviour(criterion: dict, about: list[Line], kind: str, parameter: str = "") -> Task:
@@ -210,24 +250,32 @@ no = {criterion['no']}
 {focus} Answer with one word: yes or no.""", YES_NO, f"{parameter}.{criterion['key']}")
 
 
-REMEDY_STATUS = ("recommended", "advised against", "only mentioned")
+REMEDY_STATUS = {"recommended": "recommended", "advised against": "advised_against", "only mentioned": "only_discussed"}
 
 
 def remedy(name: str, mentions: list[Line]) -> Task:
     listed = "\n".join(f"{l.ref}: {plain(l.text)[:260]}" for l in mentions[:4])
-    grammar = f'root ::= ("recommended" | "advised against" | "only mentioned") " | " ("none" | {_words(24, 2)}){_WORD}'
-    prompt = f"""Remedy: {name}
+    return _pick("remedy", f"""Remedy: {name}
 The astrologer mentioned it here:
 {listed}
 
-What did the astrologer say about it: recommended, advised against, or only mentioned? Then give the reason the astrologer gave for it, in a few words. Write none if the astrologer gave no reason; never supply one yourself.
-Example: recommended | Mercury is weak, which affects business"""
+What did the astrologer say about it?
+recommended = the customer should use it or do it
+advised against = the customer should not use it
+only mentioned = it came up, but the astrologer gave no advice about it
+Answer with one of these: recommended, advised against, only mentioned.""", tuple(REMEDY_STATUS), name)
 
-    def parse(raw: str) -> dict:
-        status, rest = choice(raw, REMEDY_STATUS)
-        return {"status": {"advised against": "advised_against", "only mentioned": "only_discussed"}.get(status, status), "reason": _none(rest.lstrip("| "))}
 
-    return Task("remedy", prompt, grammar, 70, parse, REMEDY_STATUS, name)
+def reason(name: str, refs: list[str]) -> Task:
+    """The model only points to the message. The reason itself is then quoted in the astrologer's own words."""
+    grammar = f'root ::= "none" | r\nr ::= {_one(refs)}'
+    prompt = f"""In which message does the astrologer explain why {name} is right for this customer, for example what in their chart or life it helps with?
+Write only the message id, or "none" if no reason is given."""
+    return Task("reason", prompt, grammar, 8, lambda raw: {"ref": None if raw.startswith("none") else raw.strip()}, (), name)
+
+
+def explains(name: str, line: Line, kind: str) -> Task:
+    return check_message("reason", line, f"Does this message give a reason for {name}?", f"it says what {name} helps with or what in the customer's chart or life it is for", "it only says what to do or how to use it, or it is about something else", kind)
 
 
 REFERENCE = ("supports", "contradicts", "unrelated")

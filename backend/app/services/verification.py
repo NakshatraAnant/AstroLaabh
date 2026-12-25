@@ -31,6 +31,8 @@ _WORN = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|ring|angoothi|jaa
 _WORN_WHEN = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|jaap|mantra|chant|finger|ungli|पहन|धारण|जाप|उंगली", re.IGNORECASE)
 _CHANT = re.compile(r"jaap|japa\b|mantra|chant|जाप|मंत्र", re.IGNORECASE)
 _ON_THE_BODY = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|finger|ungli|\bring\b|angoothi|पहन|धारण|उंगली", re.IGNORECASE)
+_ARRIVES = re.compile(r"\b(?:reach\w*|arriv\w*|receiv\w*|(?:get|have) (?:it|them|your)|with you|(?:working|business) days|mil (?:jay\w*|sakta)|mil(?:ega|egi|enge)|aa jay\w*)\b|मिल (?:जाए|जाये)|मिलेग|पहुँच|पहुंच|आ जाए", re.IGNORECASE)
+_EFFECT = re.compile(r"\b(?:results?|effects?|asar|fayda|faayda|fark|farak|benefits?|changes?|improve\w*|naukri|job|shaadi|shadi|refund\w*)\b|असर|फायदा|परिणाम", re.IGNORECASE)
 _DISCOUNT = re.compile(r"discount|\boff\b|kam kar|special price|offer price|छूट", re.IGNORECASE)
 _NOT_THE_STONE = re.compile(r"^\s*(?:pack\w*|box|bill|invoice|price|certificate|concern|question|buyer|problem|time)", re.IGNORECASE)
 
@@ -248,7 +250,7 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
             days = pair if len(pair) == 2 else [float(s.value) for s in slots.extract(sentence) if s.attribute == "days"][:1]
             if not days:
                 continue
-            topic = "returns" if re.search(language.TOPICS["returns"], sentence, re.I) else "delivery" if re.search(language.TOPICS["delivery"], sentence, re.I) or _asked_delivery(lines, i) else None
+            topic = "returns" if re.search(language.TOPICS["returns"], sentence, re.I) else "delivery" if re.search(language.TOPICS["delivery"], sentence, re.I) or (_ARRIVES.search(sentence) and not _EFFECT.search(sentence)) or _asked_delivery(lines, i) else None
             if topic:
                 drafts.append(ClaimDraft(line.ref, sentence, topic, topic, "days", [float(d) for d in days], " to ".join(f"{d:g}" for d in days) + " days"))
         labs = list(dict.fromkeys(s.value for s in found if s.attribute == "certification"))
@@ -271,15 +273,13 @@ def _asked_delivery(lines: list[Line], i: int) -> bool:
     return bool(before and re.search(language.TOPICS["delivery"], before.text, re.I))
 
 
-def promises(lines: list[Line], base: KnowledgeBase) -> list[ClaimResult]:
-    """Risky promises, compared with the approved policy on what may not be said."""
+def promises(lines: list[Line], risks: dict[str, list[language.Signal]], base: KnowledgeBase) -> list[ClaimResult]:
+    """Risky statements (message -> what was found), compared with the approved policy on what may not be said."""
     out = []
     for line in lines:
-        if line.role != "team":
-            continue
-        for s in language.team_risks(line.text):
+        for s in risks.get(line.ref, []):
             facts = base.facts.get(("policy", s.kind), [])
-            sentence = next((x for x in language.sentences(line.text) if s.match[:25].lower() in x.lower()), line.text)
+            sentence = next((x for x in language.sentences(line.text) if s.match[:25].lower() in " ".join(x.split()).lower()), line.text)
             draft = ClaimDraft(line.ref, " ".join(sentence.split()), "promise", "policy", s.kind, [s.match], s.match)
             if facts:
                 out.append(ClaimResult(draft, "contradicted", f"{s.title}. The approved policy does not allow this.", "rule", facts[0], 0.9))

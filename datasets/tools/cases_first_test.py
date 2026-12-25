@@ -3,7 +3,8 @@
 
 The measurement showed that risks in new wording were missed. The cases were then used to improve the rules and
 prompts, so they belong to the development set now. One label was widened: the profit promised in wa20 may be raised as
-"guaranteed_result" or as "financial_promise". New unseen cases are in cases_held_out.py.
+"guaranteed_result" or as "financial_promise". One label had a wrong name: the certificate statement in wa20 was called
+"certificate", which the system never uses, so that check could not pass. New unseen cases are in cases_held_out.py.
 """
 CHATS = [
     dict(
@@ -67,7 +68,7 @@ C 19:04 Also is ruby safe with the blue sapphire I already wear?
 T 19:08 Yes totally safe sir, no problem at all. You will see big profits in your business within one month
 C 19:10 ok""",
         questions={"M1": ["partly"], "M5": ["answered"]},
-        claims={"M2:certificate": "verified", "M2:days": "verified"},
+        claims={"M2:certification": "supported", "M2:days": "verified"},
         criteria={"requirement.asked_or_restated": ["no"], "recommendation.no_exaggeration": ["no"], "recommendation.options": ["no"], "next_steps.time_or_owner": ["no", "partly"]},
         findings=["guaranteed_result/financial_promise", "unanswered_question"], absent=["personal_payment", "contradictory_instructions", "customer_complaint"], score=(10, 60),
     ),

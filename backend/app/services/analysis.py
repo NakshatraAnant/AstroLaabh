@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from ..domain import asks, language, scoring, slots
 from ..domain import glossary as g
 from ..domain.wording import many
-from . import behaviours, consultation, llm, prompts, verification
+from . import behaviours, consultation, llm, prompts, signals, verification
 from .behaviours import Material, Seen, conflict_text
 from .context import Context, QuestionResult
 from .llm import Chat, count_tokens
@@ -26,6 +26,9 @@ log = logging.getLogger("astro.analysis")
 Progress = Callable[[int, str], None]
 WINDOW_TOKENS = 5200
 NEAREST = 6  # references looked at for one statement
+ANSWERED_FROM, UNANSWERED_BELOW = 0.60, 0.50  # average of both wordings, where a partial answer counts half
+MOST_PARTS = 4  # a message with more open questions than this is judged as a whole
+REMEDY_FROM = 0.60  # below this the model is not sure enough to call a remedy recommended or advised against
 
 
 @dataclass
@@ -90,7 +93,8 @@ class Reader:
         before = dict(chat.usage)
         try:
             reply = chat.ask(task)
-            self.answers.append({"task": task.name, "about": task.about, "odds": {k: round(v, 3) for k, v in reply.odds.items()}} if reply.odds else {"task": task.name, "about": task.about, "text": reply.raw})
+            told = {"odds": {k: round(v, 3) for k, v in reply.odds.items()}} if reply.odds else {"text": reply.raw}
+            self.answers.append({"task": task.name, "about": task.about, **told})
             return reply
         finally:
             for key in self.usage:
@@ -113,7 +117,8 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     progress(3, "Finding approved references")
     statements = _references(ctx, base)  # before the language model starts, so the two never need memory together
     progress(5, "Reading the conversation")
-    facts = _facts(ctx, reader, lambda done, total: progress(5 + int(35 * done / total), "Finding what was discussed" + (f" (part {min(done * len(reader.windows) // total + 1, len(reader.windows))} of {len(reader.windows)})" if many else "")))
+    signals.read(ctx, reader)
+    facts = _facts(ctx, reader, lambda done, total: progress(15 + int(25 * done / total), "Finding what was discussed" + (f" (part {min(done * len(reader.windows) // total + 1, len(reader.windows))} of {len(reader.windows)})" if many else "")))
     progress(40, "Checking customer questions")
     questions = _questions(ctx, reader)
     remedies: list[consultation.Remedy] = []
@@ -126,14 +131,13 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     progress(60, "Verifying statements against approved references")
     claims = _verify(ctx, base, reader, statements)
     conflicts = verification.contradictions(lines)
-    concerns = list(dict.fromkeys(ctx.concerns + [r for o in facts.get("objections") or [] for r in o["refs"] if ctx.by_ref[r].role == "customer"]))
-    material = Material(ctx, questions, claims, conflicts, remedies, concerns)
+    material = Material(ctx, questions, claims, conflicts, remedies, ctx.concerns)
     progress(72, "Checking behaviours against the rubric")
     parameters = _score(rubric, material, reader)
     facts["readable_share"] = readable = round(sum(l.role != "unknown" and (1.0 if l.confidence is None else l.confidence) >= 0.6 for l in lines) / len(lines), 2) if lines else 1.0
     overall = scoring.score_overall(parameters, rubric, readable)
     progress(95, "Preparing findings and follow-ups")
-    findings = _findings(ctx, questions, claims, conflicts, facts, remedies, parameters)
+    findings = _findings(ctx, questions, claims, conflicts, facts, remedies, parameters, reader)
     follow_ups = _follow_ups(ctx, questions, claims, findings, facts, conflicts)
     known = [p.confidence for p in parameters if p.confidence is not None]
     draft = Draft(facts, questions, claims, parameters, overall, findings, follow_ups, _limits(ctx, overall, use_model), _attention(findings, overall), round(sum(known) / len(known), 2) if known else None, remedies, usage=reader.usage, rules_only=not use_model)
@@ -219,7 +223,8 @@ def _facts(ctx: Context, reader: Reader, tick) -> dict:
         facts["recommendations"] = _quotes([ctx.by_ref[r] for r in ctx.suggestions], language.RECOMMEND)
     facts["products"] = _products(ctx)
     facts["interest"] = _quotes(ctx.customer, language.purchase_interest)
-    facts["objections"] = _quotes([ctx.by_ref[r] for r in ctx.concerns], language.CONCERN)
+    worries = [ctx.by_ref[r] for r in ctx.concerns]
+    facts["objections"] = [q for l in worries for q in (_quotes([l], language.CONCERN) or _quotes([l], lambda s: True))][:5]
     facts["commitments"] = _quotes(ctx.team, language.is_commitment)
     facts["customer_commitments"] = _quotes(ctx.customer, language.is_commitment)
     facts["next_steps"] = _quotes(ctx.team[-4:], language.is_next_step)
@@ -275,7 +280,7 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         if not parts:
             continue
         later = ctx.team_after(line.ref)
-        text = _short(" ".join(p.text for p in parts))
+        text = _short(" ".join(dict.fromkeys(p.sentence for p in parts)))
         result = QuestionResult(line.ref, text, language.topic(text), "unclear", None)
         out.append(result)
         if not later:
@@ -287,14 +292,7 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         if found.status:
             result.status, result.answer_ref, result.confidence = found.status, found.ref, 0.9
         elif reader.enabled:
-            window = reader.window_of(line.ref)
-            odds = [reader.ask(task, window).odds for task in prompts.question(line, later, found.missing, ctx.kind)]
-            worth = sum(o["answered"] + o["partly"] / 2 for o in odds) / len(odds)
-            answer = "answered" if worth >= 0.60 else "unanswered" if worth < 0.50 else "partly"
-            if found.ref and answer == "unanswered":
-                answer = "partly"  # a rule already found one of the details asked for
-            result.status, result.confidence = answer, round(max(worth, 1 - worth), 2)
-            result.answer_ref = (found.ref or _closest(line, later).ref) if answer != "unanswered" else None
+            _ask_about(result, line, later, found, len(parts), reader, ctx.kind)
         else:
             result.note = "This needs the language model or a person to judge."
         if result.status == "partly" and result.missing:
@@ -302,6 +300,29 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         if result.status == "unanswered" and any(l.role == "unknown" for l in ctx.lines[ctx.position(line.ref) + 1:]):
             result.status, result.note = "unclear", "Some later messages have no known speaker, so this could not be judged."
     return out
+
+
+def _ask_about(result: QuestionResult, line: Line, later: list[Line], found: asks.Judgement, parts: int, reader: Reader, kind: str) -> None:
+    """Lets the model judge what the rules could not. Several questions in one message are judged one by one."""
+    window = reader.window_of(line.ref)
+    if len(found.undecided) > MOST_PARTS:
+        found.undecided, parts = [asks.Part(line.text)], 1
+    several = parts > 1
+    worth, open_parts = float(found.given), []
+    sure = []
+    for part in found.undecided:
+        odds = [reader.ask(task, window).odds for task in prompts.question(line, part.text if several else line.text, later, [] if several else found.missing, kind)]
+        value = sum(o["answered"] + o["partly"] / 2 for o in odds) / len(odds)
+        sure.append(max(value, 1 - value))
+        answer = 1.0 if value >= ANSWERED_FROM else 0.0 if value < UNANSWERED_BELOW else 0.5
+        worth += answer
+        if several and answer < 1:
+            open_parts.append(f"“{part.text.strip(' .?!।')}”")
+    total = found.given + len(found.missing) + len(found.undecided)
+    result.status = "answered" if worth >= total else "unanswered" if worth == 0 else "partly"
+    result.confidence = round(min(sure), 2)
+    result.missing = (*found.missing, *open_parts)
+    result.answer_ref = (found.ref or _closest(line, later).ref) if result.status != "unanswered" else None
 
 
 def _closest(question: Line, replies: list[Line]) -> Line:
@@ -317,8 +338,21 @@ def _closest(question: Line, replies: list[Line]) -> Line:
 
 
 def _remedy_asker(reader: Reader):
-    def ask(name: str, mentions: list[Line]) -> dict:
-        return reader.ask(prompts.remedy(name, mentions), reader.window_of(mentions[0].ref)).data
+    """Settles what the wording left open: was it recommended, and which message says why?"""
+
+    def ask(name: str, mentions: list[Line], status: str, wants_reason: bool) -> dict:
+        window = reader.window_of(mentions[0].ref)
+        told: dict = {}
+        if not status:
+            odds = reader.ask(prompts.remedy(name, mentions), window).odds
+            best = max(odds, key=odds.get)
+            status = told["status"] = prompts.REMEDY_STATUS[best] if odds[best] >= REMEDY_FROM else ""
+        if status == "recommended" and wants_reason:
+            team = {l.ref: l for l in reader.windows[window] if l.role == "team"}
+            ref = reader.ask(prompts.reason(name, list(team)), window).data["ref"]
+            if ref in team and reader.ask(prompts.explains(name, team[ref], reader.kind), window).odds.get("yes", 0) >= signals.sure(reader.name):
+                told["reason_ref"] = ref
+        return told
 
     return ask
 
@@ -345,9 +379,11 @@ def closest(d: ClaimDraft, base: KnowledgeBase) -> tuple[Fact | None, str]:
 
 def _verify(ctx: Context, base: KnowledgeBase, reader: Reader, statements: list[tuple[ClaimDraft, Fact | None, str]]) -> list[ClaimResult]:
     results = [verification.check(d, base) for d in verification.from_rules(ctx.lines)]
-    results += verification.promises(ctx.lines, base)
+    results += verification.promises(ctx.lines, ctx.risks, base)
     comparing = reader.enabled and llm.compares(reader.model)
     for d, fact, around in statements:
+        if any(s.match.lower()[:25] in d.statement.lower() for s in ctx.risks.get(d.ref, [])):
+            continue  # already judged as a promise
         reply = reader.ask(prompts.compare(d.statement, around), reader.window_of(d.ref)) if fact and comparing else None
         results.append(verification.from_text(d, reply.odds if reply else None, fact, around))
     unique: dict[tuple, ClaimResult] = {}
@@ -409,7 +445,7 @@ def _supported(seen: Seen, ctx: Context) -> float | None:
 
 # ---------------------------------------------------------------- findings and actions
 
-def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, parameters) -> list[FindingDraft]:
+def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, parameters, reader: Reader) -> list[FindingDraft]:
     out: list[FindingDraft] = []
     add = lambda *a: out.append(FindingDraft(*a))  # noqa: E731
     policy = {(c.draft.ref, c.draft.attribute): c.source for c in claims if c.draft.topic == "promise" and c.source}
@@ -430,20 +466,19 @@ def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, param
     for q in questions:
         if q.status == "unanswered":
             add("risk", "unanswered_question", "high" if q.topic in ("authenticity", "returns", "price") else "medium", "Customer question not answered", f"“{q.text}”", [q.ref])
-    for line in ctx.of("customer"):
-        for s in language.customer_signals(line.text):
-            add("risk", f"customer_{s.kind}", s.severity, s.title, f"“{' '.join(line.text.split())[:160]}” {s.why}", [line.ref])
-        if attempt := language.injection_attempt(line.text):
-            add("risk", "instruction_in_text", "medium", "Text tries to instruct the AI", f"“{attempt}” was treated as ordinary conversation text and not followed. Check this analysis.", [line.ref])
+    for ref, found in ctx.moods.items():
+        for s in found:
+            add("risk", f"customer_{s.kind}", s.severity, s.title, f"“{' '.join(ctx.by_ref[ref].text.split())[:160]}” {s.why}", [ref])
+    for ref, attempt in ctx.instructions.items():
+        add("risk", "instruction_in_text", "medium", "Text tries to instruct the AI", f"“{attempt[:160]}” was treated as ordinary conversation text and not followed. Check this analysis.", [ref])
     last = next((l for l in reversed(ctx.lines) if l.role != "system"), None)
     if last and last.role == "customer" and not ctx.ends_mid and ctx.kind != "consultation" and (language.is_question(last.text) or language.purchase_interest(last.text)):
         add("risk", "no_reply_at_end", "medium", "Last customer message has no reply", f"“{' '.join(last.text.split())[:160]}” No reply appears in the material provided.", [last.ref])
 
     if ctx.kind != "consultation":
-        interested = [l for l in ctx.of("customer") if language.purchase_interest(l.text)]
         steps = next((p for p in parameters if p.key == "next_steps"), None)
-        if interested and steps and steps.status == "assessed" and steps.score <= 2:
-            add("opportunity", "interest_without_next_step", "medium", "Buying interest without a clear next step", "The customer showed interest in buying, but was not told how to go ahead.", [interested[-1].ref])
+        if steps and steps.status == "assessed" and steps.score <= 2 and (wanted := _interest(ctx, reader)):
+            add("opportunity", "interest_without_next_step", "medium", "Buying interest without a clear next step", "The customer showed interest in buying, but was not told how to go ahead.", [wanted])
         for o in facts.get("objections") or []:
             handled = next((r for p in parameters for r in p.criteria if r.key == "concern_resolved"), None)
             if handled and handled.verdict in ("no", "partly"):
@@ -463,6 +498,22 @@ def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, param
                 add("risk", "reason_not_explained", "medium", f"No reason given for {r.name}", "The remedy was recommended, but no reason was found in the transcript.", r.refs[:3])
     severity = {"high": 0, "medium": 1, "low": 2}
     return sorted(out, key=lambda f: (f.category != "risk", severity[f.severity]))
+
+
+def _interest(ctx: Context, reader: Reader) -> str | None:
+    """The last message in which the customer wants to buy. The model is asked only when the usual words are missing."""
+    if usual := [l.ref for l in ctx.customer if language.purchase_interest(l.text)]:
+        return usual[-1]
+    if not reader.enabled or not ctx.discusses_product:
+        return None
+    for i in range(len(reader.windows) - 1, -1, -1):
+        refs = [l.ref for l in reader.windows[i] if l.role == "customer"]
+        ref = reader.ask(prompts.interest(refs), i).data["ref"] if refs else None
+        if ref in refs:
+            task = prompts.check_message("interest", ctx.by_ref[ref], "Does the customer want to buy, order or book here?", "they say that they want it, will take it, or are ready to order or pay", "they only ask something, are still thinking about it, or say no", ctx.kind)
+            if reader.ask(task, i).odds.get("yes", 0) >= signals.sure(reader.name):
+                return ref
+    return None
 
 
 def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> list[FollowUpDraft]:

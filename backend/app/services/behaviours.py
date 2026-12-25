@@ -166,7 +166,8 @@ def options(m: Material) -> Seen | None:
 def _step_lines(ctx: Context) -> list:
     """Closing messages that say what happens next."""
     closing = ctx.team[-3:] if ctx.kind == "consultation" else ctx.team[-4:]
-    return [l for l in closing if any(language.is_next_step(s) for s in language.sentences(l.text))]
+    pushed = {s.match.lower() for found in ctx.risks.values() for s in found}
+    return [l for l in closing if any(language.is_next_step(s) and " ".join(s.split()).lower() not in pushed for s in language.sentences(l.text))]
 
 
 def next_step(m: Material) -> Seen | None:
@@ -268,12 +269,9 @@ def consistent(m: Material) -> Seen:
     return Seen("yes", [l.ref for l in m.ctx.team[:2]], f"No conflicting details were found across {len(m.ctx.team)} messages.", 0.75)
 
 
-PROMISES = ("guaranteed_result", "health_claim", "financial_promise", "no_side_effects", "fear_pressure")
-
-
 def restrained(m: Material) -> Seen:
     ctx = m.ctx
-    found = [(ref, s) for ref, signals in ctx.risks.items() for s in signals if s.kind in PROMISES]
+    found = [(ref, s) for ref, signals in ctx.risks.items() for s in signals if s.kind in language.PROMISES]
     if found:
         severe = any(s.severity == "high" for _, s in found)
         return Seen("no" if severe else "partly", list(dict.fromkeys(r for r, _ in found))[:3], f"{found[0][1].title}: “{found[0][1].match[:80]}”.", 0.9)

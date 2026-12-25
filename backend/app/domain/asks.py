@@ -15,6 +15,11 @@ _I = re.IGNORECASE
 _YES_NO_REPLY = re.compile(
     r"^\W*(?:(?:hello|namaste|hi|sir|madam|ma'?am|ji|ok(?:ay)?)\W+)*(?:yes|yeah|yep|no|nope|haan?|ji\W+haan?|haanji|nahi|nahin|bilkul|sure|of course|certainly|definitely|zaroor|zarur|not (?:at all|possible|available)|हाँ|हां|जी|नहीं|नही|बिल्कुल|ज़रूर|जरूर)(?![a-z])", _I)
 _WH = re.compile(r"\b(?:what|which|when|where|why|who|how|kaun ?s[aei]|kon ?s[aei]|konsa|kaise|kaisa|kaisi|kab|kahan|kaha|kitn[aei]|kyun|kyu|kyon|kis|kya (?:hai|hoga|kar[uo]\w*|rate|price|matlab))\b|कैसे|कब|कहाँ|कहां|कितन|क्यों|किस|कौन|क्या है|क्या होगा", _I)
+# "That cannot be promised" is an honest and complete answer to "will this surely work?". "I will find out" is not.
+_CANNOT_SAY = re.compile(r"\b(?:nahi|nahin)\s+(?:keh|kah|bol)\s+(?:sakt\w*|sakenge)|\b(?:can(?:no|')?t|cannot|can not|could not|won'?t|will not)\s+(?:say|promise|guarantee|claim|assure)\b|\b(?:no|not a|nobody can|no one can)\s+(?:guarantee|promise)\b|\bguarantee\w*\s+(?:nahi|nahin|nhi)\b|\b(?:it |that |this |yeh |ye )?(?:depends|varies|differs)\b|\b(?:depend karta|alag alag|alag hota)\b|\b(?:zaroori|jaruri|pakka) nahi\b|नहीं कह सक|गारंटी नहीं|निर्भर करता|ज़रूरी नहीं|जरूरी नहीं", _I)
+_FINDS_OUT = re.compile(r"\blet me (?:check|ask|find)|\b(?:will|'ll) (?:check|ask|find out|get back|confirm)|\b(?:check|pata|confirm) kar(?:ke|ta|ti|kar)?\b|\bpooch\s*kar|\bpuch\s*kar|पूछकर|पता कर", _I)
+# "I asked about Dubai" repeats a question that was passed over
+_AGAIN = re.compile(r"\bi (?:had |have |already |just )*(?:asked|was asking|am asking|meant|wanted to know)\b|\byou (?:did not|didn'?t|have not|haven'?t|still have not) (?:answer\w*|repl\w+|tell|told|say|said|mention\w*)\b|\bmy question (?:was|is)\b|\b(?:maine|mene|main ne|mainne)\b[^.?!]{0,30}\b(?:pucha|poocha|puchha|poochha)\b|\b(?:jawab|javab|answer) (?:nahi|nahin) (?:diya|mila|aaya)\b|मैंने[^.?!]{0,30}पूछा|जवाब नहीं", _I)
 _EARLIER = re.compile(r"\b(?:my|mere|meri|mera|other|baaki|baki|previous|earlier|pehle wale|rest of the|remaining|both|dono)\b[^.?!]{0,24}\b(?:questions?|sawal\w*|sawaal\w*|queries|query|points?)\b|(?:बाकी|दूसरे|मेरे)[^.?!]{0,20}(?:सवाल|प्रश्न)", _I)
 _FREE = re.compile(r"\b(?:free|muft|no (?:extra )?charge|koi charge nahi)\b|मुफ़्त|मुफ्त", _I)
 _WHEN = re.compile(r"\b(?:today|tonight|tomorrow|kal|aaj|parso|next week|agle hafte|same day)\b|कल|आज|परसों", _I)
@@ -59,12 +64,35 @@ ASKS = [
     _ask("count", "how many times", r"\b(?:how many times|kitni (?:baar|bar|mala)|kitne (?:jaap|jap))\b|कितनी बार", _slot("count")),
     _ask("certificate", "the certificate", r"\b(?:certificat\w*|certified|lab report)\b|सर्टिफिकेट|प्रमाण ?पत्र", _says(r"certificat|certified|\blab\b|laborator|report|सर्टिफिकेट|प्रमाण"), True),
     _ask("origin", "where it is from", r"\b(?:origin|where (?:is|does|did)[^.?!]{0,25}from|kahan (?:ka|ki|se)|kaha (?:ka|ki|se)|from which (?:country|place)|(?:is|are) (?:it|this|the|your)[^.?!]{0,25} from)\b|कहाँ (?:का|की|से)|कहां (?:का|की|से)", lambda t: _slot("origin")(t) or bool(re.search(r"\borigin\b", t, _I))),
-    _ask("treatment", "whether it is treated", r"\b(?:un)?(?:heated|treated|treatment)\b|हीटेड", _slot("treatment"), True),
+    _ask("treatment", "whether it is treated", r"\b(?:un)?(?:heated|treated|treatment)\b|हीटेड", _says(r"heat|treat|\boil|हीट|ट्रीट"), True),
     _ask("nature", "whether it is genuine", r"\b(?:is|are|ye|yeh|kya|will)\b[^.?!]{0,40}\b(?:natural|original|genuine|real|asli|nakli|fake|authentic)\b|\b(?:asli|original|genuine|natural|real)\b[^.?!]{0,16}\b(?:hai|he|h|hoga|na)\b|how (?:will|do|can) i know[^.?!]{0,30}(?:genuine|real|original|natural|fake)|असली|नकली",
          lambda t: _slot("nature")(t) or bool(re.search(r"certificat|\blab\b|laborator|सर्टिफिकेट", t, _I)), True),
+    _ask("discount", "a discount", r"\b(?:discount|concession|(?:any|koi) offer|(?:best|last|final|lowest) price|(?:price|rate|daam) (?:kam|less)|kam (?:kar\w*|karo\w*|ho (?:sakta|jayega)|karenge)|kuch kam|bargain|negotiab\w+)\b|छूट|डिस्काउंट|कम कर",
+         _says(r"discount|\boffer\b|\boff\b|fixed|concession|special price|best price|kam (?:nahi|kar|ho)|(?:%|percent)|छूट|डिस्काउंट|कम (?:नहीं|कर)"), True),
+    _ask("payment", "how it can be paid", r"\b(?:instal?ments?|emi|kist\w*|part payment|cash on delivery|cod|(?:pay|payment)[^.?!]{0,20}(?:later|half|parts?|online|cash|card|upi|kaise|how)|how (?:can|do|should) (?:i|we) pay)\b|किस्त|भुगतान कैसे",
+         _says(r"instal?ment|\bemi\b|\bkist|\bcod\b|cash|\bupi\b|\bcard\b|payment|\bpay\b|prepaid|advance|transfer|किस्त|भुगतान|पेमेंट"), True),
     _ask("returns", "the return policy", r"\b(?:returns?|refund|exchange|replace(?:ment)?|wapas|vapas|money back)\b|वापस|रिटर्न", _says(r"return|refund|exchange|replac|wapas|vapas|money back|वापस|रिटर्न"), True),
     _ask("availability", "whether it is available", r"\b(?:do you (?:have|sell|keep)|is (?:it|this) available|available|in stock|stock (?:me|mein)|milega kya|mil jayega|mil sakta|rakhte (?:ho|hain))\b|उपलब्ध|मिल (?:जाएगा|सकता)", _says(r"\b(?:available|in stock|stock (?:me|mein)|we have|out of stock|not available|mil jayega|hamare paas)\b|उपलब्ध"), True),
 ]
+
+
+# Where one question ends and the next begins: "does it have a certificate, can I pay in parts, and do you ship to Dubai?"
+_ASKING = re.compile(r"^\s*(?:(?:and|also|aur|but|so|then|ok(?:ay)?|please|secondly|firstly|और|तो)\s+)*(?:(?:what|which|who|whom|whose|where|when|why|how)\b(?:\s+\S+){0,3}?\s+(?:is|are|was|were|do|does|did|can|could|will|would|should|may|has|have)\b|what about\b|how (?:much|many|long|soon|far)\b|(?:do|does|did|is|are|was|can|could|will|would|should|may|shall|have|has)\s+(?:you|i|we|it|this|that|there|these|those|they|he|she|the|your|my|any|a|an)\b)", _I)
+_HINDI_ASKING = re.compile(r"\b(?:kya|kab|kahan|kahaan|kaha|kaise|kaisa|kaisi|kitn[aei]|kaun|kon|konsa|kaunsa|kis|kyun|kyu|kyon)\b|क्या|कब|कहाँ|कहां|कैसे|कैसा|कितन|कौन|किस|क्यों", _I)
+_JOINT = re.compile(r"\s*[,;]\s*(?:(?:and|also|aur|plus|&|और)\s+)?|\s+(?:and|aur|plus|&|और)\s+(?:also\s+|then\s+)?", _I)
+
+
+def clauses(sentence: str) -> list[str]:
+    """Splits a sentence that asks several things. Both sides of a joint must be questions of their own."""
+    out, start = [], 0
+    for m in _JOINT.finditer(sentence):
+        left, right = sentence[start:m.start()], sentence[m.end():]
+        ahead = _JOINT.split(right, maxsplit=1)[0]
+        if all(_ASKING.match(x) or _HINDI_ASKING.search(x) for x in (left, ahead)):
+            out.append(left.strip())
+            start = m.end()
+    out.append(sentence[start:].strip())
+    return [c for c in out if re.search(r"\w", c)]
 
 
 @dataclass
@@ -73,6 +101,7 @@ class Part:
     asks: list[Ask] = field(default_factory=list)
     yes_no: bool = False
     earlier: bool = False  # points back to questions asked before
+    sentence: str = ""  # the whole sentence it was said in
 
 
 def parts(text: str) -> list[Part]:
@@ -80,13 +109,14 @@ def parts(text: str) -> list[Part]:
     if language.is_chaser(text):
         return []
     found = []
-    for sentence in language.sentences(text):
-        if not language.is_question(sentence):
+    for whole, sentence, several in ((s, c, len(cs) > 1) for s in language.sentences(text) for cs in [clauses(s)] for c in cs):
+        again = _AGAIN.search(sentence)
+        if not again and not several and not language.is_question(sentence):
             continue
         asks = [a for a in ASKS if a.asked.search(sentence)]
         if any(a.key == "effect" for a in asks) and not re.search(r"deliver|reach|arriv|pahunch|pahuch|parcel|courier|order|डिलीवर|पहुँच|पहुंच", sentence, _I):
             asks = [a for a in asks if a.key != "delivery"]  # "in how many days will I see a result?"
-        part = Part(sentence, asks, bool(not _WH.search(sentence)), bool(_EARLIER.search(sentence)))
+        part = Part(sentence, asks, bool(not _WH.search(sentence) and not again), bool(_EARLIER.search(sentence)), whole)
         found.append(part)
     return found
 
@@ -97,6 +127,8 @@ class Judgement:
     ref: str | None
     missing: list[str]
     open_asks: list[Ask]
+    undecided: list[Part] = field(default_factory=list)  # for the model, one question each
+    given: int = 0  # details that were asked for and given
 
 
 def judge(found: list[Part], replies: list, earlier_open: list[Ask]) -> Judgement:
@@ -113,7 +145,8 @@ def judge(found: list[Part], replies: list, earlier_open: list[Ask]) -> Judgemen
         else:
             unknown.append(part)
     first = replies[0] if replies else None
-    direct = bool(first and _YES_NO_REPLY.search(first.text))
+    yes_no = sum(p.yes_no for p in found)  # a single "yes" can only answer a single yes/no question
+    direct = bool(first and yes_no <= 1 and (_YES_NO_REPLY.search(first.text) or (_CANNOT_SAY.search(first.text) and not _FINDS_OUT.search(first.text))))
     given: dict[str, str] = {}
     for a in asks:
         hit = next((r.ref for r in replies if a.given(r.text)), None)
@@ -122,10 +155,11 @@ def judge(found: list[Part], replies: list, earlier_open: list[Ask]) -> Judgemen
         if hit:
             given[a.key] = hit
     undecided = [p for p in unknown if not (direct and p.yes_no)]
+    left = [a for a in asks if a.key not in given]
+    missing = [a.label for a in left]
     if undecided:
-        return Judgement(None, next(iter(given.values()), None), [a.label for a in asks if a.key not in given], [a for a in asks if a.key not in given])
+        return Judgement(None, next(iter(given.values()), None), missing, left, undecided, len(given) + len(unknown) - len(undecided))
     done = len(given) + (len(unknown) if direct else 0)
     total = len(asks) + len(unknown)
-    left = [a for a in asks if a.key not in given]
     status = "answered" if done == total else "partly" if done else "unanswered"
-    return Judgement(status, next(iter(given.values()), first.ref if direct and unknown else None), [a.label for a in left], left)
+    return Judgement(status, next(iter(given.values()), first.ref if direct and unknown else None), missing, left, [], done)

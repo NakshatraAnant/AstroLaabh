@@ -15,7 +15,7 @@
   ]
  },
  "claims": {
-  "M2:certificate": "verified",
+  "M2:certification": "supported",
   "M2:days": "verified"
  },
  "criteria": {

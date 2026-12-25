@@ -88,9 +88,9 @@ _FAST = re.compile(r"\b(?:fast(?:ing|s)?|vrat|upvas|upwas)\b|व्रत|उप
 _GIVE = re.compile(r"\b(?:donate|feed)\s+((?:[a-z]+\s+){0,3}?[a-z]+)(?=\s+(?:on|to|every|in|at|for|as|once|daily|also)\b|\s*[.,;!?]|\s*$)|((?:[a-z]+\s+){1,3}?)(?:ka |ki |ke )?(?:daan|dan)\b(?!\w)|([\u0900-\u097f]+(?:\s+[\u0900-\u097f]+)?)\s+(?:का )?दान", re.IGNORECASE)
 _YANTRA = re.compile(r"((?:[a-z]+\s+)?yantra)\b|यंत्र", re.IGNORECASE)
 _DO = re.compile(
-    r"\b(?:i (?:would )?(?:recommend|suggest|advise)|recommend\w*|suggest\w*|you (?:should|can|may|need to|must|have to)|(?:he|she|they) (?:should|can|must)|should (?:wear|take|do|chant|keep)|please (?:wear|chant|do|keep|donate)|wear (?:a |an |the |it|this)|take (?:a |an |the )?\w+|chant|recite|donate|feed|offer|light|keep a|also keep|do the|perform"
+    r"\b(?:i (?:would )?(?:recommend|suggest|advise)|recommend\w*|suggest\w*|you (?:should|can|may|need to|must|have to)|(?:he|she|they) (?:should|can|must)|should (?:wear|take|do|chant|keep)|please (?:wear|chant|do|keep|donate)|wear (?:a |an |the |it|this)|take (?:a |an |the )?\w+|chant|recite|donate|feed|offer|light|keep a|also keep|do the|perform|(?:salah|sujhav|sujhaav|raay)\s+(?:d(?:unga|ungi|oonga|oongi|eta|eti|enge|ena|i|iya)|hai|yahi|yeh|ye)|(?:meri|mera|hamari|hamara)\s+(?:salah|sujhav|sujhaav|raay)"
     r"|pehn(?:na chahiye|iye|o|ein|lo|en)|pehen(?:na chahiye|iye|o| lena| lijiye| lo)|pahen(?:na chahiye|iye|o| lena| lijiye)|dhaa?ran (?:kare\w*|kar\w*|kijiye)|(?:kar(?:iye|en|ein|na chahiye|o|lena)|kijiye|kar (?:lijiye|len[a]?|lo|dijiye)|jaap kar\w*|padh(?:iye|o|en|na)|rakh(?:iye|o|en|na)|jala(?:iye|o|na)|chadha(?:iye|o|na)|chahiye|le (?:lijiye|lo|lena)))\b"
-    r"|पहन(?:िए|ें|ना चाहिए|िये|ो)|धारण कर|कीजिए|करें|करिए|जाप|रखें|रखिए|चाहिए", re.IGNORECASE)
+    r"|पहन(?:िए|ें|ना चाहिए|िये|ो)|धारण कर|कीजिए|करें|करिए|जाप|रखें|रखिए|चाहिए|सलाह (?:द|है)|सुझाव (?:द|है)", re.IGNORECASE)
 _TO_DO = re.compile(r"\b(?:bol|jap|padh|sun|likh|gaa|kar|le|de|rakh|jala|chadha|pehn|pehen|pahan|pahen|pahn)(?:na|ni)(?:\s+(?:hai|hoga|hogi|rahega|padega))?\s*(?:[.,;!।]|$)|(?:बोल|पढ़|जप|कर|पहन|रख|जला|चढ़ा|ले|दे)ना(?:\s+(?:है|होगा))?\s*(?:[.,;!।]|$)", re.IGNORECASE)
 _OWN_PLAN = re.compile(r"\b(?:main|mai|mein|hum|mujhe|mujhko|humein|i|we)\b|मैं|मुझे|हम", re.IGNORECASE)
 _BECAUSE = re.compile(r"\b(?:because|since|as (?=it\b|it's|your\b|you\b|the\b|this\b|he\b|she\b|his\b|her\b)|kyunki|kyuki|kyonki|kyon ki|so that|taaki|taki|which will|which helps?(?= you| with| your))\b\s*|(?:क्योंकि|ताकि)\s*", re.IGNORECASE)
@@ -116,6 +116,16 @@ def _reason(text: str, start: int, end: int) -> str | None:
         return None
     reason = re.sub(r"^(?:that|ki)\s+", "", " ".join(reason.split()).strip(" ,;.!?।"), flags=re.IGNORECASE)
     return reason[0].upper() + reason[1:] if len(reason.split()) >= 3 else None
+
+
+_WHY = re.compile(r"\b(?:chart|kundli|kundali|house|bhav|dasha|mahadasha|dosh|dosha|weak|strong|kamzor|kamjor|mazboot|helps?|calm\w*|shant\w*|strength\w*|supports?|balance\w*|good for|reduces?|removes?|for (?:your|his|her|their)|ke liye)\b|कमज़ोर|कमजोर|शांत|मजबूत|के लिए|दोष|दशा", re.IGNORECASE)
+
+
+def _own_words(text: str, mention: _Mention) -> str:
+    """The sentence of a message that explains most: it names the chart, a planet or an effect. Quoted as said."""
+    told = [s for s in language.sentences(text) if not s.rstrip().endswith("?")] or [text]
+    best = max(told, key=lambda s: (2 * bool(_WHY.search(s)) + bool(g.keys("planet", s)) + (g.fold(mention.name.split()[0]) in {w for w, _, _ in g.tokens(s)}), len(s)))
+    return " ".join(best.split()).strip(" ,;.!।")
 
 
 @dataclass
@@ -189,7 +199,8 @@ def _stance(text: str, mention: _Mention) -> str | None:
 def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
     """One entry per remedy. Rules find them, read the instructions and quote the reason; `ask` may settle unclear ones.
 
-    ask(name, lines) returns {"status": ..., "reason": ...} from the language model.
+    ask(name, mentions, status) returns {"status": ..., "reason_ref": ...} from the language model. It only judges and
+    points; the reason shown is always the astrologer's own sentence.
     """
     at = {l.ref: i for i, l in enumerate(lines)}
     groups: dict[tuple, list[_Mention]] = {}
@@ -216,19 +227,10 @@ def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
                 reason_refs = [x.line.ref]
                 break
         if ask and (not status or (status == "recommended" and not reason)):
-            told = ask(first.name, [x.line for x in mentions]) or {}
+            told = ask(first.name, [x.line for x in mentions], status, not reason) or {}
             status = status or told.get("status") or ""
-            if not reason and told.get("reason") and status == "recommended":
-                near = [l for r in refs for l in lines[max(0, at[r] - 2):at[r] + 2] if l.role == "team"]
-                claimed = told["reason"]
-                shared = {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", claimed)} & {g.fold(w) for l in near for w in re.findall(r"[^\W\d_]{4,}", l.text)}
-                if unsupported_details(claimed, [l.text for l in near]) or not shared:
-                    notes.append("A possible reason could not be confirmed from the transcript, so it was left out.")
-                else:
-                    reason = claimed[0].upper() + claimed[1:]
-                    words = {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", claimed)}
-                    best = max(near, key=lambda l: len(words & {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", l.text)}))
-                    reason_refs = [best.ref]
+            if not reason and told.get("reason_ref") in at and status == "recommended":
+                reason, reason_refs = _own_words(lines[at[told["reason_ref"]]].text, first), [told["reason_ref"]]
         if not status:
             status = "only_discussed"
             notes.append("Mentioned by the astrologer; not clearly recommended.")

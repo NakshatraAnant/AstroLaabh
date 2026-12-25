@@ -16,6 +16,23 @@ _MONEY_BEFORE = re.compile(r"(?:₹|rs\.?|inr|rupees|rupaye|रु\.?|रुप�
 _MONEY_AFTER = re.compile(r"^\s*(?:/-|rs\b|rupees|rupaye|rupay|rupiya|inr|₹|रुपये|रुपए)", re.IGNORECASE)
 _PRICE_WORD = re.compile(r"(?:price|rate|cost|costs|charges?|fees?|mrp|amount|total|daam|keemat|kimat|कीमत|दाम)\b[^.?!\d]{0,22}$|(?:कीमत|दाम|मूल्य)[^.?!\d]{0,22}$", re.IGNORECASE)
 _PER = re.compile(r"(?:per|/|prati|प्रति)\s*(carat|ct|ratti|kairat|piece|pc|gram|mukhi|कैरेट|रत्ती)|(?:carat|ratti|kairat)\s*(?:ka|ke hisaab|ke hisab)", re.IGNORECASE)
+# A price without the word price or a currency sign: "34,000 ka hai", "1,100 each", "for 4.25 ratti it is thirty four thousand"
+_SAID_AS_PRICE = re.compile(r"^\s*(?:/-\s*)?(?:(?:ka|ki|ke|का|की|के)\s+(?:hai|h|he|hain|hoga|hogi|milega|milegi|padega|padegi|aata|aati|aayega|aayegi|है|हैं|होगा|होगी|मिलेगा|मिलेगी|पड़ेगा|पड़ेगी)|(?:me|mein|main|में)\s+(?:mil\w*|aa\w*|de\s+d\w+|le\s+l\w+|ho\s+jay\w+|मिल\S*|आ\S*)|(?:lagega|lagegi|lagenge|padega|padegi|lagta|लगेगा|लगेंगे|पड़ेगा)|(?:each|per piece|a piece|only|final|fixed|for (?:both|the pair|the set)))(?![a-z\u0900-\u097f])", re.IGNORECASE)
+_ENDS_HERE = re.compile(r"^\s*(?:/-)?\s*(?:$|[.,;!?।)\n]|(?:hai|h|he|hain|है|hoga|only|and|aur|or|with|including|incl|plus|for|ka|ki|ke|me|mein|se start|onwards|sir|madam|ma'?am|ji)\b)", re.IGNORECASE)
+_WEIGHED = re.compile(r"(?:ratt?i|rati|carats?|karats?|cts?|kairat|रत्ती|कैरेट)(?![a-z\u0900-\u097f])\s*(?:(?:wala|wali|ka|ki|ke|liye|stone|the|price|is|it|it's|comes|to|costs|for|at|around|about|lagbhag|approx|yeh|ye|hai|aur|iska|uska|वाला|का|की|के|है|=|:|-|–)\s*){0,6}$", re.IGNORECASE)
+_A_REFERENCE = re.compile(r"(?:[a-z#-]\s*|\b(?:order|invoice|bill|tracking|awb|id|no\.?|number|pin|code|otp|phone|mobile|call|whatsapp|year|since|in|san|saal)\s*(?:is|hai|:|-|#)?\s*)$", re.IGNORECASE)
+_YEARLIKE = re.compile(r"^(?:19|20)\d\d$")
+
+
+def _bare_price(value: float, written: str, before: str, rest: str) -> bool:
+    """Whether a plain number is a price. Orders, years, phone numbers and counts are not."""
+    if not 100 <= value < 10_000_000 or any(p.match(rest) for p in _AFTER.values()) or (written[0].isdigit() and _A_REFERENCE.search(before) and "," not in written and not _WEIGHED.search(before)):
+        return False
+    if _SAID_AS_PRICE.match(rest):
+        return not (_YEARLIKE.match(written) and not re.match(r"\s*(?:each|per piece|a piece|only)", rest, re.IGNORECASE))
+    return value >= 500 and not _YEARLIKE.match(written) and bool(_WEIGHED.search(before)) and bool(_ENDS_HERE.match(rest))
+
+
 _MANTRA = re.compile(r"((?:\bom\b|\baum\b|ॐ|ओम)\s+(?:nam(?:ah|aha|a|o)\s+(?:shivaya?|bhagv\w+\s+\w+|bhagav\w+\s+\w+|narayan\w*)|नम[ःो:]?\s*(?:शिवाय|भगवते\s+\S+|नारायणाय))|(?:\bom\b|\baum\b|ॐ|ओम)[^.,;!?\n]{2,70}?(?:namah(?:a)?|namaha|namo|swaha|svaha|नमः|नम:|स्वाहा))", re.IGNORECASE)
 _TIME = {"morning": r"morning|subah|savere|सुबह|sunrise|suryoday|sooryoday", "evening": r"evening|shaam|sham ko|शाम|sunset", "bath": r"after (?:a )?bath|nahane ke baad|snan ke baad|nahakar|स्नान"}
 
@@ -64,6 +81,7 @@ def extract(text: str) -> list[Slot]:
         money = bool(_MONEY_BEFORE.search(before) or _MONEY_AFTER.match(rest))
         if not money and value >= 100 and _PRICE_WORD.search(before) and not any(p.match(rest) for p in _AFTER.values()):
             money = True  # "Price is 24,000"
+        money = money or _bare_price(value, text[start:end], before, rest)
         per = _PER.match(re.sub(r"^\s*(?:/-|rs\.?|rupees|rupaye|rupay|rupiya|inr|₹|रुपये|रुपए)?\s*(?:ka|ki|hai|है)?\s*", "", rest, flags=re.IGNORECASE)) or _PER.search(rest[:22])
         if money or (per and value >= 50):
             unit = (per.group(1) or "carat").lower() if per else None

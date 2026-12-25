@@ -205,7 +205,7 @@ class Chat:
         raw = (choice["message"].get("content") or "").strip()
         if choice.get("finish_reason") == "length" and "\n" in raw:
             raw = raw.rsplit("\n", 1)[0]  # keep the complete lines
-        if task.options:
+        if task.options:  # one word out of a few: only its odds matter
             odds = _odds(choice, task.options)
             if not odds:
                 raise LlmError("invalid_answer", "The language model returned an unreadable answer.")
