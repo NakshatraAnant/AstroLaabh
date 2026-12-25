@@ -1,0 +1,41 @@
+{
+ "id": "hs02",
+ "file": "hs02.png",
+ "synthetic": true,
+ "title": "Vivek S",
+ "theme": "dark",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "dark theme, Hinglish, new wording",
+ "messages": [
+  {
+   "side": "date",
+   "text": "Today"
+  },
+  {
+   "side": "right",
+   "text": "Aapka order dispatch ho gaya hai, tracking number SMS par aa jayega",
+   "time": "9:05 am"
+  },
+  {
+   "side": "left",
+   "text": "Theek hai, par box khula hua to nahi aayega na? Pichhli baar aisa hua tha",
+   "time": "9:11 am"
+  },
+  {
+   "side": "right",
+   "text": "Is baar sealed packing hai ji. Kuch bhi dikkat ho to photo bhej dijiyega",
+   "time": "9:14 am"
+  },
+  {
+   "side": "left",
+   "text": "Ok dhanyavaad",
+   "time": "9:15 am"
+  }
+ ]
+}

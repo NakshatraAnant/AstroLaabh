@@ -46,6 +46,10 @@ def file_of(name: str) -> str:
     return MODELS.get(name, name)
 
 
+def name_of(model: str) -> str:
+    return next((name for name, file in MODELS.items() if model in (name, file)), model)
+
+
 def installed(name: str) -> bool:
     return (get_settings().models_dir / file_of(name)).is_file()
 
@@ -53,7 +57,7 @@ def installed(name: str) -> bool:
 def compares(name: str | None = None) -> bool:
     """Whether the model is good enough to say that a statement agrees with an approved passage. Measured with
     datasets/comparisons.json: the 2B model says "supports" about nearly every passage, so it is not asked."""
-    return file_of(name or standard()) != MODELS["llm-qwen3.5-2b"]
+    return name_of(name or standard()) != "llm-qwen3.5-2b"
 
 
 class LlmError(Exception):

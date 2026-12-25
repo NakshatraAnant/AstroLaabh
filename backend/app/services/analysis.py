@@ -76,7 +76,7 @@ class Reader:
         self.windows = _windows(lines) if enabled else [lines]
         self.system = prompts.system(kind)
         self._openings = [prompts.opening(w, kind) for w in self.windows]
-        self.model = model_file
+        self.model, self.name = model_file, llm.name_of(model_file or llm.standard())
         self._chat: tuple[int, Chat] | None = None
         self.usage = {"prompt_tokens": 0, "output_tokens": 0, "seconds": 0.0, "calls": 0}
         self.answers: list[dict] = []
@@ -288,12 +288,12 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
             result.status, result.answer_ref, result.confidence = found.status, found.ref, 0.9
         elif reader.enabled:
             window = reader.window_of(line.ref)
-            reply = reader.ask(prompts.question(line, later, found.missing, ctx.kind), window)
-            worth = reply.odds["answered"] + reply.odds["partly"] / 2
-            answer = "answered" if worth >= 0.55 else "unanswered" if worth < 0.40 else "partly"
+            odds = [reader.ask(task, window).odds for task in prompts.question(line, later, found.missing, ctx.kind)]
+            worth = sum(o["answered"] + o["partly"] / 2 for o in odds) / len(odds)
+            answer = "answered" if worth >= 0.60 else "unanswered" if worth < 0.50 else "partly"
             if found.ref and answer == "unanswered":
                 answer = "partly"  # a rule already found one of the details asked for
-            result.status, result.confidence = answer, round(max(reply.odds.values()), 2)
+            result.status, result.confidence = answer, round(max(worth, 1 - worth), 2)
             result.answer_ref = (found.ref or _closest(line, later).ref) if answer != "unanswered" else None
         else:
             result.note = "This needs the language model or a person to judge."
@@ -382,7 +382,7 @@ def _judge(parameter: str, c: dict, m: Material, reader: Reader) -> Seen:
             continue
         about = behaviours.evidence(parameter, c["key"], m, window)
         reply = reader.ask(prompts.behaviour(c, about, m.ctx.kind, parameter), i)
-        verdict, confidence = behaviours.from_odds(reply.odds)
+        verdict, confidence = behaviours.from_odds(reply.odds, reader.name)
         refs = [l.ref for l in about]
         text = c["yes"] if verdict == "yes" else c["no"]
         why = text[0].upper() + text[1:] + "." if verdict != "partly" else "Shown only in part, or not clearly. Check the messages."

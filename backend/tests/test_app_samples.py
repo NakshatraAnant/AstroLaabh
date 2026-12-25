@@ -11,6 +11,7 @@ import os
 import pytest
 
 from app.core.config import PROJECT_ROOT
+from app.services import speech
 
 from .test_consultation_flow import VTT, consultation
 from .test_whatsapp_flow import CHAT, confirm
@@ -28,7 +29,8 @@ def shape(value, path: str = "") -> set[str]:
 
 
 @pytest.fixture
-def samples(as_, worker, knowledge):
+def samples(as_, worker, knowledge, monkeypatch):
+    monkeypatch.setattr(speech, "available", lambda: ["hinglish-apex", "hinglish-swift"])  # the same list on every computer
     chat = as_("employee").chat(CHAT, title="Pukhraj enquiry", allow_duplicate=True)["conversation"]["id"]
     worker()
     confirm(as_("employee"), chat)

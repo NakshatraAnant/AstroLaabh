@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.25-1"
+PROMPT_VERSION = "2026.12.25-2"
 READY = "Ready."
 
 
@@ -174,17 +174,27 @@ def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "") -> 
     return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options, about)
 
 
-def question(line: Line, replies: list[Line], missing: list[str], kind: str) -> Task:
+def question(line: Line, replies: list[Line], missing: list[str], kind: str) -> tuple[Task, Task]:
+    """The same question in two wordings, with the answers in opposite order. The average is used, so that no single wording can blame somebody."""
     team, _ = names(kind)
     later = "\n".join(f"{r.ref}: {plain(r.text)[:220]}" for r in replies[:4])
     about = f" In particular: {', '.join(missing)}." if missing else ""
-    return _pick("question", f"""The customer asked in {line.ref}: "{plain(line.text)[:260]}"
+    head = f"""The customer asked in {line.ref}: "{plain(line.text)[:260]}"
 Later replies from the {team}:
 {later}
 
-Did a reply give the information the customer asked for?{about}
-answered = yes, also when the answer is a clear no; partly = only some of it; unanswered = the replies ignored it, changed the subject or only said they would find out.
-Answer with one word: answered, partly or unanswered.""", ANSWERED, line.ref)
+"""
+    first = f"""{head}Was this answered?{about}
+answered = a reply deals with it. A no, a refusal with a reason, or advice against it is also an answer.
+partly = a reply covers only some of it.
+unanswered = no reply deals with it, or they only say they will find out.
+Answer with one word: answered, partly or unanswered."""
+    second = f"""{head}Did the customer get a reply to this question?{about}
+unanswered = every reply ignores it, changes the subject or only promises to find out.
+partly = a reply covers only some of what was asked.
+answered = a reply deals with it, whether the answer is yes, no, a plan, or advice against it.
+Answer with one word: unanswered, partly or answered."""
+    return _pick("question", first, ANSWERED, line.ref), _pick("question", second, ANSWERED, line.ref)
 
 
 YES_NO = ("yes", "no")

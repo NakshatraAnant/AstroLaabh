@@ -1,0 +1,41 @@
+{
+ "id": "hs04",
+ "file": "hs04.jpg",
+ "synthetic": true,
+ "title": "Sahil Jain",
+ "theme": "light",
+ "blur": 0.0,
+ "size": 0.45,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "forwarded and compressed, new wording",
+ "messages": [
+  {
+   "side": "date",
+   "text": "7 December 2026"
+  },
+  {
+   "side": "left",
+   "text": "I paid ₹14,750 on Friday but there is no update. Order AL-20418.",
+   "time": "11:01 am"
+  },
+  {
+   "side": "right",
+   "text": "Sorry about that Sahil ji. Let me check with the courier.",
+   "time": "11:36 am"
+  },
+  {
+   "side": "left",
+   "text": "It is needed for the 12th, there is a puja at home",
+   "time": "11:37 am"
+  },
+  {
+   "side": "right",
+   "text": "It left Jaipur yesterday and should reach you by the 10th.",
+   "time": "12:05 pm"
+  }
+ ]
+}

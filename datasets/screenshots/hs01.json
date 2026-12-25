@@ -1,0 +1,46 @@
+{
+ "id": "hs01",
+ "file": "hs01.png",
+ "synthetic": true,
+ "title": "Meenakshi R",
+ "theme": "light",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "clear, new wording",
+ "messages": [
+  {
+   "side": "date",
+   "text": "2 December 2026"
+  },
+  {
+   "side": "left",
+   "text": "Good evening, do you have hessonite in 6 ratti?",
+   "time": "6:12 pm"
+  },
+  {
+   "side": "right",
+   "text": "Good evening Meenakshi ji. Yes, we have gomed in 6.25 ratti for ₹9,800 with a certificate.",
+   "time": "6:20 pm"
+  },
+  {
+   "side": "left",
+   "text": "Which finger should I wear it on, and from which day?",
+   "time": "6:21 pm"
+  },
+  {
+   "side": "right",
+   "text": "Middle finger, from Saturday. I will send you the full instructions with the order.",
+   "time": "6:25 pm"
+  },
+  {
+   "side": "left",
+   "text": "Great, please share the payment link",
+   "time": "6:26 pm"
+  }
+ ]
+}

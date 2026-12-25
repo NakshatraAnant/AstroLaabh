@@ -99,19 +99,19 @@ CSS = f"""*{{box-sizing:border-box}}body{{margin:0;font-family:Roboto,'Segoe UI'
 
 
 def render(shots: list[Shot], out: Path) -> list[Path]:
-    """Draws up to 12 phones per browser start; returns the image paths in order."""
+    """Draws up to 6 phones per browser start, so that a small computer has enough memory; returns the image paths in order."""
     browser = next((b for b in BROWSERS if Path(b).exists()), None)
     if browser is None:
         raise SystemExit("Edge or Chrome is needed to draw the synthetic screenshots.")
     out.mkdir(parents=True, exist_ok=True)
     paths = []
-    for start in range(0, len(shots), 12):
-        batch = shots[start:start + 12]
+    for start in range(0, len(shots), 6):
+        batch = shots[start:start + 6]
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             page, sheet = Path(tmp) / "sheet.html", Path(tmp) / "sheet.png"
             page.write_text(f'<!doctype html><meta charset="utf-8"><style>{CSS}</style>' + "".join(_phone(s, start + i) for i, s in enumerate(batch)), encoding="utf-8")
             subprocess.run([browser, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", f"--user-data-dir={tmp}/profile", f"--force-device-scale-factor={SCALE}",
-                            f"--window-size={W * len(batch) + 200},{H + 200}", f"--screenshot={sheet}", page.as_uri()], check=True, capture_output=True, timeout=90)
+                            f"--window-size={W * len(batch) + 200},{H + 200}", f"--screenshot={sheet}", page.as_uri()], check=True, capture_output=True, timeout=240)
             with Image.open(sheet) as whole:
                 whole = whole.convert("RGB")
                 for i, s in enumerate(batch):

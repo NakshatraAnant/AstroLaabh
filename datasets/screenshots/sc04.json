@@ -1,0 +1,41 @@
+{
+ "id": "sc04",
+ "file": "sc04.png",
+ "synthetic": true,
+ "title": "Asha Test",
+ "theme": "light",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "Hindi script",
+ "messages": [
+  {
+   "side": "date",
+   "text": "12/11/2026"
+  },
+  {
+   "side": "left",
+   "text": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए",
+   "time": "11:15 am"
+  },
+  {
+   "side": "right",
+   "text": "नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है",
+   "time": "11:18 am"
+  },
+  {
+   "side": "left",
+   "text": "इसकी कीमत क्या है?",
+   "time": "11:19 am"
+  },
+  {
+   "side": "right",
+   "text": "5.25 रत्ती का पुखराज ₹28,500 का है",
+   "time": "11:21 am"
+  }
+ ]
+}

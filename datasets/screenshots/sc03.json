@@ -1,0 +1,48 @@
+{
+ "id": "sc03",
+ "file": "sc03.png",
+ "synthetic": true,
+ "title": "Neha Test",
+ "theme": "dark",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "dark theme, Hinglish, quoted reply",
+ "messages": [
+  {
+   "side": "date",
+   "text": "Yesterday"
+  },
+  {
+   "side": "left",
+   "text": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+   "time": "7:41 pm"
+  },
+  {
+   "side": "right",
+   "text": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai.",
+   "time": "7:43 pm"
+  },
+  {
+   "side": "left",
+   "text": "Mere dost ko problem hui thi isliye pooch raha hoon",
+   "time": "7:44 pm"
+  },
+  {
+   "side": "right",
+   "text": "Aap 4.25 ratti le lijiye, ₹34,000 ka hai. Kal tak offer hai.",
+   "time": "7:46 pm",
+   "quote": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+   "quote_name": "Customer"
+  },
+  {
+   "side": "left",
+   "text": "Certificate milega kya?",
+   "time": "7:52 pm"
+  }
+ ]
+}

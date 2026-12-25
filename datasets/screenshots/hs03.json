@@ -1,0 +1,41 @@
+{
+ "id": "hs03",
+ "file": "hs03.png",
+ "synthetic": true,
+ "title": "+91 90000 11111",
+ "theme": "teal",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "Hindi script, new wording",
+ "messages": [
+  {
+   "side": "date",
+   "text": "5 December 2026"
+  },
+  {
+   "side": "left",
+   "text": "मुझे मूंगा चाहिए, सबसे कम दाम क्या है?",
+   "time": "1:30 pm"
+  },
+  {
+   "side": "right",
+   "text": "जी, 6 रत्ती का मूंगा ₹7,200 का है",
+   "time": "1:42 pm"
+  },
+  {
+   "side": "left",
+   "text": "क्या यह असली है?",
+   "time": "1:43 pm"
+  },
+  {
+   "side": "right",
+   "text": "हाँ जी, लैब सर्टिफिकेट साथ में मिलेगा",
+   "time": "1:50 pm"
+  }
+ ]
+}

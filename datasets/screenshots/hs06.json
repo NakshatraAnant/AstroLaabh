@@ -1,0 +1,41 @@
+{
+ "id": "hs06",
+ "file": "hs06.png",
+ "synthetic": true,
+ "title": "Rekha Devi",
+ "theme": "light",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 70,
+ "kept_part": [
+  0.0,
+  0.62
+ ],
+ "purpose": "first message cut off at the top",
+ "messages": [
+  {
+   "side": "date",
+   "text": "9 December 2026"
+  },
+  {
+   "side": "left",
+   "text": "Rudraksha ka 5 mukhi kitne ka hai?",
+   "time": "8:02 am"
+  },
+  {
+   "side": "right",
+   "text": "₹650 se shuru hai ji, aur silver cap ke saath ₹1,450",
+   "time": "8:30 am"
+  },
+  {
+   "side": "left",
+   "text": "Ise pehen kar so sakte hain?",
+   "time": "8:33 am"
+  },
+  {
+   "side": "right",
+   "text": "Iske baare mein main humare astrologer se pooch kar bataungi",
+   "time": "8:40 am"
+  }
+ ]
+}

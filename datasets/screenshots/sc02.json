@@ -1,0 +1,55 @@
+{
+ "id": "sc02",
+ "file": "sc02.png",
+ "synthetic": true,
+ "title": "+91 98765 43210",
+ "theme": "teal",
+ "blur": 0.0,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "clear, older design, number instead of a name",
+ "messages": [
+  {
+   "side": "date",
+   "text": "18 November 2026"
+  },
+  {
+   "side": "system",
+   "text": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them. Learn more"
+  },
+  {
+   "side": "left",
+   "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+   "time": "10:02 am"
+  },
+  {
+   "side": "right",
+   "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+   "time": "10:04 am"
+  },
+  {
+   "side": "left",
+   "text": "Yes, 5.25 ratti. Is it natural or heated?",
+   "time": "10:05 am"
+  },
+  {
+   "side": "right",
+   "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+   "time": "10:09 am"
+  },
+  {
+   "side": "left",
+   "text": "ok",
+   "time": "10:10 am"
+  },
+  {
+   "side": "left",
+   "text": "And how many days for delivery to Pune?",
+   "time": "10:10 am"
+  }
+ ]
+}

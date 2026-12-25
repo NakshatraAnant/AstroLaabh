@@ -1,0 +1,1379 @@
+{
+ "summary": {
+  "pictures": 16,
+  "messages": 85,
+  "messages_found": 79,
+  "extra_messages": 1,
+  "character_error_rate": 0.0125,
+  "read_without_any_error": 74,
+  "side_right": 79,
+  "time_right": 77,
+  "badly_read": 1,
+  "badly_read_and_flagged": 1,
+  "perfect_but_flagged": 0,
+  "unreadable_pictures": 1,
+  "unreadable_and_refused": 1,
+  "seconds_per_picture": 4.0
+ },
+ "pictures": [
+  {
+   "id": "sc01",
+   "purpose": "clear, light theme",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.992
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.997
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.977
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    }
+   ],
+   "seconds": 5.0
+  },
+  {
+   "id": "sc02",
+   "purpose": "clear, older design, number instead of a name",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.996
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.997
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.994
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.978
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    }
+   ],
+   "seconds": 4.9
+  },
+  {
+   "id": "sc03",
+   "purpose": "dark theme, Hinglish, quoted reply",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing"
+   ],
+   "messages": [
+    {
+     "text": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+     "found": true,
+     "read": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+     "characters": 53,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.982
+    },
+    {
+     "text": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai.",
+     "found": true,
+     "read": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai.",
+     "characters": 60,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.966
+    },
+    {
+     "text": "Mere dost ko problem hui thi isliye pooch raha hoon",
+     "found": true,
+     "read": "Mere dost ko problem hui thi isliye pooch raha hoon",
+     "characters": 51,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "Aap 4.25 ratti le lijiye, ₹34,000 ka hai. Kal tak offer hai.",
+     "found": true,
+     "read": "Aap 4.25 ratti le lijiye, ₹34,000 ka hai. Kal tak offer hai.",
+     "characters": 61,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.966
+    },
+    {
+     "text": "Certificate milega kya?",
+     "found": true,
+     "read": "Certificate milega kya?",
+     "characters": 23,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.992
+    }
+   ],
+   "seconds": 4.0
+  },
+  {
+   "id": "sc04",
+   "purpose": "Hindi script",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए",
+     "found": true,
+     "read": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए",
+     "characters": 45,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.991
+    },
+    {
+     "text": "नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है",
+     "found": true,
+     "read": "नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है T है",
+     "characters": 63,
+     "wrong": 5,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.946
+    },
+    {
+     "text": "इसकी कीमत क्या है?",
+     "found": true,
+     "read": "इसकी कीमत क्या है?",
+     "characters": 18,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.997
+    },
+    {
+     "text": "5.25 रत्ती का पुखराज ₹28,500 का है",
+     "found": true,
+     "read": "5.25 रत्ती का पुखराज ₹28,5०0 का है",
+     "characters": 35,
+     "wrong": 1,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.95
+    }
+   ],
+   "seconds": 3.3
+  },
+  {
+   "id": "sc05",
+   "purpose": "Hindi script, dark theme",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए",
+     "found": true,
+     "read": "नमस्ते, मुझे पुखराज के बारे में जानकारी चाहिए",
+     "characters": 45,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.98
+    },
+    {
+     "text": "नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है",
+     "found": true,
+     "read": "नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है",
+     "characters": 63,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.971
+    },
+    {
+     "text": "इसकी कीमत क्या है?",
+     "found": true,
+     "read": "इसकी कीमत क्या है?",
+     "characters": 18,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.975
+    },
+    {
+     "text": "5.25 रत्ती का पुखराज ₹28,500 का है",
+     "found": true,
+     "read": "5.25 रत्ती का पुखराज ₹28,500 का है",
+     "characters": 35,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.901
+    }
+   ],
+   "seconds": 3.0
+  },
+  {
+   "id": "sc06",
+   "purpose": "forwarded, saved at 40% size",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.984
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.984
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.977
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.974
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.994
+    }
+   ],
+   "seconds": 4.3
+  },
+  {
+   "id": "sc07",
+   "purpose": "slightly blurred",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown",
+    "blurred"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.994
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.988
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.976
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.996
+    }
+   ],
+   "seconds": 4.8
+  },
+  {
+   "id": "sc08",
+   "purpose": "blurred",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "image_unreadable"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": false
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": false
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": false
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": false
+    },
+    {
+     "text": "ok",
+     "found": false
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": false
+    }
+   ],
+   "seconds": 1.3
+  },
+  {
+   "id": "sc09",
+   "purpose": "too blurred to read",
+   "unreadable": true,
+   "expected": 6,
+   "extra": 0,
+   "notes": [
+    "image_unreadable"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": false
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": false
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": false
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": false
+    },
+    {
+     "text": "ok",
+     "found": false
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": false
+    }
+   ],
+   "seconds": 1.6
+  },
+  {
+   "id": "sc10",
+   "purpose": "strongly compressed",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing"
+   ],
+   "messages": [
+    {
+     "text": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+     "found": true,
+     "read": "Bhaiya neelam pehenne se kuch nuksan to nahi hoga na?",
+     "characters": 53,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.996
+    },
+    {
+     "text": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai.",
+     "found": true,
+     "read": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai.",
+     "characters": 60,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.969
+    },
+    {
+     "text": "Mere dost ko problem hui thi isliye pooch raha hoon",
+     "found": true,
+     "read": "Mere dost ko problem hui thi isliye pooch raha hoon",
+     "characters": 51,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Aap 4.25 ratti le lijiye, ₹34,000 ka hai. Kal tak offer hai.",
+     "found": true,
+     "read": "Aap 4.25 ratti le lijiye, ₹34,000 ka hai. Kal tak offer hai.",
+     "characters": 61,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.958
+    },
+    {
+     "text": "Certificate milega kya?",
+     "found": true,
+     "read": "Certificate milega kya?",
+     "characters": 23,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.982
+    }
+   ],
+   "seconds": 3.6
+  },
+  {
+   "id": "sc11",
+   "purpose": "dark, small and compressed",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.989
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.985
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is †₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 1,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.971
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.998
+    }
+   ],
+   "seconds": 3.8
+  },
+  {
+   "id": "sc12",
+   "purpose": "large letters",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.992
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.997
+    }
+   ],
+   "seconds": 4.4
+  },
+  {
+   "id": "sc13",
+   "purpose": "cut out of a longer picture, no name visible",
+   "unreadable": false,
+   "expected": 7,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing",
+    "times_missing",
+    "ends_mid_conversation"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.988
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight? 10:04 am 1 W",
+     "characters": 108,
+     "wrong": 13,
+     "side": true,
+     "time": false,
+     "flagged": false,
+     "flags": [
+      "no_timestamp",
+      "speaker_unknown"
+     ],
+     "confidence": 0.814
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.994
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.992
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.99
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.998
+    },
+    {
+     "text": "Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?",
+     "found": true,
+     "read": "Delivery takes 5 to 7 working days. Shall",
+     "characters": 76,
+     "wrong": 35,
+     "side": true,
+     "time": false,
+     "flagged": true,
+     "flags": [
+      "no_timestamp",
+      "cut_off_bottom",
+      "speaker_unknown"
+     ],
+     "confidence": 0.985
+    }
+   ],
+   "seconds": 5.6
+  },
+  {
+   "id": "sc14",
+   "purpose": "first of two pictures of one chat",
+   "unreadable": false,
+   "expected": 9,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.993
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.986
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.998
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.977
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 1.0
+    },
+    {
+     "text": "Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?",
+     "found": true,
+     "read": "Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?",
+     "characters": 76,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.982
+    },
+    {
+     "text": "Let me discuss at home and confirm. Do you accept returns if we do not like the colour?",
+     "found": true,
+     "read": "Let me discuss at home and confirm. Do you accept returns if we do not like the colour?",
+     "characters": 87,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Sure, please take your time.",
+     "found": true,
+     "read": "Sure, please take your time.",
+     "characters": 28,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.989
+    }
+   ],
+   "seconds": 5.8
+  },
+  {
+   "id": "sc15",
+   "purpose": "second of two pictures of one chat, overlaps the first",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 1,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing",
+    "starts_mid_conversation"
+   ],
+   "messages": [
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?",
+     "found": true,
+     "read": "Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?",
+     "characters": 76,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.983
+    },
+    {
+     "text": "Let me discuss at home and confirm. Do you accept returns if we do not like the colour?",
+     "found": true,
+     "read": "Let me discuss at home and confirm. Do you accept returns if we do not like the colour?",
+     "characters": 87,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.995
+    },
+    {
+     "text": "Sure, please take your time.",
+     "found": true,
+     "read": "Sure, please take your time.",
+     "characters": 28,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.975
+    }
+   ],
+   "seconds": 3.5
+  },
+  {
+   "id": "sc16",
+   "purpose": "taken on the customer's phone",
+   "unreadable": false,
+   "expected": 6,
+   "extra": 0,
+   "notes": [],
+   "messages": [
+    {
+     "text": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "found": true,
+     "read": "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.",
+     "characters": 80,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.984
+    },
+    {
+     "text": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "found": true,
+     "read": "Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?",
+     "characters": 108,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.996
+    },
+    {
+     "text": "Yes, 5.25 ratti. Is it natural or heated?",
+     "found": true,
+     "read": "Yes, 5.25 ratti. Is it natural or heated?",
+     "characters": 41,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.976
+    },
+    {
+     "text": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "found": true,
+     "read": "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.988
+    },
+    {
+     "text": "ok",
+     "found": true,
+     "read": "ok",
+     "characters": 2,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.994
+    },
+    {
+     "text": "And how many days for delivery to Pune?",
+     "found": true,
+     "read": "And how many days for delivery to Pune?",
+     "characters": 39,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [],
+     "confidence": 0.996
+    }
+   ],
+   "seconds": 4.9
+  }
+ ]
+}

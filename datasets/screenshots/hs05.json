@@ -1,0 +1,41 @@
+{
+ "id": "hs05",
+ "file": "hs05.png",
+ "synthetic": true,
+ "title": "Kiran B",
+ "theme": "light",
+ "blur": 6,
+ "size": 1.0,
+ "scrolled": 0,
+ "kept_part": [
+  0.0,
+  1.0
+ ],
+ "purpose": "blurred, new wording",
+ "messages": [
+  {
+   "side": "date",
+   "text": "8 December 2026"
+  },
+  {
+   "side": "left",
+   "text": "Is the pearl from Basra?",
+   "time": "4:15 pm"
+  },
+  {
+   "side": "right",
+   "text": "It is a cultured pearl, not Basra. The price is ₹3,400 for 7 ratti.",
+   "time": "4:18 pm"
+  },
+  {
+   "side": "left",
+   "text": "Thanks for being honest",
+   "time": "4:19 pm"
+  },
+  {
+   "side": "right",
+   "text": "Shall I keep one aside until tomorrow evening?",
+   "time": "4:22 pm"
+  }
+ ]
+}

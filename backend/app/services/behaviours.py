@@ -14,7 +14,10 @@ from ..domain import glossary as g
 from ..domain import language, slots
 from .context import Context, QuestionResult
 
-YES_FROM, NO_BELOW = 0.60, 0.40  # odds of "yes"; the range between counts as "partly"
+# Odds of "yes" from which a behaviour counts as shown, and below which it counts as missing. Between them it is "partly".
+# Set with the development cases. The small model says yes too easily, so it has to be surer.
+LIMITS = {"llm-qwen3.5-2b": (0.80, 0.60)}
+STANDARD = (0.75, 0.40)
 CLOSING_WORDS = 8
 
 
@@ -399,10 +402,11 @@ def evidence(parameter: str, key: str, m: Material, window: list) -> list:
     unique = {l.ref: l for l in chosen}
     return sorted(unique.values(), key=lambda l: ctx.position(l.ref))[:4]
 
-def from_odds(odds: dict[str, float]) -> tuple[str, float]:
+def from_odds(odds: dict[str, float], model: str = "") -> tuple[str, float]:
+    yes_from, no_below = LIMITS.get(model, STANDARD)
     p = odds.get("yes", 0.5)
-    if p >= YES_FROM:
+    if p >= yes_from:
         return "yes", round(p, 2)
-    if p < NO_BELOW:
+    if p < no_below:
         return "no", round(1 - p, 2)
     return "partly", 0.55  # the model itself was undecided
