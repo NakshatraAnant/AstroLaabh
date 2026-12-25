@@ -50,6 +50,11 @@ class Node:
             node = node.parent
         return node
 
+    @property
+    def control(self) -> Node | None:
+        """What a touch here would work on. A tab that is already open and a chosen option count too, although Android does not call them clickable."""
+        return self.above("clickable") or self.above("checkable") or self.above("selected")
+
     def says(self, wanted: str | re.Pattern) -> bool:
         return any(wanted.search(v) if isinstance(wanted, re.Pattern) else v == wanted for v in (self.text, self.desc) if v)
 
@@ -76,6 +81,20 @@ class Phone:
             raise RuntimeError(f"adb {parts[0]} failed: {(done.stderr or done.stdout).decode(errors='replace').strip()[:400]}")
         return done.stdout
 
+    def settle(self, seconds: float = 300) -> None:
+        """Waits for a phone that has just been switched on: its storage and its list of apps can take a minute longer than its screen."""
+        end = time.monotonic() + seconds
+        while True:
+            try:
+                told = self.shell("mkdir -p /sdcard/Download && touch /sdcard/Download/astro-test && rm /sdcard/Download/astro-test && pm path android && echo ready 2>&1")
+            except (RuntimeError, subprocess.TimeoutExpired) as e:
+                told = str(e)
+            if told.endswith("ready"):
+                return
+            if time.monotonic() > end:
+                raise Missing(f"The phone's storage is not ready after {seconds:.0f} s: {told[:300]}")
+            time.sleep(3)
+
     def shell(self, command: str, seconds: float = 60, check: bool = False) -> str:
         return self.adb("shell", command, seconds=seconds, check=check).decode("utf-8", "replace").replace("\r", "").strip()
 
@@ -88,11 +107,13 @@ class Phone:
             if "<hierarchy" in raw:
                 nodes: list[Node] = []
 
-                def walk(xml: ET.Element, parent: Node | None, found: list[Node] = nodes) -> None:
+                def walk(xml: ET.Element, parent: Node | None, found: list[Node] = nodes) -> Node:
                     node = Node(xml, parent)
                     found.append(node)
-                    for child in xml:
-                        walk(child, node)
+                    inner = [walk(child, node) for child in xml]
+                    if node.kind == "EditText" and not node.desc:  # Compose tells the name of a field on an element inside it
+                        node.desc = next((i.desc for i in inner if i.desc and i.box == node.box), "")
+                    return node
 
                 for child in ET.fromstring(raw[raw.index("<"):raw.rindex(">") + 1]):  # noqa: S314 - written by the phone's own tool
                     walk(child, None)
@@ -123,7 +144,7 @@ class Phone:
         """The last match is the deepest one: a button below a heading with the same words, or the tab below the page title."""
         found = [n for n in nodes if n.says(wanted) and (n.kind == "EditText") == field]
         if press:
-            found = [n for n in found if (n.above("clickable") or n.above("checkable")) and "enabled" in (n.above("clickable") or n.above("checkable")).flags]
+            found = [n for n in found if n.control and "enabled" in n.control.flags]
         return found[-1] if found else None
 
     def look(self, wanted: str | re.Pattern, press: bool = False, field: bool = False) -> Node | None:
@@ -283,7 +304,14 @@ class Phone:
     def put(self, *files: Path) -> None:
         """Copies files into the phone's Download folder, where people keep what they received."""
         for f in files:
-            self.adb("push", str(f), f"/sdcard/Download/{f.name}", seconds=180)
+            for attempt in range(4):
+                try:
+                    self.adb("push", str(f), f"/sdcard/Download/{f.name}", seconds=180)
+                    break
+                except (RuntimeError, subprocess.TimeoutExpired):
+                    if attempt == 3:
+                        raise
+                    time.sleep(5)
             self.shell(f"touch /sdcard/Download/{shlex.quote(f.name)}")
             if self.level < 30:
                 self.shell(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d {shlex.quote('file:///sdcard/Download/' + f.name)}")
@@ -334,7 +362,8 @@ class Journal:
         self.area = ""
 
     @contextmanager
-    def step(self, title: str):
+    def step(self, title: str, vital: bool = False):
+        """One step. When it fails, the next ones are still tried, because each says something of its own. Without a vital one nothing else makes sense."""
         row = {"part": self.area, "step": title, "ok": False, "seconds": 0.0, "picture": f"{len(self.rows) + 1:03d}-{self.area}.png", "notes": []}
         self.rows.append(row)
         started = time.monotonic()
@@ -346,7 +375,8 @@ class Journal:
             stem = row["picture"].removesuffix(".png")
             (self.folder / f"{stem}-problem.txt").write_text(
                 traceback.format_exc() + "\n\nScreen:\n" + self.phone.adb("exec-out", f"cat {DUMP}", check=False).decode("utf-8", "replace") + "\n\nCrashes:\n" + self.phone.shell("logcat -d -b crash -t 200"), encoding="utf-8")
-            raise
+            if vital:
+                raise
         finally:
             row["seconds"] = round(time.monotonic() - started, 1)
             try:

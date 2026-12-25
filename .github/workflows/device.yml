@@ -81,7 +81,7 @@ jobs:
           disable-animations: true
           script: |
             adb shell wm size 720x1600 && adb shell wm density 320
-            python3 android/device-test/run.py --replace --apk release/*.apk --server 10.0.2.2 --logins "$RUNNER_TEMP/logins.txt" --code "$SERVER_CODE" --administrator check@example.com --parts ${{ matrix.part }} --out "$RUNNER_TEMP/out" --server-stop "$COMPOSE stop api" --server-start "$COMPOSE start api"
+            mkdir -p "$RUNNER_TEMP/out" && bash -o pipefail -c 'python3 android/device-test/run.py --replace --apk release/*.apk --server 10.0.2.2 --logins "$RUNNER_TEMP/logins.txt" --code "$SERVER_CODE" --administrator check@example.com --parts ${{ matrix.part }} --out "$RUNNER_TEMP/out" --server-stop "$COMPOSE stop api" --server-start "$COMPOSE start api" 2>&1 | tee "$RUNNER_TEMP/out/run.log"'
 
       - name: Keep the server's log
         if: always()

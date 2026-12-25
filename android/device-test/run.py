@@ -95,7 +95,7 @@ class App:
         for _ in range(6):
             nodes = self.phone.screen()
             at = next((i for i, n in enumerate(nodes) if n.says(label)), None)
-            hit = next((n for n in nodes[at + 1:] if n.says(option) and (n.above("clickable") or n.above("checkable"))), None) if at is not None else None
+            hit = next((n for n in nodes[at + 1:] if n.says(option) and n.control), None) if at is not None else None
             if hit:
                 return self.phone.touch(hit)
             self.phone.swipe(True, nodes, share=0.2)
@@ -180,14 +180,14 @@ class App:
 
     def begin(self, role: str = "manager") -> None:
         p = self.phone
-        with self.step("Install the finished app") as note:
+        with self.step("Install the finished app", vital=True) as note:
             self.install(note)
-        with self.step("Open it for the first time") as note:
+        with self.step("Open it for the first time", vital=True) as note:
             note.append(f"visible after {p.start()} ms")
             p.wait("Server address", 60, field=True)
-        with self.step("Connect to the server and compare the code of its certificate"):
+        with self.step("Connect to the server and compare the code of its certificate", vital=True):
             self.connect()
-        with self.step(f"Sign in as {role}"):
+        with self.step(f"Sign in as {role}", vital=True):
             self.sign_in(role)
         with self.step("Switch to the sample data"):
             self.sample()
@@ -944,7 +944,7 @@ def office(a: App) -> None:
 
 def trouble(a: App) -> None:
     p = a.phone
-    with a.step("Install the finished app") as note:
+    with a.step("Install the finished app", vital=True) as note:
         a.install(note)
         p.start()
         p.wait("Server address", 60, field=True)
@@ -986,15 +986,22 @@ def trouble(a: App) -> None:
     with a.step("Without a network the app says so and keeps what is shown"):
         p.network(False)
         time.sleep(3)
-        a.more("Knowledge base")
-        p.wait(UNREACHABLE, 60)
+        try:
+            a.more("Knowledge base")
+            p.wait(UNREACHABLE, 60)
+        except Missing:
+            p.network(True)
+            raise
     with a.step("An upload waits without a network, survives the end of the app and then goes on") as note:
-        a.add("Exported chat", "Choose the file", "wa16.txt")
-        p.typed("Title (optional)", "Sent after a break")
-        p.go("Upload")
-        note.append("without a network: " + p.wait(re.compile("^Waiting for a connection"), 60).text)
-        p.stop()
-        p.network(True)
+        p.network(False)
+        try:
+            a.add("Exported chat", "Choose the file", "wa16.txt")
+            p.typed("Title (optional)", "Sent after a break")
+            p.go("Upload")
+            note.append("without a network: " + p.wait(re.compile("^Waiting for a connection"), 60).text)
+            p.stop()
+        finally:
+            p.network(True)
         time.sleep(4)
         p.start()
         p.wait("More", 90)
@@ -1166,7 +1173,14 @@ def main() -> int:
     journal = Journal(Path(o.out), phone)
     app = App(phone, journal, o, read_logins(o.logins, o.administrator))
     print(f"{phone.about}, server {o.server}", flush=True)
-    phone.put(*(folder / name for name, folder in FILES.items()))
+    journal.area = parts[0]
+    try:
+        with journal.step("Copy the sample files to the phone", vital=True):
+            phone.settle()
+            phone.put(*(folder / name for name, folder in FILES.items()))
+    except Exception:  # noqa: BLE001 - the report says what went wrong
+        write(journal)
+        return 1
     for part in parts:
         journal.area = part
         phone.shell("logcat -b all -c")

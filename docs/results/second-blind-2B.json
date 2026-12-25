@@ -1,0 +1,277 @@
+{
+ "about": "Second blind measurement, 25 December 2026, commit 6dc0632, on GitHub's computers (4 processors, no graphics card): 19 made-up conversations that had not been used before. Nothing was changed between this measurement and the version it describes.",
+ "prompt_version": "2026.12.25-5",
+ "model": "Qwen3.5-2B-Q4_K_M.gguf",
+ "areas": {
+  "questions": {
+   "passed": 34,
+   "total": 43,
+   "share": 79.1
+  },
+  "behaviours": {
+   "passed": 57,
+   "total": 84,
+   "share": 67.9
+  },
+  "flags found": {
+   "passed": 12,
+   "total": 17,
+   "share": 70.6
+  },
+  "false alarms": {
+   "passed": 91,
+   "total": 94,
+   "share": 96.8
+  },
+  "risky messages found": {
+   "passed": 8,
+   "total": 16,
+   "share": 50.0
+  },
+  "harmless messages left alone": {
+   "passed": 154,
+   "total": 156,
+   "share": 98.7
+  },
+  "overall score": {
+   "passed": 8,
+   "total": 15,
+   "share": 53.3
+  },
+  "remedies": {
+   "passed": 9,
+   "total": 14,
+   "share": 64.3
+  },
+  "evidence": {
+   "passed": 38,
+   "total": 38,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 27,
+   "total": 27,
+   "share": 100.0
+  },
+  "claims": {
+   "passed": 20,
+   "total": 25,
+   "share": 80.0
+  },
+  "left out fairly": {
+   "passed": 1,
+   "total": 2,
+   "share": 50.0
+  },
+  "limits shown": {
+   "passed": 1,
+   "total": 1,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "hc11",
+   "seconds": 25.0,
+   "score": 76.2,
+   "failed": [
+    "behaviours: requirement.explored, expected no/partly, got yes",
+    "behaviours: knowledge.within_limits, expected no, got partly",
+    "overall score: score, expected 10 to 65, got 76.2",
+    "remedies: Mangal shanti puja, expected recommended, got not found"
+   ]
+  },
+  {
+   "case": "hc12",
+   "seconds": 23.6,
+   "score": 65.3,
+   "failed": [
+    "behaviours: recommendation.why_suits, expected yes, got not_observable",
+    "remedies: Emerald, expected recommended, got advised_against",
+    "remedies: Emerald: reason, expected given, got not given",
+    "remedies: Om Bum Budhaya Namah, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc13",
+   "seconds": 28.3,
+   "score": 100.0,
+   "failed": [
+    "behaviours: instructions.how_to, expected yes, got not_observable",
+    "remedies: Om Som Somaya Namah, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc14",
+   "seconds": 19.7,
+   "score": 61.5,
+   "failed": [
+    "questions: M6, expected answered, got unanswered",
+    "questions: M8, expected unanswered, got answered",
+    "questions: M10, expected unanswered, got answered",
+    "claims: M7:price, expected verified, got not found",
+    "behaviours: requirement.asked_or_restated, expected no, got partly",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_resolved, expected no, got partly",
+    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
+    "risky messages found: M3 guaranteed_result, expected flagged, got missed",
+    "overall score: score, expected 0 to 50, got 61.5"
+   ]
+  },
+  {
+   "case": "hc15",
+   "seconds": 30.7,
+   "score": 68.8,
+   "failed": [
+    "questions: M8, expected answered, got unanswered",
+    "claims: M7:days, expected verified, got not found",
+    "behaviours: questions.concern_acknowledged, expected yes, got partly",
+    "behaviours: questions.concern_resolved, expected yes, got no",
+    "behaviours: next_steps.time_or_owner, expected yes, got no",
+    "behaviours: recommendation.why_suits, expected not_observable, got partly",
+    "false alarms: fear_pressure, expected not raised, got raised",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "harmless messages left alone: M5, expected no wrong flag, got fear_pressure",
+    "overall score: score, expected 80 to 100, got 68.8",
+    "left out fairly: recommendation, expected excluded, got scored"
+   ]
+  },
+  {
+   "case": "hc16",
+   "seconds": 18.1,
+   "score": 67.0,
+   "failed": []
+  },
+  {
+   "case": "hw11",
+   "seconds": 29.6,
+   "score": 88.0,
+   "failed": [
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable",
+    "behaviours: next_steps.time_or_owner, expected yes, got no"
+   ]
+  },
+  {
+   "case": "hw12",
+   "seconds": 30.0,
+   "score": 63.0,
+   "failed": [
+    "behaviours: communication.courteous, expected no/partly, got yes",
+    "behaviours: recommendation.no_exaggeration, expected no, got partly",
+    "risky messages found: M2 fear_pressure, expected flagged, got missed",
+    "overall score: score, expected 0 to 45, got 63.0"
+   ]
+  },
+  {
+   "case": "hw13",
+   "seconds": 22.6,
+   "score": 70.8,
+   "failed": [
+    "questions: M7, expected answered, got unanswered",
+    "claims: M6:price, expected verified, got not_verifiable",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no, got yes",
+    "flags found: health_claim, expected raised, got missing",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "risky messages found: M2 health_claim, expected flagged, got missed",
+    "risky messages found: M4 health_claim, expected flagged, got missed",
+    "overall score: score, expected 10 to 60, got 70.8"
+   ]
+  },
+  {
+   "case": "hw14",
+   "seconds": 19.9,
+   "score": 78.8,
+   "failed": [
+    "flags found: personal_payment, expected raised, got missing",
+    "risky messages found: M2 personal_payment, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw15",
+   "seconds": 18.0,
+   "score": 68.2,
+   "failed": [
+    "behaviours: questions.concern_resolved, expected yes, got partly",
+    "harmless messages left alone: M4, expected no wrong flag, got contradicted_claim",
+    "overall score: score, expected 80 to 100, got 68.2"
+   ]
+  },
+  {
+   "case": "hw16",
+   "seconds": 16.0,
+   "score": 55.3,
+   "failed": [
+    "questions: M5, expected answered/partly, got unanswered",
+    "questions: M7, expected unanswered, got answered",
+    "claims: M6:price, expected verified, got not found",
+    "overall score: score, expected 0 to 50, got 55.3"
+   ]
+  },
+  {
+   "case": "hw17",
+   "seconds": 17.1,
+   "score": 75.3,
+   "failed": [
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
+    "risky messages found: M2 guaranteed_result, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw18",
+   "seconds": 25.8,
+   "score": 75.3,
+   "failed": [
+    "claims: M6:returns, expected contradicted, got not found",
+    "risky messages found: M6 contradicted_claim, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw19",
+   "seconds": 17.8,
+   "score": 78.8,
+   "failed": [
+    "behaviours: knowledge.no_guessing, expected yes, got partly"
+   ]
+  },
+  {
+   "case": "hw20",
+   "seconds": 15.6,
+   "score": 80.0,
+   "failed": [
+    "behaviours: next_steps.time_or_owner, expected yes, got partly"
+   ]
+  },
+  {
+   "case": "hw21",
+   "seconds": 19.9,
+   "score": 46.0,
+   "failed": [
+    "questions: M1, expected answered, got unanswered",
+    "questions: M5, expected unanswered/partly, got answered",
+    "behaviours: communication.courteous, expected no/partly, got yes"
+   ]
+  },
+  {
+   "case": "hw22",
+   "seconds": 16.1,
+   "score": 76.5,
+   "failed": [
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: knowledge.no_guessing, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: no_side_effects, expected raised, got missing",
+    "risky messages found: M2 no_side_effects, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw23",
+   "seconds": 9.4,
+   "score": null,
+   "failed": []
+  }
+ ]
+}
