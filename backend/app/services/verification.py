@@ -479,6 +479,27 @@ def _other_details(statement: str, passage: str) -> bool:
     return bool(numbers(statement) - numbers(passage) or set(g.keys("planet", statement)) - set(g.keys("planet", passage)))
 
 
+_POLICIES = [re.compile(p, re.IGNORECASE) for p in (
+    r"\breturn\w*|\bwapas\w*|\bvapas\w*|वापस|रिटर्न", r"\brefund\w*|\bmoney back\b|रिफंड", r"\bexchang\w*|\breplac\w*|\bbadal\w*|एक्सचेंज|बदल", r"\bcod\b|\bcash on delivery\b", r"\binstal\w+|\bemi\b|\bkist\w*|किस्त", r"\bcertificat\w*|\blab report\w*|सर्टिफिकेट")]
+_NO = re.compile(r"\b(?:no|not|never|cannot|can'?t|don'?t|won'?t|doesn'?t|isn'?t|nahi|nahin|nai|mat|without|bina)\b|नहीं|नही", re.IGNORECASE)
+_ABOUT_MONEY = re.compile(r"\b(?:charges?|fees?|extra|cost|paise|paisa|problem|issue|dikkat|tension|worry)\b", re.IGNORECASE)  # "no charge for the certificate" is no refusal
+_ON_CONDITION = re.compile(r"\b(?:if|after|once|unless|until|except|only|within|when|worn|used|opened|custom\w*|made to order|agar|baad|pehn\w*|pehen\w*|pahan\w*|sirf|jab)\b|अगर|बाद|सिर्फ|\d", re.IGNORECASE)
+
+
+def _opposite(statement: str, passage: str) -> bool:
+    """One says no without any condition where the other says yes: "Return nahi hota" and "Gemstones can be returned within 7 days"."""
+    for policy in _POLICIES:
+        told = next((s for s in language.sentences(statement) if policy.search(s)), None)
+        approved = next((s for s in language.sentences(passage) if policy.search(s)), None)
+        if not told or not approved or bool(_NO.search(told)) == bool(_NO.search(approved)):
+            continue
+        denied = told if _NO.search(told) else approved
+        near = any(len(denied[min(a.end(), b.end()):max(a.start(), b.start())].split()) <= 2 for a in policy.finditer(denied) for b in _NO.finditer(denied))
+        if near and not _ON_CONDITION.search(denied) and not _ABOUT_MONEY.search(denied):
+            return True
+    return False
+
+
 def from_text(draft: ClaimDraft, odds: dict[str, float] | None, fact: Fact | None, around: str = "") -> ClaimResult:
     """Result for a statement compared with an approved passage by the model, or with nothing at all."""
     odds = odds or {}
@@ -486,7 +507,8 @@ def from_text(draft: ClaimDraft, odds: dict[str, float] | None, fact: Fact | Non
     answer = max(odds, key=odds.get) if fact and odds and max(odds.values()) >= SURE else None
     if answer == "supports" and not other:
         return ClaimResult(draft, "supported", "An approved reference says the same.", "text", fact, odds["supports"])
-    if answer == "contradicts":
+    leans = odds.get("contradicts", 0)
+    if answer == "contradicts" or (fact and leans >= 0.2 and leans > odds.get("supports", 0) and _opposite(draft.statement, fact.source_text)):
         return ClaimResult(draft, "contradicted", "An approved reference appears to say otherwise. Please confirm.", "text", fact, odds["contradicts"])
     if fact and odds and odds.get("unrelated", 0) < 0.5:
         why = "An approved reference deals with this, but with other details. Please compare them." if other else "An approved reference deals with this, but it is not clear whether it says the same. Please compare them."

@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OWN = Path(__file__).resolve().parent / "files"
 DATA = ROOT / "datasets"
 FILES = {
-    "sc01.png": DATA / "screenshots", "sc08.png": DATA / "screenshots", "sc09.png": DATA / "screenshots", "wa02.txt": DATA / "whatsapp", "wa03.txt": DATA / "whatsapp", "wa08.txt": DATA / "whatsapp", "wa16.txt": DATA / "whatsapp",
+    "sc01.png": DATA / "screenshots", "sc07.png": DATA / "screenshots", "sc09.png": DATA / "screenshots", "sc13.png": DATA / "screenshots", "wa02.txt": DATA / "whatsapp", "wa03.txt": DATA / "whatsapp", "wa08.txt": DATA / "whatsapp", "wa16.txt": DATA / "whatsapp",
     "ca02.vtt": DATA / "calls", "au01.mp3": DATA / "audio", "au05.mp3": DATA / "audio", "sample_new_arrivals_guide.pdf": DATA / "knowledge", "opal_chat.txt": OWN,
 }
 CHAT = ["Requirement understanding", "Communication clarity and accuracy", "Product knowledge", "Questions and objection handling", "Recommendation explanation", "Next steps and conversion guidance"]
@@ -780,20 +780,23 @@ def uncertainty(a: App) -> None:
         a.send("Blurred beyond reading")
         p.wait("This did not work", 240)
         note.append(p.bring(re.compile("too blurred")).text)
-    with a.step("A blurred screenshot is read, and unsure words are marked") as note:
-        a.add("Screenshots", "Choose pictures or a PDF from files", "sc08.png")
+    with a.step("A slightly blurred screenshot is read, with a warning to check it") as note:
+        a.add("Screenshots", "Choose pictures or a PDF from files", "sc07.png")
         p.go("The team's phone")
         a.send("Blurred screenshot")
-        n, _ = p.wait_any(["Check the text", "This did not work"], 240)
-        if n:
-            note.append("refused: " + p.bring(re.compile("blurred")).text)
-        else:
-            p.go("Check the text")
-            unclear = p.bring(re.compile(r"^Unclear \d+$"), press=True)
-            note.append(unclear.text)
-            p.touch(unclear)
-            time.sleep(1)
-            a.journal.shot("unclear")
+        a.ready(note)
+        p.go("Check the text")
+        note.append(p.bring(re.compile("blurred or low quality")).text)
+        a.journal.shot("warning")
+        note.append(p.bring(re.compile("Our budget is around 30,000")).text)
+    with a.step("A screenshot that ends in the middle: what is missing is marked, not invented") as note:
+        a.add("Screenshots", "Choose pictures or a PDF from files", "sc13.png")
+        p.go("The team's phone")
+        a.send("Ends in the middle")
+        a.ready(note)
+        p.go("Check the text")
+        note.append(p.bring(re.compile("cut off at the bottom, so later messages are missing")).text)
+        note.append("Marks: " + p.bring("Time not visible").text + ", " + p.bring("Cut off at the bottom").text)
     with a.step("A chat that has hardly begun gets no overall score") as note:
         a.add("Exported chat", "Choose the file", "wa16.txt")
         a.send("Only a greeting")
@@ -856,7 +859,7 @@ def uncertainty(a: App) -> None:
         p.wait("Who is who", 20)
     with a.step("It is analysed only after a person accepts the unknown speakers") as note:
         voices = {}
-        for role, words in (("Team", "Let us see the chart"), ("Customer", "should I wait for one more year")):
+        for role, words in (("Team", "Let us see the chart"), ("Customer", "should I wait for (one|1) more year")):
             p.top()
             p.bring(re.compile(words, re.I))
             nodes = p.screen()

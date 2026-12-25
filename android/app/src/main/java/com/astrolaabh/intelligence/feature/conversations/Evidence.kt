@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -96,7 +97,7 @@ fun Bubble(m: Message, modifier: Modifier = Modifier, strong: Boolean = false, o
         val shape = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp, bottomStart = if (mine) 12.dp else 3.dp, bottomEnd = if (mine) 3.dp else 12.dp)
         val base = Modifier.clip(shape).background(if (strong) c.brassWash else if (mine) c.tealWash else c.surface)
         Column((if (onClick != null) base.clickable(role = Role.Button, onClick = onClick) else base).padding(horizontal = 13.dp, vertical = 9.dp), Arrangement.spacedBy(3.dp)) {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) { // with large text the number goes to the next line as a whole
                 Text(m.speaker?.takeIf { it.isNotBlank() } ?: roleName(m.role), color = if (mine) c.teal else c.muted, style = Type.tiny.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold))
                 val at = m.startMs?.let(::clock) ?: m.timeText ?: m.sentAt?.let { dateTime(it) }
                 if (!at.isNullOrEmpty()) Text(at, color = c.muted, style = Type.tiny)

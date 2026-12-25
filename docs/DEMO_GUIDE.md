@@ -13,7 +13,7 @@ Four demonstrations, about 25 minutes in total. Everything shown is made up: peo
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
    ```
-3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc08.png`, `sc09.png` from `datasets/screenshots`, `wa02.txt`, `wa08.txt` and `wa16.txt` from `datasets/whatsapp`, `au01.mp3` and `au05.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
+3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc07.png`, `sc09.png` and `sc13.png` from `datasets/screenshots`, `wa02.txt`, `wa08.txt` and `wa16.txt` from `datasets/whatsapp`, `au01.mp3` and `au05.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
 4. Install the app ([ANDROID_INSTALLATION_GUIDE.md](ANDROID_INSTALLATION_GUIDE.md)), enter the server's address and compare the code of its certificate.
 5. Sign in as `demo.manager@example.com`. The password is in `.runtime\first-logins.txt`.
 6. On “More”, switch on “Show sample data”. A banner stays visible, so nobody takes the figures for real ones.
@@ -76,7 +76,8 @@ This demo uses the chat `opal_chat.txt` from `android/device-test/files`. In it 
 | Situation | File | What happens |
 |---|---|---|
 | Unreadable picture | `sc09.png` | It is refused with an explanation. Nothing is guessed |
-| Blurred picture | `sc08.png` | It is refused, or unsure words are marked for checking |
+| Slightly blurred picture | `sc07.png` | It is read, with a warning to check the text carefully |
+| Picture that ends in the middle | `sc13.png` | The cut message and the missing time are marked. What happened afterwards counts against nobody |
 | Conversation that has hardly begun | `wa16.txt` | No overall score, and “Not observable” instead of a bad mark |
 | Product that nobody has approved | `wa08.txt` | “Requires expert review” or “Not verifiable” |
 | Contradictory instructions | `ca02.vtt`, under “Transcript” | Both versions are shown. In the customer summary they stand under “To confirm with the astrologer” |

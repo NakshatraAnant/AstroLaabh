@@ -72,6 +72,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -105,7 +106,7 @@ fun Frame(title: String, back: (() -> Unit)? = null, actions: @Composable RowSco
     Column(Modifier.fillMaxSize().background(c.ground).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = if (back == null) 20.dp else 6.dp, end = 8.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (back != null) IconAction(Icons.Back, "Back", back)
-            Text(title, Modifier.weight(1f).firstFocus().semantics { heading() }, c.ink, style = if (back == null) Type.display else Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, Modifier.weight(1f).firstFocus().semantics { heading() }, c.ink, style = if (back == null) Type.display else Type.title, maxLines = titleLines(), overflow = TextOverflow.Ellipsis)
             actions()
         }
         Box(Modifier.weight(1f).then(if (bottom == null) Modifier.navigationBarsPadding() else Modifier)) { content() }
@@ -120,7 +121,7 @@ fun Strip(modifier: Modifier = Modifier, title: String? = null, note: String? = 
     Column(modifier.fillMaxWidth().background(c.surface).padding(horizontal = 20.dp, vertical = 18.dp), Arrangement.spacedBy(spacing)) {
         if (title != null) Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, Modifier.weight(1f).semantics { heading() }, c.ink, style = Type.section)
+                Text(title, Modifier.weight(1f).padding(end = 12.dp).semantics { heading() }, c.ink, style = Type.section)
                 if (action != null) Quiet(action.first, onClick = action.second)
             }
             if (note != null) Text(note, color = c.muted, style = Type.small)
@@ -128,6 +129,9 @@ fun Strip(modifier: Modifier = Modifier, title: String? = null, note: String? = 
         content()
     }
 }
+
+/** A long title is shortened after two lines, but never for people who chose large text. */
+@Composable fun titleLines() = if (LocalDensity.current.fontScale > 1.2f) 6 else 2
 
 @Composable fun Line(modifier: Modifier = Modifier) = HorizontalDivider(modifier, 1.dp, Astro.colors.line)
 @Composable fun Body(text: String, modifier: Modifier = Modifier, color: Color = Astro.colors.ink, style: TextStyle = Type.body) = Text(text, modifier, color, style = style)

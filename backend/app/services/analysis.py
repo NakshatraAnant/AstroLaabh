@@ -186,6 +186,17 @@ def _without(text: str, missing: list[str]) -> str:
 
 # ---------------------------------------------------------------- facts
 
+_CAME_FOR = re.compile(r"The customer (?:came|sought|is seeking|was seeking|contacted|reached out|approached|(?:wants|wanted) to (?:buy|purchase))\b", re.IGNORECASE)
+
+
+def _adds(text: str, already: str | None) -> bool:
+    """Whether a later part of a long talk brings new topics, and does not only repeat the worries named before."""
+    if not already:
+        return True
+    old, new = ({w.rstrip("s") for w in _meaning(t)} - {"you", "your", "came", "talk", "talked", "worrie", "worry", "concern", "regarding", "also"} for t in (already, text))
+    return len(new & old) < len(new) / 2
+
+
 def _facts(ctx: Context, reader: Reader, tick) -> dict:
     facts: dict = {"summary": ""}
     extra = (prompts.overview(),) if ctx.kind == "consultation" else ()
@@ -198,10 +209,12 @@ def _facts(ctx: Context, reader: Reader, tick) -> dict:
             text = neutral(reply.data["text"])
             missing = consultation.unsupported_details(text, said)
             text = _without(text, missing) if missing else text
+            if window:  # a later part of a long talk cannot show why the customer came
+                text = " ".join(s for s in language.sentences(text) if not _CAME_FOR.match(s.strip()))
             facts["summary"] = f"{facts['summary']} {text}".strip()
             continue
         if task.name == "overview":
-            if consultation.allowed_overview(reply.data["text"], said):
+            if consultation.allowed_overview(reply.data["text"], said) and _adds(reply.data["text"], facts.get("overview")):
                 also = reply.data["text"].replace(prompts.OVERVIEW, "You also talked about", 1) if facts.get("overview") else reply.data["text"]
                 facts["overview"] = f"{facts.get('overview', '')} {also}".strip()
             continue
@@ -242,12 +255,15 @@ def _promises(lines: list[Line], most: int = 8) -> list[dict]:
     return [q for q in found if q in first]
 
 
+_PROMISING = frozenset("i we you your our my team will shall can also yes ok okay sure please hum main mai aap aapko hai".split())  # in every promise, whatever it is about
+
+
 def _once(promised: list[dict]) -> list[dict]:
     """The same promise made twice is followed up once, in its fuller wording. What has a date comes first, because it can be late."""
     kept: list[dict] = []
     for p in sorted(promised, key=lambda q: -len(q["text"])):
-        words = {w.rstrip("s") for w in _meaning(p["text"])}
-        same = next((k for k in kept if len(words) > 2 and len(words & k["words"]) >= 0.7 * len(words)), None)
+        words = {w.rstrip("s") for w in _meaning(p["text"]) if w not in _PROMISING}
+        same = next((k for k in kept if len(words) > 1 and len(words & k["words"]) >= 0.7 * len(words)), None)
         if same:
             same["refs"] = list(dict.fromkeys([*p["refs"], *same["refs"]]))
         else:
@@ -275,7 +291,8 @@ def _meaning(text: str) -> set[str]:
     for value, start, end in g.numbers(text):
         parts += [text[last:start], f" {value:g} "]
         last = end
-    return {w for w in re.findall(r"[\w.]+", ("".join(parts) + text[last:]).lower().replace("’", " ").replace("'", " ")) if w.strip(".") and w not in _SMALL_WORDS}
+    found = (w.strip(".") for w in re.findall(r"[\w.]+", ("".join(parts) + text[last:]).lower().replace("’", " ").replace("'", " ")))
+    return {w for w in found if w and w not in _SMALL_WORDS}
 
 
 def _new_point(points: list[dict], text: str, refs: list[str]) -> dict | None:
@@ -354,7 +371,9 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         found = asks.judge(parts, later, still_open)
         still_open = found.open_asks or still_open
         result.missing = tuple(found.missing)
-        if found.status:
+        if found.status != "answered" and len(parts) == 1 and (taken_up := _taken_up(line, later)):
+            result.status, result.answer_ref, result.confidence, result.missing = "answered", taken_up.ref, 0.85, ()
+        elif found.status:
             result.status, result.answer_ref, result.confidence = found.status, found.ref, 0.9
         elif reader.enabled:
             _ask_about(result, line, later, found, len(parts), reader, ctx.kind)
@@ -407,6 +426,24 @@ def _ask_about(result: QuestionResult, line: Line, later: list[Line], found: ask
 # "You also asked about the school at the beginning": a question that was put off is taken up again
 _COMES_BACK = re.compile(r"\byou (?:also |had |have |just |first |earlier )*(?:asked|wanted to know|mentioned|told me)\b|\bback to (?:your|the)\b|\babout your (?:\w+ )?question\b|\bas (?:i|you) (?:promised|said|asked)\b|\baapne\b[^.?!]{0,40}\b(?:poo?chh?a|kaha|bataya)\b|\baapka (?:\w+ )?sawa?al\b|आपने[^.?!।]{0,40}(?:पूछा|कहा|बताया)|आपका सवाल", re.IGNORECASE)
 _COMMON = frozenset("about again also another because before between could does doing done from give going good have here into just know like long make many more much must need only other please really same shall should some such take tell than that their them then there these they thing think this those time very want well were what when where which while will with would your yours aapka aapki aapko hota hoti karna karni kaise kitna kitne lekin mera mere meri mujhe nahi raha rahe rahi wala wale liye".split())
+
+
+_ASKS_WHEN = re.compile(r"\b(?:when|how soon|how long|kab|kitne (?:din|mahine|saal))\b|कब", re.IGNORECASE)
+_NAMES_A_TIME = re.compile(language.TIMING.pattern + r"|\b(?:january|february|april|june|july|august|september|october|november|december|(?:in|by|until|till|from|after|between|since) (?:march|may|20\d\d)|next year|agle (?:saal|mahine)|\d+ (?:days?|weeks?|months?|years?|din|hafte|mahine|saal))\b", re.IGNORECASE)
+_NOT_KNOWN = re.compile(r"\b(?:do not know|don'?t know|not sure|cannot say|can'?t say|will (?:check|ask|find out)|pata nahi|nahi pata|nahi keh sakt\w*|check kar\w*|pooch\w*)\b", re.IGNORECASE)
+
+
+def _taken_up(question: Line, later: list[Line]) -> Line | None:
+    """A later message that names the question and then deals with it: "You also asked about the school. Between February and April, the time is good for new agreements."."""
+    words = {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", question.text.lower()) if w not in _COMMON}
+    for l in later:
+        said = language.sentences(l.text)
+        for n, s in enumerate(said):
+            if _COMES_BACK.search(s) and words & {g.fold(w) for w in re.findall(r"[^\W\d_]{4,}", s.lower())}:
+                rest = " ".join(said[n + 1:])
+                if len(rest.split()) >= 6 and not _NOT_KNOWN.search(rest) and (_NAMES_A_TIME.search(rest) or not _ASKS_WHEN.search(question.text)):
+                    return l
+    return None
 
 
 def _likely_answers(question: Line, later: list[Line], first: int = 3) -> list[Line]:
@@ -633,15 +670,27 @@ def _interest(ctx: Context, reader: Reader) -> str | None:
     return None
 
 
+_PROMISES = ("guaranteed_result", "health_claim", "financial_promise")
+
+
 def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> list[FollowUpDraft]:
     out: list[FollowUpDraft] = []
+    promised: list[tuple[list[str], list[str]]] = []  # one message may break several rules, but the customer is contacted once
+    for f in findings:
+        if f.kind in _PROMISES:
+            same = next((p for p in promised if set(p[0]) & set(f.refs)), None)
+            if same is None:
+                promised.append((list(f.refs), [f.explanation]))
+            else:
+                same[0].extend(r for r in f.refs if r not in same[0])
+                same[1].append(f.explanation)
+    for refs, reasons in promised:
+        out.append(FollowUpDraft("correct_statement", "Correct a promise made to the customer", f"{' '.join(reasons)} Explain that results cannot be guaranteed.", "high", refs, 24))
     for f in findings:
         if f.kind == "customer_complaint":
             out.append(FollowUpDraft("manager_call", "Manager to contact the customer about their complaint", f.explanation, "high", f.refs, 24))
         elif f.kind == "personal_payment":
             out.append(FollowUpDraft("investigate", "Check a request for payment to a personal account", f.explanation, "high", f.refs, 4))
-        elif f.kind in ("guaranteed_result", "health_claim", "financial_promise"):
-            out.append(FollowUpDraft("correct_statement", "Correct a promise made to the customer", f"{f.explanation} Explain that results cannot be guaranteed.", "high", f.refs, 24))
         elif f.kind == "interest_without_next_step":
             out.append(FollowUpDraft("sales_follow_up", "Send options and how to order", "The customer is interested in buying. Share suitable options, price and payment steps.", "high", f.refs, 24))
         elif f.kind == "no_reply_at_end" and not any(q.status == "unanswered" and q.ref in f.refs for q in questions):
@@ -657,8 +706,7 @@ def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> 
     expert = [c for c in claims if c.status == "requires_expert_review" and c.draft.topic != "promise"]
     if expert:
         out.append(FollowUpDraft("expert_review", f"Expert to review {len(expert)} statement{'s' if len(expert) > 1 else ''}", "; ".join(short(c.draft.statement, 160 if len(expert) == 1 else 110) for c in expert[:3]), "medium", list(dict.fromkeys(r for c in expert for r in (c.draft.ref, *c.draft.also)))[:5], 72))
-    promised = facts.get("commitments") or _quotes(ctx.team[-4:], language.is_own_step)
-    for c in _once(promised)[:3]:
+    for c in _once(facts.get("commitments") or _quotes(ctx.team[-4:], language.is_own_step))[:3]:
         out.append(FollowUpDraft("keep_promise", short(f"Check this was done: {c['text'].rstrip(' .!।')}"), "The team member said this would happen.", "medium", c["refs"], 48))
     unique, seen = [], set()
     for f in out:

@@ -64,6 +64,7 @@ def test_samples_are_loaded_and_marked(samples, as_):
 def test_results_can_be_written_as_files(samples, http, tmp_path):
     assert demo.export(http, get_settings().datasets_dir, tmp_path, lambda _: None) == 6
     overview = (tmp_path / "README.md").read_text("utf-8")
+    assert re.search(r"\| wa01 \|.* s \| \d+ s \| \[text", overview)  # how long reading and analysing took
     assert "fixed rules only" in overview and all(f"| {n} |" in overview for n in ("wa01", "wa02", "wa05", "wa15", "ca03", "ca07"))
     for file in re.findall(r"\]\(([^)]+)\)", overview):
         assert (tmp_path / file).stat().st_size > 100, file

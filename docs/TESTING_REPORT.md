@@ -28,7 +28,7 @@ No phone made of glass and metal was used.
 
 ## The test data
 
-Everything is made up and marked as such: 55 conversations, 22 screenshots, 15 recordings with computer voices, 20 pairs of a statement and a reference, and a sample catalogue. Every case has its expected answers in a `.json` file next to it. [datasets/README.md](../datasets/README.md) describes the folders, and [the end of this report](#all-cases) lists the cases.
+Everything is made up and marked as such: 55 conversations, 22 screenshots, 15 recordings with computer voices, 36 pairs of a statement and a reference, and a sample catalogue. Every case has its expected answers in a `.json` file next to it. [datasets/README.md](../datasets/README.md) describes the folders, and [the end of this report](#all-cases) lists the cases.
 
 | Kind | Examples |
 |---|---|

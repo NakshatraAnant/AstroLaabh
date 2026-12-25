@@ -103,6 +103,9 @@ def _index(kind: str) -> dict[tuple[str, ...], str]:
     return {tuple(fold(w) for w in _WORD.findall(alias)): key for key, aliases in VOCABULARY[kind].items() for alias in aliases}
 
 
+_NO_NAMES = frozenset(("soon", "gi"))  # written almost like "Sun" and "GII"; "gi" is one spelling of "ji"
+
+
 def find(kind: str, text: str) -> list[tuple[str, int, int]]:
     """All (canonical key, start, end) mentions. Longer phrases win, so 'white sapphire' is not read as something else."""
     words = tokens(text)
@@ -112,6 +115,8 @@ def find(kind: str, text: str) -> list[tuple[str, int, int]]:
     while i < len(words):
         for n in range(min(longest, len(words) - i), 0, -1):
             phrase = tuple(w[0] for w in words[i:i + n])
+            if n == 1 and text[words[i][1]:words[i][2]].lower() in _NO_NAMES:
+                continue
             key = index.get(phrase)
             if key is None and len(phrase[-1]) > 4 and phrase[-1].endswith("s"):  # Mondays, emeralds, pearls
                 key = index.get((*phrase[:-1], phrase[-1][:-1]))
@@ -158,7 +163,13 @@ _COUNTED = re.compile(r"\s*(?:-\s*)?(?:(?:working|business|calendar|kaam ?kaaji|
 _ONCE = re.compile(r"\s*(?:days?|din|baar|times?|दिन|बार)(?![a-z])", re.IGNORECASE)  # "ek din" is some day, "ek baar" is once
 
 
+# English words that are written almost like the Hindi words for 8, 10, 30 and 3
+_NO_NUMBERS = frozenset(("at", "then", "this", "tree", "thin"))
+
+
 def _unit(word: tuple[str, int, int], text: str) -> int | None:
+    if text[word[1]:word[2]].lower() in _NO_NUMBERS:
+        return None
     if word[0] == "sat":  # saat is 7, saath is 60, and saath also means "with"
         return 60 if text[word[1]:word[2]].lower().endswith("h") else 7
     return UNITS.get(word[0])

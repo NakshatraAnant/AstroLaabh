@@ -124,6 +124,31 @@ def test_talking_about_a_mantra_is_no_recommendation(approved):
     assert [r.status for r in consultation.find_remedies(lines, None, approved)] == ["only_discussed"]
 
 
+# ---------------------------------------------------------------- reasons
+
+@pytest.mark.parametrize(("said", "status", "reason"), [
+    ("Rahu is troubling him at the moment. He should wear a hessonite in silver.", "recommended", "Rahu is troubling him at the moment"),
+    ("Please wear an emerald. Mercury is weak in your chart.", "recommended", "Mercury is weak in your chart"),
+    ("Subah ek diya jalaiye. Man shaant rahta hai aur din accha shuroo hota hai.", "recommended", "Man shaant rahta hai aur din accha shuroo hota hai"),
+    ("Please do not wear a blue sapphire. The sun is the lord of your ascendant, so this stone would not suit you.", "advised_against", "The sun is the lord of your ascendant"),
+    ("Please do not wear a blue sapphire, it will not suit you. That is because Saturn sits in the eighth house.", "advised_against", "Saturn sits in the eighth house"),
+    # what stands beside a remedy is not always its reason
+    ("Venus is strong in your chart. He should wear a hessonite in silver.", "recommended", None),
+    ("Is Rahu weak? He should wear a hessonite in silver.", "recommended", None),
+    ("Subah ek diya jalaiye. Isse koi shaanti nahi milegi.", "recommended", None),
+    ("Please wear an emerald. Our team will call you on Monday.", "recommended", None),
+])
+def test_the_reason_may_stand_in_the_next_sentence(said, status, reason):
+    [found] = [r for r in consultation.find_remedies(talk(("team", said))) if r.status in ("recommended", "advised_against")]
+    assert (found.status, found.reason, found.reason_refs) == (status, reason, ["M1"] if reason else [])
+
+
+def test_a_stone_that_was_advised_against_needs_no_missing_reason():
+    remedies = [r.as_dict() for r in consultation.find_remedies(talk(("team", "Please do not wear a blue sapphire."), ("team", "Please wear an emerald.")))]
+    text = printed(pdf.internal(card(sections=[{"key": "remedies", "title": "Gemstones, rituals and remedies discussed", "items": [], "remedies": remedies, "empty": None}])))
+    assert "Advised against" in text and "Emerald (Panna) – Recommended" in text and text.count("Reason: not explained.") == 1
+
+
 # ---------------------------------------------------------------- what was not understood
 
 def test_wearing_instructions_without_a_stone_are_not_lost():
@@ -148,6 +173,12 @@ def test_an_unclear_passage_is_pointed_out_before_approval():
     assert r["overview"] == "" and [c["about"] for c in r["clarifications"]] == ["gemstones"]
     [check] = [c for c in consultation.review_checks(r, lines, []) if c["code"] == "unclear_passages"]
     assert check["severity"] == "confirm" and "(M2)" in check["message"]  # what the customer said is not advice
+
+
+def test_a_recording_reminds_the_approver_to_compare_quotes():
+    lines = talk(("team", "Please wear an emerald."))
+    hint = lambda recognised: [c["severity"] for c in consultation.review_checks(summary(lines), lines, [], None, recognised) if c["code"] == "recognised_speech"]  # noqa: E731
+    assert hint(True) == ["info"] and hint(False) == []
 
 
 def test_a_question_that_cannot_be_read_is_unclear_not_unanswered():
@@ -192,6 +223,51 @@ def test_follow_ups_come_from_the_teams_own_promises():
     draft = analysis.analyse(lines, "sales", rubrics.DEFAULTS["whatsapp"](), sample_knowledge(), use_model=False)
     promised = [f for f in draft.follow_ups if f.kind == "keep_promise"]
     assert [f.refs for f in promised] == [["M3"]]
+
+
+def test_one_message_with_two_promises_needs_one_call():
+    lines = talk(("customer", "Loan kab khatam hoga?"), ("team", "Next August tak aapka loan utar jayega. Yeh meri guarantee hai."), ("customer", "Theek hai."), ("team", "This stone will cure your diabetes, 100% guaranteed."))
+    draft = analysis.analyse(lines, "consultation", rubrics.DEFAULTS["consultation"](), sample_knowledge(), use_model=False)
+    assert len([f for f in draft.findings if f.kind in ("guaranteed_result", "financial_promise", "health_claim")]) >= 3
+    calls = [f for f in draft.follow_ups if f.kind == "correct_statement"]
+    assert [f.refs for f in calls] == [["M2"], ["M4"]] and all(f.detail.count("“") >= 2 for f in calls[:1])
+
+
+@pytest.mark.parametrize(("first", "second", "same"), [
+    ("Our team will send you the price of the emerald by tomorrow evening.", "We will also send the price of the emerald.", True),
+    ("Our team will send you the price on WhatsApp by tomorrow evening.", "Our team will also send it to you in writing.", False),
+    ("Main aapko certificate ki photo bhej dungi.", "Hum aapko video dikhayenge.", False),
+])
+def test_only_the_same_promise_is_followed_up_once(first, second, same):
+    kept = analysis._once([{"text": first, "refs": ["M1"]}, {"text": second, "refs": ["M2"]}])
+    assert [k["refs"] for k in kept] == ([["M2", "M1"]] if same else [["M1"], ["M2"]])
+
+
+# ---------------------------------------------------------------- long talks
+
+class ReadInParts:
+    """Stands for the language model on a talk that is read in two parts."""
+
+    enabled = True
+
+    def __init__(self, lines, first: dict, second: dict):
+        self.windows, self.told = [lines, lines], (first, second)
+
+    def ask(self, task, window=0):
+        data = {"text": self.told[window].get(task.name, ""), "items": [], "answer": "neutral"}
+        return SimpleNamespace(data=data, odds={}, confidence=lambda option: 0.5)
+
+
+def test_later_parts_of_a_long_talk_do_not_say_again_why_the_customer_came():
+    lines = talk(("customer", "I have a loan for my shop and I worry about my husband's health."), ("team", "I see."), ("customer", "I also want to ask about my daughter's exam."), ("team", "She will need rest."))
+    first = {"summary": "The customer came to talk about a loan for the shop.", "overview": "You came to talk about your shop loan and your husband's health."}
+    again = {"summary": "The customer came to purchase an emerald. The daughter needs rest.", "overview": "You came to talk about your husband's health and your loan."}
+    facts = analysis._facts(analysis.Context(lines, "consultation", {}), ReadInParts(lines, first, again), lambda *a: None)
+    assert facts["summary"] == "The customer came to talk about a loan for the shop. The daughter needs rest."
+    assert facts["overview"] == "You came to talk about your shop loan and your husband's health."
+    new = {"overview": "You came to talk about your daughter's exam."}
+    facts = analysis._facts(analysis.Context(lines, "consultation", {}), ReadInParts(lines, first, new), lambda *a: None)
+    assert facts["overview"].endswith("You also talked about your daughter's exam.")
 
 
 # ---------------------------------------------------------------- wording

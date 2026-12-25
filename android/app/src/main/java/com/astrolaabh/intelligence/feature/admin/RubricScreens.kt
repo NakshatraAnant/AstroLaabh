@@ -95,7 +95,7 @@ fun RubricScreen(id: String) {
 private fun ParameterBlock(p: RubricParameter) {
     var open by rememberSaveable(p.key) { mutableStateOf(false) }
     Strip(spacing = 10.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically) { Text(p.name, Modifier.weight(1f), Astro.colors.ink, style = Type.section); Text("${weight(p.weight)}%", color = Astro.colors.ink, style = Type.section) }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) { Text(p.name, Modifier.weight(1f), Astro.colors.ink, style = Type.section); Text("${weight(p.weight)}%", color = Astro.colors.ink, style = Type.section) }
         p.why?.let { Body(it) }
         Column { Detail("Strong", p.strong); Detail("Weak", p.weak) }
         if (p.criteria.isNotEmpty()) Quiet(if (open) "Hide the behaviours" else if (p.criteria.size == 1) "Show the behaviour that is looked for" else "Show the ${p.criteria.size} behaviours that are looked for") { open = !open }

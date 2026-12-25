@@ -135,13 +135,50 @@ def _reason(text: str, start: int, end: int) -> str | None:
     return reason[0].upper() + reason[1:] if len(reason.split()) >= 3 else None
 
 
-_WHY = re.compile(r"\b(?:chart|kundli|kundali|house|bhav|dasha|mahadasha|dosh|dosha|weak|strong|kamzor|kamjor|mazboot|helps?|calm\w*|shant\w*|strength\w*|supports?|balance\w*|good for|reduces?|removes?|for (?:your|his|her|their)|ke liye)\b|कमज़ोर|कमजोर|शांत|मजबूत|के लिए|दोष|दशा", re.IGNORECASE)
+_WHY = re.compile(r"\b(?:chart|kundli|kundali|house|bhav|dasha|mahadasha|dosh|dosha|weak|strong|kamzor|kamjor|mazboot|helps?|calm\w*|sha+nt\w*|strength\w*|supports?|balance\w*|good for|reduces?|removes?|for (?:your|his|her|their)|ke liye)\b|कमज़ोर|कमजोर|शांत|मजबूत|के लिए|दोष|दशा", re.IGNORECASE)
+
+
+# The planet a stone is worn for, as the trade uses it. It only helps to recognise a reason; it is never told to anybody as a fact.
+_PLANET_OF = {"ruby": "sun", "pearl": "moon", "red_coral": "mars", "emerald": "mercury", "yellow_sapphire": "jupiter", "diamond": "venus", "white_sapphire": "venus", "opal": "venus", "blue_sapphire": "saturn", "hessonite": "rahu", "cats_eye": "ketu"}
+_STATE = re.compile(r"\b(?:weak\w*|strong|troubl\w*|disturb\w*|afflict\w*|difficult|unfavou?rable|low|sits?|stands?|placed|house|lord|rul(?:es|ing)|period|transit|dasha|mahadasha|sade ?sati|dosh\w*|needs?|support\w*|belongs|kamzor|kamjor|kharab|bhaa?ri|pareshan\w*|ashubh|neech|khana|ghar)\b|कमज़ोर|कमजोर|खराब|भारी|परेशान|दोष|दशा|घर", re.IGNORECASE)
+_EFFECT = re.compile(r"\b(?:helps?|calm\w*|sha+nt\w*|peace\w*|strength\w*|supports?|balance\w*|good for|reduces?|removes?|brings?|easier)\b|शांत|शांति|मजबूत|मज़बूत", re.IGNORECASE)
+_DENIED = re.compile(r"\b(?:not|no|never|cannot|can'?t|won'?t|nahi|nahin)\b|नहीं", re.IGNORECASE)
+
+
+def _beside(mention: _Mention, against: bool) -> str | None:
+    """The reason in the sentence next to the remedy: "Rahu is troubling him. He should wear a hessonite." Quoted as said."""
+    from .verification import _sentence_at
+
+    text = mention.line.text
+    low, high = _sentence_at(text, mention.start)
+    said = lambda part: [s for s in language.sentences(part) if not s.rstrip().endswith("?") and not language.team_risks(s) and not _DO.search(s)]  # noqa: E731
+    before, after = said(text[:low]), said(text[high + 1:])
+    if against:  # "The sun is the lord of your ascendant, so this stone would not suit you."
+        for s in after[:2]:
+            if (m := _BECAUSE.search(s)) and len(s[m.end():].split()) >= 3:
+                return _quoted(s[m.end():])
+            if (m := _THEREFORE.search(s)) and len(s[:m.start()].split()) >= 3:
+                return _quoted(s[:m.start()])
+        return None
+    planets = {_PLANET_OF.get(mention.gem)} if mention.gem else set(g.keys("planet", mention.name))
+    for s in (*before[-1:], *after[:1]):
+        if planets & set(g.keys("planet", s)) and _STATE.search(s) and len(s.split()) >= 4:
+            return _quoted(s)
+    return next((_quoted(s) for s in after[:1] if _EFFECT.search(s) and not _DENIED.search(s) and len(s.split()) >= 4), None)
+
+
+_LEADS_IN = re.compile(r"^(?:(?:and|so|now)\s+)?(?:the reason is(?: that)?|(?:that|this) is because|because|kyunki|iska kaaran (?:ye |yeh )?hai(?: ki)?)\s+", re.IGNORECASE)
+
+
+def _quoted(said: str) -> str:
+    said = _LEADS_IN.sub("", " ".join(said.split()).strip(" ,;.!?।"))
+    return said[:1].upper() + said[1:]
 
 
 def _own_words(text: str, mention: _Mention) -> str:
     """The sentence of a message that explains most: it names the chart, a planet or an effect. Quoted as said."""
     told = [s for s in language.sentences(text) if not s.rstrip().endswith("?")] or [text]
-    best = max(told, key=lambda s: (2 * bool(_WHY.search(s)) + bool(g.keys("planet", s)) + (g.fold(mention.name.split()[0]) in {w for w, _, _ in g.tokens(s)}), len(s)))
+    best = max(told, key=lambda s: (2 * bool(_WHY.search(s)) + bool(g.keys("planet", s)) + (g.fold(mention.name.split()[0]) in {w for w, _, _ in g.tokens(s)}) / 2, len(s)))
     return " ".join(best.split()).strip(" ,;.!।")
 
 
@@ -309,7 +346,7 @@ def find_remedies(lines: list[Line], ask=None, mantras: list[str] | None = None)
             status = ""
         reason, reason_refs = None, []
         for x in mentions:
-            if reason := _reason(x.line.text, x.start, x.end):
+            if reason := _reason(x.line.text, x.start, x.end) or (_beside(x, status == "advised_against") if status in ("recommended", "advised_against") else None):
                 reason_refs = [x.line.ref]
                 break
         if ask and (not status or (status == "recommended" and not reason)):
@@ -601,8 +638,8 @@ def _left_out(content: dict, remedies: list[dict]) -> list[dict]:
     return out
 
 
-def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies: list[dict] | None = None) -> list[dict]:
-    """What a reviewer must fix or confirm before a summary can be approved."""
+def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies: list[dict] | None = None, recognised: bool = False) -> list[dict]:
+    """What a reviewer must fix or confirm before a summary can be approved. recognised: the text comes from speech recognition."""
     checks: list[dict] = []
     spoken = [l.text for l in lines]
     said = {phrase.lower() for text in spoken for phrase in _INTERNAL.findall(text)}  # "I am losing confidence" is the customer's own wording
@@ -635,6 +672,8 @@ def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies
             checks.append({"severity": "info", "code": "no_instructions", "place": "Gemstones", "message": f"No wearing instructions were found for {item.get('name')}. The summary says so."})
         if not item.get("reason"):
             checks.append({"severity": "info", "code": "no_reason", "place": "Gemstones", "message": f"No reason was found for {item.get('name')}. The summary says so."})
+    if recognised:
+        checks.append({"severity": "info", "code": "recognised_speech", "place": "Whole summary", "message": "The text comes from speech recognition, which mishears some words. Compare names, numbers and quotes with the recording."})
     unique, seen = [], set()
     for c in checks:
         if (c["code"], c["message"]) not in seen:

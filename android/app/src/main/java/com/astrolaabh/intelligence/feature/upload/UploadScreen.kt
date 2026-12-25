@@ -198,7 +198,7 @@ fun StaffSheet(type: String, close: () -> Unit, pick: (String?, String?) -> Unit
 private fun Chosen(p: Picked, number: Int?, remove: () -> Unit) = Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
     if (number != null) Text("$number", color = Astro.colors.muted, style = Type.strong) else Icon(Icons.Document, null, tint = Astro.colors.teal)
     Column(Modifier.weight(1f)) {
-        Text(p.name, color = Astro.colors.ink, style = Type.body, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(p.name, color = Astro.colors.ink, style = Type.body, maxLines = titleLines(), overflow = TextOverflow.Ellipsis)
         if (p.size >= 0) Note(size(p.size))
     }
     IconAction(Icons.Close, "Remove ${p.name}", remove)

@@ -12,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.text.TextLayoutResult
 import com.astrolaabh.intelligence.core.data.SignIn
 import com.astrolaabh.intelligence.navigation.AnalysisPlace
 import com.astrolaabh.intelligence.navigation.AnalyticsPlace
@@ -28,6 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -74,6 +76,22 @@ class ScreensTest : AppTest() {
     }
 
     @Test @Config(qualifiers = PHONE_AT_NIGHT) fun everyScreenOpensInTheDark() { launch(); visitAll("-dark") }
+
+    /** People who need larger letters get the whole words, also in the bar at the bottom. */
+    @Test fun largeTextIsNotCutOff() {
+        RuntimeEnvironment.setFontScale(1.5f)
+        launch()
+        val cut = mutableListOf<String>()
+        places.forEach { (name, place) ->
+            open(place)
+            picture("$name-large")
+            nodes().forEach { node ->
+                val layouts = mutableListOf<TextLayoutResult>()
+                if (node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts) == true) layouts.filter { text -> (0 until text.lineCount).any { text.getLineRight(it) - text.getLineLeft(it) > text.size.width + 1 || text.isLineEllipsized(it) } }.forEach { cut += "$name: ${it.layoutInput.text}" }
+            }
+        }
+        assertEquals("words that are cut off", emptyList<String>(), cut.distinct())
+    }
 
     /** The percent sign was once measured as almost nothing, so that numbers stuck out of the page. */
     @Test fun percentSignsAreMeasuredInFull() {

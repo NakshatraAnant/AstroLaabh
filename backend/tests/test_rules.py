@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 import pytest
 
-from app.core.config import get_settings
+from app.core.config import PROJECT_ROOT, get_settings
 from app.domain import asks, glossary, language, rubrics, scoring, slots, spelling
 from app.quality.reference import sample_knowledge
 from app.services import analysis, behaviours, consultation, llm, signals, verification
@@ -62,6 +62,35 @@ def test_knowledge_is_not_scored_when_nothing_could_be_checked(verdict, status):
 @pytest.fixture(scope="module")
 def base():
     return sample_knowledge()
+
+
+RETURNS = "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing."
+CERTIFICATE = "Every gemstone above ₹5,000 includes an independent gem laboratory certificate."
+
+
+@pytest.mark.parametrize(("said", "passage", "opposite"), [
+    ("Nahi, return nahi hota.", RETURNS, True), ("Sorry, no returns.", RETURNS, True), ("You cannot return it.", RETURNS, True), ("वापस नहीं होता", RETURNS, True), ("Certificate nahi milta", CERTIFICATE, True),
+    ("We offer cash on delivery.", "Cash on delivery is not available.", True),
+    ("Pehenne ke baad return nahi hota", RETURNS, False), ("Haan, return ho jayega", RETURNS, False), ("Return karne mein koi problem nahi", RETURNS, False),
+    ("Certificate ka koi extra charge nahi hai", CERTIFICATE, False), ("Return ka koi charge nahi", RETURNS, False),
+])
+def test_a_plain_no_against_an_approved_yes(said, passage, opposite):
+    assert verification._opposite(said, passage) is opposite
+
+
+def test_a_plain_no_is_never_seen_where_the_reference_agrees():
+    pairs = json.loads((PROJECT_ROOT / "datasets/comparisons.json").read_text("utf-8"))["pairs"]
+    base = sample_knowledge()
+    for p in pairs:
+        fact, _ = closest(ClaimDraft("M2", p["statement"], p["topic"], p.get("subject")), base)
+        if fact and p["label"] != "contradicts":
+            assert not verification._opposite(p["statement"], fact.source_text), p["id"]
+
+
+def test_a_plain_no_decides_a_close_case(base):
+    odds = {"supports": 0.161, "contradicts": 0.39, "unrelated": 0.449}
+    assert compared(base, "Nahi, return nahi hota.", "returns", odds)[0].status == "contradicted"
+    assert compared(base, "Pehenne ke baad return nahi hota.", "returns", odds)[0].status != "contradicted"
 
 
 def compared(base, statement: str, topic: str, odds: dict[str, float], subject: str | None = None):
@@ -169,9 +198,14 @@ def test_spoken_numbers(said, meant):
     assert [v for v, _, _ in glossary.numbers(said)] == [meant]
 
 
-@pytest.mark.parametrize("ordinary", ["mere saath chaliye", "ek baar order ho gaya", "ek din aap samjhenge", "I sat down", "what do you do", "ek accha stone"])
+@pytest.mark.parametrize("ordinary", ["mere saath chaliye", "ek baar order ho gaya", "ek din aap samjhenge", "I sat down", "what do you do", "ek accha stone", "at home", "this stone", "at times", "and then days later", "under a tree", "a thin ring"])
 def test_ordinary_words_are_not_numbers(ordinary):
     assert not glossary.numbers(ordinary)
+
+
+@pytest.mark.parametrize("ordinary", ["see you soon", "haan gi, theek hai"])
+def test_ordinary_words_are_not_names(ordinary):
+    assert not any(glossary.keys(kind, ordinary) for kind in glossary.VOCABULARY)
 
 
 def test_every_hindi_number_word_stands_for_one_number():
@@ -641,6 +675,28 @@ def test_a_late_answer_is_read_and_a_far_away_unknown_voice_excuses_nobody():
     assert not analysis._maybe_unheard(ctx, "M1") and analysis._maybe_unheard(ctx, "M19")
 
 
+@pytest.mark.parametrize(("question", "reply", "status"), [
+    ("When will the school order from us again?", "You also asked about the school. Between February and April, the time is good for new agreements.", "answered"),
+    ("When will the school order from us again?", "You also asked about the school. I will check this for you and tell you next week.", "unclear"),
+    ("When will the school order from us again?", "You also asked about the school. The new principal is a friendly person and likes your work.", "unclear"),  # no time was named
+    ("When will the school order from us again?", "You also asked about the school.", "unclear"),
+])
+def test_a_question_that_was_put_off_is_answered_later(question, reply, status):
+    said = [("customer", question), ("team", "I will come back to it at the end."), ("customer", "Good."), ("team", "Now look at Mercury."), ("customer", "Yes."), ("team", reply)]
+    lines = [Line(f"M{i + 1}", role, text) for i, (role, text) in enumerate(said)]
+    draft = analysis.analyse(lines, "consultation", rubrics.DEFAULTS["consultation"](), sample_knowledge(), use_model=False)
+    found = next(q for q in draft.questions if q.ref == "M1")
+    assert (found.status, found.answer_ref) == (status, "M6" if status == "answered" else None)
+
+
+@pytest.mark.parametrize(("said", "offers"), [
+    ("There is another way, it costs almost nothing.", True), ("The stone is only a support.", True), ("Yeh sirf ek sahara hai.", True),
+    ("By the way, our shop is open.", False), ("This emerald costs 18,000 rupees.", False),
+])
+def test_a_cheaper_way_is_another_option(said, offers):
+    assert bool(language.OPTIONS.search(said)) is offers
+
+
 @pytest.mark.parametrize(("said", "remedies"), [
     ("Give green fodder to a cow on Wednesdays.", {"Feed green fodder to a cow": "recommended"}),
     ("Give green father to a cow on Wednesdays.", {"Feed a cow": "recommended"}),  # misheard: the word is not put into the customer's summary
@@ -657,3 +713,29 @@ def test_how_a_stone_is_prepared_belongs_to_the_wearing_instructions():
     draft = analysis.analyse(lines, "consultation", rubrics.DEFAULTS["consultation"](), sample_knowledge(), use_model=False)
     told = {i["attribute"]: i["value"] for i in draft.facts["remedies"][0]["instructions"]}
     assert told["before"] == "“Before that, keep it in raw milk for ten minutes”" and told["time"] == "Morning, after bathing"
+
+
+def test_a_cut_off_end_counts_against_nobody():
+    """A picture that stops in the middle of a chat: what followed is unknown, so it is neither a missing reply nor a missing next step."""
+    lines = [
+        Line("M1", "customer", "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000."),
+        Line("M2", "team", "Namaste, may I know if an astrologer has suggested the weight?"),
+        Line("M3", "customer", "Yes, 5.25 ratti. Is it natural or heated?"),
+        Line("M4", "team", "Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate."),
+        Line("M5", "customer", "And how many days for delivery to Pune?"),
+        Line("M6", "team", "Delivery takes 5 to 7 working days. Shall"),
+    ]
+
+    def result(count: int, **quality):
+        d = analysis.analyse(lines[:count], "sales", rubrics.DEFAULTS["whatsapp"](), sample_knowledge(), quality=quality, use_model=False)
+        return d, next(p for p in d.parameters if p.key == "next_steps"), {f.kind for f in d.findings}
+
+    whole, steps, _ = result(6)
+    assert steps.status == "assessed" and steps.score == 1
+    cut, steps, _ = result(6, ends_mid_conversation=True)
+    assert steps.score is None and {r.verdict for r in steps.criteria} == {"not_observable"}
+    assert any(x["code"] == "end_missing" for x in cut.limits)
+    assert cut.overall.coverage < whole.overall.coverage and cut.overall.score > whole.overall.score
+
+    assert "no_reply_at_end" in result(5)[2]
+    assert "no_reply_at_end" not in result(5, ends_mid_conversation=True)[2]

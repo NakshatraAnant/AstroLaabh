@@ -150,7 +150,7 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Learning from corrections | ◐ | Corrections are kept, approved and measured. Whether they improve results cannot be shown yet, because there are no real ones |
 | Agents only where useful, checked output, retries, provenance | ✔ | [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md#the-agents-in-the-brief-and-what-became-of-them) |
 | Security list | ◐ | See [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md). Virus scanner built, tested with a simulated one. No second factor |
-| At least 30 test cases, positive, negative, boundary, failure | ✔ | 55 labelled conversations, 22 screenshots, 14 recordings, 36 statement pairs |
+| At least 30 test cases, positive, negative, boundary, failure | ✔ | 55 labelled conversations, 22 screenshots, 15 recordings, 36 pairs of a statement and a reference |
 | Listed measurements | ✔ | [TESTING_REPORT.md](TESTING_REPORT.md) |
 | Regression tests on every change of model, prompt, rubric, knowledge, parser | ✔ | On GitHub after every push, and on the server when model, prompt, rubric or knowledge change |
 | Four demonstrations | ✔ | [DEMO_GUIDE.md](DEMO_GUIDE.md); phone: whatsapp, consultation, knowledge, uncertainty |

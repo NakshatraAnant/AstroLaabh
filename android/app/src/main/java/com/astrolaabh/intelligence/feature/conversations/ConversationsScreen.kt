@@ -109,7 +109,7 @@ fun ConversationRow(c: Conversation, onClick: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).heightIn(min = 68.dp).padding(vertical = 11.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
         Icon(when { c.channel.startsWith("meet") -> Icons.Video; c.isCall -> Icons.Mic; else -> Icons.Chats }, c.channelLabel, Modifier.size(22.dp), colors.muted)
         Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
-            Text(c.title, color = colors.ink, style = Type.strong, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(c.title, color = colors.ink, style = Type.strong, maxLines = titleLines(), overflow = TextOverflow.Ellipsis)
             Text(listed(c.typeLabel, c.staff?.takeIf { it.id != null }?.name, day(c.occurredAt ?: c.createdAt)), color = colors.muted, style = Type.small)
             val job = c.job
             val tags = when {

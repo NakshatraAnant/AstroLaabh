@@ -138,7 +138,8 @@ def internal(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> 
         {"key": "knowledge", "title": "Accuracy of checkable statements", "score": scores.get("knowledge"), "claims": data["claims"], "items": [], "note": "Checked only against approved references. Statements without a reference are marked for review, not counted as wrong.", "empty": "No checkable statement was made."},
         {"key": "questions", "title": "Customer questions left open", "questions": open_questions, "items": [], "note": f"{many(len(unclear), 'question', 'questions')} could not be judged from this material." if unclear else None, "empty": "No open questions were found." if data["questions"] else "The customer asked no questions in this material."},
         {"key": "review", "title": "Needs clarification, follow-up or expert review", "findings": [f for f in data["findings"] if f["status"] != "dismissed"], "follow_ups": [f for f in data["follow_ups"] if f["status"] not in ("done", "dismissed")], "items": [], "empty": "Nothing needs follow-up."},
-        {"key": "commitments", "title": "Commitments made", "items": points("commitments", "customer_commitments"), "empty": "No commitments were found."},
+        {"key": "commitments", "title": "Commitments made by AstroLaabh", "items": points("commitments"), "empty": "No commitments were found."},
+        *([{"key": "customer_commitments", "title": "Commitments made by the customer", "items": theirs}] if (theirs := points("customer_commitments")) else []),
         {"key": "coaching", "title": "Coaching suggestions", "items": [{"text": f"{x['name']}: {x['improvement']}", "refs": [], "times": [], "basis": "rubric"} for x in data["scores"] if x["improvement"]], "empty": "No improvement points for this conversation."},
     ]
     return {

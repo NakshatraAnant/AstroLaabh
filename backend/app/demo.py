@@ -326,6 +326,10 @@ def _by_time(items: list[dict], lines: list[dict]) -> dict[str, str]:
 
 # ---------------------------------------------------------------- results as files
 
+def _took(seconds: float) -> str:
+    return "–" if not seconds else f"{seconds:.0f} s" if seconds < 100 else f"{seconds / 60:.1f} min"
+
+
 def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
     """Writes what this server made of each analysed sample: the text it read, the internal report and the customer's summary."""
     from .services.reports import clock, customer_text
@@ -335,6 +339,10 @@ def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
     names |= {title: (n, _file(folder, n).relative_to(folder).as_posix()) for n, _, _, title, *_ in TALKS}
     who, rows, model = Phone(http, "demo.manager@example.com"), [], None
     found = [c for c in who("GET", "/conversations?demo=true&status=analysed&limit=100")["items"] if c["title"] in names]
+    spent: dict[tuple[str, bool], float] = {}
+    for j in who("GET", "/jobs?status=succeeded&limit=100")["items"]:
+        key = (j["conversation_id"], j["kind"] == "analyse")
+        spent[key] = spent.get(key, 0) + (datetime.fromisoformat(j["finished_at"]) - datetime.fromisoformat(j["started_at"])).total_seconds()
     for c in sorted(found, key=lambda c: names[c["title"]][0]):
         name, source = names[c["title"]]
         place, path = target / name, f"/conversations/{c['id']}"
@@ -355,10 +363,11 @@ def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
                 (place / "customer-summary-draft.txt").write_text("\n".join(["DRAFT. Not approved, so the app does not let anybody share it.", "", customer_text(summary["content"]), "", "Points to check before approval:", *(points or ["- none"]), ""]), "utf-8")
                 made.append("customer-summary-draft.txt")
         score = "no overall score" if card["overall_score"] is None else f"{card['overall_score']:.1f}"
-        rows.append(f"| {name} | {c['title']} | `datasets/{source}` | {score} | {card['evidence_coverage']:.0f}% | " + ", ".join(f"[{f}]({name}/{f})" for f in made) + " |")
+        rows.append(f"| {name} | {c['title']} | `datasets/{source}` | {score} | {card['evidence_coverage']:.0f}% | {_took(spent.get((c['id'], False), 0))} | {_took(spent.get((c['id'], True), 0))} | " + ", ".join(f"[{f}]({name}/{f})" for f in made) + " |")
         say(f"  {name}  {c['title']}: {score}")
     head = ["# What the system made of the samples", "", f"Written by `python -m app.demo export` on {date.today():%d %B %Y}. Version {get_settings().app_version}, language model: {model}.",
-            "Every person, message and recording is invented. The results are not: they are exactly what the server produced, mistakes included.", "", "| Sample | Title | Input | Score | Evidence for | Results |", "|---|---|---|---|---|---|"]
+            "Every person, message and recording is invented. The results are not: they are exactly what the server produced, mistakes included.", "",
+            "| Sample | Title | Input | Score | Evidence for | Reading took | Analysis took | Results |", "|---|---|---|---|---|---|---|---|"]
     target.mkdir(parents=True, exist_ok=True)
     (target / "README.md").write_text("\n".join([*head, *rows, ""]), "utf-8")
     who.leave()

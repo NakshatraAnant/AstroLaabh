@@ -262,7 +262,7 @@ def _section(s: dict) -> list:
         out.append(_bullet(mark(i["text"]) + _refs(i["refs"], i.get("times")) + (' <font color="#50646A" size="8.5">(AI reading)</font>' if i.get("basis") == "inferred" else "")))
     for r in s.get("remedies") or []:
         status = {"recommended": "Recommended", "only_discussed": "Discussed, not recommended", "advised_against": "Advised against", "unclear": "Unclear, needs review"}[r["status"]]
-        lines = [_p(f"{mark(r['name'])} – {status}{_refs(r['refs'][:4])}", SUB), _p(f"Reason given: {mark(r['reason'])}" if r.get("reason") else "Reason: not explained.")]
+        lines = [_p(f"{mark(r['name'])} – {status}{_refs(r['refs'][:4])}", SUB), *([_p(f"Reason given: {mark(r['reason'])}")] if r.get("reason") else [_p("Reason: not explained.")] if r["status"] == "recommended" else [])]
         for d in r.get("instructions") or []:
             lines.append(_bullet(f"{mark(d['label'])}: {mark(str(d['value']))}{_refs(d['refs'])}" + (' <font color="#A33327">Two different answers were given.</font>' if d.get("conflict") else "")))
         out.append(KeepTogether(lines))
