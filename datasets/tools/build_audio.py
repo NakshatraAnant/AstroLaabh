@@ -2,6 +2,7 @@
 
     python datasets/tools/build_audio.py [au01 au02 ...]
     python datasets/tools/build_audio.py --held-out [ha01 ...]     recordings that are only used for measuring
+    python datasets/tools/build_audio.py --long                    one consultation of realistic length
 
 Needs the development requirements and the voice model (scripts/setup/fetch_models.py --stage dev). The finished
 files are part of the repository, so this only has to run again when a case changes.
@@ -19,6 +20,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import cases_audio  # noqa: E402
 import cases_audio_held_out  # noqa: E402
+import cases_audio_long  # noqa: E402
 import cases_calls  # noqa: E402
 from voices import RATE, speak  # noqa: E402
 
@@ -35,7 +37,7 @@ def script(case: dict) -> list[dict]:
         who, hard, text, say = _LINE.match(raw).groups()
         if say is None:
             say = text
-            for written, spoken in cases_audio.SPOKEN.items():
+            for written, spoken in {**case.get("spoken", {}), **cases_audio.SPOKEN}.items():
                 say = re.sub(rf"\b{re.escape(written)}\b", spoken, say)
         out.append({"speaker": who, "text": text.strip(), "say": say.strip(), "unclear": bool(hard)})
     return out
@@ -132,8 +134,10 @@ def build(root: Path, cases: list[dict], wanted: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    folder, names = Path(__file__).resolve().parents[1] / "audio", [a for a in sys.argv[1:] if a != "--held-out"]
+    folder, names = Path(__file__).resolve().parents[1] / "audio", [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--held-out" in sys.argv:
         build(folder / "held_out", cases_audio_held_out.CASES, names)
+    elif "--long" in sys.argv:
+        build(folder / "long", cases_audio_long.CASES, names)
     else:
         build(folder, cases_audio.CASES, names)

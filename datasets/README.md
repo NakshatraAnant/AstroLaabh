@@ -13,6 +13,7 @@ It has two uses: showing the product, and measuring how well it works.
 | `screenshots/` | Pictures of chats, clear, dark, blurred, cropped, tilted and unreadable | the text, side and time of every message |
 | `audio/` | Eight recordings in eight formats, 6.5 minutes in total | every spoken line with speaker, start and end |
 | `audio/held_out/` | Six more recordings, only used for measuring | the same |
+| `audio/long/` | One consultation of 20 minutes, to test length: a contradiction and a late answer lie ten and more minutes apart. It is only loaded when it is named (`python -m app.demo load --only al01`) | the same |
 | `knowledge/` | A sample catalogue, wearing guide, policies, approved claims, a list of new arrivals | checked by tests |
 | `comparisons.json` | Pairs of a statement and an approved passage | supports, contradicts or unrelated |
 | `tools/` | The programs that make these files from one description per case | |
@@ -24,9 +25,11 @@ Files are made from the descriptions in `tools/cases_*.py`. To change a case, ch
 | Name | Meaning |
 |---|---|
 | `wa01` to `wa24`, `ca01` to `ca12` | Development set, 36 conversations. Rules, questions and limits were written while looking at these results, so results on them are too good. |
-| `hw11` to `hw23`, `hc11` to `hc16` | Unseen set, 19 conversations. Written before the last round of improvements and kept away from it. |
+| `hw11` to `hw23`, `hc11` to `hc16` | Second set, 19 conversations. Unseen until they were measured. The mistakes that came to light were repaired afterwards, so only that first measurement is unbiased. |
 | `sc01` to `sc16`, `hs01` to `hs06` | Screenshots for development, and unseen ones |
-| `au01` to `au08`, `ha01` to `ha06` | Recordings for development, and unseen ones |
+| `au01` to `au08` | Recordings for development |
+| `ha01` to `ha06` | Recordings that were unseen until they were measured. The mistakes were repaired afterwards, as above |
+| `al01` | The long consultation. No rule was written or changed for it before it was measured |
 
 `wa17` to `wa24` and `ca08` to `ca12` were the first unseen set. After they had been measured once ([TESTING_REPORT.md](../docs/TESTING_REPORT.md)), they joined the development set, and the second unseen set was written.
 

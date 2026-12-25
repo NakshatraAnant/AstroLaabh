@@ -2,6 +2,7 @@
 
     python -m app.demo load                     needs a running server and worker (scripts\\start.ps1)
     python -m app.demo load --only wa02,ca01    chosen ones
+    python -m app.demo load --only al01         a consultation of more than twenty minutes, which is only loaded when it is named
     python -m app.demo export --to folder       writes the results of the samples as files: text, reports, summaries
     python -m app.demo clear                    deletes all sample conversations again
 
@@ -51,7 +52,9 @@ TALKS = [  # file, type, Google Meet, title, team member, customer, days ago
     ("au06", "sales", False, "Hindi sales call, video file", "Kabir Mehta", "Sunil", 5),
     ("ca07", "consultation", True, "Unclear passages and an unknown speaker", "Jyotishi Kavita", None, 3),
     ("au05", "consultation", False, "Hard to understand, three voices", None, None, 1),  # waits for a person on purpose
+    ("al01", "consultation", False, "Long consultation with Sunita", "Acharya Dev", "Sunita", 8),
 ]
+ONLY_WHEN_NAMED = {"al01"}  # takes as long as all others together
 
 
 class Refused(RuntimeError):
@@ -151,7 +154,7 @@ class Loader:
         return self.phones[role]
 
     def wanted(self, name: str) -> bool:
-        return self.only is None or name in self.only
+        return name not in ONLY_WHEN_NAMED if self.only is None else name in self.only
 
     def already(self) -> set[str]:
         """Titles of the samples that are there, so that a second run only adds what is missing."""
@@ -224,9 +227,10 @@ class Loader:
     def talk(self, name: str, kind: str, meet: bool, title: str, person: str | None, customer: str | None, days: int) -> str:
         who = self.as_("astrologer" if person == "Acharya Dev" else "manager")
         details = dict(type=kind, title=title, staff_id=self.person(person), customer_label=customer, occurred_at=_days_ago(days), google_meet=meet or None, consent_confirmed=True, consent_note=CONSENT)
-        if name.startswith("au"):
-            label = json.loads((self.folder / "audio" / f"{name}.json").read_text("utf-8"))
-            found = self.create(who, [(label["file"], (self.folder / "audio" / label["file"]).read_bytes())], source="recording", speakers=label["speakers"], **details)
+        if name.startswith("a"):
+            place = _file(self.folder, name)
+            label = json.loads(place.with_suffix(".json").read_text("utf-8"))
+            found = self.create(who, [(label["file"], place.read_bytes())], source="recording", speakers=label["speakers"], **details)
             people = _by_time(who("GET", f"/conversations/{found}/messages")["items"], label["lines"])
         else:
             label = json.loads((self.folder / "calls" / f"{name}.json").read_text("utf-8"))
@@ -294,6 +298,11 @@ class Loader:
             phone("POST", "/auth/logout")
 
 
+def _file(folder: Path, name: str) -> Path:
+    """The recording or transcript of a sample."""
+    return next(f for where in ("audio", "audio/long", "calls") for f in (folder / where).glob(f"{name}.*") if f.suffix != ".json")
+
+
 def _by_time(items: list[dict], lines: list[dict]) -> dict[str, str]:
     """Who is who in a recording: for each detected voice, the labelled speaker who talks at the same time."""
     shared: dict[str, dict[str, float]] = {}
@@ -316,7 +325,7 @@ def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
 
     names = {json.loads((folder / "whatsapp" / f"{n}.json").read_text("utf-8"))["title"]: (n, f"whatsapp/{n}.txt") for n in CHATS}
     names |= {title: (files[0], ", ".join(f"screenshots/{f}.png" for f in files)) for title, files, *_ in PICTURES}
-    names |= {title: (n, next(f"{where}/{f.name}" for where in ("audio", "calls") for f in (folder / where).glob(f"{n}.*") if f.suffix != ".json")) for n, _, _, title, *_ in TALKS}
+    names |= {title: (n, _file(folder, n).relative_to(folder).as_posix()) for n, _, _, title, *_ in TALKS}
     who, rows, model = Phone(http, "demo.manager@example.com"), [], None
     found = [c for c in who("GET", "/conversations?demo=true&status=analysed&limit=100")["items"] if c["title"] in names]
     for c in sorted(found, key=lambda c: names[c["title"]][0]):

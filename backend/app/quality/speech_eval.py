@@ -2,6 +2,7 @@
 
     python -m app.quality.speech_eval --model hinglish-apex
     python -m app.quality.speech_eval --folder my-recordings     # own authorised recordings, see below
+    python -m app.quality.speech_eval --folder ../datasets/audio/long --minutes 59     # time and memory at the length limit
 
 For own recordings put `name.mp3` next to `name.txt` with the correct words. Lines may start with a speaker and a
 colon. Word errors, details and speed are then measured; times and speakers only when a label file exists.
@@ -14,8 +15,10 @@ import json
 import os
 import re
 import statistics
+import tempfile
 import threading
 import time
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -186,6 +189,21 @@ def load(folder: Path) -> list[tuple[Path, dict]]:
     return out
 
 
+def repeated(file: Path, labels: dict, minutes: float, folder: Path) -> tuple[Path, dict]:
+    """The same recording again and again until it is this long. This shows what length does to time, memory and time marks."""
+    with audio.open_recording(file, max_seconds=get_settings().max_recording_minutes * 60, temp_dir=get_settings().temp_dir) as recording:
+        once = (np.clip(recording.samples(), -1, 1) * 32767).astype("<i2")
+    long, seconds = folder / f"{file.stem}-{minutes:g}-minutes.wav", len(once) / audio.RATE
+    whole = np.resize(once, int(minutes * 60 * audio.RATE))
+    with wave.open(str(long), "wb") as out:
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(audio.RATE)
+        out.writeframes(whole.tobytes())
+    lines = [l | {"start": l["start"] + n * seconds, "end": l["end"] + n * seconds} for n in range(int(minutes * 60 / seconds) + 1) for l in labels["lines"]]
+    return long, labels | {"id": f"{labels['id']}, {minutes:g} min", "lines": [l for l in lines if l["end"] < minutes * 60]}
+
+
 def summary(results: list[dict]) -> dict:
     def share(a: str, b: str) -> float | None:
         total = sum(r.get(b, 0) for r in results)
@@ -208,12 +226,16 @@ def main() -> None:
     p.add_argument("--folder", type=Path, default=PROJECT_ROOT / "datasets/audio")
     p.add_argument("--only", nargs="*")
     p.add_argument("--tell-speakers", action="store_true", help="give the number of speakers, as a person can in the app")
+    p.add_argument("--minutes", type=float, help="repeat each recording until it is this long")
     p.add_argument("--save", type=Path)
     a = p.parse_args()
     results = []
+    temporary = tempfile.TemporaryDirectory(prefix="long-")
     for file, labels in load(a.folder):
         if a.only and labels["id"] not in a.only:
             continue
+        if a.minutes:
+            file, labels = repeated(file, labels, a.minutes, Path(temporary.name))
         try:
             r = measure(file, labels, a.model, labels.get("speakers") if a.tell_speakers else None)
         except ExtractionError as exc:

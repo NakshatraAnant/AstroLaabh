@@ -2,7 +2,8 @@
 #   git push -f origin HEAD:measure/development     the cases used while writing rules and prompts
 #   git push -f origin HEAD:measure/held-out        the cases that are only ever used for measuring
 #   git push -f origin HEAD:measure/speech          only the recordings, of both kinds
-# The results are on the branch results/development, results/held-out or results/speech.
+#   git push -f origin HEAD:measure/long            a consultation of realistic length, and a recording at the length limit
+# The results are on the branch results/development, results/held-out, results/speech or results/long.
 name: Measure the AI
 
 on:
@@ -28,7 +29,7 @@ defaults:
 jobs:
   conversations:
     name: Conversations, ${{ matrix.model }}, part ${{ matrix.part }}
-    if: ${{ !contains(github.ref_name, 'speech') }}
+    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -55,7 +56,7 @@ jobs:
 
   references:
     name: Statements and references, ${{ matrix.model }}
-    if: ${{ !contains(github.ref_name, 'speech') }}
+    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -81,6 +82,7 @@ jobs:
 
   speech:
     name: Recordings, ${{ matrix.model }}
+    if: ${{ !contains(github.ref_name, 'long') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -112,13 +114,40 @@ jobs:
         if: always()
         with: {name: "speech-${{ matrix.model }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
 
+  long:
+    name: Long recording, ${{ matrix.model }}, ${{ matrix.minutes || 'as it is' }}
+    if: ${{ contains(github.ref_name, 'long') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [hinglish-apex, hinglish-swift]
+        minutes: ["", "59"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with:
+          database: "false"
+          models: asr-${{ matrix.model }}-src diar-segmentation diar-embedding
+      - name: Transcribe the long consultation
+        working-directory: backend
+        run: |
+          file="$RUNNER_TEMP/out/long-${{ matrix.model }}${{ matrix.minutes && '-59-minutes' || '' }}"; mkdir -p "$RUNNER_TEMP/out"
+          ../.toolchain/venv/bin/python -m app.quality.speech_eval --model ${{ matrix.model }} --folder ../datasets/audio/long --tell-speakers ${{ matrix.minutes && '--minutes 59' || '' }} --save "$file.json" 2>&1 | tee "$file.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "long-${{ matrix.model }}${{ matrix.minutes && '-59-minutes' || '' }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
+
   samples:
     name: Results of the samples
     if: ${{ !contains(github.ref_name, 'held-out') && !contains(github.ref_name, 'speech') }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       COMPOSE_FILE: deploy/compose.yml:deploy/compose.testing.yml
+      SAMPLES: ${{ contains(github.ref_name, 'long') && 'al01' || 'wa01,wa02,wa16,sc14,au01,ca02,ca05,ca07' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
@@ -127,7 +156,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/out"
           bash deploy/new-secrets.sh localhost check@example.com "Check" > /dev/null
           bash deploy/start-testing.sh
-          docker compose exec -T api python -m app.demo load --server http://127.0.0.1:8000 --only wa01,wa02,wa16,sc14,au01,ca02,ca05,ca07 2>&1 | tee "$RUNNER_TEMP/samples.log"
+          docker compose exec -T api python -m app.demo load --server http://127.0.0.1:8000 --only "$SAMPLES" 2>&1 | tee "$RUNNER_TEMP/samples.log"
           docker compose exec -T api python -m app.demo export --server http://127.0.0.1:8000 --to /tmp/samples 2>&1 | tee -a "$RUNNER_TEMP/samples.log"
           docker compose exec -T api tar -c -C /tmp/samples . | tar -x -C "$RUNNER_TEMP/out"
           cp "$RUNNER_TEMP/samples.log" "$RUNNER_TEMP/out/"
@@ -137,7 +166,7 @@ jobs:
 
   results:
     name: Keep the results
-    needs: [conversations, references, speech, samples]
+    needs: [conversations, references, speech, long, samples]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -147,4 +176,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: ./.github/actions/results
-        with: {name: "${{ contains(github.ref_name, 'speech') && 'speech' || contains(github.ref_name, 'held-out') && 'held-out' || 'development' }}", token: "${{ github.token }}"}
+        with: {name: "${{ contains(github.ref_name, 'long') && 'long' || contains(github.ref_name, 'speech') && 'speech' || contains(github.ref_name, 'held-out') && 'held-out' || 'development' }}", token: "${{ github.token }}"}

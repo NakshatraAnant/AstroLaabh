@@ -1,0 +1,1329 @@
+{
+ "id": "al01",
+ "title": "Long consultation with Sunita",
+ "purpose": "a consultation of realistic length in English and Hinglish, with a contradiction, a late answer and an unanswered question far apart",
+ "synthetic": true,
+ "file": "al01.ogg",
+ "seconds": 1230.6,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste Sunita ji, this is Acharya Dev from AstroLaabh. Can you hear me clearly?",
+   "start": 0.6,
+   "end": 7.25,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Namaste Acharya ji. Yes, I can hear you very well.",
+   "start": 7.88,
+   "end": 11.96,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Before we begin, this call is being recorded so that our team can send you a written summary. Is that all right with you?",
+   "start": 12.83,
+   "end": 20.98,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, that is fine. Please record it.",
+   "start": 21.41,
+   "end": 24.59,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Thank you. Then tell me, what is on your mind today?",
+   "start": 25.46,
+   "end": 29.46,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Acharya ji, I run a small tailoring shop in Jaipur. For almost two years the business has been going down. Earlier five girls were working with us, and now there are only two.",
+   "start": 29.98,
+   "end": 40.98,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I see. Since when exactly did the trouble start?",
+   "start": 41.56,
+   "end": 45.64,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "It started after Diwali, two years ago. First my biggest customer stopped ordering, a school that took all its uniforms from us. Then the rent went up.",
+   "start": 46.45,
+   "end": 56.76,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Was there a fight with the school, or did they just stop?",
+   "start": 57.34,
+   "end": 60.35,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "No fight at all. The old principal retired, and the new one gave the work to somebody else. Tell me, when will the school order from us again?",
+   "start": 61.0,
+   "end": 70.31,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I will look at that carefully and come back to it at the end. First I want to understand everything. Did you take a loan in this time?",
+   "start": 70.68,
+   "end": 80.05,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, that is my biggest tension. We took a loan of four lakh rupees for new machines. The instalment is eleven thousand every month, and some months I cannot pay on time.",
+   "start": 80.81,
+   "end": 92.06,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "That is a heavy load. Is the loan in your name or in your husband's name?",
+   "start": 92.71,
+   "end": 98.25,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "It is in my name. My husband works in a private company, and his salary runs the house.",
+   "start": 98.78,
+   "end": 104.6,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "All right. And how is everybody's health at home?",
+   "start": 105.38,
+   "end": 109.37,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "My husband has had blood pressure since last year. He takes a tablet every morning. My mother-in-law is old, but she is fine.",
+   "start": 109.89,
+   "end": 118.14,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Let me repeat what I understood, so that nothing is missed. The shop has been losing work for two years, the instalment is difficult, and you worry about your husband's health. Is there anything else?",
+   "start": 118.74,
+   "end": 132.46,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "One more thing. My daughter Kavya finishes school in March. She wants to study fashion design, and my husband wants her to take commerce. There is an argument at home every evening.",
+   "start": 132.88,
+   "end": 145.33,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Good that you told me. We will talk about Kavya as well. Now please give me your date of birth, the time and the place.",
+   "start": 145.9,
+   "end": 154.98,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Fourteenth of August, nineteen eighty-two, at six forty in the morning, in Ajmer.",
+   "start": 155.44,
+   "end": 159.91,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Fourteenth of August, nineteen eighty-two, six forty in the morning, Ajmer. Please wait a moment while I open the chart.",
+   "start": 160.4,
+   "end": 168.57,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, please take your time.",
+   "start": 169.33,
+   "end": 170.78,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "So. Your ascendant is Leo. People with this ascendant work hard, and they do not like to ask others for help. Do you recognise yourself in that?",
+   "start": 171.28,
+   "end": 182.87,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, completely. My sister always says that I should ask for help earlier.",
+   "start": 183.49,
+   "end": 188.29,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Your sister is right. Now look at Mercury. For your ascendant Mercury looks after income and savings. In your chart Mercury is weak, because it stands very close to the Sun.",
+   "start": 189.18,
+   "end": 202.76,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "What does that mean for the shop?",
+   "start": 203.64,
+   "end": 205.25,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "It means that money comes, but it does not stay. Agreements get delayed, and people forget to pay. Does that match what you see?",
+   "start": 206.0,
+   "end": 215.42,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Exactly. Two customers have not paid me since July. One of them is a boutique, and she owes me thirty-two thousand rupees.",
+   "start": 216.07,
+   "end": 224.7,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Do you write a bill for every order?",
+   "start": 225.2,
+   "end": 227.23,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Honestly, no. With old customers I only write it in my notebook.",
+   "start": 227.67,
+   "end": 232.11,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then please start with bills from today. The best remedy for Mercury is clean paperwork. Mercury is the planet of accounts, of writing and of clear speech.",
+   "start": 232.99,
+   "end": 244.57,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That I can do. My daughter can make a bill format on the computer.",
+   "start": 245.2,
+   "end": 249.52,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Very good. Since October of last year you are also in a period of Saturn. Saturn brings delay, but Saturn also rewards steady work.",
+   "start": 249.93,
+   "end": 260.65,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Is Saturn bad for me? Everybody scares me with Saturn.",
+   "start": 261.34,
+   "end": 265.5,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "No, there is no need to be afraid. Saturn asks for discipline. It becomes difficult only when we cut corners.",
+   "start": 266.28,
+   "end": 274.99,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Last year I also did a puja for the shop. The priest took twenty-one thousand rupees, and nothing changed.",
+   "start": 275.68,
+   "end": 282.23,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Which puja was it?",
+   "start": 283.08,
+   "end": 284.4,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "He called it a puja for Saturn. It went on for three hours, and we did not understand much of it.",
+   "start": 284.77,
+   "end": 290.73,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "A puja is good when you know why you do it. But it does not replace the work in the shop. I will not ask you to repeat it.",
+   "start": 291.37,
+   "end": 300.19,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Thank you. I also had the feeling that he only wanted the money.",
+   "start": 300.79,
+   "end": 305.08,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Let us look forward. You said that two girls are working with you now. Are they good?",
+   "start": 305.46,
+   "end": 312.21,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Very good. One of them, Meena, has been with me for nine years. The other one is still learning.",
+   "start": 312.91,
+   "end": 319.85,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Do you pay them on time?",
+   "start": 320.67,
+   "end": 322.27,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Always. I pay them first, and only then I look at what is left for me.",
+   "start": 322.95,
+   "end": 327.74,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "That is a good habit, and Saturn likes exactly that. Saturn stands for the people who work for us.",
+   "start": 328.23,
+   "end": 334.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I did not know that.",
+   "start": 335.61,
+   "end": 336.83,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "When you treat them well, this period will treat you well. If you can, give them something sweet on Saturdays.",
+   "start": 337.46,
+   "end": 344.5,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "We already drink tea together every Saturday after closing.",
+   "start": 345.13,
+   "end": 348.32,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then keep that. What kind of work brings you the most money at the moment?",
+   "start": 349.08,
+   "end": 354.28,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Blouses and alterations. Alterations are small, but people pay at once. Uniforms were big, but the school paid only after sixty days.",
+   "start": 354.71,
+   "end": 364.49,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "So the small work gives you cash, and the big work makes you wait. Do you see the pattern?",
+   "start": 365.29,
+   "end": 371.12,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, now that you say it.",
+   "start": 371.85,
+   "end": 373.2,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "For the next months put the small work first. Hang a board outside that says, alterations in one day.",
+   "start": 373.98,
+   "end": 380.92,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "One day is possible. We have the machines for it.",
+   "start": 381.38,
+   "end": 385.22,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then the machines that you bought with the loan start to earn. At the moment they stand still, don't they?",
+   "start": 386.01,
+   "end": 392.71,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Two of them stand still, yes. It hurts me to look at them every morning.",
+   "start": 393.17,
+   "end": 397.68,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Would it be possible to rent out one machine, or to sell it?",
+   "start": 398.07,
+   "end": 401.48,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I never thought about renting. A woman in our street makes curtains at home, maybe she would take it.",
+   "start": 402.3,
+   "end": 408.34,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Ask her this week. Even two thousand rupees every month helps with the instalment.",
+   "start": 409.16,
+   "end": 415.16,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Another astrologer told me to wear a blue sapphire at once. He said that otherwise my husband will have an accident. I could not sleep for a week.",
+   "start": 415.99,
+   "end": 425.65,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I am sorry that you were frightened like this. I see nothing of that kind in your chart, and nobody should scare you into buying a stone.",
+   "start": 426.26,
+   "end": 434.38,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "So I should not wear the blue sapphire?",
+   "start": 434.88,
+   "end": 436.64,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I do not recommend a blue sapphire for you. It belongs to Saturn, and Saturn and the Sun are not friends. The Sun is the lord of your ascendant, so this stone would not suit you.",
+   "start": 436.99,
+   "end": 449.67,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I am so relieved. He was also asking for ninety thousand rupees.",
+   "start": 450.38,
+   "end": 455.12,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Please keep that money for your instalments.",
+   "start": 455.87,
+   "end": 458.3,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I already wear a red coral that my mother gave me, on my right hand. Should I keep wearing the coral together with other stones?",
+   "start": 459.11,
+   "end": 466.48,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Tell me, on which days is your shop open?",
+   "start": 466.99,
+   "end": 469.61,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Every day except Tuesday.",
+   "start": 470.08,
+   "end": 471.56,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Good. Keep Wednesday for new customers and new agreements. Wednesday is the day of Mercury, and it supports you.",
+   "start": 472.26,
+   "end": 481.06,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "All right, I will remember that. Wednesday for new work.",
+   "start": 481.85,
+   "end": 485.62,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Now to the stone. I recommend an emerald for you, which we call panna. The reason is that the emerald belongs to Mercury, and Mercury rules your income and your savings. When Mercury is supported, you decide more calmly about money, and your talks with customers become easier.",
+   "start": 486.5,
+   "end": 506.64,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Panna is the green stone, isn't it?",
+   "start": 507.07,
+   "end": 508.94,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes, the green one. You do not need a big stone. About four ratti is enough for you.",
+   "start": 509.56,
+   "end": 516.85,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And what if I cannot afford it now?",
+   "start": 517.69,
+   "end": 519.4,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then there is another way that costs almost nothing. Give green fodder to a cow on Wednesdays, and say the mantra of Mercury. Begin with that, and buy the stone later if you wish.",
+   "start": 519.98,
+   "end": 532.68,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is good to hear. I was afraid that everything depends on an expensive stone.",
+   "start": 533.35,
+   "end": 538.8,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "It does not. A stone is only a support. Now, if you wear it, have it set in silver, and wear it on the little finger of your right hand.",
+   "start": 539.16,
+   "end": 549.28,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Silver, little finger, right hand. I am writing it down.",
+   "start": 550.0,
+   "end": 554.01,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Put it on for the first time on a Wednesday morning, after your bath. Before that, keep it in raw milk and Ganga water for ten minutes.",
+   "start": 554.87,
+   "end": 563.82,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And is there a mantra for it?",
+   "start": 564.62,
+   "end": 566.24,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes. Say Om Bum Budhaya Namah one hundred and eight times before you put it on.",
+   "start": 567.08,
+   "end": 573.39,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Can you say it once more, please?",
+   "start": 574.1,
+   "end": 575.76,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Om Bum Budhaya Namah. Slowly, one hundred and eight times. Our team will also send it to you in writing.",
+   "start": 576.25,
+   "end": 584.61,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Thank you. Acharya ji, main thoda Hindi mein bolun? Kuch baatein Hindi mein aasaan lagti hain.",
+   "start": 585.38,
+   "end": 592.43,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Haan haan, bilkul. Jaise aapko theek lage.",
+   "start": 592.9,
+   "end": 596.85,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Dukaan ke baare mein poochna tha. Kya mujhe dukaan ki jagah badal deni chahiye?",
+   "start": 597.66,
+   "end": 603.21,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Abhi jagah mat badaliye. March tak wahin rahiye, kyunki naya kharcha loan ko aur bhaari kar dega.",
+   "start": 603.59,
+   "end": 610.97,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai. Log kehte hain ki mera counter galat disha mein hai. Counter dakshin ki taraf hai.",
+   "start": 611.77,
+   "end": 618.82,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Counter ko thoda ghuma dijiye, taaki aap baithte samay poorab ki taraf dekhein. Isme koi kharcha nahi hai.",
+   "start": 619.26,
+   "end": 627.26,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yeh to main kal hi kar dungi.",
+   "start": 627.82,
+   "end": 629.47,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aur dukaan mein subah sabse pehle safai kijiye, phir diya jalaiye. Mann shaant rehta hai aur din achha shuru hota hai.",
+   "start": 629.99,
+   "end": 639.08,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Diya to main roz jalati hoon. Mere pati kehte hain ki online kaam bhi shuru karo. Kya yeh sahi samay hai?",
+   "start": 639.81,
+   "end": 647.76,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Haan, online kaam ke liye achha samay hai, lekin chhota shuru kijiye. Pehle sirf paanch design rakhiye aur dekhiye ki log kya khareedte hain.",
+   "start": 648.21,
+   "end": 658.55,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kavya photo bahut achhi leti hai. Woh madad kar sakti hai.",
+   "start": 659.12,
+   "end": 663.53,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Bahut badhiya. Ghar ka ek aur vyakti saath aa jaye to aapka bojh kam hoga.",
+   "start": 663.88,
+   "end": 670.55,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aur ek baat. Meri saheli mere saath partnership karna chahti hai. Kya mujhe partner banana chahiye?",
+   "start": 671.04,
+   "end": 679.22,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Is saal partnership mat kijiye. Aapki kundli mein saajhedaari ka ghar abhi kamzor hai. Pehle akele hisaab theek kijiye.",
+   "start": 679.8,
+   "end": 690.38,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Achha, to main usko mana kar deti hoon.",
+   "start": 690.79,
+   "end": 692.95,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Mana pyaar se kijiye. Usko kahiye ki ek saal baad baat karenge.",
+   "start": 693.65,
+   "end": 699.04,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Shaadi ka season aa raha hai. Kya mujhe zyada kapda pehle se khareed lena chahiye?",
+   "start": 699.6,
+   "end": 705.48,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Udhaar par kapda mat khareediye. Jitna order aaye, utna hi kapda lijiye.",
+   "start": 706.23,
+   "end": 712.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Lekin baad mein kapda mehenga ho jata hai.",
+   "start": 713.22,
+   "end": 715.73,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Thoda mehenga chalega, par naya karz nahi chalega. Customer se aadha paisa pehle le lijiye.",
+   "start": 716.32,
+   "end": 723.4,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aadha paisa pehle? Log bura maan jayenge.",
+   "start": 724.23,
+   "end": 728.07,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Nahi maanenge, agar aap pyaar se samjhayenge. Badi dukaan waale bhi advance lete hain.",
+   "start": 728.77,
+   "end": 735.79,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Haan, boutique waale to poora paisa pehle lete hain.",
+   "start": 736.59,
+   "end": 739.26,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aapka kaam achha hai, to aapko sharmana nahi chahiye.",
+   "start": 739.8,
+   "end": 743.7,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai, is season se advance lungi.",
+   "start": 744.35,
+   "end": 746.53,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aur ek chhoti si parchi par likh kar dijiye ki kitna paisa mila aur kitna baaki hai.",
+   "start": 746.99,
+   "end": 752.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kavya se ek receipt book banwa lungi.",
+   "start": 753.7,
+   "end": 755.97,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Bilkul sahi. Isse aapka hisaab bhi saaf rahega.",
+   "start": 756.45,
+   "end": 761.07,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai. Aur loan? Woh kab tak khatam hoga?",
+   "start": 761.56,
+   "end": 766.29,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Dekhiye, agle saal August tak aapka poora loan utar jayega, yeh meri guarantee hai.",
+   "start": 766.68,
+   "end": 772.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Sach mein? Phir to main bahut khush ho jaungi.",
+   "start": 773.0,
+   "end": 776.52,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Lekin kisht time par dijiye. Har mahine ki dus tareekh se pehle paisa alag rakh dijiye.",
+   "start": 777.29,
+   "end": 784.72,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Haan, yeh main karungi. Mere pati ke BP ke liye bhi koi stone hota hai kya?",
+   "start": 785.45,
+   "end": 790.68,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "BP ke liye stone par bharosa mat kijiye. Dawai chalti rahegi, aur doctor jo bole wahi karna hai.",
+   "start": 791.1,
+   "end": 798.99,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai, dawai band nahi karenge.",
+   "start": 799.55,
+   "end": 801.54,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Namak kam kijiye aur roz subah saath mein thoda ghoomne jaiye. Yeh aap dono ke liye achha hai.",
+   "start": 802.12,
+   "end": 809.68,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Haan, doctor ne bhi yahi bola tha.",
+   "start": 810.4,
+   "end": 812.28,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Good. Now let us talk about your daughter. When was Kavya born?",
+   "start": 812.88,
+   "end": 818.84,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Second of May, two thousand and nine, at four in the afternoon, in Jaipur.",
+   "start": 819.51,
+   "end": 823.59,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Thank you. One moment. In Kavya's chart Venus is strong, and Venus stands for beauty, colours and fabric. Fashion design suits her very well.",
+   "start": 824.4,
+   "end": 836.55,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "She will be so happy to hear that. But my husband thinks that there is no safe job in it.",
+   "start": 837.3,
+   "end": 842.61,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "His worry is also right. So let her do both. She can study design, and she can learn accounts by helping with your bills on Saturdays.",
+   "start": 843.16,
+   "end": 853.02,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is a nice idea. Then both of them get what they want.",
+   "start": 853.62,
+   "end": 857.79,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "But please remember that the decision belongs to Kavya. A chart can show a talent. It cannot decide for her.",
+   "start": 858.34,
+   "end": 867.14,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I understand. I will tell my husband exactly that.",
+   "start": 867.55,
+   "end": 871.48,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "How are her marks at the moment?",
+   "start": 871.94,
+   "end": 873.86,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Good in art and English, weak in mathematics. She is afraid of the board exam.",
+   "start": 874.37,
+   "end": 879.67,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then let her study mathematics in the morning, when the mind is fresh. And do not compare her with others, because that makes the fear bigger.",
+   "start": 880.19,
+   "end": 889.24,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "You are right, my mother-in-law compares her with her cousin all the time.",
+   "start": 889.76,
+   "end": 893.27,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Speak to your mother-in-law calmly. The house needs peace in the evening, for you as much as for Kavya.",
+   "start": 893.94,
+   "end": 901.01,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes. I come home tired, and then the argument begins.",
+   "start": 901.89,
+   "end": 905.96,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Try this. After dinner, ten minutes without phone and without television, and everybody tells one good thing about the day.",
+   "start": 906.74,
+   "end": 914.93,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "We have never done that. I will try it from tonight.",
+   "start": 915.72,
+   "end": 919.52,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "How do you sleep at night?",
+   "start": 920.29,
+   "end": 921.7,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Not well. I wake up at three, and then I count the money in my head.",
+   "start": 922.38,
+   "end": 927.01,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "For how long has it been like that?",
+   "start": 927.86,
+   "end": 929.83,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "For some months. Since the second customer stopped paying.",
+   "start": 930.56,
+   "end": 934.55,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Put a notebook beside your bed. When you wake up, write the worry down, and tell yourself that you will look at it in the morning.",
+   "start": 935.18,
+   "end": 943.04,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That sounds so simple.",
+   "start": 943.43,
+   "end": 944.71,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Simple things are the ones that we really do. And if the bad sleep stays for more than some weeks, please speak to your doctor about it.",
+   "start": 945.33,
+   "end": 953.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I will. My husband also tells me to go.",
+   "start": 954.27,
+   "end": 957.65,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Which colours do you wear in the shop?",
+   "start": 958.07,
+   "end": 960.07,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Mostly dark blue and black, because they do not get dirty.",
+   "start": 960.7,
+   "end": 963.74,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Light green is good for Mercury. You do not have to change everything. A small green cloth on the cutting table is enough.",
+   "start": 964.52,
+   "end": 973.72,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I have so much green fabric left from the uniforms. I can use that.",
+   "start": 974.23,
+   "end": 979.03,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "You see, what was left over becomes useful again.",
+   "start": 979.8,
+   "end": 982.83,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "You make me laugh, Acharya ji. I have not laughed about the shop for a long time.",
+   "start": 983.47,
+   "end": 988.53,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Laughing is good for you. Do you visit a temple?",
+   "start": 988.96,
+   "end": 992.97,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "On Tuesdays, when the shop is closed. We go to the Hanuman temple with the whole family.",
+   "start": 993.85,
+   "end": 999.39,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Keep that as it is. You do not need to add more temples or more rules.",
+   "start": 999.96,
+   "end": 1005.39,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Others gave me a list of eleven things that I must do every day.",
+   "start": 1005.9,
+   "end": 1009.27,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Too many rules only make you tired. Three things are enough. Clean accounts, the mantra on Wednesday, and peace at home in the evening.",
+   "start": 1010.09,
+   "end": 1019.65,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Three things. That I can remember.",
+   "start": 1020.07,
+   "end": 1023.06,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Now do you have any question about the emerald?",
+   "start": 1023.81,
+   "end": 1026.64,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes. How much does an emerald like this cost?",
+   "start": 1027.09,
+   "end": 1030.71,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I do not know the current price, and I do not want to guess. Our team will send you the price on WhatsApp by tomorrow evening.",
+   "start": 1031.28,
+   "end": 1039.55,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And will I get a certificate with it?",
+   "start": 1040.03,
+   "end": 1041.7,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes. A laboratory certificate comes with the stone, and the team will send you a sample of it.",
+   "start": 1042.51,
+   "end": 1048.86,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "How long do I have to wear it before I feel something?",
+   "start": 1049.42,
+   "end": 1051.94,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Give it time. I would look at it again after three months. Every person is different, so I cannot tell you a fixed day.",
+   "start": 1052.83,
+   "end": 1062.01,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That sounds honest. The other astrologer promised me a result in eleven days.",
+   "start": 1062.7,
+   "end": 1068.08,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Nobody can promise that. Be careful when somebody gives you a number like this.",
+   "start": 1068.81,
+   "end": 1074.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Should I fast on Wednesdays as well?",
+   "start": 1075.15,
+   "end": 1077.01,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Only if your health allows it, and it is not necessary. You stand in the shop the whole day, so please eat properly.",
+   "start": 1077.53,
+   "end": 1085.5,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Good, because fasting gives me a headache.",
+   "start": 1086.07,
+   "end": 1088.14,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Then do not fast. Eat something green on Wednesdays instead, for example moong dal.",
+   "start": 1089.01,
+   "end": 1095.44,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "That is easy. We cook moong dal every week anyway.",
+   "start": 1095.9,
+   "end": 1099.99,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Let me repeat how to wear the stone, so that you have it together. An emerald of about four ratti, set in gold, on the little finger, and for the first time on a Wednesday morning.",
+   "start": 1100.88,
+   "end": 1112.24,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Set in gold, little finger, Wednesday morning. Yes, I have it.",
+   "start": 1113.01,
+   "end": 1117.3,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "You also asked about the school at the beginning. Between February and April the time is good for new agreements. Go and meet the new principal with two sample uniforms. A visit helps more than waiting.",
+   "start": 1117.85,
+   "end": 1133.11,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "You mean that I should go there myself?",
+   "start": 1133.81,
+   "end": 1135.78,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes, go yourself, and take a written offer with you, with prices and with a delivery date. The school has to plan before the new session starts.",
+   "start": 1136.34,
+   "end": 1145.67,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I was too proud to go there. But you are right, I will make an appointment in January.",
+   "start": 1146.23,
+   "end": 1151.38,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Very good. And ask the boutique for your thirty-two thousand in a friendly letter, with a date until when she should pay.",
+   "start": 1152.01,
+   "end": 1159.99,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Can I send that on WhatsApp, or does it have to be a paper letter?",
+   "start": 1160.35,
+   "end": 1163.71,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "WhatsApp is fine. The important thing is that the amount and the date are written down.",
+   "start": 1164.33,
+   "end": 1170.21,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "All right. I will write it tonight, together with Kavya.",
+   "start": 1171.09,
+   "end": 1175.0,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "So these are the next steps. This Wednesday you begin with the mantra and the green fodder. By tomorrow evening our team sends you the price of the emerald and the mantra in writing. And we speak again on the twentieth of January at eleven o'clock.",
+   "start": 1175.51,
+   "end": 1193.48,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Twentieth of January, eleven o'clock. I have written it down.",
+   "start": 1194.24,
+   "end": 1198.61,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Is there anything else that you want to ask me?",
+   "start": 1199.2,
+   "end": 1201.85,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "One small thing. Can my daughter also wear the emerald ring sometimes?",
+   "start": 1202.32,
+   "end": 1207.07,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "No, please do not share it. A stone is chosen for one person.",
+   "start": 1207.92,
+   "end": 1212.82,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "I understand. Thank you very much, Acharya ji. I feel much lighter now.",
+   "start": 1213.18,
+   "end": 1219.21,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I am glad. Work steadily, write your bills, and look after yourself. Namaste, Sunita ji.",
+   "start": 1219.73,
+   "end": 1227.28,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Namaste, Acharya ji.",
+   "start": 1228.18,
+   "end": 1229.69,
+   "unclear": false
+  }
+ ]
+}
