@@ -350,12 +350,16 @@ def whatsapp(a: App) -> None:
     with a.step("Open all six parameters with their reasons") as note:
         p.top()
         a.parameters(CHAT, note)
-    with a.step("The open question about delivery was found") as note:
+    with a.step("The question at the end, which has no reply in the picture, was found") as note:
         p.top()
         state = a.after(re.compile("delivery to Pune"), STATE, below="Customer questions")
         note.append(f"“And how many days for delivery to Pune?”: {state}")
-        if state != "Not answered":
+        if state not in ("Not answered", "Unclear"):  # a picture cannot show whether a reply came later
             raise Missing(f"It was judged as: {state}")
+        if state == "Unclear":
+            note.append(p.bring(re.compile(r"^No reply follows this")).text)
+        p.top()
+        note.append("risk: " + p.bring("Last customer message has no reply").text)
     with a.step("Open the messages behind a finding"):
         p.top()
         p.go(REFS)

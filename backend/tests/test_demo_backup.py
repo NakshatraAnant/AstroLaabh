@@ -125,7 +125,8 @@ def test_a_backup_can_be_checked_and_restored(samples, tmp_path):
 def test_a_damaged_backup_is_noticed(samples, tmp_path):
     made = backup.create(tmp_path / "backups")
     victim = next(p for p in (made / "files").rglob("*") if p.is_file())
-    victim.write_bytes(victim.read_bytes()[:-1] + b"x")
+    content = victim.read_bytes()
+    victim.write_bytes(content[:-1] + bytes([content[-1] ^ 1]))  # one changed bit; a fixed last byte could be the one that is already there
     with pytest.raises(SystemExit, match="damaged"):
         backup.verify(made)
 

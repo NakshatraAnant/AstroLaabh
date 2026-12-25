@@ -144,3 +144,12 @@ def worker(monkeypatch):
 @pytest.fixture(scope="session")
 def knowledge(database):
     seed.sample_knowledge()
+
+
+def pytest_terminal_summary(terminalreporter):
+    """On GitHub every failed test becomes a note, which can be read without signing in and before the whole run has finished."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    for report in terminalreporter.stats.get("failed", []) + terminalreporter.stats.get("error", []):
+        text = str(report.longrepr)[-1500:].replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+        terminalreporter.write_line(f"::error title={report.nodeid}::{text}")
