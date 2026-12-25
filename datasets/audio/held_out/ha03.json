@@ -1,0 +1,97 @@
+{
+ "id": "ha03",
+ "title": "Hindi consultation with background noise",
+ "purpose": "Hindi, noisy audio, a warning about two stones",
+ "synthetic": true,
+ "file": "ha03.m4a",
+ "seconds": 48.4,
+ "speakers": 2,
+ "noise_db": 10,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste Rekha ji. Bataiye, kya pareshani hai?",
+   "start": 0.6,
+   "end": 4.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Naukri mein teen saal se tarakki nahi hui hai.",
+   "start": 5.2,
+   "end": 8.23,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Aapki kundli mein surya dasham bhav mein kamzor hai.",
+   "start": 8.71,
+   "end": 12.22,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Iska koi upay hai?",
+   "start": 13.01,
+   "end": 14.49,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Haan, aap manik pehen sakti hain. Paanch ratti ka, tambe ki angoothi mein.",
+   "start": 15.16,
+   "end": 20.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kis din pehenna hai?",
+   "start": 21.2,
+   "end": 22.71,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Ravivar ki subah, anamika ungli mein.",
+   "start": 23.3,
+   "end": 26.13,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kya moonga bhi saath mein pehen sakti hoon?",
+   "start": 26.74,
+   "end": 29.16,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Haan, manik aur moonga saath mein pehen sakte hain. Par neelam ke saath manik mat pehniye.",
+   "start": 29.6,
+   "end": 36.39,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kitne din mein asar dikhega?",
+   "start": 37.14,
+   "end": 39.27,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yeh pakka nahi kaha ja sakta. Subah surya ko jal bhi dijiye.",
+   "start": 39.68,
+   "end": 45.17,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Ji, bahut dhanyavaad.",
+   "start": 45.74,
+   "end": 47.38,
+   "unclear": false
+  }
+ ]
+}

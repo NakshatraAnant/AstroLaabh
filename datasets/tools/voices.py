@@ -17,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 MODEL = ROOT / "models/tts/kokoro-int8-multi-lang-v1_0"
 RATE = 24_000
-VOICES = {"bella": 2, "heart": 3, "fenrir": 14, "michael": 16, "emma": 21, "alpha": 31, "beta": 32, "omega": 33, "psi": 34}
+VOICES = {"bella": 2, "heart": 3, "sarah": 9, "fenrir": 14, "michael": 16, "onyx": 17, "emma": 21, "isabella": 22, "george": 26, "alpha": 31, "beta": 32, "omega": 33, "psi": 34}
 _JOINED = {"a^ɪ": "I", "a^ʊ": "W", "d^z": "ʣ", "d^ʒ": "ʤ", "e^ɪ": "A", "o^ʊ": "O", "ə^ʊ": "Q", "t^s": "ʦ", "t^ʃ": "ʧ", "ɔ^ɪ": "Y"}
 
 

@@ -1,0 +1,83 @@
+{
+ "id": "ha02",
+ "title": "English support call on the phone, one channel per person",
+ "purpose": "telephone sound, separate channels, new voices",
+ "synthetic": true,
+ "file": "ha02.wav",
+ "seconds": 58.6,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Good afternoon, AstroLaabh support, this is Daniel speaking. How can I help?",
+   "start": 0.6,
+   "end": 6.8,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Hello. The parcel I got yesterday was open on one side and the coral ring is bent.",
+   "start": 7.29,
+   "end": 13.31,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "I am sorry to hear that. Could you send me two photos of the parcel and the ring on WhatsApp?",
+   "start": 13.82,
+   "end": 20.13,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes, I can do that now. Will I have to pay for the return?",
+   "start": 20.93,
+   "end": 24.86,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "No, the return is free. Our courier collects it on Thursday between ten and two.",
+   "start": 25.26,
+   "end": 31.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "And do I get a new ring or my money back?",
+   "start": 32.19,
+   "end": 34.19,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "You can choose. A new ring takes six working days, a refund takes about five days.",
+   "start": 34.94,
+   "end": 41.21,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Then I would like a new one, please. It was size sixteen, with eight ratti coral in copper.",
+   "start": 41.66,
+   "end": 47.45,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Noted. Size sixteen, eight ratti, copper. You will get an email with the number of your case today.",
+   "start": 47.83,
+   "end": 55.79,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Thank you, that was quick.",
+   "start": 56.29,
+   "end": 57.48,
+   "unclear": false
+  }
+ ]
+}

@@ -12,6 +12,7 @@ It has two uses: showing the product, and measuring how well it works.
 | `calls/` | Transcripts of consultations, sales and support calls (`.vtt`) | the same, plus remedies and what was said about them |
 | `screenshots/` | Pictures of chats, clear, dark, blurred, cropped, tilted and unreadable | the text, side and time of every message |
 | `audio/` | Eight recordings in eight formats, 6.5 minutes in total | every spoken line with speaker, start and end |
+| `audio/held_out/` | Six more recordings, only used for measuring | the same |
 | `knowledge/` | A sample catalogue, wearing guide, policies, approved claims, a list of new arrivals | checked by tests |
 | `comparisons.json` | Pairs of a statement and an approved passage | supports, contradicts or unrelated |
 | `tools/` | The programs that make these files from one description per case | |
@@ -25,7 +26,7 @@ Files are made from the descriptions in `tools/cases_*.py`. To change a case, ch
 | `wa01` to `wa24`, `ca01` to `ca12` | Development set, 36 conversations. Rules, questions and limits were written while looking at these results, so results on them are too good. |
 | `hw11` to `hw23`, `hc11` to `hc16` | Unseen set, 19 conversations. Written before the last round of improvements and kept away from it. |
 | `sc01` to `sc16`, `hs01` to `hs06` | Screenshots for development, and unseen ones |
-| `au01` to `au08` | Recordings |
+| `au01` to `au08`, `ha01` to `ha06` | Recordings for development, and unseen ones |
 
 `wa17` to `wa24` and `ca08` to `ca12` were the first unseen set. After they had been measured once ([TESTING_REPORT.md](../docs/TESTING_REPORT.md)), they joined the development set, and the second unseen set was written.
 

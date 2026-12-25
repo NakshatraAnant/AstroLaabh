@@ -1,6 +1,7 @@
 """Builds the labelled synthetic recordings in datasets/audio, with exact words, speakers and times.
 
     python datasets/tools/build_audio.py [au01 au02 ...]
+    python datasets/tools/build_audio.py --held-out [ha01 ...]     recordings that are only used for measuring
 
 Needs the development requirements and the voice model (scripts/setup/fetch_models.py --stage dev). The finished
 files are part of the repository, so this only has to run again when a case changes.
@@ -17,6 +18,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import cases_audio  # noqa: E402
+import cases_audio_held_out  # noqa: E402
 import cases_calls  # noqa: E402
 from voices import RATE, speak  # noqa: E402
 
@@ -116,9 +118,9 @@ def encode(path: Path, samples: np.ndarray, kind: str, rate: int | None = None) 
             container.mux(picture.encode(None))
 
 
-def build(root: Path, wanted: list[str]) -> None:
+def build(root: Path, cases: list[dict], wanted: list[str]) -> None:
     root.mkdir(parents=True, exist_ok=True)
-    for case in cases_audio.CASES:
+    for case in cases:
         if wanted and case["id"] not in wanted:
             continue
         samples, lines = mix(case)
@@ -130,4 +132,8 @@ def build(root: Path, wanted: list[str]) -> None:
 
 
 if __name__ == "__main__":
-    build(Path(__file__).resolve().parents[1] / "audio", sys.argv[1:])
+    folder, names = Path(__file__).resolve().parents[1] / "audio", [a for a in sys.argv[1:] if a != "--held-out"]
+    if "--held-out" in sys.argv:
+        build(folder / "held_out", cases_audio_held_out.CASES, names)
+    else:
+        build(folder, cases_audio.CASES, names)

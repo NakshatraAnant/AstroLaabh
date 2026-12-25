@@ -1,0 +1,104 @@
+{
+ "id": "ha01",
+ "title": "Hinglish consultation about a pearl",
+ "purpose": "mixed language, weight, metal, finger, day and a chant",
+ "synthetic": true,
+ "file": "ha01.mp3",
+ "seconds": 60.1,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaste Kavya ji, main Nilesh bol raha hoon. Aaj kis baare mein baat karni hai?",
+   "start": 0.6,
+   "end": 6.69,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Namaste ji. Mera beta exam ke time bahut tension leta hai, raat ko neend nahi aati.",
+   "start": 7.32,
+   "end": 13.69,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Samajh gaya. Uski kundli mein chandrama kamzor hai, isliye man jaldi ghabra jata hai.",
+   "start": 14.56,
+   "end": 21.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "To kya karna chahiye?",
+   "start": 21.94,
+   "end": 23.33,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Main moti ki salah doonga, saat ratti ka, chaandi ki angoothi mein.",
+   "start": 24.2,
+   "end": 28.51,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Kaunsi ungli mein pehenna hai?",
+   "start": 29.03,
+   "end": 30.85,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Seedhe haath ki sabse chhoti ungli mein, somvar ki shaam ko.",
+   "start": 31.43,
+   "end": 35.59,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Aur koi mantra bhi hai?",
+   "start": 36.4,
+   "end": 37.77,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Om Som Somaya Namah, roz gyarah baar. Aur doodh ka daan kar sakte hain.",
+   "start": 38.35,
+   "end": 44.2,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Isse padhai mein fayda hoga?",
+   "start": 44.85,
+   "end": 46.75,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Main koi guarantee nahi deta. Padhai aur neend ka time zaroori hai, moti sirf sahara hai.",
+   "start": 47.12,
+   "end": 53.99,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Theek hai, dhanyavaad.",
+   "start": 54.75,
+   "end": 56.0,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Main do hafte baad aapko phone karunga.",
+   "start": 56.65,
+   "end": 59.12,
+   "unclear": false
+  }
+ ]
+}

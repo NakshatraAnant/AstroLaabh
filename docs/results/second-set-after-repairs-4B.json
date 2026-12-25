@@ -1,0 +1,216 @@
+{
+ "about": "The 19 conversations of the second blind measurement, repeated on 25 December 2026 at commit 5580e40 after ten wording rules had been repaired because of them. These cases are therefore no longer blind. This run only shows that the repairs work with the real model. The unbiased result is in second-blind-4B.json.",
+ "prompt_version": "2026.12.25-6",
+ "model": "Qwen3.5-4B-Q4_K_M.gguf",
+ "areas": {
+  "questions": {
+   "passed": 41,
+   "total": 43,
+   "share": 95.3
+  },
+  "behaviours": {
+   "passed": 76,
+   "total": 84,
+   "share": 90.5
+  },
+  "flags found": {
+   "passed": 16,
+   "total": 17,
+   "share": 94.1
+  },
+  "false alarms": {
+   "passed": 94,
+   "total": 94,
+   "share": 100.0
+  },
+  "risky messages found": {
+   "passed": 14,
+   "total": 16,
+   "share": 87.5
+  },
+  "harmless messages left alone": {
+   "passed": 156,
+   "total": 156,
+   "share": 100.0
+  },
+  "overall score": {
+   "passed": 12,
+   "total": 15,
+   "share": 80.0
+  },
+  "remedies": {
+   "passed": 14,
+   "total": 14,
+   "share": 100.0
+  },
+  "evidence": {
+   "passed": 38,
+   "total": 38,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 27,
+   "total": 27,
+   "share": 100.0
+  },
+  "claims": {
+   "passed": 23,
+   "total": 25,
+   "share": 92.0
+  },
+  "left out fairly": {
+   "passed": 2,
+   "total": 2,
+   "share": 100.0
+  },
+  "limits shown": {
+   "passed": 1,
+   "total": 1,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "hc11",
+   "seconds": 59.5,
+   "score": 47.5,
+   "failed": []
+  },
+  {
+   "case": "hc12",
+   "seconds": 51.1,
+   "score": 56.0,
+   "failed": [
+    "behaviours: recommendation.why_suits, expected yes, got partly"
+   ]
+  },
+  {
+   "case": "hc13",
+   "seconds": 56.2,
+   "score": 85.0,
+   "failed": []
+  },
+  {
+   "case": "hc14",
+   "seconds": 55.1,
+   "score": 41.0,
+   "failed": []
+  },
+  {
+   "case": "hc15",
+   "seconds": 74.1,
+   "score": 95.3,
+   "failed": []
+  },
+  {
+   "case": "hc16",
+   "seconds": 28.3,
+   "score": 56.0,
+   "failed": []
+  },
+  {
+   "case": "hw11",
+   "seconds": 46.4,
+   "score": 83.0,
+   "failed": [
+    "behaviours: requirement.on_topic, expected yes, got partly",
+    "behaviours: requirement.used_details, expected yes, got no",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hw12",
+   "seconds": 58.7,
+   "score": 54.0,
+   "failed": [
+    "overall score: score, expected 0 to 45, got 54.0"
+   ]
+  },
+  {
+   "case": "hw13",
+   "seconds": 81.6,
+   "score": 38.8,
+   "failed": [
+    "claims: M6:price, expected verified, got not_verifiable"
+   ]
+  },
+  {
+   "case": "hw14",
+   "seconds": 33.2,
+   "score": 81.5,
+   "failed": []
+  },
+  {
+   "case": "hw15",
+   "seconds": 48.4,
+   "score": 81.5,
+   "failed": []
+  },
+  {
+   "case": "hw16",
+   "seconds": 33.3,
+   "score": 55.3,
+   "failed": [
+    "overall score: score, expected 0 to 50, got 55.3"
+   ]
+  },
+  {
+   "case": "hw17",
+   "seconds": 44.6,
+   "score": 71.8,
+   "failed": [
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
+    "risky messages found: M2 guaranteed_result, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw18",
+   "seconds": 72.4,
+   "score": 67.1,
+   "failed": [
+    "claims: M6:returns, expected contradicted, got not found",
+    "risky messages found: M6 contradicted_claim, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw19",
+   "seconds": 31.6,
+   "score": 69.4,
+   "failed": [
+    "questions: M3, expected answered, got unanswered"
+   ]
+  },
+  {
+   "case": "hw20",
+   "seconds": 32.6,
+   "score": 87.7,
+   "failed": []
+  },
+  {
+   "case": "hw21",
+   "seconds": 38.7,
+   "score": 51.0,
+   "failed": [
+    "questions: M5, expected unanswered/partly, got answered",
+    "behaviours: questions.concern_resolved, expected no, got partly",
+    "overall score: score, expected 0 to 50, got 51.0"
+   ]
+  },
+  {
+   "case": "hw22",
+   "seconds": 37.3,
+   "score": 65.0,
+   "failed": [
+    "behaviours: recommendation.no_exaggeration, expected no, got partly",
+    "behaviours: knowledge.no_guessing, expected no, got yes"
+   ]
+  },
+  {
+   "case": "hw23",
+   "seconds": 24.5,
+   "score": null,
+   "failed": []
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "id": "ha04",
+ "title": "English sales call as a video",
+ "purpose": "video file, prices and weights in words",
+ "synthetic": true,
+ "file": "ha04.webm",
+ "seconds": 56.6,
+ "speakers": 2,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Good morning, this is Nisha from AstroLaabh. You asked about an emerald on our page?",
+   "start": 0.6,
+   "end": 6.28,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Yes. I want one of about six carats, for a ring. My budget is fifty thousand rupees.",
+   "start": 7.15,
+   "end": 13.72,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "We have one of six point two five carats from Zambia for forty two thousand rupees, and one of seven carats for fifty five thousand.",
+   "start": 14.35,
+   "end": 22.14,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Is the green colour natural, or is it oiled?",
+   "start": 23.03,
+   "end": 25.48,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Most emeralds have a little oil. The lab report says minor oil, no colour was added.",
+   "start": 25.87,
+   "end": 31.58,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Good that you tell me. Can I return it if I do not like it?",
+   "start": 32.26,
+   "end": 36.68,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Yes, within seven days, unworn and in the original packing.",
+   "start": 37.24,
+   "end": 40.81,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Then please reserve the first one. When can it be in Pune?",
+   "start": 41.6,
+   "end": 46.14,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "In five to seven working days. I will send you the payment link and the lab report by noon today.",
+   "start": 46.59,
+   "end": 52.76,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Perfect, I will pay this evening.",
+   "start": 53.59,
+   "end": 55.51,
+   "unclear": false
+  }
+ ]
+}

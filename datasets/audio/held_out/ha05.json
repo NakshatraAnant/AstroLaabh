@@ -1,0 +1,90 @@
+{
+ "id": "ha05",
+ "title": "Hinglish family consultation, three voices, two unclear passages",
+ "purpose": "unclear audio, three speakers, no gemstone",
+ "synthetic": true,
+ "file": "ha05.ogg",
+ "seconds": 45.8,
+ "speakers": 3,
+ "noise_db": null,
+ "call": null,
+ "lines": [
+  {
+   "speaker": "A",
+   "text": "Namaskar, aap dono ki aawaz aa rahi hai?",
+   "start": 0.6,
+   "end": 3.39,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Haan ji, main Vivek hoon aur meri patni bhi saath mein hai.",
+   "start": 4.18,
+   "end": 7.72,
+   "unclear": false
+  },
+  {
+   "speaker": "B",
+   "text": "Namaste. Humein ghar ke baare mein poochna tha.",
+   "start": 8.51,
+   "end": 12.54,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Boliye, kab se pareshani hai?",
+   "start": 13.17,
+   "end": 15.14,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Pichhle saal se hum naya ghar dhoondh rahe hain, par baat nahi banti.",
+   "start": 15.65,
+   "end": 20.02,
+   "unclear": true
+  },
+  {
+   "speaker": "B",
+   "text": "Loan bhi do baar reject ho gaya.",
+   "start": 20.89,
+   "end": 23.25,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Shani ka samay chal raha hai. April ke baad behtar lagta hai.",
+   "start": 24.01,
+   "end": 29.04,
+   "unclear": false
+  },
+  {
+   "speaker": "B",
+   "text": "To kya humein abhi koi puja karwani chahiye?",
+   "start": 29.55,
+   "end": 32.6,
+   "unclear": true
+  },
+  {
+   "speaker": "A",
+   "text": "Shanivar ko til ke tel ka diya jalaiye. Koi ratna lene ki zaroorat nahi hai.",
+   "start": 33.19,
+   "end": 39.3,
+   "unclear": false
+  },
+  {
+   "speaker": "C",
+   "text": "Accha, yeh sunkar achha laga.",
+   "start": 39.75,
+   "end": 42.0,
+   "unclear": false
+  },
+  {
+   "speaker": "A",
+   "text": "Agle mahine phir baat karte hain.",
+   "start": 42.4,
+   "end": 44.6,
+   "unclear": false
+  }
+ ]
+}
