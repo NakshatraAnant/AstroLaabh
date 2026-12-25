@@ -1,0 +1,72 @@
+{
+ "items": [
+  {
+   "id": "18e8b634-cdd7-4c5a-9d19-af0d1916a9d1",
+   "kind": "expert_review",
+   "title": "Statements need expert review",
+   "body": "“Consultation – Google Meet transcript, 25 Dec 2026” has statements no approved reference covers.",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "read": false,
+   "created_at": "2026-12-25T06:33:53.282928+00:00"
+  },
+  {
+   "id": "c58535ac-5350-496b-9b65-4d74f24594dd",
+   "kind": "high_risk",
+   "title": "Conversation needs attention",
+   "body": "“Consultation – Google Meet transcript, 25 Dec 2026”: Statement does not match approved reference; Conflicting instructions given to the customer",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "read": false,
+   "created_at": "2026-12-25T06:33:53.282928+00:00"
+  },
+  {
+   "id": "80d395bf-bed9-4792-a74c-90a1f38fac7f",
+   "kind": "high_risk",
+   "title": "Conversation needs attention",
+   "body": "“Pukhraj enquiry”: Promises a guaranteed result; Customer question not answered",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "read": false,
+   "created_at": "2026-12-25T06:33:51.708229+00:00"
+  },
+  {
+   "id": "4be48e89-41e4-4cf3-8fee-9dd4040cbfa5",
+   "kind": "knowledge_review",
+   "title": "Knowledge document to review",
+   "body": "“Sample approved claims” (version 1) is ready for review. It is not used until approved.",
+   "conversation_id": null,
+   "read": false,
+   "created_at": "2026-12-25T06:33:48.955846+00:00"
+  },
+  {
+   "id": "6453e742-89a8-4610-9eab-6607687d0d56",
+   "kind": "knowledge_review",
+   "title": "Knowledge document to review",
+   "body": "“Sample store policies” (version 1) is ready for review. It is not used until approved.",
+   "conversation_id": null,
+   "read": false,
+   "created_at": "2026-12-25T06:33:48.833527+00:00"
+  },
+  {
+   "id": "d7ba17e2-8b38-4cc6-a675-6f1808b08160",
+   "kind": "knowledge_review",
+   "title": "Knowledge document to review",
+   "body": "“Sample wearing guide” (version 1) is ready for review. It is not used until approved.",
+   "conversation_id": null,
+   "read": false,
+   "created_at": "2026-12-25T06:33:48.707739+00:00"
+  },
+  {
+   "id": "031ba355-4666-4398-a975-ee0e1c965d44",
+   "kind": "knowledge_review",
+   "title": "Knowledge document to review",
+   "body": "“Sample gemstone catalogue” (version 1) is ready for review. It is not used until approved.",
+   "conversation_id": null,
+   "read": false,
+   "created_at": "2026-12-25T06:33:47.946940+00:00"
+  }
+ ],
+ "total": 7,
+ "offset": 0,
+ "limit": 25,
+ "has_more": false,
+ "unread": 7
+}

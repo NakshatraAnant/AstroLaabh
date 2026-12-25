@@ -1,0 +1,26 @@
+{
+ "configured": false,
+ "connected": false,
+ "connected_at": null,
+ "can_connect": false,
+ "routes": [
+  {
+   "key": "upload",
+   "title": "Upload a Meet recording or transcript",
+   "available": true,
+   "note": "Works now with any Google account."
+  },
+  {
+   "key": "import",
+   "title": "Import finished meetings from Google",
+   "available": false,
+   "note": "Needs a Google Cloud project and a Workspace plan that includes recording or transcripts."
+  },
+  {
+   "key": "live",
+   "title": "Capture a running meeting",
+   "available": false,
+   "note": "Not available. Google is closing its live interface, the Meet Media API, on 15 January 2027. Use the recording or transcript instead."
+  }
+ ]
+}

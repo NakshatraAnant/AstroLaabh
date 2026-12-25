@@ -1,0 +1,47 @@
+{
+ "items": [
+  {
+   "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+   "name": "Test astrologer",
+   "kind": "astrologer",
+   "team": "Test team",
+   "conversations": 1,
+   "scored": 1,
+   "average": 76.9,
+   "coverage": 65.0,
+   "with_high_risk": 1,
+   "enough_data": false,
+   "note": "1 of 3 scored conversations needed for a reliable average"
+  },
+  {
+   "id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+   "name": "Test employee",
+   "kind": "employee",
+   "team": "Test team",
+   "conversations": 1,
+   "scored": 1,
+   "average": 64.0,
+   "coverage": 50.0,
+   "with_high_risk": 1,
+   "enough_data": false,
+   "note": "1 of 3 scored conversations needed for a reliable average"
+  },
+  {
+   "id": "c9fa6be3-2a07-43fe-9401-fca68664d6f1",
+   "name": "Test employee2",
+   "kind": "employee",
+   "team": "Test team",
+   "conversations": 0,
+   "scored": 0,
+   "average": null,
+   "coverage": null,
+   "with_high_risk": 0,
+   "enough_data": false,
+   "note": "0 of 3 scored conversations needed for a reliable average"
+  }
+ ],
+ "minimum_for_average": 3,
+ "teams": [
+  "Test team"
+ ]
+}

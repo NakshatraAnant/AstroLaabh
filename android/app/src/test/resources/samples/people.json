@@ -1,0 +1,39 @@
+{
+ "items": [
+  {
+   "id": "fb4f7674-b097-4bca-9e8a-499fc93020cf",
+   "name": "Test admin",
+   "role": "admin"
+  },
+  {
+   "id": "27b7c852-e414-4e1f-8f55-ca5c952b537a",
+   "name": "Test astrologer",
+   "role": "astrologer"
+  },
+  {
+   "id": "ca5853e7-7854-4e15-a395-9ade1ecc3821",
+   "name": "Test employee",
+   "role": "employee"
+  },
+  {
+   "id": "94838ef4-c0d8-4843-af12-ca64ca98edf9",
+   "name": "Test employee2",
+   "role": "employee"
+  },
+  {
+   "id": "ab581de3-5bea-41e7-b3c5-49a2d8526fe2",
+   "name": "Test expert",
+   "role": "expert"
+  },
+  {
+   "id": "475ed819-6dac-4bca-880b-d3a925bc6863",
+   "name": "Test manager",
+   "role": "manager"
+  },
+  {
+   "id": "c6e6cd13-d2ad-4c8b-83f7-59e242508e5b",
+   "name": "Test reviewer",
+   "role": "reviewer"
+  }
+ ]
+}

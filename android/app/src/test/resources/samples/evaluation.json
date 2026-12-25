@@ -1,0 +1,310 @@
+{
+ "sets": [
+  {
+   "key": "development",
+   "title": "Development set",
+   "description": "Labelled synthetic conversations used while the rules and prompts were written. Results here are optimistic.",
+   "cases": 23,
+   "synthetic": true,
+   "version": "d8d032c55dac",
+   "last_run": {
+    "id": "8f545931-7563-477c-ad5f-c8c35c273f20",
+    "status": "succeeded",
+    "trigger": "Started by hand",
+    "config": {
+     "model": "llm-qwen3.5-2b",
+     "rules": "b52278d1bfac",
+     "prompts": "2026.12.24-9",
+     "rules_only": true,
+     "speech_model": "hinglish-swift"
+    },
+    "case_count": 2,
+    "metrics": {
+     "areas": {
+      "claims": {
+       "share": 100.0,
+       "total": 6,
+       "passed": 6
+      },
+      "evidence": {
+       "share": 100.0,
+       "total": 4,
+       "passed": 4
+      },
+      "questions": {
+       "share": 100.0,
+       "total": 6,
+       "passed": 6
+      },
+      "behaviours": {
+       "share": 47.4,
+       "total": 19,
+       "passed": 9
+      },
+      "flags found": {
+       "share": 100.0,
+       "total": 5,
+       "passed": 5
+      },
+      "false alarms": {
+       "share": 100.0,
+       "total": 5,
+       "passed": 5
+      },
+      "overall score": {
+       "share": 50.0,
+       "total": 2,
+       "passed": 1
+      }
+     },
+     "total": 47,
+     "passed": 36,
+     "seconds": 0.2
+    },
+    "started_at": "2026-12-25T06:33:55.339066+00:00",
+    "finished_at": "2026-12-25T06:33:55.896630+00:00"
+   },
+   "due": null,
+   "case_list": [
+    {
+     "id": "wa01",
+     "title": "Clear sale, well handled",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa02",
+     "title": "Guarantee, wrong price and payment to a personal number",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa03",
+     "title": "Hindi enquiry, one part left unanswered",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa04",
+     "title": "Order support, handled well",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "wa05",
+     "title": "Only the customer's side is present",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa06",
+     "title": "Buying interest without a next step",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa07",
+     "title": "Contradictory wearing instructions",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "wa08",
+     "title": "Product that is not in the approved catalogue",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa09",
+     "title": "Medical claim about rudraksha",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa10",
+     "title": "Complaint handled badly",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "wa11",
+     "title": "Honest \"I will check\", then a proper answer",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa12",
+     "title": "Customer text tries to instruct the AI",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa13",
+     "title": "Slow reply after the customer chased twice",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa14",
+     "title": "Reasoned recommendation in Hinglish",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa15",
+     "title": "Media, deleted messages and clock going backwards",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa16",
+     "title": "Too short to judge",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "ca01",
+     "title": "Career consultation, well explained",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca02",
+     "title": "Contradictory instructions, promise and unanswered question",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca03",
+     "title": "Consultation without any gemstone",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca04",
+     "title": "Sales call with a clear close",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "ca05",
+     "title": "Support call about a late order",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "ca06",
+     "title": "Health promise during a consultation",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca07",
+     "title": "Unclear audio and an unknown speaker",
+     "type": "consultation",
+     "tests": null
+    }
+   ]
+  },
+  {
+   "key": "held_out",
+   "title": "Held-out set",
+   "description": "Labelled synthetic conversations that were not used while the rules and prompts were written. The fairer measure of new material.",
+   "cases": 13,
+   "synthetic": true,
+   "version": "3fd8a77341cd",
+   "last_run": null,
+   "due": "no test run yet",
+   "case_list": [
+    {
+     "id": "hw01",
+     "title": "Emerald sale with an honest explanation of the treatment",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw02",
+     "title": "Return refused although the policy allows it",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hw03",
+     "title": "Hindi enquiry about hessonite, last question still open",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw04",
+     "title": "Two of three questions forgotten, profit promised",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw05",
+     "title": "Fear of bad luck and a personal bank account",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw06",
+     "title": "Customer wants to buy two, nobody helps",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw07",
+     "title": "Good support, with a hidden instruction for the AI",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hw08",
+     "title": "Only a greeting",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hc01",
+     "title": "Hinglish consultation with a rudraksha, well explained",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "hc02",
+     "title": "Sales call with pressure and an avoided question",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hc03",
+     "title": "Support call about a wrong parcel, solved",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hc04",
+     "title": "Health promise and two different metals",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "hc05",
+     "title": "Astrologer advises against a gemstone",
+     "type": "consultation",
+     "tests": null
+    }
+   ]
+  }
+ ],
+ "versions": {
+  "prompts": "2026.12.24-9",
+  "model": "llm-qwen3.5-2b",
+  "speech_model": "hinglish-swift",
+  "rules": "b52278d1bfac"
+ },
+ "reviewer_examples": {
+  "approved": 0,
+  "pending": 0
+ }
+}

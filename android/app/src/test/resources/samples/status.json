@@ -1,0 +1,57 @@
+{
+ "version": "1.0.0",
+ "environment": "testing",
+ "database": "ok",
+ "worker": {
+  "running": false,
+  "last_seen": null,
+  "name": null
+ },
+ "queue": {
+  "waiting": 0,
+  "running": 0,
+  "failed_today": 0
+ },
+ "models": [
+  {
+   "name": "Language model",
+   "id": "llm-qwen3.5-2b",
+   "ready": true,
+   "where": "this server"
+  },
+  {
+   "name": "Speech recognition",
+   "id": "hinglish-swift",
+   "ready": true,
+   "where": "this server"
+  },
+  {
+   "name": "Screenshot reading",
+   "id": "PP-OCR",
+   "ready": true,
+   "where": "this server"
+  },
+  {
+   "name": "Reference search",
+   "id": "multilingual-e5-small",
+   "ready": false,
+   "where": "this server"
+  }
+ ],
+ "optional": [
+  {
+   "name": "Virus scanning (ClamAV)",
+   "configured": false,
+   "note": "Not set up. Uploads are checked for type and size, but not for viruses."
+  },
+  {
+   "name": "Google Meet import",
+   "configured": false,
+   "note": "Needs a Google Cloud project and a Workspace account with recording. Uploading a recording or transcript works without it."
+  }
+ ],
+ "memory_mb": {
+  "free": 176,
+  "total": 7876
+ }
+}

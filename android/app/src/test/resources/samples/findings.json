@@ -1,0 +1,301 @@
+{
+ "items": [
+  {
+   "id": "f98f0f7b-cd30-4544-8daa-ce1cc9245d5c",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "category": "risk",
+   "kind": "contradicted_claim",
+   "severity": "high",
+   "title": "Statement does not match approved reference",
+   "explanation": "Said Middle finger; the approved reference gives Index finger.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "evidence": [
+    {
+     "ref": "M6",
+     "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+     "role": "team",
+     "time": "0:56",
+     "start_ms": 56000,
+     "sent_at": null,
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "type": "consultation",
+    "staff": "Test astrologer",
+    "customer": "Meera Test"
+   }
+  },
+  {
+   "id": "5138c6d6-666e-42e6-aab3-8e3f7d35440b",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "category": "risk",
+   "kind": "contradictory_instructions",
+   "severity": "high",
+   "title": "Conflicting instructions given to the customer",
+   "explanation": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "evidence": [
+    {
+     "ref": "M4",
+     "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+     "role": "team",
+     "time": "0:35",
+     "start_ms": 35000,
+     "sent_at": null,
+     "changed_since": false
+    },
+    {
+     "ref": "M6",
+     "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+     "role": "team",
+     "time": "0:56",
+     "start_ms": 56000,
+     "sent_at": null,
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "type": "consultation",
+    "staff": "Test astrologer",
+    "customer": "Meera Test"
+   }
+  },
+  {
+   "id": "71da4db5-7f80-457a-be63-fa502922968e",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "guaranteed_result",
+   "severity": "high",
+   "title": "Promises a guaranteed result",
+   "explanation": "“shaadi 100% guaranteed” Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled. Approved policy: “Never guarantee or promise a result from a gemstone, ritual or remedy.” (Sample approved claims (version 1))",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  },
+  {
+   "id": "cde16163-a07d-4349-a591-0a5a105271bb",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "unanswered_question",
+   "severity": "high",
+   "title": "Customer question not answered",
+   "explanation": "“Original hai na? Certificate kaunsi lab ka hai?”",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M4",
+     "quote": "Original hai na? Certificate kaunsi lab ka hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:36:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  },
+  {
+   "id": "a9323549-d6f1-4425-9b7b-b7165fe05aef",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "category": "risk",
+   "kind": "reason_not_explained",
+   "severity": "medium",
+   "title": "No reason given for Om Brim Brihaspataye Namah",
+   "explanation": "The remedy was recommended, but no reason was found in the transcript.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "evidence": [
+    {
+     "ref": "M6",
+     "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+     "role": "team",
+     "time": "0:56",
+     "start_ms": 56000,
+     "sent_at": null,
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "type": "consultation",
+    "staff": "Test astrologer",
+    "customer": "Meera Test"
+   }
+  },
+  {
+   "id": "3879aac9-643f-4d6c-906f-1a97c0d276e8",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "no_reply_at_end",
+   "severity": "medium",
+   "title": "Last customer message has no reply",
+   "explanation": "“Delivery kitne din mein hogi?” No reply appears in the material provided.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M6",
+     "quote": "Delivery kitne din mein hogi?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:40:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  },
+  {
+   "id": "0d2fe371-c393-42dd-b8da-34917ee4fe20",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "opportunity",
+   "kind": "interest_without_next_step",
+   "severity": "medium",
+   "title": "Buying interest without a clear next step",
+   "explanation": "The customer showed interest in buying, but was not told how to go ahead.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M2",
+     "quote": "Hello, mujhe pukhraj lena hai. 5 ratti ka price kya hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:33:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  },
+  {
+   "id": "b2085645-641b-4cd9-baa0-cc7d90cf21d2",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "category": "risk",
+   "kind": "unverified_claim",
+   "severity": "low",
+   "title": "1 statement needs verification",
+   "explanation": "No approved reference covers these. This does not mean they are wrong; an expert should confirm them.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+     "role": "team",
+     "time": "0:20",
+     "start_ms": 20000,
+     "sent_at": null,
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "type": "consultation",
+    "staff": "Test astrologer",
+    "customer": "Meera Test"
+   }
+  },
+  {
+   "id": "4e3474d1-9949-4063-b62b-e4f1d9107b53",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "unverified_claim",
+   "severity": "low",
+   "title": "1 statement needs verification",
+   "explanation": "No approved reference covers these. This does not mean they are wrong; an expert should confirm them.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  }
+ ],
+ "total": 9,
+ "offset": 0,
+ "limit": 25,
+ "has_more": false,
+ "open_risks": {
+  "high": 4,
+  "medium": 2,
+  "low": 2
+ }
+}

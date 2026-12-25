@@ -1,0 +1,59 @@
+{
+ "items": [
+  {
+   "sku": "SAMPLE-BS-425",
+   "name": "Blue Sapphire 4.25 ratti (Sample)",
+   "gemstone": "Blue Sapphire (Neelam)",
+   "price_inr": 34000.0,
+   "price_unit": "piece",
+   "availability": "In stock",
+   "url": null,
+   "attributes": {
+    "origin": "Sri Lanka",
+    "treatment": "Natural, heated",
+    "weight_ratti": 4.25,
+    "certification": "Independent gem laboratory certificate"
+   },
+   "source": "Sample gemstone catalogue",
+   "is_sample": true
+  },
+  {
+   "sku": "SAMPLE-YS-425",
+   "name": "Yellow Sapphire 4.25 ratti (Sample)",
+   "gemstone": "Yellow Sapphire (Pukhraj)",
+   "price_inr": 21000.0,
+   "price_unit": "piece",
+   "availability": "In stock",
+   "url": null,
+   "attributes": {
+    "origin": "Sri Lanka",
+    "treatment": "Natural, heated",
+    "weight_ratti": 4.25,
+    "certification": "Independent gem laboratory certificate"
+   },
+   "source": "Sample gemstone catalogue",
+   "is_sample": true
+  },
+  {
+   "sku": "SAMPLE-YS-525",
+   "name": "Yellow Sapphire 5.25 ratti (Sample)",
+   "gemstone": "Yellow Sapphire (Pukhraj)",
+   "price_inr": 28500.0,
+   "price_unit": "piece",
+   "availability": "In stock",
+   "url": null,
+   "attributes": {
+    "origin": "Sri Lanka",
+    "treatment": "Natural, heated",
+    "weight_ratti": 5.25,
+    "certification": "Independent gem laboratory certificate"
+   },
+   "source": "Sample gemstone catalogue",
+   "is_sample": true
+  }
+ ],
+ "total": 3,
+ "offset": 0,
+ "limit": 50,
+ "has_more": false
+}

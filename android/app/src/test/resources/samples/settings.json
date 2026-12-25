@@ -1,0 +1,109 @@
+{
+ "items": [
+  {
+   "key": "retention_days",
+   "label": "Keep conversations for (days)",
+   "help": "Applies to new uploads. After this time the conversation and its files are deleted.",
+   "type": "integer",
+   "min": 7,
+   "max": 3650,
+   "value": 365
+  },
+  {
+   "key": "approval_needs_second_person",
+   "label": "Approval by a second person",
+   "help": "The person who submits a customer summary cannot approve it.",
+   "type": "boolean",
+   "value": false
+  },
+  {
+   "key": "risk_severity",
+   "label": "Risk severity",
+   "help": "How serious each kind of flag is. Applies to new analyses.",
+   "type": "severity",
+   "value": {}
+  }
+ ],
+ "risk_kinds": [
+  {
+   "kind": "contradicted_claim",
+   "label": "Statement does not match approved reference",
+   "default": "high"
+  },
+  {
+   "kind": "contradictory_instructions",
+   "label": "Conflicting instructions",
+   "default": "high"
+  },
+  {
+   "kind": "customer_complaint",
+   "label": "Customer complaint",
+   "default": "high"
+  },
+  {
+   "kind": "personal_payment",
+   "label": "Payment to a personal account",
+   "default": "high"
+  },
+  {
+   "kind": "guaranteed_result",
+   "label": "Guaranteed result",
+   "default": "high"
+  },
+  {
+   "kind": "health_claim",
+   "label": "Health promise",
+   "default": "high"
+  },
+  {
+   "kind": "financial_promise",
+   "label": "Financial promise",
+   "default": "high"
+  },
+  {
+   "kind": "unanswered_question",
+   "label": "Customer question not answered",
+   "default": "medium"
+  },
+  {
+   "kind": "no_reply_at_end",
+   "label": "Last customer message has no reply",
+   "default": "medium"
+  },
+  {
+   "kind": "customer_waiting",
+   "label": "Customer is waiting for a reply",
+   "default": "medium"
+  },
+  {
+   "kind": "fear_pressure",
+   "label": "Fear or urgency used to push a decision",
+   "default": "medium"
+  },
+  {
+   "kind": "no_side_effects",
+   "label": "Claims there are no risks",
+   "default": "medium"
+  },
+  {
+   "kind": "reason_not_explained",
+   "label": "Remedy recommended without a reason",
+   "default": "medium"
+  },
+  {
+   "kind": "interest_without_next_step",
+   "label": "Buying interest without a clear next step",
+   "default": "medium"
+  },
+  {
+   "kind": "unresolved_objection",
+   "label": "Objection not resolved",
+   "default": "medium"
+  },
+  {
+   "kind": "unverified_claim",
+   "label": "Statements without an approved reference",
+   "default": "low"
+  }
+ ]
+}

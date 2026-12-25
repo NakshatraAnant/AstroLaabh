@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+   "kind": "astrologer",
+   "name": "Test astrologer",
+   "team": "Test team",
+   "is_active": true,
+   "is_demo": false,
+   "aliases": [
+    "Alias astrologer"
+   ]
+  },
+  {
+   "id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+   "kind": "employee",
+   "name": "Test employee",
+   "team": "Test team",
+   "is_active": true,
+   "is_demo": false,
+   "aliases": [
+    "Alias employee"
+   ]
+  },
+  {
+   "id": "c9fa6be3-2a07-43fe-9401-fca68664d6f1",
+   "kind": "employee",
+   "name": "Test employee2",
+   "team": "Test team",
+   "is_active": true,
+   "is_demo": false,
+   "aliases": [
+    "Alias employee2"
+   ]
+  }
+ ]
+}

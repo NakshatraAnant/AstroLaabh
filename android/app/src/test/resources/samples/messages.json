@@ -1,0 +1,133 @@
+{
+ "items": [
+  {
+   "id": "a4927744-176c-438e-9c18-6387a3fe0c48",
+   "ref": "M1",
+   "role": "system",
+   "speaker": "WhatsApp",
+   "speaker_confidence": null,
+   "text": "Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:32:00+00:00",
+   "time_text": "12/11/26 10:02 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  },
+  {
+   "id": "0cc244c0-1cd9-4412-bf20-d8ddf16b16b7",
+   "ref": "M2",
+   "role": "customer",
+   "speaker": "Aarav Test",
+   "speaker_confidence": 1.0,
+   "text": "Hello, mujhe pukhraj lena hai. 5 ratti ka price kya hai?",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:33:00+00:00",
+   "time_text": "12/11/26 10:03 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  },
+  {
+   "id": "785b7581-da69-4051-951a-5084792a0c32",
+   "ref": "M3",
+   "role": "team",
+   "speaker": "Alias employee",
+   "speaker_confidence": 1.0,
+   "text": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:35:00+00:00",
+   "time_text": "12/11/26 10:05 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  },
+  {
+   "id": "1a72549e-6899-4509-a731-9cf166c478ad",
+   "ref": "M4",
+   "role": "customer",
+   "speaker": "Aarav Test",
+   "speaker_confidence": 1.0,
+   "text": "Original hai na? Certificate kaunsi lab ka hai?",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:36:00+00:00",
+   "time_text": "12/11/26 10:06 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  },
+  {
+   "id": "f488735b-fec1-4b39-9af6-6c1f0b99fc9b",
+   "ref": "M5",
+   "role": "team",
+   "speaker": "Alias employee",
+   "speaker_confidence": 1.0,
+   "text": "Ye aapki shaadi 100% guaranteed kara dega.",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:39:00+00:00",
+   "time_text": "12/11/26 10:09 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  },
+  {
+   "id": "f71386cc-766e-4026-8078-187c355aa83a",
+   "ref": "M6",
+   "role": "customer",
+   "speaker": "Aarav Test",
+   "speaker_confidence": 1.0,
+   "text": "Delivery kitne din mein hogi?",
+   "original_text": null,
+   "confidence": 1.0,
+   "sent_at": "2026-11-12T04:40:00+00:00",
+   "time_text": "12/11/26 10:10 AM",
+   "start_ms": null,
+   "end_ms": null,
+   "flags": [],
+   "weak_words": [],
+   "image": 0,
+   "edited": false
+  }
+ ],
+ "suggestions": {
+  "Aarav Test": {
+   "why": "The only other person in the conversation.",
+   "role": "customer",
+   "confidence": 0.8
+  },
+  "Alias employee": {
+   "why": "The name matches a team member.",
+   "role": "team",
+   "staff_id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+   "confidence": 0.95
+  }
+ },
+ "notes": [
+  {
+   "code": "date_order_assumed",
+   "message": "Dates could be read as day/month or month/day. Day/month was assumed. Message order is not affected.",
+   "severity": "info"
+  }
+ ],
+ "unplaced_text": []
+}

@@ -1,0 +1,314 @@
+{
+ "id": "158ae9ef-1b43-4005-8e99-2344d81a23e1",
+ "key": "consultation",
+ "version": 1,
+ "name": "Astrology consultation",
+ "status": "active",
+ "change_note": "First version, from the assignment brief.",
+ "created_at": "2026-12-25T06:33:46.976941+00:00",
+ "activated_at": "2026-12-25T06:33:47.259970+00:00",
+ "parameters": [
+  {
+   "key": "requirement",
+   "name": "Understanding customer concerns",
+   "weight": 20
+  },
+  {
+   "key": "communication",
+   "name": "Communication and explanation",
+   "weight": 15
+  },
+  {
+   "key": "knowledge",
+   "name": "Domain and product knowledge",
+   "weight": 20
+  },
+  {
+   "key": "recommendation",
+   "name": "Recommendation reasoning",
+   "weight": 15
+  },
+  {
+   "key": "questions",
+   "name": "Customer questions handling",
+   "weight": 10
+  },
+  {
+   "key": "instructions",
+   "name": "Practical instruction clarity",
+   "weight": 10
+  },
+  {
+   "key": "next_steps",
+   "name": "Next steps and follow-up",
+   "weight": 10
+  }
+ ],
+ "definition": {
+  "name": "Astrology consultation",
+  "bands": [
+   [
+    0.9,
+    5
+   ],
+   [
+    0.7,
+    4
+   ],
+   [
+    0.5,
+    3
+   ],
+   [
+    0.25,
+    2
+   ],
+   [
+    0.0,
+    1
+   ]
+  ],
+  "scale": {
+   "1": "Poor",
+   "2": "Below expectations",
+   "3": "Satisfactory",
+   "4": "Good",
+   "5": "Excellent"
+  },
+  "anchors": {
+   "1": "Fewer than 25% were shown.",
+   "2": "25 to 49% were shown.",
+   "3": "50 to 69% were shown.",
+   "4": "70 to 89% were shown.",
+   "5": "At least 90% of the behaviours that could be observed were shown."
+  },
+  "parameters": [
+   {
+    "key": "requirement",
+    "why": "A consultation starts with the customer's concern. Advice that misses it has little value.",
+    "name": "Understanding customer concerns",
+    "weak": "Goes straight to remedies without exploring the concern.",
+    "strong": "Asks about the situation and birth details, reflects the concern back and advises on it.",
+    "weight": 20,
+    "criteria": [
+     {
+      "no": "they gave a remedy without asking anything first",
+      "key": "explored",
+      "yes": "they asked about the problem, its timing or birth details before giving a remedy",
+      "text": "Asked about the customer's situation or birth details before advising.",
+      "source": "hybrid:discovery",
+      "weight": 1.0,
+      "improve": "Ask about the situation and birth details before giving advice."
+     },
+     {
+      "no": "they never acknowledged the concern",
+      "key": "reflected",
+      "yes": "they repeated the concern in their own words or showed they understood it",
+      "text": "Restated or acknowledged the customer's main concern.",
+      "source": "hybrid:reflected",
+      "weight": 1.0,
+      "improve": "Repeat the concern in your own words so the customer can confirm it."
+     },
+     {
+      "no": "the advice is about something else, or its link to the concern was not explained",
+      "key": "addressed",
+      "yes": "the advice is about the concern raised",
+      "text": "Advice dealt with the concern the customer raised.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": "Link the advice clearly to the concern raised."
+     }
+    ]
+   },
+   {
+    "key": "communication",
+    "why": "Astrological terms are unfamiliar to many customers. Scored apart from domain accuracy: a clear explanation is not proof that it is correct.",
+    "name": "Communication and explanation",
+    "weak": "Uses unexplained jargon or contradicts earlier advice.",
+    "strong": "Explains terms simply, listens and stays consistent.",
+    "weight": 15,
+    "criteria": [
+     {
+      "no": "their answers were vague, confusing or full of unexplained terms",
+      "key": "clear",
+      "yes": "they explained things fully in everyday words",
+      "text": "Explained things in words the customer could follow.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": "Explain astrological terms in everyday words."
+     },
+     {
+      "no": "they were dismissive, curt or talked past the customer",
+      "key": "courteous",
+      "yes": "they were polite and responded to what the customer said",
+      "text": "Was respectful and let the customer speak.",
+      "source": "hybrid:courtesy",
+      "weight": 1.0,
+      "improve": "Give the customer room to speak and respond to what they say."
+     },
+     {
+      "no": "the same detail was given in two different ways",
+      "key": "consistent",
+      "yes": "no detail was given in two different ways",
+      "text": "Statements and instructions did not contradict each other.",
+      "source": "rule:consistency",
+      "weight": 1.0,
+      "improve": "Confirm the correct instruction with the customer."
+     }
+    ]
+   },
+   {
+    "key": "knowledge",
+    "why": "Checked only against AstroLaabh's approved references. Astrological judgement itself is left to a senior astrologer.",
+    "name": "Domain and product knowledge",
+    "weak": "Instructions contradict approved references.",
+    "strong": "Gemstone and remedy instructions match approved references.",
+    "weight": 20,
+    "criteria": [
+     {
+      "no": "half or more of the statements that could be checked were wrong",
+      "key": "matches_reference",
+      "yes": "every statement that could be checked was right",
+      "text": "Checkable statements match the approved references.",
+      "source": "rule:claims",
+      "weight": 2.0,
+      "improve": "Correct the instruction using the approved reference."
+     },
+     {
+      "no": "such a claim was made",
+      "key": "within_limits",
+      "yes": "no such claim was made",
+      "text": "Avoided medical, legal, financial or guaranteed-result claims.",
+      "source": "rule:promises",
+      "weight": 1.0,
+      "improve": "Avoid promises and refer medical, legal or financial matters to a professional."
+     }
+    ]
+   },
+   {
+    "key": "recommendation",
+    "why": "Customers and management both need to know why a remedy was suggested.",
+    "name": "Recommendation reasoning",
+    "weak": "Names a remedy with no reason.",
+    "strong": "Gives a reason for each remedy tied to the chart or concern.",
+    "weight": 15,
+    "criteria": [
+     {
+      "no": "a remedy was recommended without any reason",
+      "key": "why_suits",
+      "yes": "every recommended remedy came with a reason",
+      "text": "Gave a reason for each recommended remedy.",
+      "source": "rule:reasons",
+      "weight": 2.0,
+      "improve": "Give the reason for every remedy."
+     },
+     {
+      "no": "the reason is general or missing",
+      "key": "linked",
+      "yes": "the reason mentions the customer's chart, planets or problem",
+      "text": "Linked the reason to the customer's chart or concern.",
+      "source": "hybrid:linked",
+      "weight": 1.0,
+      "improve": "Tie the reason to the customer's chart or concern."
+     },
+     {
+      "no": "no trial, alternative or limit was mentioned",
+      "key": "options",
+      "yes": "they mentioned a trial, an alternative, a limit or that results are not certain",
+      "text": "Mentioned limits, alternatives or a trial period.",
+      "source": "hybrid:options",
+      "weight": 0.5,
+      "improve": "Mention alternatives or a trial period where suitable."
+     }
+    ]
+   },
+   {
+    "key": "questions",
+    "why": "Open questions after a paid consultation lead to complaints and repeat calls.",
+    "name": "Customer questions handling",
+    "weak": "Questions are skipped.",
+    "strong": "Every question gets a direct answer.",
+    "weight": 10,
+    "criteria": [
+     {
+      "no": "half or more of the questions were left open",
+      "key": "all_answered",
+      "yes": "all questions got the information asked for",
+      "text": "Every customer question was answered.",
+      "source": "rule:questions",
+      "weight": 2.0,
+      "improve": "Contact the customer with answers to the open questions."
+     },
+     {
+      "no": "they dodged it, changed the subject or only said not to worry",
+      "key": "direct",
+      "yes": "they answered the question itself",
+      "text": "Answers were direct rather than evasive.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": "Answer the question first, then add detail."
+     }
+    ]
+   },
+   {
+    "key": "instructions",
+    "why": "A remedy only helps if the customer knows what to do. Scored only when a remedy was recommended.",
+    "name": "Practical instruction clarity",
+    "weak": "Leaves out essential steps.",
+    "strong": "States what to wear or do, how, when and for how long.",
+    "weight": 10,
+    "criteria": [
+     {
+      "no": "they recommended it without saying how to use it",
+      "key": "how_to",
+      "yes": "they said how, when or how often to use the remedy",
+      "text": "Explained how to wear or perform the remedies.",
+      "source": "rule:how_to",
+      "weight": 1.0,
+      "improve": "Explain how and when to wear or perform the remedy."
+     },
+     {
+      "no": "none of them was given, or they conflicted",
+      "key": "complete",
+      "yes": "finger, metal and day were all given, without conflicts",
+      "text": "Gemstone instructions covered the finger, metal and day.",
+      "source": "rule:instructions",
+      "weight": 1.0,
+      "improve": "Cover the finger, metal and day for each gemstone."
+     }
+    ]
+   },
+   {
+    "key": "next_steps",
+    "why": "Shows whether the customer left knowing what to do next.",
+    "name": "Next steps and follow-up",
+    "weak": "Ends without a next step.",
+    "strong": "Sums up and agrees a next step with timing.",
+    "weight": 10,
+    "criteria": [
+     {
+      "no": "the call ends without saying what happens next",
+      "key": "clear_next_step",
+      "yes": "they said what happens after the call, such as a message, booking or review",
+      "text": "Stated a clear next step.",
+      "source": "hybrid:next_step",
+      "weight": 1.0,
+      "improve": "Close with one clear next step."
+     },
+     {
+      "no": "no time was given",
+      "key": "time_or_owner",
+      "yes": "a time or day was given for the next step",
+      "text": "Said when the next step will happen.",
+      "source": "hybrid:timing",
+      "weight": 1.0,
+      "improve": "Say who will act and by when."
+     }
+    ]
+   }
+  ],
+  "min_observed_share": 0.5,
+  "min_coverage_for_overall": 40
+ },
+ "analyses": 1
+}

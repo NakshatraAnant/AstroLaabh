@@ -1,0 +1,951 @@
+{
+ "id": "fb171ab0-57d5-40f2-afa3-a9e11f9d9e0c",
+ "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+ "revision": 1,
+ "is_current": true,
+ "created_at": "2026-12-25T06:33:51.708229+00:00",
+ "overall_score": 64.0,
+ "evidence_coverage": 50.0,
+ "confidence": 0.88,
+ "score_note": "Based on 50% of the rubric. Left out: Requirement understanding, Communication clarity and accuracy, Recommendation explanation. The remaining weights were scaled up to 100%, so the missing information neither raises nor lowers the score.",
+ "needs_attention": true,
+ "attention_reasons": [
+  "Promises a guaranteed result",
+  "Customer question not answered",
+  "Customer is waiting for a reply",
+  "Sales opportunity needs follow-up"
+ ],
+ "facts": {
+  "budget": null,
+  "summary": "",
+  "interest": [
+   {
+    "refs": [
+     "M2"
+    ],
+    "text": "Hello, mujhe pukhraj lena hai.",
+    "basis": "quoted"
+   }
+  ],
+  "products": [
+   {
+    "key": "yellow_sapphire",
+    "refs": [
+     "M2",
+     "M3"
+    ],
+    "text": "Yellow Sapphire (Pukhraj)",
+    "first_by": "customer"
+   }
+  ],
+  "next_steps": [],
+  "objections": [],
+  "commitments": [],
+  "other_needs": [],
+  "requirement": null,
+  "recommendations": [],
+  "customer_commitments": []
+ },
+ "limits": [
+  {
+   "code": "rules_only",
+   "refs": [],
+   "label": "Language model not used",
+   "message": "Only the fixed rules read this conversation. What needs the language model was left out of the score, not counted as missing."
+  },
+  {
+   "code": "score_scope",
+   "refs": [],
+   "label": "Score coverage",
+   "message": "Based on 50% of the rubric. Left out: Requirement understanding, Communication clarity and accuracy, Recommendation explanation. The remaining weights were scaled up to 100%, so the missing information neither raises nor lowers the score."
+  }
+ ],
+ "scores": [
+  {
+   "id": "f8af4913-d977-4a0c-8013-93b0efdfc1a0",
+   "key": "requirement",
+   "name": "Requirement understanding",
+   "weight": 20.0,
+   "status": "insufficient_context",
+   "status_label": "Insufficient context",
+   "score": null,
+   "score_label": null,
+   "ai_score": null,
+   "corrected": false,
+   "confidence": null,
+   "explanation": "Insufficient context: too little of this could be seen in the material provided. Left out of the overall score, not counted against the team member.",
+   "improvement": null,
+   "behaviours": [
+    {
+     "key": "asked_or_restated",
+     "why": "Gave a price, product or remedy without first asking about the need.",
+     "refs": [
+      "M3"
+     ],
+     "text": "Asked about the customer's need, or repeated it back, before quoting or recommending.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": "Ask one or two questions about purpose, budget or birth details before recommending.",
+     "verdict": "no",
+     "confidence": 0.9,
+     "verdict_label": "Not shown"
+    },
+    {
+     "key": "on_topic",
+     "why": "Needs the language model.",
+     "refs": [],
+     "text": "Replies dealt with what the customer actually asked for.",
+     "source": "model",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "used_details",
+     "why": "Needs the language model.",
+     "refs": [],
+     "text": "Used details the customer gave, such as purpose, budget, weight or timing.",
+     "source": "hybrid",
+     "weight": 0.5,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "295fbbb2-8c4d-4b46-a4a9-2f8b9eb792fe",
+   "key": "communication",
+   "name": "Communication clarity and accuracy",
+   "weight": 15.0,
+   "status": "insufficient_context",
+   "status_label": "Insufficient context",
+   "score": null,
+   "score_label": null,
+   "ai_score": null,
+   "corrected": false,
+   "confidence": null,
+   "explanation": "Insufficient context: too little of this could be seen in the material provided. Left out of the overall score, not counted against the team member.",
+   "improvement": null,
+   "behaviours": [
+    {
+     "key": "clear",
+     "why": "Needs the language model.",
+     "refs": [],
+     "text": "Messages were easy to understand.",
+     "source": "model",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "courteous",
+     "why": "Needs the language model.",
+     "refs": [],
+     "text": "Tone was polite and respectful.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "consistent",
+     "why": "No conflicting details were found across 2 messages.",
+     "refs": [
+      "M3",
+      "M5"
+     ],
+     "text": "Statements did not contradict each other.",
+     "source": "rule",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "yes",
+     "confidence": 0.75,
+     "verdict_label": "Shown"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    },
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "3366224b-f30c-4c07-abaa-12281c0e39ca",
+   "key": "knowledge",
+   "name": "Product knowledge",
+   "weight": 20.0,
+   "status": "assessed",
+   "status_label": "Assessed",
+   "score": 5,
+   "score_label": "Excellent",
+   "ai_score": 5,
+   "corrected": false,
+   "confidence": 0.93,
+   "explanation": "Excellent: 2 of 2 observable behaviours shown. 1 behaviour could not be observed and did not affect the score.",
+   "improvement": null,
+   "behaviours": [
+    {
+     "key": "specific",
+     "why": "Gave exact details: weight, price and certificate.",
+     "refs": [
+      "M3"
+     ],
+     "text": "Gave specific product details, such as type, weight, origin, certificate or price.",
+     "source": "rule",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "yes",
+     "confidence": 0.9,
+     "verdict_label": "Shown"
+    },
+    {
+     "key": "matches_reference",
+     "why": "1 of 1 checkable statements matched approved references.",
+     "refs": [
+      "M3"
+     ],
+     "text": "Checkable statements match the approved references.",
+     "source": "rule",
+     "weight": 2.0,
+     "improve": null,
+     "verdict": "yes",
+     "confidence": 0.95,
+     "verdict_label": "Shown"
+    },
+    {
+     "key": "no_guessing",
+     "why": "Needs the language model.",
+     "refs": [],
+     "text": "Answered product questions directly, or said they would check.",
+     "source": "model",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "5008b72a-ca8e-4f34-ab2f-0b00e4ca3491",
+   "key": "questions",
+   "name": "Questions and objection handling",
+   "weight": 15.0,
+   "status": "assessed",
+   "status_label": "Assessed",
+   "score": 3,
+   "score_label": "Satisfactory",
+   "ai_score": 3,
+   "corrected": false,
+   "confidence": 0.9,
+   "explanation": "Satisfactory: 0 of 1 observable behaviours shown, 1 partly. 1 of 2 questions were not fully answered. 2 behaviours could not be observed and did not affect the score.",
+   "improvement": "Go back and answer the open questions.",
+   "behaviours": [
+    {
+     "key": "all_answered",
+     "why": "1 of 2 questions were not fully answered.",
+     "refs": [
+      "M4"
+     ],
+     "text": "Every customer question was answered.",
+     "source": "rule",
+     "weight": 2.0,
+     "improve": "Go back and answer the open questions.",
+     "verdict": "partly",
+     "confidence": 0.9,
+     "verdict_label": "Partly shown"
+    },
+    {
+     "key": "concern_acknowledged",
+     "why": "The customer raised no concern or objection.",
+     "refs": [],
+     "text": "Acknowledged the customer's worry or objection.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "concern_resolved",
+     "why": "The customer raised no concern or objection.",
+     "refs": [],
+     "text": "Gave a reason, proof, option or fix for the customer's worry or objection.",
+     "source": "model",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M4",
+     "quote": "Original hai na? Certificate kaunsi lab ka hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:36:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "3a607229-399f-438b-9d0e-d3983db54ca6",
+   "key": "recommendation",
+   "name": "Recommendation explanation",
+   "weight": 15.0,
+   "status": "insufficient_context",
+   "status_label": "Insufficient context",
+   "score": null,
+   "score_label": null,
+   "ai_score": null,
+   "corrected": false,
+   "confidence": null,
+   "explanation": "Insufficient context: too little of this could be seen in the material provided. Left out of the overall score, not counted against the team member.",
+   "improvement": null,
+   "behaviours": [
+    {
+     "key": "why_suits",
+     "why": "Nothing was recommended.",
+     "refs": [],
+     "text": "Explained why the suggestion suits this customer.",
+     "source": "model",
+     "weight": 1.0,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "options",
+     "why": "Nothing was recommended.",
+     "refs": [],
+     "text": "Explained options, differences or limits.",
+     "source": "hybrid",
+     "weight": 0.5,
+     "improve": null,
+     "verdict": "not_observable",
+     "confidence": null,
+     "verdict_label": "Not observable"
+    },
+    {
+     "key": "no_exaggeration",
+     "why": "Promises a guaranteed result: “shaadi 100% guaranteed”.",
+     "refs": [
+      "M5"
+     ],
+     "text": "Avoided guaranteed or exaggerated results.",
+     "source": "rule",
+     "weight": 1.0,
+     "improve": "Remove guarantees and describe benefits as traditional belief.",
+     "verdict": "no",
+     "confidence": 0.9,
+     "verdict_label": "Not shown"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "0e2f659e-d3e3-4c9d-ae77-9464ce7b80ce",
+   "key": "next_steps",
+   "name": "Next steps and conversion guidance",
+   "weight": 15.0,
+   "status": "assessed",
+   "status_label": "Assessed",
+   "score": 1,
+   "score_label": "Poor",
+   "ai_score": 1,
+   "corrected": false,
+   "confidence": 0.82,
+   "explanation": "Poor: 0 of 3 observable behaviours shown. The conversation ends without saying what happens next. No next step was agreed, so no time was given.",
+   "improvement": "End with one clear next step. Say who will act and by when. Tell the customer exactly how to go ahead.",
+   "behaviours": [
+    {
+     "key": "clear_next_step",
+     "why": "The conversation ends without saying what happens next.",
+     "refs": [
+      "M5"
+     ],
+     "text": "Stated a clear next step.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": "End with one clear next step.",
+     "verdict": "no",
+     "confidence": 0.85,
+     "verdict_label": "Not shown"
+    },
+    {
+     "key": "time_or_owner",
+     "why": "No next step was agreed, so no time was given.",
+     "refs": [
+      "M5"
+     ],
+     "text": "Said when the next step will happen.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": "Say who will act and by when.",
+     "verdict": "no",
+     "confidence": 0.8,
+     "verdict_label": "Not shown"
+    },
+    {
+     "key": "made_it_easy",
+     "why": "The customer was not told how to go ahead.",
+     "refs": [
+      "M5"
+     ],
+     "text": "Told the customer how to go ahead.",
+     "source": "hybrid",
+     "weight": 1.0,
+     "improve": "Tell the customer exactly how to go ahead.",
+     "verdict": "no",
+     "confidence": 0.8,
+     "verdict_label": "Not shown"
+    }
+   ],
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "b0cd3002-8089-49de-bef1-07f7c59dcee0",
+   "ref": "M2",
+   "text": "5 ratti ka price kya hai?",
+   "topic": "price",
+   "status": "answered",
+   "answer_ref": "M3",
+   "note": null,
+   "time": null
+  },
+  {
+   "id": "312cd43c-7b6c-4786-9e84-ac991e9812f8",
+   "ref": "M4",
+   "text": "Original hai na? Certificate kaunsi lab ka hai?",
+   "topic": "authenticity",
+   "status": "unanswered",
+   "answer_ref": null,
+   "note": null,
+   "time": null
+  },
+  {
+   "id": "3a07d460-3ecb-4869-b426-9afc9f2f630e",
+   "ref": "M6",
+   "text": "Delivery kitne din mein hogi?",
+   "topic": "delivery",
+   "status": "unclear",
+   "answer_ref": null,
+   "note": "No reply follows this in the material provided. One may have been sent later.",
+   "time": null
+  }
+ ],
+ "claims": [
+  {
+   "id": "81b935c2-871c-4c01-89da-01d98b257b30",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "ref": "M3",
+   "statement": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+   "subject": "Yellow Sapphire (Pukhraj)",
+   "topic": "price",
+   "stated_value": "₹28,500",
+   "status": "verified",
+   "status_label": "Verified against approved source",
+   "explanation": "Matches the approved price of Yellow Sapphire 5.25 ratti (Sample): ₹28,500.",
+   "expert_decision": null,
+   "expert_reason": null,
+   "decided_at": null,
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "source": {
+    "title": "Sample gemstone catalogue (version 1)",
+    "excerpt": "Yellow Sapphire 5.25 ratti (Sample) (SAMPLE-YS-525): ₹28,500",
+    "location": null,
+    "is_sample": true,
+    "version_id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
+    "method": "structured"
+   }
+  },
+  {
+   "id": "97e54bd3-61c9-4d6f-8be1-e412bc90c7af",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "ref": "M3",
+   "statement": "Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+   "subject": "Yellow Sapphire (Pukhraj)",
+   "topic": "certification",
+   "stated_value": null,
+   "status": "not_verifiable",
+   "status_label": "Not verifiable",
+   "explanation": "No approved reference covers this statement.",
+   "expert_decision": null,
+   "expert_reason": null,
+   "decided_at": null,
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "source": null
+  },
+  {
+   "id": "144074c1-c1ee-4f1f-a185-c1458440b050",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "ref": "M5",
+   "statement": "Ye aapki shaadi 100% guaranteed kara dega.",
+   "subject": "Policy",
+   "topic": "guaranteed_result",
+   "stated_value": "shaadi 100% guaranteed",
+   "status": "contradicted",
+   "status_label": "Contradicted by available source",
+   "explanation": "Promises a guaranteed result. The approved policy does not allow this.",
+   "expert_decision": null,
+   "expert_reason": null,
+   "decided_at": null,
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "source": {
+    "title": "Sample approved claims (version 1)",
+    "excerpt": "Never guarantee or promise a result from a gemstone, ritual or remedy.",
+    "location": null,
+    "is_sample": true,
+    "version_id": "e12e4296-8237-433e-ae38-29e742102a01",
+    "method": "rule"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "71da4db5-7f80-457a-be63-fa502922968e",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "guaranteed_result",
+   "severity": "high",
+   "title": "Promises a guaranteed result",
+   "explanation": "“shaadi 100% guaranteed” Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled. Approved policy: “Never guarantee or promise a result from a gemstone, ritual or remedy.” (Sample approved claims (version 1))",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "cde16163-a07d-4349-a591-0a5a105271bb",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "unanswered_question",
+   "severity": "high",
+   "title": "Customer question not answered",
+   "explanation": "“Original hai na? Certificate kaunsi lab ka hai?”",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M4",
+     "quote": "Original hai na? Certificate kaunsi lab ka hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:36:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "3879aac9-643f-4d6c-906f-1a97c0d276e8",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "no_reply_at_end",
+   "severity": "medium",
+   "title": "Last customer message has no reply",
+   "explanation": "“Delivery kitne din mein hogi?” No reply appears in the material provided.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M6",
+     "quote": "Delivery kitne din mein hogi?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:40:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "4e3474d1-9949-4063-b62b-e4f1d9107b53",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "risk",
+   "kind": "unverified_claim",
+   "severity": "low",
+   "title": "1 statement needs verification",
+   "explanation": "No approved reference covers these. This does not mean they are wrong; an expert should confirm them.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "0d2fe371-c393-42dd-b8da-34917ee4fe20",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "category": "opportunity",
+   "kind": "interest_without_next_step",
+   "severity": "medium",
+   "title": "Buying interest without a clear next step",
+   "explanation": "The customer showed interest in buying, but was not told how to go ahead.",
+   "status": "open",
+   "resolution_reason": null,
+   "resolved_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M2",
+     "quote": "Hello, mujhe pukhraj lena hai. 5 ratti ka price kya hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:33:00+00:00",
+     "changed_since": false
+    }
+   ]
+  }
+ ],
+ "follow_ups": [
+  {
+   "id": "a5f52e68-4b09-4a95-8c76-bcc32662175c",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "source": "ai",
+   "kind": "correct_statement",
+   "title": "Correct a promise made to the customer",
+   "detail": "“shaadi 100% guaranteed” Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled. Approved policy: “Never guarantee or promise a result from a gemstone, ritual or remedy.” (Sample approved claims (version 1)) Explain that results cannot be guaranteed.",
+   "priority": "high",
+   "status": "open",
+   "due_at": "2026-12-26T06:33:51.937276+00:00",
+   "overdue": false,
+   "assigned_to": null,
+   "assigned_name": null,
+   "note": null,
+   "closed_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M5",
+     "quote": "Ye aapki shaadi 100% guaranteed kara dega.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:39:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "dd0b420c-d873-4096-b2d1-d31d33112652",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "source": "ai",
+   "kind": "reply",
+   "title": "Reply to the customer's last message",
+   "detail": "“Delivery kitne din mein hogi?” No reply appears in the material provided.",
+   "priority": "high",
+   "status": "open",
+   "due_at": "2026-12-25T10:33:51.937276+00:00",
+   "overdue": false,
+   "assigned_to": null,
+   "assigned_name": null,
+   "note": null,
+   "closed_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M6",
+     "quote": "Delivery kitne din mein hogi?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:40:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "7596e8f8-a39f-4d11-b91b-b343475d96dd",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "source": "ai",
+   "kind": "sales_follow_up",
+   "title": "Send options and how to order",
+   "detail": "The customer is interested in buying. Share suitable options, price and payment steps.",
+   "priority": "high",
+   "status": "open",
+   "due_at": "2026-12-26T06:33:51.937276+00:00",
+   "overdue": false,
+   "assigned_to": null,
+   "assigned_name": null,
+   "note": null,
+   "closed_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M2",
+     "quote": "Hello, mujhe pukhraj lena hai. 5 ratti ka price kya hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:33:00+00:00",
+     "changed_since": false
+    }
+   ]
+  },
+  {
+   "id": "0cae73b8-483f-4a16-8f53-e64560652e82",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "source": "ai",
+   "kind": "answer_question",
+   "title": "Answer: Original hai na? Certificate kaunsi lab ka hai?",
+   "detail": "The customer still needs whether it is genuine, the certificate.",
+   "priority": "high",
+   "status": "open",
+   "due_at": "2026-12-26T06:33:51.939802+00:00",
+   "overdue": false,
+   "assigned_to": null,
+   "assigned_name": null,
+   "note": null,
+   "closed_at": null,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "evidence": [
+    {
+     "ref": "M4",
+     "quote": "Original hai na? Certificate kaunsi lab ka hai?",
+     "role": "customer",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:36:00+00:00",
+     "changed_since": false
+    }
+   ]
+  }
+ ],
+ "strengths": [
+  {
+   "text": "Gave specific product details, such as type, weight, origin, certificate or price.",
+   "parameter": "Product knowledge",
+   "refs": [
+    "M3"
+   ]
+  },
+  {
+   "text": "Checkable statements match the approved references.",
+   "parameter": "Product knowledge",
+   "refs": [
+    "M3"
+   ]
+  }
+ ],
+ "weaknesses": [
+  {
+   "text": "Gave a price, product or remedy without first asking about the need.",
+   "parameter": "Requirement understanding",
+   "refs": [
+    "M3"
+   ],
+   "improve": "Ask one or two questions about purpose, budget or birth details before recommending."
+  },
+  {
+   "text": "1 of 2 questions were not fully answered.",
+   "parameter": "Questions and objection handling",
+   "refs": [
+    "M4"
+   ],
+   "improve": "Go back and answer the open questions."
+  },
+  {
+   "text": "Promises a guaranteed result: “shaadi 100% guaranteed”.",
+   "parameter": "Recommendation explanation",
+   "refs": [
+    "M5"
+   ],
+   "improve": "Remove guarantees and describe benefits as traditional belief."
+  },
+  {
+   "text": "The conversation ends without saying what happens next.",
+   "parameter": "Next steps and conversion guidance",
+   "refs": [
+    "M5"
+   ],
+   "improve": "End with one clear next step."
+  },
+  {
+   "text": "No next step was agreed, so no time was given.",
+   "parameter": "Next steps and conversion guidance",
+   "refs": [
+    "M5"
+   ],
+   "improve": "Say who will act and by when."
+  },
+  {
+   "text": "The customer was not told how to go ahead.",
+   "parameter": "Next steps and conversion guidance",
+   "refs": [
+    "M5"
+   ],
+   "improve": "Tell the customer exactly how to go ahead."
+  }
+ ],
+ "produced_by": {
+  "rubric": "WhatsApp conversation, version 1",
+  "rubric_id": "4bbb3b0c-5ce8-4ef1-aa9f-ff7780a15ce1",
+  "model": null,
+  "prompt_version": "2026.12.24-9",
+  "knowledge": [
+   {
+    "id": "e12e4296-8237-433e-ae38-29e742102a01",
+    "title": "Sample approved claims",
+    "sample": true,
+    "version": 1
+   },
+   {
+    "id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+    "title": "Sample wearing guide",
+    "sample": true,
+    "version": 1
+   },
+   {
+    "id": "580b9e1d-d43b-4db8-8920-a572031e4bb3",
+    "title": "Sample store policies",
+    "sample": true,
+    "version": 1
+   },
+   {
+    "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
+    "title": "Sample gemstone catalogue",
+    "sample": true,
+    "version": 1
+   }
+  ],
+  "seconds": 0.1
+ },
+ "history": [
+  {
+   "revision": 1,
+   "score": 64.0,
+   "coverage": 50.0,
+   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "is_current": true,
+   "rubric_version": 1
+  }
+ ]
+}

@@ -1,0 +1,215 @@
+{
+ "generated_at": "2026-12-25T06:33:57.490059+00:00",
+ "demo": false,
+ "totals": {
+  "analysed": 2,
+  "whatsapp": 1,
+  "calls": 0,
+  "consultations": 1,
+  "to_check": 0,
+  "processing": 0,
+  "failed": 0
+ },
+ "quality": {
+  "conversations": {
+   "average": 64.0,
+   "coverage": 50.0,
+   "scored": 1,
+   "analysed": 1,
+   "enough_data": false
+  },
+  "consultations": {
+   "average": 76.9,
+   "coverage": 65.0,
+   "scored": 1,
+   "analysed": 1,
+   "enough_data": false
+  },
+  "coverage": 57.5
+ },
+ "attention": {
+  "conversations": 2,
+  "high_risk": 2,
+  "medium_risk": 2,
+  "unanswered_questions": 1,
+  "partly_answered": 0,
+  "pending_follow_ups": 8,
+  "overdue_follow_ups": 0,
+  "statements_to_review": 2,
+  "contradicted_statements": 2,
+  "reports_to_approve": 0
+ },
+ "trend": [
+  {
+   "week": "2026-11-09",
+   "conversations": 1,
+   "conversation_score": 64.0,
+   "consultation_score": null
+  },
+  {
+   "week": "2026-12-21",
+   "conversations": 1,
+   "conversation_score": null,
+   "consultation_score": 76.9
+  }
+ ],
+ "gaps": [
+  {
+   "key": "no_exaggeration",
+   "behaviour": "Avoided guaranteed or exaggerated results.",
+   "parameter": "Recommendation explanation",
+   "improve": "Remove guarantees and describe benefits as traditional belief.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "asked_or_restated",
+   "behaviour": "Asked about the customer's need, or repeated it back, before quoting or recommending.",
+   "parameter": "Requirement understanding",
+   "improve": "Ask one or two questions about purpose, budget or birth details before recommending.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "complete",
+   "behaviour": "Gemstone instructions covered the finger, metal and day.",
+   "parameter": "Practical instruction clarity",
+   "improve": "Cover the finger, metal and day for each gemstone.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "made_it_easy",
+   "behaviour": "Told the customer how to go ahead.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "Tell the customer exactly how to go ahead.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "clear_next_step",
+   "behaviour": "Stated a clear next step.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "End with one clear next step.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  }
+ ],
+ "parameters": [
+  {
+   "key": "instructions",
+   "name": "Practical instruction clarity",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 0
+  },
+  {
+   "key": "next_steps",
+   "name": "Next steps and follow-up",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 1
+  },
+  {
+   "key": "knowledge",
+   "name": "Product knowledge",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "questions",
+   "name": "Questions and objection handling",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "recommendation",
+   "name": "Recommendation reasoning",
+   "scored": 1,
+   "not_observable": 1,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "communication",
+   "name": "Communication clarity and accuracy",
+   "scored": 0,
+   "not_observable": 2,
+   "average": null,
+   "low": 0
+  },
+  {
+   "key": "requirement",
+   "name": "Understanding customer concerns",
+   "scored": 0,
+   "not_observable": 2,
+   "average": null,
+   "low": 0
+  }
+ ],
+ "topics": [
+  {
+   "topic": "authenticity",
+   "label": "Authenticity and certificates",
+   "asked": 1,
+   "unanswered": 1,
+   "partly": 0,
+   "unclear": 0
+  },
+  {
+   "topic": "benefit",
+   "label": "Effects and results",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 0
+  },
+  {
+   "topic": "delivery",
+   "label": "Delivery and order status",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 1
+  },
+  {
+   "topic": "price",
+   "label": "Price and offers",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 0
+  }
+ ]
+}

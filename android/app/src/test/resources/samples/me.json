@@ -1,0 +1,30 @@
+{
+ "id": "475ed819-6dac-4bca-880b-d3a925bc6863",
+ "email": "manager@test.example",
+ "name": "Test manager",
+ "role": "manager",
+ "role_name": "Manager",
+ "staff_id": null,
+ "permissions": [
+  "analysis.review",
+  "analytics.view",
+  "audit.view",
+  "claims.expert_review",
+  "conversations.analyse",
+  "conversations.delete",
+  "conversations.edit",
+  "conversations.upload",
+  "conversations.view_all",
+  "conversations.view_own",
+  "customer_reports.approve",
+  "customer_reports.edit",
+  "evaluation.run",
+  "followups.manage",
+  "internal_reports.view",
+  "knowledge.approve",
+  "knowledge.upload",
+  "knowledge.view",
+  "rubrics.manage"
+ ],
+ "must_change_password": false
+}

@@ -1,0 +1,103 @@
+{
+ "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+ "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+ "channel": "meet_transcript",
+ "channel_label": "Google Meet transcript",
+ "type": "consultation",
+ "type_label": "Consultation",
+ "status": "analysed",
+ "is_demo": false,
+ "staff": {
+  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "name": "Test astrologer",
+  "kind": "astrologer",
+  "attribution": "suggested"
+ },
+ "customer": "Meera Test",
+ "occurred_at": null,
+ "created_at": "2026-12-25T06:33:52.296049+00:00",
+ "score": 76.9,
+ "coverage": 65.0,
+ "needs_attention": true,
+ "attention_reasons": [
+  "Statement does not match approved reference",
+  "Conflicting instructions given to the customer"
+ ],
+ "open_high_risks": null,
+ "changed_since_analysis": false,
+ "job": null,
+ "last_job": {
+  "id": "eec60765-f6ed-49c6-a234-5174884a6882",
+  "kind": "analyse",
+  "label": "Analysing the conversation",
+  "status": "succeeded",
+  "stage": "Finished",
+  "progress": 100,
+  "attempts": 1,
+  "max_attempts": 3,
+  "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+  "error": null,
+  "created_at": "2026-12-25T06:33:52.749926+00:00",
+  "started_at": "2026-12-25T06:33:52.784300+00:00",
+  "finished_at": "2026-12-25T06:33:53.672504+00:00"
+ },
+ "quality": {
+  "notes": [],
+  "source": "transcript_file",
+  "messages": 7,
+  "participants": [
+   {
+    "name": "Alias astrologer",
+    "messages": 4
+   },
+   {
+    "name": "Meera Test",
+    "messages": 3
+   }
+  ],
+  "timed_passages": 7,
+  "speaker_suggestions": {
+   "Meera Test": {
+    "why": "The only other person in the conversation.",
+    "role": "customer",
+    "confidence": 0.8
+   },
+   "Alias astrologer": {
+    "why": "The name matches a team member.",
+    "role": "team",
+    "staff_id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+    "confidence": 0.95
+   }
+  }
+ },
+ "consent": {
+  "confirmed": true,
+  "note": null
+ },
+ "retain_until": "2027-12-25T06:33:52.331017+00:00",
+ "media": [
+  {
+   "id": "ef38775f-c9fc-4098-8f04-20f890634511",
+   "kind": "transcript",
+   "name": "session.vtt",
+   "mime": "text/vtt",
+   "size": 875,
+   "duration_ms": null,
+   "position": 0
+  }
+ ],
+ "transcript": {
+  "source": "provided",
+  "language": null,
+  "duration_ms": 75000,
+  "speech_model": null,
+  "speaker_method": null,
+  "timings": {}
+ },
+ "customer_report": {
+  "id": "5ee8a7e8-bf16-4a42-bc95-7f27bb755bc2",
+  "status": "draft",
+  "revision": 1
+ },
+ "rubric": "consultation"
+}

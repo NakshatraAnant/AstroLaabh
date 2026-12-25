@@ -1,0 +1,72 @@
+{
+ "whatsapp": {
+  "formats": [
+   "PNG",
+   "JPG",
+   "JPEG",
+   "WEBP",
+   "PDF",
+   "TXT",
+   "ZIP"
+  ],
+  "max_images": 12,
+  "max_image_mb": 15,
+  "max_text_mb": 10,
+  "max_pdf_mb": 25,
+  "max_messages": 1500
+ },
+ "recording": {
+  "formats": [
+   "3GP",
+   "AAC",
+   "AMR",
+   "AVI",
+   "FLAC",
+   "M4A",
+   "MKV",
+   "MOV",
+   "MP3",
+   "MP4",
+   "OGG",
+   "OPUS",
+   "WAV",
+   "WEBM"
+  ],
+  "max_mb": 300,
+  "max_minutes": 60
+ },
+ "transcript": {
+  "formats": [
+   "VTT",
+   "SRT",
+   "TXT",
+   "DOCX"
+  ],
+  "max_mb": 10
+ },
+ "knowledge": {
+  "formats": [
+   "CSV",
+   "XLSX",
+   "PDF",
+   "TXT",
+   "MD",
+   "DOCX"
+  ],
+  "max_mb": 25
+ },
+ "speech_models": [
+  {
+   "id": "hinglish-apex",
+   "label": "Whisper Hindi2Hinglish Apex (large-v3-turbo)"
+  },
+  {
+   "id": "hinglish-swift",
+   "label": "Whisper Hindi2Hinglish Swift (base)"
+  },
+  {
+   "id": "whisper-small",
+   "label": "Whisper small, multilingual"
+  }
+ ]
+}

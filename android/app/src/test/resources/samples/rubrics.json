@@ -1,0 +1,135 @@
+{
+ "items": [
+  {
+   "id": "f6a52c32-e0bf-4a9f-b121-044370990f4d",
+   "key": "call",
+   "version": 1,
+   "name": "Sales or support call",
+   "status": "active",
+   "change_note": "First version, from the assignment brief.",
+   "created_at": "2026-12-25T06:33:46.976941+00:00",
+   "activated_at": "2026-12-25T06:33:47.248634+00:00",
+   "parameters": [
+    {
+     "key": "requirement",
+     "name": "Requirement understanding",
+     "weight": 20
+    },
+    {
+     "key": "communication",
+     "name": "Communication clarity and accuracy",
+     "weight": 15
+    },
+    {
+     "key": "knowledge",
+     "name": "Product knowledge",
+     "weight": 20
+    },
+    {
+     "key": "questions",
+     "name": "Questions and objection handling",
+     "weight": 15
+    },
+    {
+     "key": "recommendation",
+     "name": "Recommendation explanation",
+     "weight": 15
+    },
+    {
+     "key": "next_steps",
+     "name": "Next steps and conversion guidance",
+     "weight": 15
+    }
+   ]
+  },
+  {
+   "id": "158ae9ef-1b43-4005-8e99-2344d81a23e1",
+   "key": "consultation",
+   "version": 1,
+   "name": "Astrology consultation",
+   "status": "active",
+   "change_note": "First version, from the assignment brief.",
+   "created_at": "2026-12-25T06:33:46.976941+00:00",
+   "activated_at": "2026-12-25T06:33:47.259970+00:00",
+   "parameters": [
+    {
+     "key": "requirement",
+     "name": "Understanding customer concerns",
+     "weight": 20
+    },
+    {
+     "key": "communication",
+     "name": "Communication and explanation",
+     "weight": 15
+    },
+    {
+     "key": "knowledge",
+     "name": "Domain and product knowledge",
+     "weight": 20
+    },
+    {
+     "key": "recommendation",
+     "name": "Recommendation reasoning",
+     "weight": 15
+    },
+    {
+     "key": "questions",
+     "name": "Customer questions handling",
+     "weight": 10
+    },
+    {
+     "key": "instructions",
+     "name": "Practical instruction clarity",
+     "weight": 10
+    },
+    {
+     "key": "next_steps",
+     "name": "Next steps and follow-up",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "id": "4bbb3b0c-5ce8-4ef1-aa9f-ff7780a15ce1",
+   "key": "whatsapp",
+   "version": 1,
+   "name": "WhatsApp conversation",
+   "status": "active",
+   "change_note": "First version, from the assignment brief.",
+   "created_at": "2026-12-25T06:33:46.976941+00:00",
+   "activated_at": "2026-12-25T06:33:47.232548+00:00",
+   "parameters": [
+    {
+     "key": "requirement",
+     "name": "Requirement understanding",
+     "weight": 20
+    },
+    {
+     "key": "communication",
+     "name": "Communication clarity and accuracy",
+     "weight": 15
+    },
+    {
+     "key": "knowledge",
+     "name": "Product knowledge",
+     "weight": 20
+    },
+    {
+     "key": "questions",
+     "name": "Questions and objection handling",
+     "weight": 15
+    },
+    {
+     "key": "recommendation",
+     "name": "Recommendation explanation",
+     "weight": 15
+    },
+    {
+     "key": "next_steps",
+     "name": "Next steps and conversion guidance",
+     "weight": 15
+    }
+   ]
+  }
+ ]
+}

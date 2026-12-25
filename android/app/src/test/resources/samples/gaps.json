@@ -1,0 +1,192 @@
+{
+ "items": [
+  {
+   "key": "no_exaggeration",
+   "behaviour": "Avoided guaranteed or exaggerated results.",
+   "parameter": "Recommendation explanation",
+   "improve": "Remove guarantees and describe benefits as traditional belief.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "asked_or_restated",
+   "behaviour": "Asked about the customer's need, or repeated it back, before quoting or recommending.",
+   "parameter": "Requirement understanding",
+   "improve": "Ask one or two questions about purpose, budget or birth details before recommending.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "complete",
+   "behaviour": "Gemstone instructions covered the finger, metal and day.",
+   "parameter": "Practical instruction clarity",
+   "improve": "Cover the finger, metal and day for each gemstone.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "made_it_easy",
+   "behaviour": "Told the customer how to go ahead.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "Tell the customer exactly how to go ahead.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "clear_next_step",
+   "behaviour": "Stated a clear next step.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "End with one clear next step.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "time_or_owner",
+   "behaviour": "Said when the next step will happen.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "Say who will act and by when.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "consistent",
+   "behaviour": "Statements and instructions did not contradict each other.",
+   "parameter": "Communication and explanation",
+   "improve": "Confirm the correct instruction with the customer.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "all_answered",
+   "behaviour": "Every customer question was answered.",
+   "parameter": "Questions and objection handling",
+   "improve": "Go back and answer the open questions.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+   ],
+   "share": 100
+  },
+  {
+   "key": "matches_reference",
+   "behaviour": "Checkable statements match the approved references.",
+   "parameter": "Domain and product knowledge",
+   "improve": "Correct the instruction using the approved reference.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "why_suits",
+   "behaviour": "Gave a reason for each recommended remedy.",
+   "parameter": "Recommendation reasoning",
+   "improve": "Give the reason for every remedy.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  }
+ ],
+ "parameters": [
+  {
+   "key": "instructions",
+   "name": "Practical instruction clarity",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 0
+  },
+  {
+   "key": "next_steps",
+   "name": "Next steps and follow-up",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 1
+  },
+  {
+   "key": "knowledge",
+   "name": "Product knowledge",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "questions",
+   "name": "Questions and objection handling",
+   "scored": 2,
+   "not_observable": 0,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "recommendation",
+   "name": "Recommendation reasoning",
+   "scored": 1,
+   "not_observable": 1,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "communication",
+   "name": "Communication clarity and accuracy",
+   "scored": 0,
+   "not_observable": 2,
+   "average": null,
+   "low": 0
+  },
+  {
+   "key": "requirement",
+   "name": "Understanding customer concerns",
+   "scored": 0,
+   "not_observable": 2,
+   "average": null,
+   "low": 0
+  }
+ ]
+}

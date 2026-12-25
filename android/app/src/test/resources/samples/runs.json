@@ -1,0 +1,66 @@
+{
+ "items": [
+  {
+   "id": "8f545931-7563-477c-ad5f-c8c35c273f20",
+   "status": "succeeded",
+   "trigger": "Started by hand",
+   "config": {
+    "model": "llm-qwen3.5-2b",
+    "rules": "b52278d1bfac",
+    "prompts": "2026.12.24-9",
+    "rules_only": true,
+    "speech_model": "hinglish-swift"
+   },
+   "case_count": 2,
+   "metrics": {
+    "areas": {
+     "claims": {
+      "share": 100.0,
+      "total": 6,
+      "passed": 6
+     },
+     "evidence": {
+      "share": 100.0,
+      "total": 4,
+      "passed": 4
+     },
+     "questions": {
+      "share": 100.0,
+      "total": 6,
+      "passed": 6
+     },
+     "behaviours": {
+      "share": 47.4,
+      "total": 19,
+      "passed": 9
+     },
+     "flags found": {
+      "share": 100.0,
+      "total": 5,
+      "passed": 5
+     },
+     "false alarms": {
+      "share": 100.0,
+      "total": 5,
+      "passed": 5
+     },
+     "overall score": {
+      "share": 50.0,
+      "total": 2,
+      "passed": 1
+     }
+    },
+    "total": 47,
+    "passed": 36,
+    "seconds": 0.2
+   },
+   "started_at": "2026-12-25T06:33:55.339066+00:00",
+   "finished_at": "2026-12-25T06:33:55.896630+00:00",
+   "dataset": "development"
+  }
+ ],
+ "total": 1,
+ "offset": 0,
+ "limit": 25,
+ "has_more": false
+}

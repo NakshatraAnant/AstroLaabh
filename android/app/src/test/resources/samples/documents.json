@@ -1,0 +1,227 @@
+{
+ "items": [
+  {
+   "id": "0216212c-5729-4fd6-8703-1749e49b6a1f",
+   "title": "Sample approved claims",
+   "category": "claims",
+   "category_label": "Approved product claims",
+   "is_sample": true,
+   "approved": {
+    "id": "e12e4296-8237-433e-ae38-29e742102a01",
+    "document_id": "0216212c-5729-4fd6-8703-1749e49b6a1f",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_approved_claims.md",
+    "size": 1459,
+    "stats": {
+     "facts": 13,
+     "errors": 0,
+     "passages": 3,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.988896+00:00",
+    "created_at": "2026-12-25T06:33:48.884596+00:00"
+   },
+   "latest": {
+    "id": "e12e4296-8237-433e-ae38-29e742102a01",
+    "document_id": "0216212c-5729-4fd6-8703-1749e49b6a1f",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_approved_claims.md",
+    "size": 1459,
+    "stats": {
+     "facts": 13,
+     "errors": 0,
+     "passages": 3,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.988896+00:00",
+    "created_at": "2026-12-25T06:33:48.884596+00:00"
+   },
+   "versions": 1
+  },
+  {
+   "id": "957211ac-0ce0-4b05-8c91-38e6b604de3e",
+   "title": "Sample gemstone catalogue",
+   "category": "catalogue",
+   "category_label": "Gemstone catalogue and prices",
+   "is_sample": true,
+   "approved": {
+    "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
+    "document_id": "957211ac-0ce0-4b05-8c91-38e6b604de3e",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_catalogue.csv",
+    "size": 1768,
+    "stats": {
+     "facts": 31,
+     "errors": 0,
+     "passages": 12,
+     "products": 12,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.096867+00:00",
+    "created_at": "2026-12-25T06:33:47.655472+00:00"
+   },
+   "latest": {
+    "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
+    "document_id": "957211ac-0ce0-4b05-8c91-38e6b604de3e",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_catalogue.csv",
+    "size": 1768,
+    "stats": {
+     "facts": 31,
+     "errors": 0,
+     "passages": 12,
+     "products": 12,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.096867+00:00",
+    "created_at": "2026-12-25T06:33:47.655472+00:00"
+   },
+   "versions": 1
+  },
+  {
+   "id": "92813281-e990-443b-8124-d834b282f7cf",
+   "title": "Sample store policies",
+   "category": "policy",
+   "category_label": "Policies",
+   "is_sample": true,
+   "approved": {
+    "id": "580b9e1d-d43b-4db8-8920-a572031e4bb3",
+    "document_id": "92813281-e990-443b-8124-d834b282f7cf",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_policies.txt",
+    "size": 1170,
+    "stats": {
+     "facts": 3,
+     "errors": 0,
+     "passages": 5,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.870924+00:00",
+    "created_at": "2026-12-25T06:33:48.771571+00:00"
+   },
+   "latest": {
+    "id": "580b9e1d-d43b-4db8-8920-a572031e4bb3",
+    "document_id": "92813281-e990-443b-8124-d834b282f7cf",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_policies.txt",
+    "size": 1170,
+    "stats": {
+     "facts": 3,
+     "errors": 0,
+     "passages": 5,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.870924+00:00",
+    "created_at": "2026-12-25T06:33:48.771571+00:00"
+   },
+   "versions": 1
+  },
+  {
+   "id": "4b7ed908-c01b-4c60-a133-23c9876e8bbc",
+   "title": "Sample wearing guide",
+   "category": "wearing",
+   "category_label": "Wearing instructions",
+   "is_sample": true,
+   "approved": {
+    "id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+    "document_id": "4b7ed908-c01b-4c60-a133-23c9876e8bbc",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_wearing_guide.docx",
+    "size": 37451,
+    "stats": {
+     "facts": 72,
+     "errors": 0,
+     "passages": 9,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.758457+00:00",
+    "created_at": "2026-12-25T06:33:48.129574+00:00"
+   },
+   "latest": {
+    "id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+    "document_id": "4b7ed908-c01b-4c60-a133-23c9876e8bbc",
+    "version": 1,
+    "status": "approved",
+    "file_name": "sample_wearing_guide.docx",
+    "size": 37451,
+    "stats": {
+     "facts": 72,
+     "errors": 0,
+     "passages": 9,
+     "products": 0,
+     "warnings": 0
+    },
+    "review_note": "Sample data, approved by the demo setup and not by an expert.",
+    "reviewed_at": "2026-12-25T06:33:48.758457+00:00",
+    "created_at": "2026-12-25T06:33:48.129574+00:00"
+   },
+   "versions": 1
+  }
+ ],
+ "categories": [
+  {
+   "key": "catalogue",
+   "label": "Gemstone catalogue and prices"
+  },
+  {
+   "key": "specifications",
+   "label": "Specifications and attributes"
+  },
+  {
+   "key": "claims",
+   "label": "Approved product claims"
+  },
+  {
+   "key": "wearing",
+   "label": "Wearing instructions"
+  },
+  {
+   "key": "remedies",
+   "label": "Rituals and remedies"
+  },
+  {
+   "key": "restrictions",
+   "label": "Product restrictions"
+  },
+  {
+   "key": "faq",
+   "label": "Frequently asked questions"
+  },
+  {
+   "key": "expert",
+   "label": "Expert-approved references"
+  },
+  {
+   "key": "policy",
+   "label": "Policies"
+  },
+  {
+   "key": "guidelines",
+   "label": "Internal evaluation guidelines"
+  },
+  {
+   "key": "training",
+   "label": "Training material"
+  }
+ ],
+ "waiting_for_review": 0
+}

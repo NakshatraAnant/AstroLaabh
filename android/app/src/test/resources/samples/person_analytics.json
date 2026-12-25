@@ -1,0 +1,180 @@
+{
+ "staff": {
+  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "name": "Test astrologer",
+  "kind": "astrologer",
+  "team": "Test team",
+  "is_demo": false
+ },
+ "summary": {
+  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "name": "Test astrologer",
+  "kind": "astrologer",
+  "team": "Test team",
+  "conversations": 1,
+  "scored": 1,
+  "average": 76.9,
+  "coverage": 65.0,
+  "with_high_risk": 1,
+  "enough_data": false,
+  "note": "1 of 3 scored conversations needed for a reliable average"
+ },
+ "parameters": [
+  {
+   "key": "instructions",
+   "name": "Practical instruction clarity",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 0
+  },
+  {
+   "key": "knowledge",
+   "name": "Domain and product knowledge",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 3.0,
+   "low": 0
+  },
+  {
+   "key": "recommendation",
+   "name": "Recommendation reasoning",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 4.0,
+   "low": 0
+  },
+  {
+   "key": "next_steps",
+   "name": "Next steps and follow-up",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 5.0,
+   "low": 0
+  },
+  {
+   "key": "questions",
+   "name": "Customer questions handling",
+   "scored": 1,
+   "not_observable": 0,
+   "average": 5.0,
+   "low": 0
+  },
+  {
+   "key": "communication",
+   "name": "Communication and explanation",
+   "scored": 0,
+   "not_observable": 1,
+   "average": null,
+   "low": 0
+  },
+  {
+   "key": "requirement",
+   "name": "Understanding customer concerns",
+   "scored": 0,
+   "not_observable": 1,
+   "average": null,
+   "low": 0
+  }
+ ],
+ "trend": [
+  {
+   "week": "2026-12-21",
+   "conversations": 1,
+   "conversation_score": null,
+   "consultation_score": 76.9
+  }
+ ],
+ "recurring_gaps": [],
+ "single_gaps": [
+  {
+   "key": "complete",
+   "behaviour": "Gemstone instructions covered the finger, metal and day.",
+   "parameter": "Practical instruction clarity",
+   "improve": "Cover the finger, metal and day for each gemstone.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "consistent",
+   "behaviour": "Statements and instructions did not contradict each other.",
+   "parameter": "Communication and explanation",
+   "improve": "Confirm the correct instruction with the customer.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "matches_reference",
+   "behaviour": "Checkable statements match the approved references.",
+   "parameter": "Domain and product knowledge",
+   "improve": "Correct the instruction using the approved reference.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  },
+  {
+   "key": "why_suits",
+   "behaviour": "Gave a reason for each recommended remedy.",
+   "parameter": "Recommendation reasoning",
+   "improve": "Give the reason for every remedy.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+   ],
+   "share": 100
+  }
+ ],
+ "coaching": [],
+ "strengths": [],
+ "questions": {
+  "asked": 1,
+  "unanswered": 0
+ },
+ "risks": [
+  {
+   "kind": "contradicted_claim",
+   "title": "Statement does not match approved reference",
+   "severity": "high",
+   "count": 1,
+   "open": 1
+  },
+  {
+   "kind": "contradictory_instructions",
+   "title": "Conflicting instructions",
+   "severity": "high",
+   "count": 1,
+   "open": 1
+  },
+  {
+   "kind": "reason_not_explained",
+   "title": "Remedy recommended without a reason",
+   "severity": "medium",
+   "count": 1,
+   "open": 1
+  },
+  {
+   "kind": "unverified_claim",
+   "title": "Statements without an approved reference",
+   "severity": "low",
+   "count": 1,
+   "open": 1
+  }
+ ],
+ "note": "Based on few conversations. Read the individual reports before drawing conclusions."
+}

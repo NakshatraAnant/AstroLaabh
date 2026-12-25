@@ -1,0 +1,111 @@
+{
+ "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+ "title": "Pukhraj enquiry",
+ "channel": "whatsapp_export",
+ "channel_label": "WhatsApp chat export",
+ "type": "sales",
+ "type_label": "Sales",
+ "status": "analysed",
+ "is_demo": false,
+ "staff": {
+  "id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+  "name": "Test employee",
+  "kind": "employee",
+  "attribution": "suggested"
+ },
+ "customer": "Aarav Test",
+ "occurred_at": "2026-11-12T04:32:00+00:00",
+ "created_at": "2026-12-25T06:33:49.395856+00:00",
+ "score": 64.0,
+ "coverage": 50.0,
+ "needs_attention": true,
+ "attention_reasons": [
+  "Promises a guaranteed result",
+  "Customer question not answered",
+  "Customer is waiting for a reply",
+  "Sales opportunity needs follow-up"
+ ],
+ "open_high_risks": null,
+ "changed_since_analysis": false,
+ "job": null,
+ "last_job": {
+  "id": "b04eab9a-3301-43c3-9af8-482062c032f1",
+  "kind": "analyse",
+  "label": "Analysing the conversation",
+  "status": "succeeded",
+  "stage": "Finished",
+  "progress": 100,
+  "attempts": 1,
+  "max_attempts": 3,
+  "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+  "error": null,
+  "created_at": "2026-12-25T06:33:51.261446+00:00",
+  "started_at": "2026-12-25T06:33:51.292078+00:00",
+  "finished_at": "2026-12-25T06:33:51.980460+00:00"
+ },
+ "quality": {
+  "notes": [
+   {
+    "code": "date_order_assumed",
+    "message": "Dates could be read as day/month or month/day. Day/month was assumed. Message order is not affected.",
+    "severity": "info"
+   }
+  ],
+  "source": "whatsapp_export",
+  "messages": 5,
+  "sessions": [
+   {
+    "end": "2026-11-12T10:10:00+05:30",
+    "start": "2026-11-12T10:02:00+05:30",
+    "messages": 6
+   }
+  ],
+  "date_order": "dmy",
+  "out_of_order": 0,
+  "participants": [
+   {
+    "name": "Aarav Test",
+    "messages": 3
+   },
+   {
+    "name": "Alias employee",
+    "messages": 2
+   }
+  ],
+  "media_missing": 0,
+  "timezone_assumed": "Asia/Kolkata",
+  "date_order_certain": false,
+  "speaker_suggestions": {
+   "Aarav Test": {
+    "why": "The only other person in the conversation.",
+    "role": "customer",
+    "confidence": 0.8
+   },
+   "Alias employee": {
+    "why": "The name matches a team member.",
+    "role": "team",
+    "staff_id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+    "confidence": 0.95
+   }
+  }
+ },
+ "consent": {
+  "confirmed": false,
+  "note": null
+ },
+ "retain_until": "2027-12-25T06:33:49.406060+00:00",
+ "media": [
+  {
+   "id": "6c8a1a25-accd-48dd-a124-14bf81f139bc",
+   "kind": "text",
+   "name": "Pasted text.txt",
+   "mime": "text/plain",
+   "size": 561,
+   "duration_ms": null,
+   "position": 0
+  }
+ ],
+ "transcript": null,
+ "customer_report": null,
+ "rubric": "whatsapp"
+}

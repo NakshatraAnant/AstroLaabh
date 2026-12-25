@@ -1,0 +1,12 @@
+{
+ "kinds": [
+  {
+   "kind": "interest_without_next_step",
+   "title": "Buying interest without a clear next step",
+   "severity": "medium",
+   "count": 1,
+   "open": 1
+  }
+ ],
+ "note": "These are possible sales opportunities found in conversations. No revenue is shown, because no order or payment data is connected."
+}

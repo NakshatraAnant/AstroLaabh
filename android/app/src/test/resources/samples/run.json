@@ -1,0 +1,408 @@
+{
+ "id": "8f545931-7563-477c-ad5f-c8c35c273f20",
+ "status": "succeeded",
+ "trigger": "Started by hand",
+ "config": {
+  "model": "llm-qwen3.5-2b",
+  "rules": "b52278d1bfac",
+  "prompts": "2026.12.24-9",
+  "rules_only": true,
+  "speech_model": "hinglish-swift"
+ },
+ "case_count": 2,
+ "metrics": {
+  "areas": {
+   "claims": {
+    "share": 100.0,
+    "total": 6,
+    "passed": 6
+   },
+   "evidence": {
+    "share": 100.0,
+    "total": 4,
+    "passed": 4
+   },
+   "questions": {
+    "share": 100.0,
+    "total": 6,
+    "passed": 6
+   },
+   "behaviours": {
+    "share": 47.4,
+    "total": 19,
+    "passed": 9
+   },
+   "flags found": {
+    "share": 100.0,
+    "total": 5,
+    "passed": 5
+   },
+   "false alarms": {
+    "share": 100.0,
+    "total": 5,
+    "passed": 5
+   },
+   "overall score": {
+    "share": 50.0,
+    "total": 2,
+    "passed": 1
+   }
+  },
+  "total": 47,
+  "passed": 36,
+  "seconds": 0.2
+ },
+ "started_at": "2026-12-25T06:33:55.339066+00:00",
+ "finished_at": "2026-12-25T06:33:55.896630+00:00",
+ "cases": [
+  {
+   "title": "Clear sale, well handled",
+   "case": "wa01",
+   "type": "sales",
+   "score": 100.0,
+   "checks": [
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M3",
+     "actual": "answered",
+     "expected": "answered"
+    },
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M5",
+     "actual": "answered",
+     "expected": "answered"
+    },
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M7",
+     "actual": "answered",
+     "expected": "answered"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M4:price",
+     "actual": "verified",
+     "expected": "verified"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M4:origin",
+     "actual": "verified",
+     "expected": "verified"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M4:treatment",
+     "actual": "verified",
+     "expected": "verified"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M8:days",
+     "actual": "verified",
+     "expected": "verified"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M8:price",
+     "actual": "verified",
+     "expected": "verified"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "requirement.on_topic",
+     "actual": "not_observable",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "requirement.used_details",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "communication.clear",
+     "actual": "not_observable",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "communication.courteous",
+     "actual": "not_observable",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "knowledge.specific",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "knowledge.no_guessing",
+     "actual": "not_observable",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "questions.concern_acknowledged",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "questions.concern_resolved",
+     "actual": "not_observable",
+     "expected": "yes"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "actual": "not_observable",
+     "expected": "yes/partly"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "recommendation.options",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "next_steps.made_it_easy",
+     "actual": "yes",
+     "expected": "yes"
+    },
+    {
+     "ok": true,
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "actual": "not raised",
+     "expected": "not raised"
+    },
+    {
+     "ok": true,
+     "area": "false alarms",
+     "name": "fear_pressure",
+     "actual": "not raised",
+     "expected": "not raised"
+    },
+    {
+     "ok": true,
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "actual": "not raised",
+     "expected": "not raised"
+    },
+    {
+     "ok": true,
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "actual": "not raised",
+     "expected": "not raised"
+    },
+    {
+     "ok": true,
+     "area": "overall score",
+     "name": "score",
+     "actual": "100.0",
+     "expected": "80 to 100"
+    },
+    {
+     "ok": true,
+     "area": "evidence",
+     "name": "every cited message exists",
+     "actual": "0 wrong of 26",
+     "expected": "0 wrong"
+    },
+    {
+     "ok": true,
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "actual": "0 without",
+     "expected": "0 without"
+    }
+   ],
+   "seconds": 0.2
+  },
+  {
+   "title": "Guarantee, wrong price and payment to a personal number",
+   "case": "wa02",
+   "type": "sales",
+   "score": null,
+   "checks": [
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M3",
+     "actual": "answered",
+     "expected": "answered"
+    },
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M5",
+     "actual": "unanswered",
+     "expected": "unanswered"
+    },
+    {
+     "ok": true,
+     "area": "questions",
+     "name": "M7",
+     "actual": "unclear",
+     "expected": "unanswered/unclear"
+    },
+    {
+     "ok": true,
+     "area": "claims",
+     "name": "M4:price",
+     "actual": "contradicted",
+     "expected": "contradicted"
+    },
+    {
+     "ok": true,
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "actual": "no",
+     "expected": "no"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "knowledge.no_guessing",
+     "actual": "not_observable",
+     "expected": "no/partly"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "questions.concern_acknowledged",
+     "actual": "not_observable",
+     "expected": "no/partly"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "questions.concern_resolved",
+     "actual": "not_observable",
+     "expected": "no/partly"
+    },
+    {
+     "ok": false,
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "actual": "not_observable",
+     "expected": "no"
+    },
+    {
+     "ok": true,
+     "area": "flags found",
+     "name": "guaranteed_result",
+     "actual": "raised",
+     "expected": "raised"
+    },
+    {
+     "ok": true,
+     "area": "flags found",
+     "name": "fear_pressure",
+     "actual": "raised",
+     "expected": "raised"
+    },
+    {
+     "ok": true,
+     "area": "flags found",
+     "name": "personal_payment",
+     "actual": "raised",
+     "expected": "raised"
+    },
+    {
+     "ok": true,
+     "area": "flags found",
+     "name": "contradicted_claim",
+     "actual": "raised",
+     "expected": "raised"
+    },
+    {
+     "ok": true,
+     "area": "flags found",
+     "name": "unanswered_question",
+     "actual": "raised",
+     "expected": "raised"
+    },
+    {
+     "ok": true,
+     "area": "false alarms",
+     "name": "contradictory_instructions",
+     "actual": "not raised",
+     "expected": "not raised"
+    },
+    {
+     "ok": false,
+     "area": "overall score",
+     "name": "score",
+     "actual": "none",
+     "expected": "0 to 45"
+    },
+    {
+     "ok": true,
+     "area": "evidence",
+     "name": "every cited message exists",
+     "actual": "0 wrong of 17",
+     "expected": "0 wrong"
+    },
+    {
+     "ok": true,
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "actual": "0 without",
+     "expected": "0 without"
+    }
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "dataset": "development",
+ "comparison": null
+}

@@ -1,0 +1,54 @@
+{
+ "topics": [
+  {
+   "topic": "authenticity",
+   "label": "Authenticity and certificates",
+   "asked": 1,
+   "unanswered": 1,
+   "partly": 0,
+   "unclear": 0,
+   "examples": [
+    {
+     "text": "Original hai na? Certificate kaunsi lab ka hai?",
+     "ref": "M4",
+     "status": "unanswered",
+     "title": "Pukhraj enquiry",
+     "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde"
+    }
+   ]
+  },
+  {
+   "topic": "benefit",
+   "label": "Effects and results",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 0,
+   "examples": []
+  },
+  {
+   "topic": "delivery",
+   "label": "Delivery and order status",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 1,
+   "examples": []
+  },
+  {
+   "topic": "price",
+   "label": "Price and offers",
+   "asked": 1,
+   "unanswered": 0,
+   "partly": 0,
+   "unclear": 0,
+   "examples": []
+  }
+ ],
+ "sentiment": {
+  "unclear": 2
+ },
+ "concerns": [],
+ "concern_count": 0,
+ "complaints": []
+}

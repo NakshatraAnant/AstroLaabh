@@ -1,0 +1,14 @@
+[
+ {
+  "session_id": "72767870-bb59-411d-a0cb-b67baeb09c20",
+  "device": null,
+  "last_used_at": "2026-12-25T06:33:54.259070+00:00",
+  "current": false
+ },
+ {
+  "session_id": "691cdb3b-1b0e-4ad7-9353-2dc3d2f4c804",
+  "device": null,
+  "last_used_at": "2026-12-25T06:33:53.693837+00:00",
+  "current": true
+ }
+]

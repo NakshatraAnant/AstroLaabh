@@ -1,0 +1,2117 @@
+{
+ "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+ "type": "consultation",
+ "type_label": "Consultation",
+ "channel_label": "Google Meet transcript",
+ "staff": "Test astrologer",
+ "staff_confirmed": false,
+ "customer": "Meera Test",
+ "occurred_at": null,
+ "is_demo": false,
+ "summary": "",
+ "sentiment": null,
+ "sections": [
+  {
+   "key": "discussion",
+   "title": "Key discussion points",
+   "items": [],
+   "empty": "No discussion points were found in the material."
+  },
+  {
+   "key": "understanding",
+   "title": "Did the astrologer understand and address the concerns?",
+   "score": {
+    "id": "79f95871-636b-4444-8485-e42827ab99c8",
+    "key": "requirement",
+    "name": "Understanding customer concerns",
+    "weight": 20.0,
+    "status": "not_observable",
+    "status_label": "Not observable",
+    "score": null,
+    "score_label": null,
+    "ai_score": null,
+    "corrected": false,
+    "confidence": null,
+    "explanation": "Not observable: the situation this measures did not come up. Left out of the overall score, not counted against the team member.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "explored",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Asked about the customer's situation or birth details before advising.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "reflected",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Restated or acknowledged the customer's main concern.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "addressed",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Advice dealt with the concern the customer raised.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     }
+    ],
+    "evidence": []
+   },
+   "items": []
+  },
+  {
+   "key": "remedies",
+   "title": "Gemstones, rituals and remedies discussed",
+   "remedies": [
+    {
+     "gem": "yellow_sapphire",
+     "name": "Yellow Sapphire (Pukhraj)",
+     "refs": [
+      "M3",
+      "M4",
+      "M6"
+     ],
+     "type": "gemstone",
+     "notes": [],
+     "reason": "Aapki kundli mein Guru kamzor hai",
+     "status": "recommended",
+     "reason_refs": [
+      "M3"
+     ],
+     "instructions": [
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Weight",
+       "value": "5.25 ratti",
+       "conflict": false,
+       "attribute": "weight_ratti"
+      },
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Metal",
+       "value": "Gold",
+       "conflict": false,
+       "attribute": "metal"
+      },
+      {
+       "refs": [
+        "M4",
+        "M6"
+       ],
+       "label": "Finger",
+       "value": "Index finger / Middle finger",
+       "conflict": true,
+       "attribute": "finger"
+      },
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Day to start wearing",
+       "value": "Thursday",
+       "conflict": false,
+       "attribute": "day"
+      },
+      {
+       "refs": [
+        "M4",
+        "M6"
+       ],
+       "label": "Time",
+       "value": "Morning",
+       "conflict": false,
+       "attribute": "time"
+      }
+     ]
+    },
+    {
+     "gem": null,
+     "name": "Om Brim Brihaspataye Namah",
+     "refs": [
+      "M6"
+     ],
+     "type": "mantra",
+     "notes": [],
+     "reason": null,
+     "status": "recommended",
+     "reason_refs": [],
+     "instructions": [
+      {
+       "refs": [
+        "M6"
+       ],
+       "label": "Repetitions",
+       "value": "108 baar",
+       "conflict": false,
+       "attribute": "count"
+      },
+      {
+       "refs": [
+        "M6"
+       ],
+       "label": "Time",
+       "value": "Morning",
+       "conflict": false,
+       "attribute": "time"
+      }
+     ]
+    }
+   ],
+   "items": [],
+   "empty": "Not discussed."
+  },
+  {
+   "key": "communication",
+   "title": "Communication quality and clarity",
+   "score": {
+    "id": "e88425f2-cb86-4c0a-8605-ab84f0549c61",
+    "key": "communication",
+    "name": "Communication and explanation",
+    "weight": 15.0,
+    "status": "insufficient_context",
+    "status_label": "Insufficient context",
+    "score": null,
+    "score_label": null,
+    "ai_score": null,
+    "corrected": false,
+    "confidence": null,
+    "explanation": "Insufficient context: too little of this could be seen in the material provided. Left out of the overall score, not counted against the team member.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "clear",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Explained things in words the customer could follow.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "courteous",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Was respectful and let the customer speak.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "consistent",
+      "why": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+      "refs": [
+       "M4",
+       "M6"
+      ],
+      "text": "Statements and instructions did not contradict each other.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": "Confirm the correct instruction with the customer.",
+      "verdict": "no",
+      "confidence": 0.9,
+      "verdict_label": "Not shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   "items": [],
+   "note": "Judges how things were explained, not whether they are correct."
+  },
+  {
+   "key": "reasoning",
+   "title": "Were the reasons for recommendations explained?",
+   "score": {
+    "id": "98c22939-519a-4472-b66e-7053d7b1a821",
+    "key": "recommendation",
+    "name": "Recommendation reasoning",
+    "weight": 15.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 4,
+    "score_label": "Good",
+    "ai_score": 4,
+    "corrected": false,
+    "confidence": 0.83,
+    "explanation": "Good: 2 of 3 observable behaviours shown, 1 partly. No reason was found for Om Brim Brihaspataye Namah.",
+    "improvement": "Give the reason for every remedy.",
+    "behaviours": [
+     {
+      "key": "why_suits",
+      "why": "No reason was found for Om Brim Brihaspataye Namah.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Gave a reason for each recommended remedy.",
+      "source": "rule",
+      "weight": 2.0,
+      "improve": "Give the reason for every remedy.",
+      "verdict": "partly",
+      "confidence": 0.8,
+      "verdict_label": "Partly shown"
+     },
+     {
+      "key": "linked",
+      "why": "The reason refers to the customer's chart.",
+      "refs": [
+       "M3"
+      ],
+      "text": "Linked the reason to the customer's chart or concern.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     },
+     {
+      "key": "options",
+      "why": "Mentioned another option, a limit or that results are not certain.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Mentioned limits, alternatives or a trial period.",
+      "source": "hybrid",
+      "weight": 0.5,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   "items": []
+  },
+  {
+   "key": "knowledge",
+   "title": "Accuracy of checkable statements",
+   "score": {
+    "id": "e78522ff-91a2-4235-af1c-7055d09e240e",
+    "key": "knowledge",
+    "name": "Domain and product knowledge",
+    "weight": 20.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 3,
+    "score_label": "Satisfactory",
+    "ai_score": 3,
+    "corrected": false,
+    "confidence": 0.85,
+    "explanation": "Satisfactory: 1 of 2 observable behaviours shown, 1 partly. 4 of 5 checkable statements matched approved references.",
+    "improvement": "Correct the instruction using the approved reference.",
+    "behaviours": [
+     {
+      "key": "matches_reference",
+      "why": "4 of 5 checkable statements matched approved references.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Checkable statements match the approved references.",
+      "source": "rule",
+      "weight": 2.0,
+      "improve": "Correct the instruction using the approved reference.",
+      "verdict": "partly",
+      "confidence": 0.95,
+      "verdict_label": "Partly shown"
+     },
+     {
+      "key": "within_limits",
+      "why": "No guarantees or exaggerated promises were found.",
+      "refs": [
+       "M3",
+       "M4"
+      ],
+      "text": "Avoided medical, legal, financial or guaranteed-result claims.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.75,
+      "verdict_label": "Shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   "claims": [
+    {
+     "id": "5a3631f7-c722-4964-baa1-5b091456784e",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M3",
+     "statement": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+     "subject": null,
+     "topic": "chart",
+     "stated_value": null,
+     "status": "requires_expert_review",
+     "status_label": "Requires expert review",
+     "explanation": "Chart interpretations cannot be checked against a document. A senior astrologer should review them.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M3",
+       "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+       "role": "team",
+       "time": "0:20",
+       "start_ms": 20000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": null
+    },
+    {
+     "id": "2681d95c-7454-4082-ae6e-3281b4a6d5ff",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M4",
+     "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+     "subject": "Yellow Sapphire (Pukhraj)",
+     "topic": "metal",
+     "stated_value": "Gold",
+     "status": "verified",
+     "status_label": "Verified against approved source",
+     "explanation": "Matches the approved reference: Gold or Panchdhatu.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": {
+      "title": "Sample wearing guide (version 1)",
+      "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+      "location": "table 1, row 2",
+      "is_sample": true,
+      "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+      "method": "structured"
+     }
+    },
+    {
+     "id": "2a761cbb-3e2f-403b-99da-4d95414cc8b3",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M4",
+     "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+     "subject": "Yellow Sapphire (Pukhraj)",
+     "topic": "finger",
+     "stated_value": "Index finger",
+     "status": "verified",
+     "status_label": "Verified against approved source",
+     "explanation": "Matches the approved reference: Index finger.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": {
+      "title": "Sample wearing guide (version 1)",
+      "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+      "location": "table 1, row 2",
+      "is_sample": true,
+      "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+      "method": "structured"
+     }
+    },
+    {
+     "id": "82c2aeab-abac-4bb0-b5a5-7dd9fe637a7a",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M4",
+     "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+     "subject": "Yellow Sapphire (Pukhraj)",
+     "topic": "day",
+     "stated_value": "Thursday",
+     "status": "verified",
+     "status_label": "Verified against approved source",
+     "explanation": "Matches the approved reference: Thursday.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": {
+      "title": "Sample wearing guide (version 1)",
+      "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+      "location": "table 1, row 2",
+      "is_sample": true,
+      "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+      "method": "structured"
+     }
+    },
+    {
+     "id": "2e5a76c3-77c9-4233-964e-a3fd1ca2c99f",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M4",
+     "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+     "subject": "Yellow Sapphire (Pukhraj)",
+     "topic": "time",
+     "stated_value": "morning",
+     "status": "verified",
+     "status_label": "Verified against approved source",
+     "explanation": "Matches the approved reference: morning or bath.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": {
+      "title": "Sample wearing guide (version 1)",
+      "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+      "location": "table 1, row 2",
+      "is_sample": true,
+      "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+      "method": "structured"
+     }
+    },
+    {
+     "id": "dacca7fa-25d0-4797-a85c-380a22c91ba7",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "ref": "M6",
+     "statement": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+     "subject": "Yellow Sapphire (Pukhraj)",
+     "topic": "finger",
+     "stated_value": "Middle finger",
+     "status": "contradicted",
+     "status_label": "Contradicted by available source",
+     "explanation": "Said Middle finger; the approved reference gives Index finger.",
+     "expert_decision": null,
+     "expert_reason": null,
+     "decided_at": null,
+     "evidence": [
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ],
+     "source": {
+      "title": "Sample wearing guide (version 1)",
+      "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+      "location": "table 1, row 2",
+      "is_sample": true,
+      "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+      "method": "structured"
+     }
+    }
+   ],
+   "items": [],
+   "note": "Checked only against approved references. Statements without a reference are marked for review, not counted as wrong.",
+   "empty": "No checkable statement was made."
+  },
+  {
+   "key": "questions",
+   "title": "Customer questions left open",
+   "questions": [],
+   "items": [],
+   "note": null,
+   "empty": "No open questions were found."
+  },
+  {
+   "key": "review",
+   "title": "Needs clarification, follow-up or expert review",
+   "findings": [
+    {
+     "id": "f98f0f7b-cd30-4544-8daa-ce1cc9245d5c",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "category": "risk",
+     "kind": "contradicted_claim",
+     "severity": "high",
+     "title": "Statement does not match approved reference",
+     "explanation": "Said Middle finger; the approved reference gives Index finger.",
+     "status": "open",
+     "resolution_reason": null,
+     "resolved_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "5138c6d6-666e-42e6-aab3-8e3f7d35440b",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "category": "risk",
+     "kind": "contradictory_instructions",
+     "severity": "high",
+     "title": "Conflicting instructions given to the customer",
+     "explanation": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+     "status": "open",
+     "resolution_reason": null,
+     "resolved_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      },
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "a9323549-d6f1-4425-9b7b-b7165fe05aef",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "category": "risk",
+     "kind": "reason_not_explained",
+     "severity": "medium",
+     "title": "No reason given for Om Brim Brihaspataye Namah",
+     "explanation": "The remedy was recommended, but no reason was found in the transcript.",
+     "status": "open",
+     "resolution_reason": null,
+     "resolved_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "b2085645-641b-4cd9-baa0-cc7d90cf21d2",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "category": "risk",
+     "kind": "unverified_claim",
+     "severity": "low",
+     "title": "1 statement needs verification",
+     "explanation": "No approved reference covers these. This does not mean they are wrong; an expert should confirm them.",
+     "status": "open",
+     "resolution_reason": null,
+     "resolved_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M3",
+       "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+       "role": "team",
+       "time": "0:20",
+       "start_ms": 20000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    }
+   ],
+   "follow_ups": [
+    {
+     "id": "3eefbeb4-9d7c-4591-aca2-e83851170ac1",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "source": "ai",
+     "kind": "correct_statement",
+     "title": "Correct a detail with the customer",
+     "detail": "Said Middle finger; the approved reference gives Index finger.",
+     "priority": "high",
+     "status": "open",
+     "due_at": "2026-12-26T06:33:53.424094+00:00",
+     "overdue": false,
+     "assigned_to": null,
+     "assigned_name": null,
+     "note": null,
+     "closed_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "8d9e5ebf-1ca6-4e9e-a98d-8d4031461281",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "source": "ai",
+     "kind": "clarify",
+     "title": "Confirm the correct instruction with the customer",
+     "detail": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+     "priority": "high",
+     "status": "open",
+     "due_at": "2026-12-26T06:33:53.426119+00:00",
+     "overdue": false,
+     "assigned_to": null,
+     "assigned_name": null,
+     "note": null,
+     "closed_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M4",
+       "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+       "role": "team",
+       "time": "0:35",
+       "start_ms": 35000,
+       "sent_at": null,
+       "changed_since": false
+      },
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "8ba93bd4-16d9-447f-b99e-e6d9b207e4ca",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "source": "ai",
+     "kind": "expert_review",
+     "title": "Expert to review 1 statement",
+     "detail": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+     "priority": "medium",
+     "status": "open",
+     "due_at": "2026-12-28T06:33:53.426119+00:00",
+     "overdue": false,
+     "assigned_to": null,
+     "assigned_name": null,
+     "note": null,
+     "closed_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M3",
+       "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+       "role": "team",
+       "time": "0:20",
+       "start_ms": 20000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    },
+    {
+     "id": "f7670c80-bc21-42fa-b81c-172259514f29",
+     "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+     "source": "ai",
+     "kind": "keep_promise",
+     "title": "Check this was done: Main aapko product ki details kal bhej dunga",
+     "detail": "The team member said this would happen.",
+     "priority": "medium",
+     "status": "open",
+     "due_at": "2026-12-27T06:33:53.426119+00:00",
+     "overdue": false,
+     "assigned_to": null,
+     "assigned_name": null,
+     "note": null,
+     "closed_at": null,
+     "created_at": "2026-12-25T06:33:53.282928+00:00",
+     "evidence": [
+      {
+       "ref": "M6",
+       "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+       "role": "team",
+       "time": "0:56",
+       "start_ms": 56000,
+       "sent_at": null,
+       "changed_since": false
+      }
+     ]
+    }
+   ],
+   "items": [],
+   "empty": "Nothing needs follow-up."
+  },
+  {
+   "key": "commitments",
+   "title": "Commitments made",
+   "items": [
+    {
+     "text": "Main aapko product ki details kal bhej dunga.",
+     "refs": [
+      "M6"
+     ],
+     "times": [
+      "0:56"
+     ],
+     "basis": "quoted"
+    }
+   ],
+   "empty": "No commitments were found."
+  },
+  {
+   "key": "coaching",
+   "title": "Coaching suggestions",
+   "items": [
+    {
+     "text": "Domain and product knowledge: Correct the instruction using the approved reference.",
+     "refs": [],
+     "times": [],
+     "basis": "rubric"
+    },
+    {
+     "text": "Recommendation reasoning: Give the reason for every remedy.",
+     "refs": [],
+     "times": [],
+     "basis": "rubric"
+    },
+    {
+     "text": "Practical instruction clarity: Cover the finger, metal and day for each gemstone.",
+     "refs": [],
+     "times": [],
+     "basis": "rubric"
+    }
+   ],
+   "empty": "No improvement points for this conversation."
+  }
+ ],
+ "analysis": {
+  "id": "dfd59308-5f5f-4e62-bb10-29e1f782f74a",
+  "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+  "revision": 1,
+  "is_current": true,
+  "created_at": "2026-12-25T06:33:53.282928+00:00",
+  "overall_score": 76.9,
+  "evidence_coverage": 65.0,
+  "confidence": 0.87,
+  "score_note": "Based on 65% of the rubric. Left out: Understanding customer concerns, Communication and explanation. The remaining weights were scaled up to 100%, so the missing information neither raises nor lowers the score.",
+  "needs_attention": true,
+  "attention_reasons": [
+   "Statement does not match approved reference",
+   "Conflicting instructions given to the customer"
+  ],
+  "facts": {
+   "summary": "",
+   "interest": [],
+   "products": [
+    {
+     "key": "yellow_sapphire",
+     "refs": [
+      "M3",
+      "M4",
+      "M6"
+     ],
+     "text": "Yellow Sapphire (Pukhraj)",
+     "first_by": "team"
+    }
+   ],
+   "remedies": [
+    {
+     "gem": "yellow_sapphire",
+     "name": "Yellow Sapphire (Pukhraj)",
+     "refs": [
+      "M3",
+      "M4",
+      "M6"
+     ],
+     "type": "gemstone",
+     "notes": [],
+     "reason": "Aapki kundli mein Guru kamzor hai",
+     "status": "recommended",
+     "reason_refs": [
+      "M3"
+     ],
+     "instructions": [
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Weight",
+       "value": "5.25 ratti",
+       "conflict": false,
+       "attribute": "weight_ratti"
+      },
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Metal",
+       "value": "Gold",
+       "conflict": false,
+       "attribute": "metal"
+      },
+      {
+       "refs": [
+        "M4",
+        "M6"
+       ],
+       "label": "Finger",
+       "value": "Index finger / Middle finger",
+       "conflict": true,
+       "attribute": "finger"
+      },
+      {
+       "refs": [
+        "M4"
+       ],
+       "label": "Day to start wearing",
+       "value": "Thursday",
+       "conflict": false,
+       "attribute": "day"
+      },
+      {
+       "refs": [
+        "M4",
+        "M6"
+       ],
+       "label": "Time",
+       "value": "Morning",
+       "conflict": false,
+       "attribute": "time"
+      }
+     ]
+    },
+    {
+     "gem": null,
+     "name": "Om Brim Brihaspataye Namah",
+     "refs": [
+      "M6"
+     ],
+     "type": "mantra",
+     "notes": [],
+     "reason": null,
+     "status": "recommended",
+     "reason_refs": [],
+     "instructions": [
+      {
+       "refs": [
+        "M6"
+       ],
+       "label": "Repetitions",
+       "value": "108 baar",
+       "conflict": false,
+       "attribute": "count"
+      },
+      {
+       "refs": [
+        "M6"
+       ],
+       "label": "Time",
+       "value": "Morning",
+       "conflict": false,
+       "attribute": "time"
+      }
+     ]
+    }
+   ],
+   "next_steps": [
+    {
+     "refs": [
+      "M6"
+     ],
+     "text": "Main aapko product ki details kal bhej dunga.",
+     "basis": "quoted"
+    }
+   ],
+   "objections": [],
+   "commitments": [
+    {
+     "refs": [
+      "M6"
+     ],
+     "text": "Main aapko product ki details kal bhej dunga.",
+     "basis": "quoted"
+    }
+   ],
+   "observations": [],
+   "customer_commitments": []
+  },
+  "limits": [
+   {
+    "code": "rules_only",
+    "refs": [],
+    "label": "Language model not used",
+    "message": "Only the fixed rules read this conversation. What needs the language model was left out of the score, not counted as missing."
+   },
+   {
+    "code": "score_scope",
+    "refs": [],
+    "label": "Score coverage",
+    "message": "Based on 65% of the rubric. Left out: Understanding customer concerns, Communication and explanation. The remaining weights were scaled up to 100%, so the missing information neither raises nor lowers the score."
+   }
+  ],
+  "scores": [
+   {
+    "id": "79f95871-636b-4444-8485-e42827ab99c8",
+    "key": "requirement",
+    "name": "Understanding customer concerns",
+    "weight": 20.0,
+    "status": "not_observable",
+    "status_label": "Not observable",
+    "score": null,
+    "score_label": null,
+    "ai_score": null,
+    "corrected": false,
+    "confidence": null,
+    "explanation": "Not observable: the situation this measures did not come up. Left out of the overall score, not counted against the team member.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "explored",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Asked about the customer's situation or birth details before advising.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "reflected",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Restated or acknowledged the customer's main concern.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "addressed",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Advice dealt with the concern the customer raised.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     }
+    ],
+    "evidence": []
+   },
+   {
+    "id": "e88425f2-cb86-4c0a-8605-ab84f0549c61",
+    "key": "communication",
+    "name": "Communication and explanation",
+    "weight": 15.0,
+    "status": "insufficient_context",
+    "status_label": "Insufficient context",
+    "score": null,
+    "score_label": null,
+    "ai_score": null,
+    "corrected": false,
+    "confidence": null,
+    "explanation": "Insufficient context: too little of this could be seen in the material provided. Left out of the overall score, not counted against the team member.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "clear",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Explained things in words the customer could follow.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "courteous",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Was respectful and let the customer speak.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     },
+     {
+      "key": "consistent",
+      "why": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+      "refs": [
+       "M4",
+       "M6"
+      ],
+      "text": "Statements and instructions did not contradict each other.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": "Confirm the correct instruction with the customer.",
+      "verdict": "no",
+      "confidence": 0.9,
+      "verdict_label": "Not shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "e78522ff-91a2-4235-af1c-7055d09e240e",
+    "key": "knowledge",
+    "name": "Domain and product knowledge",
+    "weight": 20.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 3,
+    "score_label": "Satisfactory",
+    "ai_score": 3,
+    "corrected": false,
+    "confidence": 0.85,
+    "explanation": "Satisfactory: 1 of 2 observable behaviours shown, 1 partly. 4 of 5 checkable statements matched approved references.",
+    "improvement": "Correct the instruction using the approved reference.",
+    "behaviours": [
+     {
+      "key": "matches_reference",
+      "why": "4 of 5 checkable statements matched approved references.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Checkable statements match the approved references.",
+      "source": "rule",
+      "weight": 2.0,
+      "improve": "Correct the instruction using the approved reference.",
+      "verdict": "partly",
+      "confidence": 0.95,
+      "verdict_label": "Partly shown"
+     },
+     {
+      "key": "within_limits",
+      "why": "No guarantees or exaggerated promises were found.",
+      "refs": [
+       "M3",
+       "M4"
+      ],
+      "text": "Avoided medical, legal, financial or guaranteed-result claims.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.75,
+      "verdict_label": "Shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "98c22939-519a-4472-b66e-7053d7b1a821",
+    "key": "recommendation",
+    "name": "Recommendation reasoning",
+    "weight": 15.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 4,
+    "score_label": "Good",
+    "ai_score": 4,
+    "corrected": false,
+    "confidence": 0.83,
+    "explanation": "Good: 2 of 3 observable behaviours shown, 1 partly. No reason was found for Om Brim Brihaspataye Namah.",
+    "improvement": "Give the reason for every remedy.",
+    "behaviours": [
+     {
+      "key": "why_suits",
+      "why": "No reason was found for Om Brim Brihaspataye Namah.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Gave a reason for each recommended remedy.",
+      "source": "rule",
+      "weight": 2.0,
+      "improve": "Give the reason for every remedy.",
+      "verdict": "partly",
+      "confidence": 0.8,
+      "verdict_label": "Partly shown"
+     },
+     {
+      "key": "linked",
+      "why": "The reason refers to the customer's chart.",
+      "refs": [
+       "M3"
+      ],
+      "text": "Linked the reason to the customer's chart or concern.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     },
+     {
+      "key": "options",
+      "why": "Mentioned another option, a limit or that results are not certain.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Mentioned limits, alternatives or a trial period.",
+      "source": "hybrid",
+      "weight": 0.5,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "240f9f04-090c-4108-a1cf-cba9cd5f427a",
+    "key": "questions",
+    "name": "Customer questions handling",
+    "weight": 10.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 5,
+    "score_label": "Excellent",
+    "ai_score": 5,
+    "corrected": false,
+    "confidence": 0.9,
+    "explanation": "Excellent: 1 of 1 observable behaviours shown. 1 behaviour could not be observed and did not affect the score.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "all_answered",
+      "why": "The customer's question was answered.",
+      "refs": [
+       "M5",
+       "M6"
+      ],
+      "text": "Every customer question was answered.",
+      "source": "rule",
+      "weight": 2.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.9,
+      "verdict_label": "Shown"
+     },
+     {
+      "key": "direct",
+      "why": "Needs the language model.",
+      "refs": [],
+      "text": "Answers were direct rather than evasive.",
+      "source": "model",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "not_observable",
+      "confidence": null,
+      "verdict_label": "Not observable"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M5",
+      "quote": "Kitne din mein asar dikhega?",
+      "role": "customer",
+      "time": "0:49",
+      "start_ms": 49000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "b8fd6eca-7313-4876-b9b7-7d415cc86ba0",
+    "key": "instructions",
+    "name": "Practical instruction clarity",
+    "weight": 10.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 3,
+    "score_label": "Satisfactory",
+    "ai_score": 3,
+    "corrected": false,
+    "confidence": 0.88,
+    "explanation": "Satisfactory: 1 of 2 observable behaviours shown. Two different answers were given for the finger.",
+    "improvement": "Cover the finger, metal and day for each gemstone.",
+    "behaviours": [
+     {
+      "key": "how_to",
+      "why": "Said how to use each remedy.",
+      "refs": [
+       "M3",
+       "M4",
+       "M6"
+      ],
+      "text": "Explained how to wear or perform the remedies.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     },
+     {
+      "key": "complete",
+      "why": "Two different answers were given for the finger.",
+      "refs": [
+       "M3",
+       "M4",
+       "M6"
+      ],
+      "text": "Gemstone instructions covered the finger, metal and day.",
+      "source": "rule",
+      "weight": 1.0,
+      "improve": "Cover the finger, metal and day for each gemstone.",
+      "verdict": "no",
+      "confidence": 0.9,
+      "verdict_label": "Not shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "29cbb1de-a2a4-4628-81b7-4af9a801c8b6",
+    "key": "next_steps",
+    "name": "Next steps and follow-up",
+    "weight": 10.0,
+    "status": "assessed",
+    "status_label": "Assessed",
+    "score": 5,
+    "score_label": "Excellent",
+    "ai_score": 5,
+    "corrected": false,
+    "confidence": 0.88,
+    "explanation": "Excellent: 2 of 2 observable behaviours shown.",
+    "improvement": null,
+    "behaviours": [
+     {
+      "key": "clear_next_step",
+      "why": "Said what happens next.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Stated a clear next step.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.85,
+      "verdict_label": "Shown"
+     },
+     {
+      "key": "time_or_owner",
+      "why": "Gave a time for the next step.",
+      "refs": [
+       "M6"
+      ],
+      "text": "Said when the next step will happen.",
+      "source": "hybrid",
+      "weight": 1.0,
+      "improve": null,
+      "verdict": "yes",
+      "confidence": 0.9,
+      "verdict_label": "Shown"
+     }
+    ],
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "id": "f04be812-0ff4-4d02-a2ef-bc2bf5621c93",
+    "ref": "M5",
+    "text": "Kitne din mein asar dikhega?",
+    "topic": "benefit",
+    "status": "answered",
+    "answer_ref": "M6",
+    "note": null,
+    "time": "0:49"
+   }
+  ],
+  "claims": [
+   {
+    "id": "5a3631f7-c722-4964-baa1-5b091456784e",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M3",
+    "statement": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+    "subject": null,
+    "topic": "chart",
+    "stated_value": null,
+    "status": "requires_expert_review",
+    "status_label": "Requires expert review",
+    "explanation": "Chart interpretations cannot be checked against a document. A senior astrologer should review them.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": null
+   },
+   {
+    "id": "2681d95c-7454-4082-ae6e-3281b4a6d5ff",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M4",
+    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+    "subject": "Yellow Sapphire (Pukhraj)",
+    "topic": "metal",
+    "stated_value": "Gold",
+    "status": "verified",
+    "status_label": "Verified against approved source",
+    "explanation": "Matches the approved reference: Gold or Panchdhatu.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": {
+     "title": "Sample wearing guide (version 1)",
+     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+     "location": "table 1, row 2",
+     "is_sample": true,
+     "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "method": "structured"
+    }
+   },
+   {
+    "id": "2a761cbb-3e2f-403b-99da-4d95414cc8b3",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M4",
+    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+    "subject": "Yellow Sapphire (Pukhraj)",
+    "topic": "finger",
+    "stated_value": "Index finger",
+    "status": "verified",
+    "status_label": "Verified against approved source",
+    "explanation": "Matches the approved reference: Index finger.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": {
+     "title": "Sample wearing guide (version 1)",
+     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+     "location": "table 1, row 2",
+     "is_sample": true,
+     "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "method": "structured"
+    }
+   },
+   {
+    "id": "82c2aeab-abac-4bb0-b5a5-7dd9fe637a7a",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M4",
+    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+    "subject": "Yellow Sapphire (Pukhraj)",
+    "topic": "day",
+    "stated_value": "Thursday",
+    "status": "verified",
+    "status_label": "Verified against approved source",
+    "explanation": "Matches the approved reference: Thursday.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": {
+     "title": "Sample wearing guide (version 1)",
+     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+     "location": "table 1, row 2",
+     "is_sample": true,
+     "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "method": "structured"
+    }
+   },
+   {
+    "id": "2e5a76c3-77c9-4233-964e-a3fd1ca2c99f",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M4",
+    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+    "subject": "Yellow Sapphire (Pukhraj)",
+    "topic": "time",
+    "stated_value": "morning",
+    "status": "verified",
+    "status_label": "Verified against approved source",
+    "explanation": "Matches the approved reference: morning or bath.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": {
+     "title": "Sample wearing guide (version 1)",
+     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+     "location": "table 1, row 2",
+     "is_sample": true,
+     "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "method": "structured"
+    }
+   },
+   {
+    "id": "dacca7fa-25d0-4797-a85c-380a22c91ba7",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "ref": "M6",
+    "statement": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+    "subject": "Yellow Sapphire (Pukhraj)",
+    "topic": "finger",
+    "stated_value": "Middle finger",
+    "status": "contradicted",
+    "status_label": "Contradicted by available source",
+    "explanation": "Said Middle finger; the approved reference gives Index finger.",
+    "expert_decision": null,
+    "expert_reason": null,
+    "decided_at": null,
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ],
+    "source": {
+     "title": "Sample wearing guide (version 1)",
+     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
+     "location": "table 1, row 2",
+     "is_sample": true,
+     "version_id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "method": "structured"
+    }
+   }
+  ],
+  "findings": [
+   {
+    "id": "f98f0f7b-cd30-4544-8daa-ce1cc9245d5c",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "category": "risk",
+    "kind": "contradicted_claim",
+    "severity": "high",
+    "title": "Statement does not match approved reference",
+    "explanation": "Said Middle finger; the approved reference gives Index finger.",
+    "status": "open",
+    "resolution_reason": null,
+    "resolved_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "5138c6d6-666e-42e6-aab3-8e3f7d35440b",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "category": "risk",
+    "kind": "contradictory_instructions",
+    "severity": "high",
+    "title": "Conflicting instructions given to the customer",
+    "explanation": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+    "status": "open",
+    "resolution_reason": null,
+    "resolved_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "a9323549-d6f1-4425-9b7b-b7165fe05aef",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "category": "risk",
+    "kind": "reason_not_explained",
+    "severity": "medium",
+    "title": "No reason given for Om Brim Brihaspataye Namah",
+    "explanation": "The remedy was recommended, but no reason was found in the transcript.",
+    "status": "open",
+    "resolution_reason": null,
+    "resolved_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "b2085645-641b-4cd9-baa0-cc7d90cf21d2",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "category": "risk",
+    "kind": "unverified_claim",
+    "severity": "low",
+    "title": "1 statement needs verification",
+    "explanation": "No approved reference covers these. This does not mean they are wrong; an expert should confirm them.",
+    "status": "open",
+    "resolution_reason": null,
+    "resolved_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   }
+  ],
+  "follow_ups": [
+   {
+    "id": "3eefbeb4-9d7c-4591-aca2-e83851170ac1",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "source": "ai",
+    "kind": "correct_statement",
+    "title": "Correct a detail with the customer",
+    "detail": "Said Middle finger; the approved reference gives Index finger.",
+    "priority": "high",
+    "status": "open",
+    "due_at": "2026-12-26T06:33:53.424094+00:00",
+    "overdue": false,
+    "assigned_to": null,
+    "assigned_name": null,
+    "note": null,
+    "closed_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "8d9e5ebf-1ca6-4e9e-a98d-8d4031461281",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "source": "ai",
+    "kind": "clarify",
+    "title": "Confirm the correct instruction with the customer",
+    "detail": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+    "priority": "high",
+    "status": "open",
+    "due_at": "2026-12-26T06:33:53.426119+00:00",
+    "overdue": false,
+    "assigned_to": null,
+    "assigned_name": null,
+    "note": null,
+    "closed_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M4",
+      "quote": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
+      "role": "team",
+      "time": "0:35",
+      "start_ms": 35000,
+      "sent_at": null,
+      "changed_since": false
+     },
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "8ba93bd4-16d9-447f-b99e-e6d9b207e4ca",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "source": "ai",
+    "kind": "expert_review",
+    "title": "Expert to review 1 statement",
+    "detail": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+    "priority": "medium",
+    "status": "open",
+    "due_at": "2026-12-28T06:33:53.426119+00:00",
+    "overdue": false,
+    "assigned_to": null,
+    "assigned_name": null,
+    "note": null,
+    "closed_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M3",
+      "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+      "role": "team",
+      "time": "0:20",
+      "start_ms": 20000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   },
+   {
+    "id": "f7670c80-bc21-42fa-b81c-172259514f29",
+    "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "source": "ai",
+    "kind": "keep_promise",
+    "title": "Check this was done: Main aapko product ki details kal bhej dunga",
+    "detail": "The team member said this would happen.",
+    "priority": "medium",
+    "status": "open",
+    "due_at": "2026-12-27T06:33:53.426119+00:00",
+    "overdue": false,
+    "assigned_to": null,
+    "assigned_name": null,
+    "note": null,
+    "closed_at": null,
+    "created_at": "2026-12-25T06:33:53.282928+00:00",
+    "evidence": [
+     {
+      "ref": "M6",
+      "quote": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
+      "role": "team",
+      "time": "0:56",
+      "start_ms": 56000,
+      "sent_at": null,
+      "changed_since": false
+     }
+    ]
+   }
+  ],
+  "strengths": [
+   {
+    "text": "Linked the reason to the customer's chart or concern.",
+    "parameter": "Recommendation reasoning",
+    "refs": [
+     "M3"
+    ]
+   },
+   {
+    "text": "Mentioned limits, alternatives or a trial period.",
+    "parameter": "Recommendation reasoning",
+    "refs": [
+     "M6"
+    ]
+   },
+   {
+    "text": "Every customer question was answered.",
+    "parameter": "Customer questions handling",
+    "refs": [
+     "M5",
+     "M6"
+    ]
+   },
+   {
+    "text": "Stated a clear next step.",
+    "parameter": "Next steps and follow-up",
+    "refs": [
+     "M6"
+    ]
+   },
+   {
+    "text": "Said when the next step will happen.",
+    "parameter": "Next steps and follow-up",
+    "refs": [
+     "M6"
+    ]
+   }
+  ],
+  "weaknesses": [
+   {
+    "text": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
+    "parameter": "Communication and explanation",
+    "refs": [
+     "M4",
+     "M6"
+    ],
+    "improve": "Confirm the correct instruction with the customer."
+   },
+   {
+    "text": "4 of 5 checkable statements matched approved references.",
+    "parameter": "Domain and product knowledge",
+    "refs": [
+     "M6"
+    ],
+    "improve": "Correct the instruction using the approved reference."
+   },
+   {
+    "text": "No reason was found for Om Brim Brihaspataye Namah.",
+    "parameter": "Recommendation reasoning",
+    "refs": [
+     "M6"
+    ],
+    "improve": "Give the reason for every remedy."
+   },
+   {
+    "text": "Two different answers were given for the finger.",
+    "parameter": "Practical instruction clarity",
+    "refs": [
+     "M3",
+     "M4",
+     "M6"
+    ],
+    "improve": "Cover the finger, metal and day for each gemstone."
+   }
+  ],
+  "produced_by": {
+   "rubric": "Astrology consultation, version 1",
+   "rubric_id": "158ae9ef-1b43-4005-8e99-2344d81a23e1",
+   "model": null,
+   "prompt_version": "2026.12.24-9",
+   "knowledge": [
+    {
+     "id": "e12e4296-8237-433e-ae38-29e742102a01",
+     "title": "Sample approved claims",
+     "sample": true,
+     "version": 1
+    },
+    {
+     "id": "f1be6c44-1646-442f-a76e-ec9cca1618e6",
+     "title": "Sample wearing guide",
+     "sample": true,
+     "version": 1
+    },
+    {
+     "id": "580b9e1d-d43b-4db8-8920-a572031e4bb3",
+     "title": "Sample store policies",
+     "sample": true,
+     "version": 1
+    },
+    {
+     "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
+     "title": "Sample gemstone catalogue",
+     "sample": true,
+     "version": 1
+    }
+   ],
+   "seconds": 0.1
+  }
+ }
+}

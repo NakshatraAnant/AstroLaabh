@@ -1,0 +1,76 @@
+{
+ "items": [
+  {
+   "id": "5a3631f7-c722-4964-baa1-5b091456784e",
+   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "ref": "M3",
+   "statement": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+   "subject": null,
+   "topic": "chart",
+   "stated_value": null,
+   "status": "requires_expert_review",
+   "status_label": "Requires expert review",
+   "explanation": "Chart interpretations cannot be checked against a document. A senior astrologer should review them.",
+   "expert_decision": null,
+   "expert_reason": null,
+   "decided_at": null,
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
+     "role": "team",
+     "time": "0:20",
+     "start_ms": 20000,
+     "sent_at": null,
+     "changed_since": false
+    }
+   ],
+   "source": null,
+   "conversation": {
+    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "type": "consultation",
+    "staff": "Test astrologer",
+    "customer": "Meera Test"
+   }
+  },
+  {
+   "id": "97e54bd3-61c9-4d6f-8be1-e412bc90c7af",
+   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "ref": "M3",
+   "statement": "Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+   "subject": "Yellow Sapphire (Pukhraj)",
+   "topic": "certification",
+   "stated_value": null,
+   "status": "not_verifiable",
+   "status_label": "Not verifiable",
+   "explanation": "No approved reference covers this statement.",
+   "expert_decision": null,
+   "expert_reason": null,
+   "decided_at": null,
+   "evidence": [
+    {
+     "ref": "M3",
+     "quote": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
+     "role": "team",
+     "time": null,
+     "start_ms": null,
+     "sent_at": "2026-11-12T04:35:00+00:00",
+     "changed_since": false
+    }
+   ],
+   "source": null,
+   "conversation": {
+    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "title": "Pukhraj enquiry",
+    "type": "sales",
+    "staff": "Test employee",
+    "customer": "Aarav Test"
+   }
+  }
+ ],
+ "total": 2,
+ "offset": 0,
+ "limit": 25,
+ "has_more": false
+}
