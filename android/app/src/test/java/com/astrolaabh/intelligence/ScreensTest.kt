@@ -21,6 +21,7 @@ import com.astrolaabh.intelligence.navigation.PeoplePlace
 import com.astrolaabh.intelligence.navigation.PersonPlace
 import com.astrolaabh.intelligence.navigation.ReviewPlace
 import com.astrolaabh.intelligence.navigation.RubricPlace
+import com.astrolaabh.intelligence.navigation.UploadPlace
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -59,6 +60,17 @@ class ScreensTest : AppTest() {
         val shown = mutableListOf<String>()
         places.forEach { (name, place) -> open(place); shown += texts().filter { t -> Regex("\\bnull\\b|\\{\\}|\\[\\]").containsMatchIn(t) }.map { "$name: $it" } }
         assertTrue("technical words on the page: $shown", shown.isEmpty())
+    }
+
+    /** The page for adding files opens at once. Until the server has said what it accepts, it once showed "null.". */
+    @Test fun addingFilesOpensBeforeTheLimitsAreKnown() {
+        special["limits"] = { problem(503, "unavailable", "The server is starting.") }
+        launch()
+        listOf("screenshots", "export", "recording", "transcript").forEach { kind ->
+            open(UploadPlace(kind))
+            assertTrue("$kind: ${texts()}", "About the conversation" in texts() && texts().none { "null" in it || it == "." })
+        }
+        picture("upload-without-limits")
     }
 
     @Test @Config(qualifiers = PHONE_AT_NIGHT) fun everyScreenOpensInTheDark() { launch(); visitAll("-dark") }

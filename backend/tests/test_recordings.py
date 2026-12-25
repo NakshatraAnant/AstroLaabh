@@ -216,6 +216,82 @@ def test_both_sides_keep_their_sentences_when_they_talk_at_once():
     assert found[2].flags == ["unclear"] and found[3].flags == ["unclear", "speaker_unknown"]
 
 
+# ---------------------------------------------------------------- who says a sentence
+
+def talk(*said: tuple[str, float, float, str]) -> tuple[list[Word], speech.Voice, str]:
+    """Sentences with start, end and the person who really speaks. Every person sounds like one direction in space."""
+    sound = {"A": np.array([1.0, 0.0, 0.0]), "C": np.array([0.4, 0.92, 0.0]), "B": np.array([0.3, 0.1, 0.95])}
+    words, true = [], ""
+    for text, start, end, who in said:
+        parts = text.split()
+        for i, w in enumerate(parts):
+            words.append(Word(w, start + (end - start) * i / len(parts), start + (end - start) * (i + 1) / len(parts), 0.9, speaker=0, speaker_share=1.0))
+            true += who
+
+    def voice(start: float, end: float) -> np.ndarray:
+        heard = sum(max(0.0, min(end, w.end) - max(start, w.start)) * sound[who] for w, who in zip(words, true, strict=True))
+        return heard / np.linalg.norm(heard)
+
+    return words, voice, true
+
+
+def given(words: list[Word]) -> str:
+    return "".join("-" if w.speaker is None else "ACB"[w.speaker] for w in words)
+
+
+LONG_TALK = (("Your chart shows a strong Venus in the seventh house.", 0, 4, "A"), ("And what does that mean for my marriage this year?", 5, 9, "C"), ("It means that the talks will move forward from March on.", 10, 15, "A"))
+
+
+def test_a_short_sentence_between_long_ones_gets_its_own_speaker():
+    words, voice, true = talk(*LONG_TALK, ("I am so relieved.", 15.4, 16.6, "C"), ("Please keep the ring on the little finger of the right hand.", 17, 21, "A"))
+    for w, who in zip(words, true, strict=True):
+        w.speaker = "AC".index(who)
+    late = [i for i, w in enumerate(words) if 15.4 <= w.start < 16.6]
+    for i in (*late, 0, 1):  # the separation missed the short sentence and noticed the first speaker two words late
+        words[i].speaker = 1 - words[i].speaker
+    assert given(words) != true
+    assert speech.by_sentence(words, voice, 2) is False
+    assert given(words) == true
+    assert all(w.speaker_share >= 0.6 for w in words)
+
+
+def test_two_people_without_a_pause_between_them_stay_apart():
+    words, voice, true = talk(*LONG_TALK, ("so it will take until the end of March", 16, 19, "A"), ("but what do I tell my parents until then?", 19.05, 22, "C"))
+    for w, who in zip(words, true, strict=True):
+        w.speaker = "AC".index(who)
+    speech.by_sentence(words, voice, 2)
+    assert given(words) == true
+
+
+def test_voices_that_were_mixed_up_are_sorted_anew():
+    words, voice, true = talk(*LONG_TALK, ("I will tell my mother about it tonight.", 16, 19, "C"), ("Please also ask her for the exact time of birth.", 20, 24, "A"))
+    for w in words:  # everything before the tenth second is one speaker, everything after it the other one
+        w.speaker = int(w.start >= 10)
+    speech.by_sentence(words, voice)
+    assert given(words) in (true, true.translate(str.maketrans("AC", "CA")))
+    # a third person who was not found is found when the user says that three people speak
+    words, voice, true = talk(*LONG_TALK, ("We both came because of the new house.", 16, 19, "B"), ("When should we move in, before or after Diwali?", 20, 24, "B"), ("After Diwali, in the first week of the new month.", 25, 29, "A"), ("Then I will call the owner tomorrow morning.", 30, 33, "C"))
+    for w, who in zip(words, true, strict=True):
+        w.speaker = "AC".index(who.replace("B", "C"))
+    assert speech.by_sentence(words, voice, 3) is True
+    assert len({w.speaker for w in words}) == 3
+    assert len({(w.speaker, who) for w, who in zip(words, true, strict=True)}) == 3
+
+
+def test_one_person_is_never_cut_in_two():
+    words, voice, _ = talk(*((text, start, end, "A") for text, start, end, _ in LONG_TALK), ("Thank you for listening to this message.", 16, 19, "A"))
+    speech.by_sentence(words, voice, 2)
+    assert {w.speaker for w in words} == {0}
+
+
+def test_a_word_too_short_to_compare_keeps_its_speaker():
+    words, voice, _ = talk(*LONG_TALK, ("Ji.", 15.5, 15.8, "C"))
+    for w in words:
+        w.speaker = int(5 <= w.start < 10 or w.start > 15.2)
+    speech.by_sentence(words, voice, 2)
+    assert words[-1].speaker == 1
+
+
 def test_only_the_letters_that_the_model_writes_are_allowed():
     pieces = {"Ġmoti": 1, "5": 2, ".": 3, "<|en|>": 4, "Ġв": 5, "vá»ģ": 6, "à¤": 7, "'s": 8}
     assert speech._foreign(pieces) == [5, 6, 7]

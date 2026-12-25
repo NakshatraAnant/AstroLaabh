@@ -43,7 +43,7 @@ The parser reads Android and iPhone exports, with 12 or 24-hour times and Indian
 1. The sound is converted and measured: volume, distortion, background noise.
 2. Speech is found, also when it is quiet, and the recording is cut at pauses into parts with at most 25 seconds of speech. Each part is transcribed once, with a time for every word.
 3. Parts that came out badly are halved and tried again. Where somebody clearly spoke but no words were found, the model listens once more. Those words are used only when the model is sure enough.
-4. When a call has one side on each channel, each side is transcribed on its own, and a faint echo of the other side is left out. Otherwise voices are separated, and each word is given to the voice that covers it.
+4. When a call has one side on each channel, each side is transcribed on its own, and a faint echo of the other side is left out. Otherwise voices are separated, and each word is given to the voice that covers it. The separation notices a new speaker a little late and misses a short sentence between two long ones. So the voice of every whole sentence is then compared with the voices of the whole recording, and the sentence goes to the person it sounds like.
 5. Words the model made up in silence are removed. Whisper models are known for this, so words without any sound behind them are detected.
 6. Speech that still produced no words is listed as “[unclear speech]” with its time.
 7. Hindi in Latin letters is brought into the spelling people use in chats. The original wording is kept beside it.

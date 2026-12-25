@@ -54,6 +54,8 @@ Not tested: [IndicConformer](https://huggingface.co/NiranjanYadavIN/indicconform
 
 Source for the first two: [community-1 card](https://huggingface.co/pyannote/speaker-diarization-community-1). CALLHOME consists of real phone calls: even the newest pyannote is wrong for about a quarter of the speaking time there. This is why the app marks uncertain speakers and asks a person to confirm them.
 
+The separation alone gave 140 of 2,995 words in the 20-minute sample consultation to the wrong person, mostly short sentences between two long ones. A second step now compares the voice of every whole sentence (CAM++ again) with the voices of the whole recording. On the same transcript 8 words were wrong afterwards, and none of the nine short recordings with several voices on one track got worse. All of these voices are computer-generated.
+
 ## Reading screenshots
 
 | Model | Published accuracy per line | Size | Licence |

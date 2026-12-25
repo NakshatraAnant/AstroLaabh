@@ -135,8 +135,8 @@ fun UploadScreen(place: String, shared: MutableStateFlow<Incoming?>) {
         }
         item(key = "files") {
             Strip(title = when (kind) { "screenshots" -> "Screenshots"; "export" -> "Chat file"; "recording" -> "Recording"; else -> "Transcript file" }, note = listOfNotNull(
-                formats.joinToString(", ").ifEmpty { null }, "up to $largest MB".takeIf { largest > 0 } + if (kind == "recording" && limits.recording.maxMinutes > 0) " and ${limits.recording.maxMinutes} minutes" else "",
-            ).joinToString(", ") + ".") {
+                formats.joinToString(", ").ifEmpty { null }, if (largest <= 0) null else if (kind == "recording" && limits.recording.maxMinutes > 0) "up to $largest MB and ${limits.recording.maxMinutes} minutes" else "up to $largest MB",
+            ).joinToString(", ").ifEmpty { null }?.let { "$it." }) {
                 picked.forEachIndexed { n, p -> Chosen(p, if (kind == "screenshots" && picked.size > 1) n + 1 else null) { picked = picked - p } }
                 if (left > 0) Note(if (kind == "export") "Only the text of the chat is used. ${count(left, "other shared file")} will not be uploaded." else "${count(left, "shared file")} will not be uploaded.")
                 problem?.let { Notice(it, Tone.Bad) }

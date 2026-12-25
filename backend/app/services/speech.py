@@ -1,8 +1,9 @@
 """Turns a recording into a transcript with times, speakers and honest confidence.
 
-Steps: find speech -> transcribe with word times -> separate voices -> give each word to a speaker -> build
-passages. Words that were hard to hear stay in the transcript and are flagged. Speech that produced no words is
-listed as "[unclear speech]" with its time, so nothing disappears silently.
+Steps: find speech -> transcribe with word times -> separate voices -> give each word to a speaker -> compare the
+voice of each sentence with the voices of the whole recording -> build passages. Words that were hard to hear stay in
+the transcript and are flagged. Speech that produced no words is listed as "[unclear speech]" with its time, so
+nothing disappears silently.
 """
 from __future__ import annotations
 
@@ -398,6 +399,167 @@ def _smooth(words: list[Word]) -> None:
             w.speaker, w.speaker_share = a.speaker, 0.5
 
 
+# ---------------------------------------------------------------- whole sentences by voice
+
+AUDIBLE = 0.7  # seconds of speech from which a voice can be compared
+NEARER = 0.1  # how much more a sentence must sound like somebody else before it changes hands
+_END = (".", "?", "!", "।")
+Voice = Callable[[float, float], np.ndarray]
+
+
+def _voice_of(samples: np.ndarray) -> Voice:
+    """The voice in a part of the recording as a direction, so that the product of two of them says how alike they are."""
+    import sherpa_onnx as so
+
+    model = get_settings().models_dir / "diar" / "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx"
+    extractor = so.SpeakerEmbeddingExtractor(so.SpeakerEmbeddingExtractorConfig(model=str(model), num_threads=max(2, (os.cpu_count() or 4) - 2)))
+
+    def voice(start: float, end: float) -> np.ndarray:
+        stream = extractor.create_stream()
+        stream.accept_waveform(sound.RATE, samples[max(0, int((start - 0.05) * sound.RATE)):int((end + 0.05) * sound.RATE)])
+        stream.input_finished()
+        found = np.asarray(extractor.compute(stream))
+        return found / (np.linalg.norm(found) + 1e-9)
+
+    return voice
+
+
+class _Voices:
+    """Sorts sentences by voice. Pieces are lists of positions in the words."""
+
+    def __init__(self, words: list[Word], voice: Voice):
+        self.words, self.voice, self.known = words, voice, {}
+        self.sentences: list[list[int]] = []
+        for i, w in enumerate(words):
+            before = words[i - 1] if i else None
+            if before and w.start - before.end < 0.6 and not before.text.rstrip().endswith(_END):
+                self.sentences[-1].append(i)
+            else:
+                self.sentences.append([i])
+
+    def seconds(self, piece: list[int]) -> float:
+        return self.words[piece[-1]].end - self.words[piece[0]].start
+
+    def heard(self, piece: list[int], least: float = AUDIBLE) -> np.ndarray | None:
+        key = (piece[0], piece[-1])
+        if key not in self.known:
+            if self.seconds(piece) < least:
+                return None
+            self.known[key] = self.voice(self.words[piece[0]].start, self.words[piece[-1]].end)
+        return self.known[key]
+
+    @staticmethod
+    def runs(piece: list[int], who: list[int | None]) -> list[list[int]]:
+        out = [[piece[0]]]
+        for i in piece[1:]:
+            if who[i] == who[out[-1][-1]]:
+                out[-1].append(i)
+            else:
+                out.append([i])
+        return out
+
+    def centres(self, who: list[int | None]) -> dict[int, np.ndarray]:
+        """How each speaker sounds, from their longer sentences."""
+        said: dict[int, list[tuple[np.ndarray, float]]] = {}
+        for piece in (p for s in self.sentences for p in self.runs(s, who)):
+            if who[piece[0]] is not None and (x := self.heard(piece)) is not None:
+                said.setdefault(who[piece[0]], []).append((x, self.seconds(piece)))
+        out = {}
+        for speaker, found in said.items():
+            total = sum(x * min(t, 6.0) for x, t in ([f for f in found if f[1] >= 1.5] or found))
+            out[speaker] = total / np.linalg.norm(total)
+        return out
+
+    def settle(self, who: list[int | None]) -> list[int | None]:
+        """Gives a sentence to the speaker it sounds like. A change in the middle stays when both parts sound like their speakers."""
+        who = list(who)
+        for _ in range(3):
+            centre, changed = self.centres(who), False
+            if len(centre) < 2:
+                break
+            for s in self.sentences:
+                parts = self.runs(s, who)
+                if len(parts) > 1 and all((x := self.heard(p)) is not None and max(centre, key=lambda c, x=x: float(x @ centre[c])) == who[p[0]] for p in parts):
+                    continue
+                if (x := self.heard(s)) is None:
+                    continue
+                near = sorted(centre, key=lambda c, x=x: -float(x @ centre[c]))
+                most = max({who[i] for i in s}, key=lambda c, s=s: sum(who[i] == c for i in s))
+                if len(parts) > 1 or most not in centre or float(x @ centre[near[0]]) - float(x @ centre[most]) >= NEARER:
+                    changed = changed or any(who[i] != near[0] for i in s)
+                    for i in s:
+                        who[i] = near[0]
+            if not changed:
+                break
+        return who
+
+    def lead(self, piece: list[int], who: int | None, centre: dict[int, np.ndarray]) -> float | None:
+        """How much more a piece sounds like its speaker than like anybody else."""
+        x = self.heard(piece)
+        if x is None or who not in centre or len(centre) < 2:
+            return None
+        return float(x @ centre[who]) - max(float(x @ c) for s, c in centre.items() if s != who)
+
+    def clearness(self, who: list[int | None]) -> float:
+        centre = self.centres(who)
+        leads = [d for s in self.sentences for p in self.runs(s, who) if (d := self.lead(p, who[p[0]], centre)) is not None]
+        return float(np.mean(leads)) if leads else -1.0
+
+    def believable(self, who: list[int | None]) -> bool:
+        """Whether these are really different people. One voice cut in two sounds alike (0.8 and more in the sample recordings, two people at most 0.67) or leaves a single odd sentence over."""
+        centre = list(self.centres(who).items())
+        spoken = {s: sum(self.seconds(p) for x in self.sentences for p in self.runs(x, who) if who[p[0]] == s) for s, _ in centre}
+        return len(centre) > 1 and min(spoken.values()) >= 1.8 and all(float(a @ b) <= 0.75 for i, (_, a) in enumerate(centre) for _, b in centre[i + 1:])
+
+    def afresh(self, people: int) -> list[int | None] | None:
+        """Sorts the sentences without the first separation, beginning with the ones that sound least alike."""
+        long = [s for s in self.sentences if self.seconds(s) >= 1.0]
+        if people < 2 or len(long) < 2 * people:
+            return None
+        found = np.array([self.heard(s) for s in long])
+        alike = found @ found.T
+        seeds = [int(i) for i in np.unravel_index(np.argmin(alike), alike.shape)]
+        while len(seeds) < people:
+            seeds.append(int(np.argmin(alike[:, seeds].max(axis=1))))
+        centre = found[seeds]
+        for _ in range(20):
+            nearest = np.argmax(found @ centre.T, axis=1)
+            moved = np.array([found[nearest == k].sum(axis=0) if (nearest == k).any() else centre[k] for k in range(people)])
+            moved /= np.linalg.norm(moved, axis=1, keepdims=True)
+            if np.allclose(moved, centre):
+                break
+            centre = moved
+        who: list[int | None] = [None] * len(self.words)
+        for s in self.sentences:
+            if (x := self.heard(s, 0.4)) is not None:
+                for i in s:
+                    who[i] = int(np.argmax(centre @ x))
+        return who
+
+
+def by_sentence(words: list[Word], voice: Voice, people: int | None = None) -> bool:
+    """Voice separation notices a new speaker a little late and misses a short sentence between long ones. People take turns at the end of a sentence,
+    so every sentence is compared with the voices of the whole recording. Returns True when the first separation had mixed the voices up and they were sorted anew."""
+    voices = _Voices(words, voice)
+    first = [w.speaker for w in words]
+    found = len({x for x in first if x is not None})
+    who, anew = voices.settle(first) if found > 1 else first, False
+    if other := voices.afresh(max(found, people or 0)):
+        other = voices.settle(other)
+        if voices.believable(other) and ((people or 0) > found or voices.clearness(other) > voices.clearness(who) + 0.1):
+            who, anew = other, True
+    centre = voices.centres(who)
+    for piece in (p for s in voices.sentences for p in voices.runs(s, who)):
+        lead = voices.lead(piece, who[piece[0]], centre)
+        for i in piece:
+            if lead is not None:
+                words[i].speaker_share = 0.95 if lead >= 0.2 else 0.8 if lead >= NEARER else 0.65 if lead >= 0.05 else 0.5
+            elif who[i] != words[i].speaker:
+                words[i].speaker_share = 0.5
+            words[i].speaker = who[i]
+    return anew
+
+
 # ---------------------------------------------------------------- passages
 
 def passages(words: list[Word], gap: float = 1.2, longest: float = 28.0) -> list[list[Word]]:
@@ -477,16 +639,18 @@ def transcribe(recording: sound.Audio, *, model: str | None = None, speakers: in
         method = "separate audio channels"
     elif words:
         progress(66, "Separating speakers")
+        words.sort(key=lambda w: (w.start, w.end))
         turns = separate(recording.samples(), speakers, lambda share: progress(int(66 + 24 * share), "Separating speakers"))
         assign(words, turns)
-        method = "voice separation (pyannote segmentation 3.0 and CAM++)"
+        _smooth(words)
+        progress(90, "Checking the speaker of each sentence")
+        anew = by_sentence(words, _voice_of(recording.samples()), speakers)
+        method = f"voice separation (pyannote segmentation 3.0 and CAM++), {'sentences sorted anew by voice' if anew else 'each sentence checked by voice'}"
     else:
         method = "none"
     lap("speaker_seconds")
     progress(92, "Building the transcript")
     words.sort(key=lambda w: (w.start, w.end))
-    if not recording.separate_channels:
-        _smooth(words)
     result = _build(words, silent, recording)
     speech = sum(b - a for a, b in regions) / max(1, len(channels))
     for code, message in sound.concerns(recording.quality, speech / recording.seconds):
