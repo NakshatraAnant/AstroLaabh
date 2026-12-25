@@ -32,6 +32,7 @@ code="$(compose exec -T api python -m app.localenv certificate)"
 shown="$(openssl s_client -connect localhost:443 < /dev/null 2> /dev/null | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2)"
 [ "$code" = "$shown" ] || { echo "The proxy shows another certificate: $shown instead of $code"; exit 1; }
 curl -fsSk https://localhost/ready; echo
+curl -fsSk https://127.0.0.1/ready > /dev/null && echo "It also answers when only its number is known, as in an office network"
 headers="$(curl -sSkI -X GET https://localhost/health)"
 grep -qi '^strict-transport-security' <<< "$headers" && grep -qi '^x-content-type-options: nosniff' <<< "$headers"
 [ "$(curl -sSk -o /dev/null -w '%{http_code}' https://localhost/api/v1/conversations)" = 401 ] && echo "Without a sign-in nothing is shown"

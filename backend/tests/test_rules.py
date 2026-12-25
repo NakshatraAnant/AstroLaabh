@@ -89,6 +89,8 @@ def test_a_question_is_never_shown_without_its_answer(base):
     ("Prepaid orders get 25 percent off.", "payment", {"contradicts": 0.9}, "contradicted"),
     ("Blue sapphire is associated with Venus.", "benefit", {"supports": 0.98}, "requires_expert_review"),  # another planet
     ("Prepaid orders get a discount.", "payment", {"supports": 0.4, "contradicts": 0.35}, "not_verifiable"),  # undecided
+    ("Prepaid orders get no discount.", "payment", {"supports": 0.16, "contradicts": 0.47, "unrelated": 0.37}, "contradicted"),  # the most likely answer, and clear enough
+    ("Prepaid orders get a gift.", "payment", {"supports": 0.46, "contradicts": 0.03, "unrelated": 0.51}, "not_verifiable"),  # more likely about something else
     ("Prepaid orders get gift wrapping.", "payment", {"unrelated": 0.95}, "not_verifiable"),
 ])
 def test_the_model_cannot_confirm_other_details(base, statement, topic, odds, status):

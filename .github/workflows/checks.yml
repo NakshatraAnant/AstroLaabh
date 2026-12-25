@@ -60,7 +60,7 @@ jobs:
         with: {database: "false"}
       - name: Code style and security rules
         working-directory: backend
-        run: ../.toolchain/venv/bin/python -m ruff check --config pyproject.toml app migrations tests ../scripts ../datasets/tools 2>&1 | tee "$RUNNER_TEMP/code.log"
+        run: ../.toolchain/venv/bin/python -m ruff check --config pyproject.toml app migrations tests ../scripts ../datasets/tools ../android/device-test 2>&1 | tee "$RUNNER_TEMP/code.log"
       - name: Known security problems in packages
         # CVE-2026-137940: only Pillow's ImageMath, which this product does not use. No fixed version exists yet.
         run: .toolchain/venv/bin/python -m pip_audit --requirement backend/requirements.lock --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940 2>&1 | tee "$RUNNER_TEMP/packages.log"
@@ -119,7 +119,10 @@ jobs:
         run: |
           mkdir -p out && cp "$RUNNER_TEMP"/*.log out/ || true
           cp android/app/build/reports/lint-results-release.txt android/app/build/reports/lint-results-release.html out/ 2>/dev/null || true
-          ls -l android/app/build/outputs/apk/release > out/apk.txt 2>/dev/null || true
+          # The finished app, signed with a key that is thrown away. Before a release it is signed again with the real key, which is never on GitHub.
+          cp android/app/build/outputs/apk/release/*.apk out/ 2>/dev/null || true
+          gzip -9 < android/app/build/outputs/mapping/release/mapping.txt > out/mapping.txt.gz || true # makes error reports of the shortened app readable
+          (cd out && sha256sum *.apk) > out/apk.txt 2>/dev/null || true
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with: {name: build, path: out, if-no-files-found: ignore, retention-days: 14}

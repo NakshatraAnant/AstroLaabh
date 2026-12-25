@@ -447,7 +447,9 @@ def best_sentence(statement: str, passage: str, room: int = 480) -> tuple[str, s
 NEEDS_EXPERT = {"benefit", "astrology"}
 
 
-SURE = 0.6  # the model must be at least this sure before an approved passage counts for or against a statement
+# The most likely answer counts from this certainty on. In the development pairs the right answer had at least 0.46 and a wrong one never more than 0.25.
+# The same question gives values up to 0.2 apart on different processors, so the limit lies between the two and not close to either.
+SURE = 0.45
 
 
 def _other_details(statement: str, passage: str) -> bool:
@@ -460,11 +462,12 @@ def from_text(draft: ClaimDraft, odds: dict[str, float] | None, fact: Fact | Non
     """Result for a statement compared with an approved passage by the model, or with nothing at all."""
     odds = odds or {}
     other = bool(fact) and _other_details(draft.statement, around or fact.source_text)
-    if fact and odds.get("supports", 0) >= SURE and not other:
+    answer = max(odds, key=odds.get) if fact and odds and max(odds.values()) >= SURE else None
+    if answer == "supports" and not other:
         return ClaimResult(draft, "supported", "An approved reference says the same.", "text", fact, odds["supports"])
-    if fact and odds.get("contradicts", 0) >= SURE:
+    if answer == "contradicts":
         return ClaimResult(draft, "contradicted", "An approved reference appears to say otherwise. Please confirm.", "text", fact, odds["contradicts"])
-    if fact and (odds.get("supports", 0) + odds.get("contradicts", 0) >= SURE):
+    if fact and odds and odds.get("unrelated", 0) < 0.5:
         why = "An approved reference deals with this, but with other details. Please compare them." if other else "An approved reference deals with this, but it is not clear whether it says the same. Please compare them."
         return ClaimResult(draft, "requires_expert_review" if draft.topic in NEEDS_EXPERT else "not_verifiable", why, "text", fact)
     if fact and not odds:

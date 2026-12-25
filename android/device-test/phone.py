@@ -1,0 +1,353 @@
+"""A phone seen from outside: its screen is read as text, touched, typed on and photographed.
+
+Only adb is used, Android's own tool. Nothing is built into the app for these tests, so the file that people install is the file that is tested.
+"""
+from __future__ import annotations
+
+import json
+import re
+import shlex
+import shutil
+import subprocess
+import time
+import traceback
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
+from pathlib import Path
+
+APP = "com.astrolaabh.intelligence"
+DUMP = "/data/local/tmp/astro-screen.xml"
+FLAGS = ("clickable", "enabled", "checked", "checkable", "selected", "focused", "scrollable", "password")
+
+
+class Missing(AssertionError):
+    """Something that a person would expect to see or to be able to press is not there."""
+
+
+class Node:
+    """One element of the screen."""
+
+    def __init__(self, xml: ET.Element, parent: Node | None):
+        a = xml.attrib
+        self.text, self.desc, self.package = " ".join(a.get("text", "").split()), " ".join(a.get("content-desc", "").split()), a.get("package", "")
+        self.kind, self.id = a.get("class", "").rsplit(".", 1)[-1], a.get("resource-id", "").rsplit("/", 1)[-1]
+        self.flags = {f for f in FLAGS if a.get(f) == "true"}
+        self.box = tuple(int(n) for n in re.findall(r"-?\d+", a.get("bounds", ""))) or (0, 0, 0, 0)
+        self.parent = parent
+
+    @property
+    def middle(self) -> tuple[int, int]:
+        return (self.box[0] + self.box[2]) // 2, (self.box[1] + self.box[3]) // 2
+
+    @property
+    def visible(self) -> bool:
+        return self.box[2] - self.box[0] > 2 and self.box[3] - self.box[1] > 2
+
+    def above(self, flag: str) -> Node | None:
+        """This element, or the nearest one around it, that can be pressed, scrolled and so on."""
+        node: Node | None = self
+        while node and flag not in node.flags:
+            node = node.parent
+        return node
+
+    def says(self, wanted: str | re.Pattern) -> bool:
+        return any(wanted.search(v) if isinstance(wanted, re.Pattern) else v == wanted for v in (self.text, self.desc) if v)
+
+
+def name(wanted: str | re.Pattern) -> str:
+    return f"“{wanted.pattern if isinstance(wanted, re.Pattern) else wanted}”"
+
+
+class Phone:
+    def __init__(self, serial: str | None = None, adb: str | None = None):
+        local = Path(__file__).resolve().parents[2] / ".toolchain" / "android-sdk" / "platform-tools"
+        self.program = adb or shutil.which("adb") or next((str(p) for p in (local / "adb.exe", local / "adb") if p.exists()), "adb")
+        self.chosen = ["-s", serial] if serial else []
+        self.interruptions: list[str] = []  # windows of the system that got in the way, for the report
+        self.level = int(self.shell("getprop ro.build.version.sdk"))
+        self.about = f"{self.shell('getprop ro.product.manufacturer')} {self.shell('getprop ro.product.model')}, Android {self.shell('getprop ro.build.version.release')} (API {self.level})"
+        self.emulator = self.shell("getprop ro.kernel.qemu") == "1" or self.shell("getprop ro.boot.qemu") == "1"
+
+    # ------------------------------------------------------------ adb
+
+    def adb(self, *parts: str, seconds: float = 90, check: bool = True) -> bytes:
+        done = subprocess.run([self.program, *self.chosen, *parts], capture_output=True, timeout=seconds)  # noqa: S603 - our own arguments
+        if check and done.returncode:
+            raise RuntimeError(f"adb {parts[0]} failed: {(done.stderr or done.stdout).decode(errors='replace').strip()[:400]}")
+        return done.stdout
+
+    def shell(self, command: str, seconds: float = 60, check: bool = False) -> str:
+        return self.adb("shell", command, seconds=seconds, check=check).decode("utf-8", "replace").replace("\r", "").strip()
+
+    # ------------------------------------------------------------ reading the screen
+
+    def screen(self) -> list[Node]:
+        """Everything that can be seen now, from top to bottom."""
+        for attempt in range(8):
+            raw = self.adb("exec-out", f"rm -f {DUMP}; uiautomator dump {DUMP} >/dev/null 2>&1; cat {DUMP} 2>/dev/null", check=False).decode("utf-8", "replace")
+            if "<hierarchy" in raw:
+                nodes: list[Node] = []
+
+                def walk(xml: ET.Element, parent: Node | None, found: list[Node] = nodes) -> None:
+                    node = Node(xml, parent)
+                    found.append(node)
+                    for child in xml:
+                        walk(child, node)
+
+                for child in ET.fromstring(raw[raw.index("<"):raw.rindex(">") + 1]):  # noqa: S314 - written by the phone's own tool
+                    walk(child, None)
+                stuck = next((n for n in nodes if re.search(r"isn.t responding|keeps stopping|has stopped", n.text)), None)
+                if stuck:
+                    self.interruptions.append(stuck.text)
+                    if re.search("AstroLaabh", stuck.text):
+                        raise Missing(f"Android says: {stuck.text}")
+                    choice = next((n for n in nodes if n.text in ("Wait", "Close app", "OK")), None)
+                    if choice:
+                        self.touch(choice)
+                    continue
+                if any(n.visible for n in nodes):
+                    return [n for n in nodes if n.visible]
+            time.sleep(0.4 + attempt / 4)
+        raise Missing("The screen could not be read")
+
+    def texts(self) -> list[str]:
+        return [t for n in self.screen() for t in (n.text or n.desc,) if t]
+
+    @property
+    def front(self) -> str:
+        """The app that is shown now."""
+        return self.screen()[0].package
+
+    @staticmethod
+    def pick(nodes: list[Node], wanted: str | re.Pattern, press: bool = False, field: bool = False) -> Node | None:
+        """The last match is the deepest one: a button below a heading with the same words, or the tab below the page title."""
+        found = [n for n in nodes if n.says(wanted) and (n.kind == "EditText") == field]
+        if press:
+            found = [n for n in found if (n.above("clickable") or n.above("checkable")) and "enabled" in (n.above("clickable") or n.above("checkable")).flags]
+        return found[-1] if found else None
+
+    def look(self, wanted: str | re.Pattern, press: bool = False, field: bool = False) -> Node | None:
+        return self.pick(self.screen(), wanted, press, field)
+
+    def wait(self, wanted: str | re.Pattern, seconds: float = 20, press: bool = False, field: bool = False) -> Node:
+        return self.wait_any([wanted], seconds, press, field)[1]
+
+    def wait_any(self, wanted: list[str | re.Pattern], seconds: float = 20, press: bool = False, field: bool = False) -> tuple[int, Node]:
+        """Waits until one of these is on the screen, and says which."""
+        started = time.monotonic()
+        while True:
+            nodes = self.screen()
+            for n, one in enumerate(wanted):
+                node = self.pick(nodes, one, press, field)
+                if node:
+                    return n, node
+            passed = time.monotonic() - started
+            if passed > seconds:
+                there = [n.text or n.desc for n in nodes if n.text or n.desc]
+                raise Missing(f"{' or '.join(map(name, wanted))} {'cannot be pressed' if press else 'is not on the screen'} after {seconds:.0f} s. The screen shows: {' | '.join(there)[:700]}")
+            time.sleep(min(6.0, 0.3 + passed / 15))  # looking costs the phone time, so long waits look less often
+
+    def gone(self, wanted: str | re.Pattern, seconds: float = 20) -> None:
+        end = time.monotonic() + seconds
+        while self.look(wanted):
+            if time.monotonic() > end:
+                raise Missing(f"{name(wanted)} is still on the screen after {seconds:.0f} s")
+            time.sleep(0.3)
+
+    # ------------------------------------------------------------ touching
+
+    def touch(self, node: Node, hold: bool = False) -> None:
+        x, y = node.middle
+        self.shell(f"input swipe {x} {y} {x} {y} 900" if hold else f"input tap {x} {y}")
+
+    def tap(self, wanted: str | re.Pattern, seconds: float = 20, hold: bool = False) -> Node:
+        node = self.wait(wanted, seconds, press=True)
+        self.touch(node, hold)
+        return node
+
+    def swipe(self, down: bool = True, nodes: list[Node] | None = None, share: float = 0.42) -> None:
+        """Moves the longest list on the screen by less than its height, slowly enough that it does not run on."""
+        nodes = nodes or self.screen()
+        lists = sorted((n for n in nodes if "scrollable" in n.flags and n.box[3] - n.box[1] > 200), key=lambda n: n.box[3] - n.box[1])
+        left, top, right, bottom = lists[-1].box if lists else (0, nodes[0].box[1], nodes[0].box[2], nodes[0].box[3])
+        x, high, low = left + (right - left) * 9 // 10, top + int((bottom - top) * (0.5 - share / 2)), top + int((bottom - top) * (0.5 + share / 2))
+        self.shell(f"input swipe {x} {low if down else high} {x} {high if down else low} 650")
+
+    @staticmethod
+    def _sign(nodes: list[Node]) -> list:
+        return [(n.text, n.desc, n.box) for n in nodes if n.text or n.desc]
+
+    def bring(self, wanted: str | re.Pattern, press: bool = False, field: bool = False, up: bool = True, most: int = 40) -> Node:
+        """Scrolls until it can be seen: first down to the end, then up to the start."""
+        for down in (True, False) if up else (True,):
+            before: list = []
+            for _ in range(most):
+                nodes = self.screen()
+                node = self.pick(nodes, wanted, press, field)
+                if node:
+                    return node
+                now = self._sign(nodes)
+                if now == before:
+                    break
+                before = now
+                self.swipe(down, nodes)
+        raise Missing(f"{name(wanted)} is nowhere on this page{', or it cannot be pressed' if press else ''}. Visible now: {' | '.join(self.texts())[:500]}")
+
+    def go(self, wanted: str | re.Pattern, up: bool = True) -> Node:
+        """Scrolls to it and presses it."""
+        node = self.bring(wanted, press=True, up=up)
+        self.touch(node)
+        return node
+
+    def top(self) -> None:
+        before: list = []
+        for _ in range(40):
+            nodes = self.screen()
+            now = self._sign(nodes)
+            if now == before:
+                return
+            before = now
+            self.swipe(False, nodes, share=0.6)
+
+    def read(self) -> list[str]:
+        """The whole page as text, from the first line to the last."""
+        self.top()
+        found: list[str] = []
+        before: list = []
+        for _ in range(60):
+            nodes = self.screen()
+            now = self._sign(nodes)
+            if now == before:
+                break
+            before = now
+            for n in nodes:
+                for t in {n.text, n.desc}:
+                    if t and t not in found[-80:]:
+                        found.append(t)
+            self.swipe(True, nodes)
+        return found
+
+    def back(self) -> None:
+        self.shell("input keyevent 4")
+
+    # ------------------------------------------------------------ typing
+
+    def typed(self, label: str, text: str, clear: bool = True, secret: bool = False, end: bool = False) -> None:
+        """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb."""
+        field = self.bring(label, field=True)
+        self.touch(field)
+        self.wait_focus(label)
+        if end or (clear and field.text):
+            self.shell("input keyevent " + " ".join(["20"] * 12) + " 123")  # to the end of the last line
+        if clear and field.text:
+            self.shell("input keyevent " + " ".join(["67"] * (len(field.text) + 2)))
+        for at in range(0, len(text), 60):  # long lines get lost on slow phones
+            self.shell("input text " + shlex.quote(text[at:at + 60].replace(" ", "%s")))
+        self.hide_keyboard()
+        shown = self.wait(label, field=True).text
+        if secret:
+            if len(shown) != len(text):
+                raise Missing(f"The field “{label}” holds {len(shown)} characters instead of {len(text)}")
+        elif (" ".join(text.split()) != shown) if clear else (" ".join(text.split()) not in shown):
+            raise Missing(f"The field “{label}” shows “{shown}” instead of “{text}”")
+
+    def wait_focus(self, label: str) -> None:
+        end = time.monotonic() + 8
+        while time.monotonic() < end:
+            node = self.look(label, field=True)
+            if node and "focused" in node.flags:
+                return
+            time.sleep(0.3)
+        raise Missing(f"The field “{label}” does not accept text")
+
+    def hide_keyboard(self) -> None:
+        if "mInputShown=true" in self.shell("dumpsys input_method"):
+            self.back()
+            time.sleep(0.5)
+
+    # ------------------------------------------------------------ files, pictures and settings
+
+    def put(self, *files: Path) -> None:
+        """Copies files into the phone's Download folder, where people keep what they received."""
+        for f in files:
+            self.adb("push", str(f), f"/sdcard/Download/{f.name}", seconds=180)
+            self.shell(f"touch /sdcard/Download/{shlex.quote(f.name)}")
+            if self.level < 30:
+                self.shell(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d {shlex.quote('file:///sdcard/Download/' + f.name)}")
+        if self.level >= 30:
+            self.shell("content call --uri content://media --method scan_volume --arg external_primary")
+
+    def choose(self, file: str) -> None:
+        """Finds a file in Android's own file picker."""
+        end = time.monotonic() + 20
+        while "documentsui" not in self.front:
+            if time.monotonic() > end:
+                raise Missing("Android's file picker did not open")
+            time.sleep(0.3)
+        node = self.look(file)
+        if not node:
+            self.tap(re.compile("^Show roots$"))
+            self.tap(re.compile("^Downloads$"))
+            time.sleep(1)
+            node = self.bring(file)
+        self.touch(node)
+        end = time.monotonic() + 15
+        while "documentsui" in self.front:
+            if time.monotonic() > end:
+                raise Missing(f"The file picker is still open after touching {file}")
+            time.sleep(0.3)
+
+    def picture(self, file: Path) -> None:
+        file.write_bytes(self.adb("exec-out", "screencap -p", check=False))
+
+    def start(self) -> int:
+        """Opens the app and returns how long it took, in milliseconds."""
+        out = self.shell(f"am start -W -n {APP}/.MainActivity")
+        return int((re.search(r"TotalTime: (\d+)", out) or [0, 0])[1])
+
+    def stop(self) -> None:
+        self.shell(f"am force-stop {APP}")
+
+    def network(self, on: bool) -> None:
+        self.shell(f"svc wifi {'enable' if on else 'disable'}; svc data {'enable' if on else 'disable'}")
+
+
+class Journal:
+    """What was done, how long it took, a picture of every step, and what went wrong."""
+
+    def __init__(self, folder: Path, phone: Phone):
+        self.folder, self.phone, self.rows, self.facts = folder, phone, [], {}
+        folder.mkdir(parents=True, exist_ok=True)
+        self.area = ""
+
+    @contextmanager
+    def step(self, title: str):
+        row = {"part": self.area, "step": title, "ok": False, "seconds": 0.0, "picture": f"{len(self.rows) + 1:03d}-{self.area}.png", "notes": []}
+        self.rows.append(row)
+        started = time.monotonic()
+        try:
+            yield row["notes"]
+            row["ok"] = True
+        except Exception as e:
+            row["problem"] = str(e) or type(e).__name__
+            stem = row["picture"].removesuffix(".png")
+            (self.folder / f"{stem}-problem.txt").write_text(
+                traceback.format_exc() + "\n\nScreen:\n" + self.phone.adb("exec-out", f"cat {DUMP}", check=False).decode("utf-8", "replace") + "\n\nCrashes:\n" + self.phone.shell("logcat -d -b crash -t 200"), encoding="utf-8")
+            raise
+        finally:
+            row["seconds"] = round(time.monotonic() - started, 1)
+            try:
+                self.phone.picture(self.folder / row["picture"])
+            except Exception as e:  # noqa: BLE001 - a missing picture must not hide the result
+                row["notes"].append(f"no picture: {e}")
+            print(f"{'ok  ' if row['ok'] else 'FAIL'} {row['seconds']:6.1f} s  {self.area}: {title}" + "".join(f"\n              {n}" for n in row["notes"]) + (f"\n              {row['problem']}" if not row["ok"] else ""), flush=True)
+            self.save()
+
+    def shot(self, name: str) -> None:
+        """One more picture in the middle of a step."""
+        self.phone.picture(self.folder / f"{len(self.rows):03d}-{self.area}-{name}.png")
+
+    def save(self) -> None:
+        good = sum(r["ok"] for r in self.rows)
+        result = {"phone": self.phone.about, "emulator": self.phone.emulator, "facts": self.facts, "passed": good, "failed": len(self.rows) - good, "interruptions": self.phone.interruptions, "steps": self.rows}
+        (self.folder / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
