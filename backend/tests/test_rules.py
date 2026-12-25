@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from app.core.config import get_settings
-from app.domain import asks, glossary, language, rubrics, scoring, slots
+from app.domain import asks, glossary, language, rubrics, scoring, slots, spelling
 from app.quality.reference import sample_knowledge
 from app.services import analysis, behaviours, consultation, llm, signals, verification
 from app.services.analysis import closest
@@ -546,6 +546,26 @@ def test_an_emoji_in_a_picture_is_pointed_out():
 
 
 # ---------------------------------------------------------------- what the first long consultation showed
+
+def test_an_observation_names_the_stone_it_means():
+    """In the summary for the customer the sentence stands alone, beside a stone that was recommended."""
+    def shared(*said: tuple[str, str]) -> list[str]:
+        return [o["text"] for o in consultation.chart_statements([Line(f"M{i}", role, text) for i, (role, text) in enumerate(said, 1)])]
+
+    unnamed = "The Sun is the lord of your ascendant, so this stone would not suit you."
+    named = "The Sun is the lord of your ascendant, so this stone [Blue Sapphire (Neelam)] would not suit you."
+    assert shared(("team", f"I do not recommend a blue sapphire for you. {unnamed}")) == [named]
+    assert shared(("customer", "Should I wear the blue sapphire?"), ("team", unnamed)) == [named]
+    assert shared(("customer", "Blue sapphire or ruby?"), ("team", unnamed)) == []
+    assert shared(("team", unnamed)) == []
+    assert shared(("team", "Mercury is weak in your chart.")) == ["Mercury is weak in your chart."]
+
+
+def test_a_split_possessive_is_joined():
+    assert spelling.usual("In kaviya, s chart, Venus is strong.") == "In kaviya's chart, Venus is strong."
+    assert spelling.usual("Vitamins A, B, S and T") == "Vitamins A, B, S and T"
+
+
 
 @pytest.mark.parametrize("text", [
     "On Tuesdays, when the shop is closed, we go to the temple.", "I pay them first and only then I look at what is left for me.", "Then both of them get what they want.", "When you treat them well, this period will treat you well.",

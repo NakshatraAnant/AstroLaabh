@@ -41,9 +41,13 @@ def _like(model: str, new: str) -> str:
     return new[:1].upper() + new[1:] if model[:1].isupper() else new
 
 
+_OWNED = re.compile(r"\b([^\W\d_]{3,}), ?s\b(?= [^\W\d_])")  # "Kaviya, s chart"
+
+
 def usual(text: str) -> str:
     """The same words in the spelling used in chats."""
     text = _BRAND.sub("AstroLaabh", text)
+    text = _OWNED.sub(r"\1's", text)
     text = _POLITE.sub(lambda m: f"{m[1]}jiye{m[2] or ''}", text)
     text = _REQUEST.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}iye{m[2] or ''}"), text)
     text = _FUTURE.sub(lambda m: _like(m[1], f"{_STEM.get(m[1].lower(), m[1].lower())}ye{m[2]}"), text)

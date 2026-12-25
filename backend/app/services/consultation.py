@@ -355,17 +355,29 @@ def _practice(remedy: Remedy, mentions: list[_Mention], lines: list[Line], at: d
 _ADVICE = re.compile(r"\b(?:wear|chant|donate|take|fast|puja|mantra|recommend|suggest|remedy|pehn\w*|pehen\w*|pahen\w*|jaap|daan|upay)\b|पहन|जाप|दान|उपाय", re.IGNORECASE)
 
 
+_THIS_STONE = re.compile(r"\b(?:this|that|such an?|yeh?|yah|woh?|vah|is|us)\s+(?:gem(?:stone)?|stone|ring|ratna?|nagina|nag|patt?har|angoothi|anguthi)\b|(?:यह|ये|वह|वो|इस|उस)\s+(?:रत्न|पत्थर|अंगूठी)", re.IGNORECASE)
+
+
+def _with_name(sentence: str, line: Line, before: Line | None) -> str | None:
+    """"This stone would not suit you" alone says nothing, and beside another stone it misleads. None when it is not clear which stone is meant."""
+    this = _THIS_STONE.search(sentence)
+    if not this or g.keys("gemstone", sentence):
+        return sentence
+    named = g.keys("gemstone", line.text) or (g.keys("gemstone", before.text) if before else [])
+    return f"{sentence[:this.end()]} [{g.label('gemstone', named[0])}]{sentence[this.end():]}" if len(named) == 1 else None
+
+
 def chart_statements(lines: list[Line]) -> list[dict]:
     """What the astrologer said about the chart, word for word. Remedies and advice are listed elsewhere."""
     from .verification import _CHART
 
     out = []
-    for line in lines:
+    for i, line in enumerate(lines):
         if line.role != "team":
             continue
         for sentence in language.sentences(line.text):
             plain = " ".join(sentence.split())
-            if not plain.endswith("?") and g.keys("planet", plain) and _CHART.search(plain) and not _ADVICE.search(plain):
+            if not plain.endswith("?") and g.keys("planet", plain) and _CHART.search(plain) and not _ADVICE.search(plain) and (plain := _with_name(plain, line, lines[i - 1] if i else None)):
                 out.append({"text": plain, "refs": [line.ref]})
     return out[:6]
 
