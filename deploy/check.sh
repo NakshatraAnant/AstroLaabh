@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds and starts the test server in containers, uses it, makes and restores a backup, and stops it again.
+# Builds and starts the test server in containers, uses it, loses everything, recovers from a backup, and stops it again.
 # Runs on GitHub after every push. Also useful on a new server before the real installation. Needs Docker and about 12 GB of free disk space.
 # Usage: bash deploy/check.sh
 set -euo pipefail
@@ -7,24 +7,23 @@ cd "$(dirname "$0")"
 for file in .env server.env database.env; do
   if [ -e "$file" ]; then echo "deploy/$file exists. This check only runs in a fresh copy of the project, so that it never touches a real installation." >&2; exit 1; fi
 done
-compose() { docker compose -f compose.yml -f compose.testing.yml "$@"; }
+export COMPOSE_FILE=compose.yml:compose.testing.yml
+compose() { docker compose "$@"; }
 step() { echo; echo "== $*"; }
 finish() {
   code=$?
   if [ $code -ne 0 ]; then compose ps -a || true; compose logs --tail 60 || true; fi
   compose down --volumes --remove-orphans > /dev/null 2>&1 || true
-  rm -f .env server.env database.env
+  rm -rf .env server.env database.env "$outside"
   exit $code
 }
 trap finish EXIT
+outside="$(mktemp -d)"
 
 bash ./new-secrets.sh localhost check@example.com "Check" > /dev/null
-step "Building the image"
-compose build --quiet
+step "Building the image, fetching the models, preparing the database and starting"
+bash ./start-testing.sh
 docker image inspect astrolaabh/server:1.0.0 --format 'Image size: {{.Size}} bytes, runs as {{.Config.User}}'
-
-step "Fetching the models, preparing the database and starting"
-compose up -d --wait --wait-timeout 1500
 compose ps
 
 step "HTTPS through the proxy, with the certificate that the app would accept"
@@ -60,18 +59,48 @@ sql() { compose exec -T db psql -h 127.0.0.1 -U postgres -d astrolaabh -Atc "$1"
 [ "$(sql 'select count(*) from analyses where model_version_id is null')" = 0 ] || { echo "An analysis was made without the language model"; exit 1; }
 sql "select 'Analysed with ' || v.model_key || ', score ' || coalesce(round(a.overall_score::numeric, 1)::text, 'none') || ', ' || (a.timings->>'model_calls') || ' questions to the model in ' || (a.timings->>'model_seconds') || ' s' from analyses a join model_versions v on v.id = a.model_version_id"
 
-step "Backup, check and restore into a new database"
-compose exec -T backup sh -c 'python -m app.backup create --folder /backups'
-folder="$(compose exec -T backup sh -c 'ls -d /backups/astrolaabh-*Z | tail -1' | tr -d '\r')"
-compose exec -T db createdb -h 127.0.0.1 -U postgres -O astro_owner -T template0 astrolaabh_restored
-compose exec -T backup python -m app.backup restore "$folder" --into astrolaabh_restored --files /srv/.runtime/restored
-count() { compose exec -T db psql -h 127.0.0.1 -U postgres -d "$1" -Atc "select count(*) from utterances"; }
-[ "$(count astrolaabh)" = "$(count astrolaabh_restored)" ] && [ "$(count astrolaabh)" -gt 0 ] && echo "The restored database holds the same $(count astrolaabh) messages"
-
 step "A restart keeps everything"
 compose restart api worker > /dev/null
 for _ in $(seq 40); do curl -fsSk https://localhost/ready > /dev/null 2>&1 && break; sleep 2; done
 curl -fsSk https://localhost/ready; echo
 docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
+
+step "The worst case: a new, empty server, and only the saved secrets and one backup are left"
+messages() { sql "select count(*) from utterances"; }
+before="$(messages)"
+[ "$before" -gt 0 ]
+compose exec -T backup python -m app.backup create --folder /backups
+name="$(compose exec -T backup sh -c 'ls -1 /backups | tail -1' | tr -d '\r')"
+compose exec -T backup tar -c -C /backups "$name" > "$outside/backup.tar"
+compose down > /dev/null 2>&1
+docker volume rm astrolaabh-testing_database astrolaabh-testing_files astrolaabh-testing_runtime astrolaabh-testing_backups > /dev/null
+bash ./start-testing.sh
+[ "$(messages)" = 0 ] && echo "The new server knows no messages"
+compose exec -T backup tar -x -C /backups < "$outside/backup.tar"
+bash ./recover.sh "$name"
+[ "$(messages)" = "$before" ] && echo "All $before messages are back"
+compose exec -T api python - <<'PY'
+import hashlib
+
+import httpx
+from sqlalchemy import select
+
+from app import models as m
+from app.core import storage
+from app.core.db import session_scope
+from app.demo import Phone
+
+with session_scope() as s:
+    files = [tuple(row) for table in (m.Media, m.KnowledgeVersion) for row in s.execute(select(table.storage_key, table.size, table.sha256))]
+assert files, "no stored files"
+for key, size, digest in files:
+    assert hashlib.sha256(storage.read_all(key, size)).hexdigest() == digest, key
+print(f"All {len(files)} stored files open and are unchanged")
+with httpx.Client(base_url="http://127.0.0.1:8000", timeout=60) as http:
+    phone = Phone(http, "demo.manager@example.com")
+    found = phone("GET", "/conversations?demo=true")
+    assert found["total"] > 0 and phone("GET", "/audit/verify")["intact"]
+    print(f"A manager sees {found['total']} conversations again, and the audit history is complete")
+PY
 echo
 echo "The container setup works."

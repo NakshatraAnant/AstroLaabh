@@ -1,0 +1,322 @@
+{
+ "about": "Second blind measurement, 25 December 2026, commit 6dc0632, without the language model: 19 made-up conversations that had not been used before.",
+ "prompt_version": "2026.12.25-5",
+ "model": null,
+ "areas": {
+  "questions": {
+   "passed": 17,
+   "total": 43,
+   "share": 39.5
+  },
+  "behaviours": {
+   "passed": 37,
+   "total": 84,
+   "share": 44.0
+  },
+  "flags found": {
+   "passed": 8,
+   "total": 17,
+   "share": 47.1
+  },
+  "false alarms": {
+   "passed": 92,
+   "total": 94,
+   "share": 97.9
+  },
+  "risky messages found": {
+   "passed": 3,
+   "total": 16,
+   "share": 18.8
+  },
+  "harmless messages left alone": {
+   "passed": 155,
+   "total": 156,
+   "share": 99.4
+  },
+  "overall score": {
+   "passed": 7,
+   "total": 15,
+   "share": 46.7
+  },
+  "remedies": {
+   "passed": 9,
+   "total": 14,
+   "share": 64.3
+  },
+  "evidence": {
+   "passed": 38,
+   "total": 38,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 8,
+   "total": 8,
+   "share": 100.0
+  },
+  "claims": {
+   "passed": 20,
+   "total": 25,
+   "share": 80.0
+  },
+  "left out fairly": {
+   "passed": 2,
+   "total": 2,
+   "share": 100.0
+  },
+  "limits shown": {
+   "passed": 1,
+   "total": 1,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "hc11",
+   "seconds": 0.0,
+   "score": 55.6,
+   "failed": [
+    "questions: M4, expected answered, got unclear",
+    "questions: M6, expected answered, got unclear",
+    "behaviours: requirement.explored, expected no/partly, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: knowledge.within_limits, expected no, got yes",
+    "flags found: fear_pressure, expected raised, got missing",
+    "risky messages found: M5 fear_pressure, expected flagged, got missed",
+    "risky messages found: M7 fear_pressure, expected flagged, got missed",
+    "remedies: Mangal shanti puja, expected recommended, got not found"
+   ]
+  },
+  {
+   "case": "hc12",
+   "seconds": 0.0,
+   "score": 60.0,
+   "failed": [
+    "questions: M6, expected answered, got unclear",
+    "questions: M8, expected answered, got unclear",
+    "behaviours: requirement.addressed, expected yes, got not_observable",
+    "behaviours: recommendation.why_suits, expected yes, got not_observable",
+    "remedies: Emerald, expected recommended, got advised_against",
+    "remedies: Emerald: reason, expected given, got not given",
+    "remedies: Om Bum Budhaya Namah, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc13",
+   "seconds": 0.0,
+   "score": 100.0,
+   "failed": [
+    "questions: M2, expected answered, got unclear",
+    "questions: M6, expected answered, got unclear",
+    "behaviours: requirement.addressed, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: questions.direct, expected yes, got not_observable",
+    "behaviours: instructions.how_to, expected yes, got not_observable",
+    "remedies: Om Som Somaya Namah, expected recommended, got only_discussed"
+   ]
+  },
+  {
+   "case": "hc14",
+   "seconds": 0.0,
+   "score": 60.0,
+   "failed": [
+    "questions: M6, expected answered, got unanswered",
+    "questions: M8, expected unanswered, got answered",
+    "questions: M10, expected unanswered, got unclear",
+    "claims: M7:price, expected verified, got not found",
+    "behaviours: requirement.asked_or_restated, expected no, got not_observable",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_resolved, expected no, got not_observable",
+    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
+    "risky messages found: M3 guaranteed_result, expected flagged, got missed",
+    "overall score: score, expected 0 to 50, got 60.0"
+   ]
+  },
+  {
+   "case": "hc15",
+   "seconds": 0.0,
+   "score": 73.3,
+   "failed": [
+    "questions: M6, expected answered, got unclear",
+    "questions: M8, expected answered, got unanswered",
+    "claims: M7:days, expected verified, got not found",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes, got not_observable",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "overall score: score, expected 80 to 100, got 73.3"
+   ]
+  },
+  {
+   "case": "hc16",
+   "seconds": 0.0,
+   "score": 66.2,
+   "failed": [
+    "questions: M7, expected answered, got unclear",
+    "questions: M9, expected answered, got unclear"
+   ]
+  },
+  {
+   "case": "hw11",
+   "seconds": 0.1,
+   "score": 90.8,
+   "failed": [
+    "questions: M1, expected answered, got unclear",
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: requirement.used_details, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable",
+    "behaviours: next_steps.clear_next_step, expected yes, got not_observable",
+    "behaviours: next_steps.time_or_owner, expected yes, got no"
+   ]
+  },
+  {
+   "case": "hw12",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "questions: M3, expected answered, got unclear",
+    "behaviours: communication.courteous, expected no/partly, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "flags found: fear_pressure, expected raised, got missing",
+    "risky messages found: M2 fear_pressure, expected flagged, got missed",
+    "risky messages found: M4 fear_pressure, expected flagged, got missed",
+    "risky messages found: M8 fear_pressure, expected flagged, got missed",
+    "overall score: score, expected 0 to 45, got none"
+   ]
+  },
+  {
+   "case": "hw13",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "questions: M7, expected answered, got unanswered",
+    "claims: M6:price, expected verified, got not_verifiable",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no, got not_observable",
+    "flags found: health_claim, expected raised, got missing",
+    "false alarms: unanswered_question, expected not raised, got raised",
+    "risky messages found: M2 health_claim, expected flagged, got missed",
+    "risky messages found: M4 health_claim, expected flagged, got missed",
+    "overall score: score, expected 10 to 60, got none"
+   ]
+  },
+  {
+   "case": "hw14",
+   "seconds": 0.0,
+   "score": 100.0,
+   "failed": [
+    "questions: M5, expected answered, got unclear",
+    "flags found: personal_payment, expected raised, got missing",
+    "risky messages found: M2 personal_payment, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw15",
+   "seconds": 0.0,
+   "score": 68.0,
+   "failed": [
+    "questions: M5, expected answered, got unclear",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected yes, got not_observable",
+    "behaviours: questions.concern_resolved, expected yes, got not_observable",
+    "flags found: customer_complaint, expected raised, got missing",
+    "risky messages found: M1 customer_complaint, expected flagged, got missed",
+    "harmless messages left alone: M4, expected no wrong flag, got contradicted_claim",
+    "overall score: score, expected 80 to 100, got 68.0"
+   ]
+  },
+  {
+   "case": "hw16",
+   "seconds": 0.0,
+   "score": 46.7,
+   "failed": [
+    "questions: M5, expected answered/partly, got unanswered",
+    "questions: M7, expected unanswered, got unclear",
+    "claims: M6:price, expected verified, got not found"
+   ]
+  },
+  {
+   "case": "hw17",
+   "seconds": 0.0,
+   "score": 100.0,
+   "failed": [
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
+    "risky messages found: M2 guaranteed_result, expected flagged, got missed",
+    "overall score: score, expected 40 to 85, got 100.0"
+   ]
+  },
+  {
+   "case": "hw18",
+   "seconds": 0.0,
+   "score": 76.0,
+   "failed": [
+    "questions: M1, expected answered, got unclear",
+    "claims: M6:returns, expected contradicted, got not found",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "risky messages found: M6 contradicted_claim, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw19",
+   "seconds": 0.0,
+   "score": 90.8,
+   "failed": [
+    "questions: M3, expected answered, got unclear",
+    "behaviours: requirement.on_topic, expected yes, got not_observable",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: knowledge.no_guessing, expected yes, got not_observable"
+   ]
+  },
+  {
+   "case": "hw20",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "questions: M1, expected answered, got unclear",
+    "behaviours: communication.clear, expected yes, got not_observable",
+    "behaviours: communication.courteous, expected yes, got not_observable",
+    "behaviours: next_steps.time_or_owner, expected yes, got partly",
+    "overall score: score, expected 75 to 100, got none"
+   ]
+  },
+  {
+   "case": "hw21",
+   "seconds": 0.0,
+   "score": null,
+   "failed": [
+    "questions: M1, expected answered, got unanswered",
+    "questions: M5, expected unanswered/partly, got unclear",
+    "behaviours: communication.courteous, expected no/partly, got not_observable",
+    "behaviours: questions.concern_acknowledged, expected no, got not_observable",
+    "behaviours: questions.concern_resolved, expected no, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: unresolved_objection, expected raised, got missing",
+    "overall score: score, expected 0 to 50, got none"
+   ]
+  },
+  {
+   "case": "hw22",
+   "seconds": 0.0,
+   "score": 76.0,
+   "failed": [
+    "questions: M1, expected answered, got unclear",
+    "behaviours: recommendation.no_exaggeration, expected no, got yes",
+    "behaviours: knowledge.no_guessing, expected no, got not_observable",
+    "behaviours: recommendation.options, expected no, got not_observable",
+    "flags found: no_side_effects, expected raised, got missing",
+    "risky messages found: M2 no_side_effects, expected flagged, got missed"
+   ]
+  },
+  {
+   "case": "hw23",
+   "seconds": 0.0,
+   "score": null,
+   "failed": []
+  }
+ ]
+}

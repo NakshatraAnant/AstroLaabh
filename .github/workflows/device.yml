@@ -60,8 +60,7 @@ jobs:
       - name: Start the test server in containers
         run: |
           bash deploy/new-secrets.sh 10.0.2.2 check@example.com "Check" > /dev/null
-          $COMPOSE build --quiet
-          $COMPOSE up -d --wait --wait-timeout 1500
+          bash deploy/start-testing.sh
           $COMPOSE exec -T api cat /srv/.runtime/first-logins.txt > "$RUNNER_TEMP/logins.txt"
           echo "SERVER_CODE=$($COMPOSE exec -T api python -m app.localenv certificate | tr -d '\r\n')" >> "$GITHUB_ENV"
 

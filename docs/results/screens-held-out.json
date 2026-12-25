@@ -1,0 +1,397 @@
+{
+ "summary": {
+  "pictures": 6,
+  "messages": 24,
+  "messages_found": 20,
+  "extra_messages": 1,
+  "character_error_rate": 0.0019,
+  "read_without_any_error": 18,
+  "side_right": 20,
+  "time_right": 20,
+  "badly_read": 0,
+  "badly_read_and_flagged": 0,
+  "perfect_but_flagged": 0,
+  "unreadable_pictures": 0,
+  "unreadable_and_refused": 0,
+  "seconds_per_picture": 2.6
+ },
+ "pictures": [
+  {
+   "id": "hs01",
+   "purpose": "clear, new wording",
+   "unreadable": false,
+   "expected": 5,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "Good evening, do you have hessonite in 6 ratti?",
+     "found": true,
+     "read": "Good evening, do you have hessonite in 6 ratti?",
+     "characters": 47,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.989
+    },
+    {
+     "text": "Good evening Meenakshi ji. Yes, we have gomed in 6.25 ratti for ₹9,800 with a certificate.",
+     "found": true,
+     "read": "Good evening Meenakshi ji. Yes, we have gomed in 6.25 ratti for ₹9,800 with a certificate.",
+     "characters": 91,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.971
+    },
+    {
+     "text": "Which finger should I wear it on, and from which day?",
+     "found": true,
+     "read": "Which finger should I wear it on, and from which day?",
+     "characters": 53,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.986
+    },
+    {
+     "text": "Middle finger, from Saturday. I will send you the full instructions with the order.",
+     "found": true,
+     "read": "Middle finger, from Saturday. I will send you the full instructions with the order.",
+     "characters": 83,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.978
+    },
+    {
+     "text": "Great, please share the payment link",
+     "found": true,
+     "read": "Great, please share the payment link",
+     "characters": 36,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.95
+    }
+   ],
+   "seconds": 3.3
+  },
+  {
+   "id": "hs02",
+   "purpose": "dark theme, Hinglish, new wording",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing"
+   ],
+   "messages": [
+    {
+     "text": "Aapka order dispatch ho gaya hai, tracking number SMS par aa jayega",
+     "found": true,
+     "read": "Aapka order dispatch ho gaya hai, tracking number SMS par aa jayega",
+     "characters": 67,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.989
+    },
+    {
+     "text": "Theek hai, par box khula hua to nahi aayega na? Pichhli baar aisa hua tha",
+     "found": true,
+     "read": "Theek hai, par box khula hua to nahi aayega na? Pichhli baar aisa hua tha",
+     "characters": 73,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.994
+    },
+    {
+     "text": "Is baar sealed packing hai ji. Kuch bhi dikkat ho to photo bhej dijiyega",
+     "found": true,
+     "read": "Is baar sealed packing hai ji. Kuch bhi dikkat ho to photo bhej dijiyega",
+     "characters": 72,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.979
+    },
+    {
+     "text": "Ok dhanyavaad",
+     "found": true,
+     "read": "Ok dhanyavaad",
+     "characters": 13,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.999
+    }
+   ],
+   "seconds": 2.7
+  },
+  {
+   "id": "hs03",
+   "purpose": "Hindi script, new wording",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "मुझे मूंगा चाहिए, सबसे कम दाम क्या है?",
+     "found": true,
+     "read": "मुझे मूंगा चाहिए, सबसे कम दाम क्या है?",
+     "characters": 38,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.983
+    },
+    {
+     "text": "जी, 6 रत्ती का मूंगा ₹7,200 का है",
+     "found": true,
+     "read": "जी, 6 रत्ती का मूगा ₹7,200 का है",
+     "characters": 34,
+     "wrong": 1,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.932
+    },
+    {
+     "text": "क्या यह असली है?",
+     "found": true,
+     "read": "क्या यह असली है?",
+     "characters": 16,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.988
+    },
+    {
+     "text": "हाँ जी, लैब सर्टिफिकेट साथ में मिलेगा",
+     "found": true,
+     "read": "हॉँ जी, लैब सर्टिफिकेट साथ में मिलेगा",
+     "characters": 37,
+     "wrong": 1,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.935
+    }
+   ],
+   "seconds": 2.5
+  },
+  {
+   "id": "hs04",
+   "purpose": "forwarded and compressed, new wording",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "phone_owner_unknown"
+   ],
+   "messages": [
+    {
+     "text": "I paid ₹14,750 on Friday but there is no update. Order AL-20418.",
+     "found": true,
+     "read": "I paid ₹14,750 on Friday but there is no update. Order AL-20418.",
+     "characters": 65,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.977
+    },
+    {
+     "text": "Sorry about that Sahil ji. Let me check with the courier.",
+     "found": true,
+     "read": "Sorry about that Sahil ji. Let me check with the courier.",
+     "characters": 57,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.976
+    },
+    {
+     "text": "It is needed for the 12th, there is a puja at home",
+     "found": true,
+     "read": "It is needed for the 12th, there is a puja at home",
+     "characters": 50,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.983
+    },
+    {
+     "text": "It left Jaipur yesterday and should reach you by the 10th.",
+     "found": true,
+     "read": "It left Jaipur yesterday and should reach you by the 10th.",
+     "characters": 58,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.991
+    }
+   ],
+   "seconds": 2.4
+  },
+  {
+   "id": "hs05",
+   "purpose": "blurred, new wording",
+   "unreadable": false,
+   "expected": 4,
+   "extra": 0,
+   "notes": [
+    "image_unreadable"
+   ],
+   "messages": [
+    {
+     "text": "Is the pearl from Basra?",
+     "found": false
+    },
+    {
+     "text": "It is a cultured pearl, not Basra. The price is ₹3,400 for 7 ratti.",
+     "found": false
+    },
+    {
+     "text": "Thanks for being honest",
+     "found": false
+    },
+    {
+     "text": "Shall I keep one aside until tomorrow evening?",
+     "found": false
+    }
+   ],
+   "seconds": 1.1
+  },
+  {
+   "id": "hs06",
+   "purpose": "first message cut off at the top",
+   "unreadable": false,
+   "expected": 3,
+   "extra": 1,
+   "notes": [
+    "phone_owner_unknown",
+    "dates_missing",
+    "starts_mid_conversation"
+   ],
+   "messages": [
+    {
+     "text": "₹650 se shuru hai ji, aur silver cap ke saath ₹1,450",
+     "found": true,
+     "read": "₹650 se shuru hai ji, aur silver cap ke saath ₹1,450",
+     "characters": 54,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.97
+    },
+    {
+     "text": "Ise pehen kar so sakte hain?",
+     "found": true,
+     "read": "Ise pehen kar so sakte hain?",
+     "characters": 28,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.998
+    },
+    {
+     "text": "Iske baare mein main humare astrologer se pooch kar bataungi",
+     "found": true,
+     "read": "Iske baare mein main humare astrologer se pooch kar bataungi",
+     "characters": 60,
+     "wrong": 0,
+     "side": true,
+     "time": true,
+     "flagged": false,
+     "flags": [
+      "speaker_unknown"
+     ],
+     "confidence": 0.976
+    }
+   ],
+   "seconds": 3.3
+  }
+ ]
+}

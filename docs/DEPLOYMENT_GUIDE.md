@@ -86,13 +86,15 @@ flowchart LR
 ```bash
 cd deploy
 ./new-secrets.sh localhost you@example.com "Your Name"
-docker compose -f compose.yml -f compose.testing.yml up -d --build --wait
+./start-testing.sh
 docker compose -p astrolaabh-testing exec api python -m app.localenv certificate       # compare this code in the app
 docker compose -p astrolaabh-testing exec api cat /srv/.runtime/first-logins.txt       # demo accounts
 docker compose -p astrolaabh-testing exec api python -m app.demo load --server http://127.0.0.1:8000
 ```
 
-`bash deploy/check.sh` does all of this in a fresh copy of the project, tests a backup and removes everything again.
+`bash deploy/check.sh` does all of this in a fresh copy of the project, recovers a backup on an empty server and removes everything again.
+
+If the start stops with “address already in use”, another program uses port 80 or 443. `sudo ss -ltnp` shows which one.
 
 ## 4. Development on Windows
 
@@ -129,7 +131,7 @@ powershell -ExecutionPolicy Bypass -File scripts\android.ps1 :app:assembleReleas
 3. `docker compose up -d --build --wait`. Database changes run before the new version starts.
 4. Check System state in the app and run the quality tests (More, AI quality tests).
 
-To go back, check out the earlier version and start it. When the database was changed as well, restore the backup into a new database first ([OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) describes each step).
+To go back, check out the earlier version, build it with `docker compose build`, then run `./recover.sh` with the name of the backup from step 1. It brings back the data and the tables of that time ([OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md#going-back-to-a-backup)).
 
 A change of model, prompt, rubric, rule or approved knowledge starts the quality tests by itself, so a worse result is seen before people rely on it.
 
