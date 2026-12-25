@@ -56,6 +56,15 @@
   "recommendation"
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [],
+  "may": [
+   [
+    "M2",
+    "customer_complaint"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

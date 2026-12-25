@@ -60,6 +60,15 @@
   "recommendation"
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [],
+  "may": [
+   [
+    "M1",
+    "customer_complaint"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

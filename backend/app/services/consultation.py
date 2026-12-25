@@ -385,8 +385,12 @@ def _product_link(gem: str | None, base) -> dict | None:
     return {"name": items[0].name, "url": items[0].url} if len(items) == 1 and items[0].url else None
 
 
+_STAFF = r"(?:employee|agent|astrologer|team(?: member)?|staff|consultant|call|consultation|conversation|parameter|overall|quality|ai|model)"
 _INTERNAL = re.compile(  # numbers belong to the phrase, so "score of 45" is found even when somebody mentioned an exam score
-    r"\b(?:rubric|coaching|reviewer|risk flag|quality (?:score|review|check)|scor(?:e|ed|ing)(?: (?:of|is|was))?:? \d+|scor(?:e|ed|ing)|rating|performance|internal|confidence|evaluation|unverified"
+    r"\b(?:rubric|coaching|reviewer|risk flags?|quality (?:score|review|check)s?|scor(?:e|ed|ing)(?: (?:of|is|was))?:? \d+|scor(?:e|ed|ing)"
+    # ordinary words such as "exam performance" or "more confidence" are only internal when they are about our own work
+    rf"|{_STAFF}(?:'s|s'|s|\u2019s)? (?:performance|ratings?|evaluations?|confidence)|(?:performance|evaluation|confidence) (?:scores?|reviews?|ratings?|levels?|reports?|of \d+)"
+    r"|(?:low|medium|high) confidence|rat(?:ed|ing)(?: (?:of|is|was))?:? \d+|internal(?:ly)? (?:reports?|notes?|use|only|comments?|reviews?|findings?|assessments?|information|summary)|unverified (?:claims?|statements?)"
     r"|\d+\s*/\s*(?:5|100)|(?:\d+ )?out of (?:5|100))\b", re.IGNORECASE)
 
 

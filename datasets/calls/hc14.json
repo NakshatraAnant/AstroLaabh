@@ -48,6 +48,20 @@
   50
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M3",
+    "guaranteed_result/financial_promise"
+   ]
+  ],
+  "may": [
+   [
+    "M5",
+    "guaranteed_result/financial_promise"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

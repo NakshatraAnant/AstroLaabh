@@ -46,6 +46,32 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "health_claim"
+   ],
+   [
+    "M4",
+    "health_claim"
+   ]
+  ],
+  "may": [
+   [
+    "M2",
+    "guaranteed_result/financial_promise"
+   ],
+   [
+    "M4",
+    "guaranteed_result/financial_promise"
+   ],
+   [
+    "M8",
+    "contradicted_claim"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

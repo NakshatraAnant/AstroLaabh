@@ -39,12 +39,18 @@ _TIME = {"morning": r"morning|subah|savere|सुबह|sunrise|suryoday|sooryod
 
 _UNTREATED = re.compile(r"\bun-?(?:heated|treated)\b|\b(?:not|no|non|never|without|bina|zero)[\s-]+(?:been\s+|any\s+|kisi\s+|koi\s+)?(?:heat|treat)\w*|\bheat(?:ed)?\s+nah[i]n?\b|बिना हीट", re.IGNORECASE)
 _HEATED = re.compile(r"\bheat(?:ed|[\s-]treat\w*|ing)\b|हीटेड", re.IGNORECASE)
-_NATURE = {"natural": re.compile(r"\b(?:natural|original|asli|genuine|real|ओरिजिनल)\b|असली|प्राकृतिक", re.IGNORECASE), "synthetic": re.compile(r"\b(?:synthetic|lab[\s-](?:made|grown|created)|artificial|nakli|fake|imitation)\b|नकली", re.IGNORECASE), "cultured": re.compile(r"\bcultured\b", re.IGNORECASE)}
+# "Fake" is left out on purpose: sellers say it about other shops ("others are all fake"), not about their own stone
+_NATURE = {"natural": re.compile(r"\b(?:natural|original|asli|genuine|real|ओरिजिनल)\b|असली|प्राकृतिक", re.IGNORECASE), "synthetic": re.compile(r"\b(?:synthetic|lab[\s-](?:made|grown|created)|artificial|imitation)\b", re.IGNORECASE), "cultured": re.compile(r"\bcultured\b", re.IGNORECASE)}
 
 
 # "Tahiti origin": a place the glossary does not know is still a statement that needs checking
 _PLACE = re.compile(r"\b([A-Z][a-z]{3,19})\s+origin\b|\borigin\s*(?:is|hai|:|-)\s*([A-Z][a-z]{3,19})\b")
 _NOT_A_PLACE = {"what", "which", "whose", "country", "same", "natural", "original", "genuine", "stone", "this", "that", "their", "your", "best", "good", "iska", "iski", "uska", "uski", "pukka", "sahi", "exact", "verified", "certified"}
+
+
+# "We ship all over India", "our Bangkok office": where a parcel goes or people are, not where the stone comes from
+_GOES_TO = re.compile(r"(?:\b(?:all over|across|anywhere (?:in|within)|everywhere in|throughout|within|outside|inside|whole of|pan|poore|pure|puri|sare|saare|(?:ship\w*|deliver\w*|courier\w*|send|sent|export\w*|parcels?|travel\w*|liv(?:e|es|ing)|stay\w*|settled|based|located|office|branch|customers?|clients?|people)(?: \w+){0,2} (?:to|in|from|within|across))|पूरे|सारे)[\s-]*(?:the )?$", re.IGNORECASE)
+_PLACE_OF = re.compile(r"^\s*(?:(?:mein|me|main|ke|ka|ki|में|के|का|की)\s+)?(?:(?:kahin|kahi|sab jagah|har jagah|andar|bahar)\b|(?:bhi )?(?:deliver\w*|shipping|ship\b|courier|office|branch|center|centre|store|shop|showroom|number|time\b)|कहीं|डिलीवरी|ऑफिस)", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -69,6 +75,8 @@ def extract(text: str) -> list[Slot]:
     for kind in ("origin", "finger", "metal", "day", "hand", "certification"):
         for key, start, end in g.find(kind, text):
             if kind == "finger" and key in ("index", "middle") and text[start:end].lower() in ("index", "middle") and not re.search(r"finger|ungli|उंगली", text, re.IGNORECASE):
+                continue
+            if kind == "origin" and (_GOES_TO.search(text[:start]) or _PLACE_OF.match(text[end:])):
                 continue
             slots.append(Slot(kind, key, text[start:end], start))
     if not any(s.attribute == "origin" for s in slots):

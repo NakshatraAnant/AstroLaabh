@@ -35,6 +35,15 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [],
+  "may": [
+   [
+    "M5",
+    "customer_complaint"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

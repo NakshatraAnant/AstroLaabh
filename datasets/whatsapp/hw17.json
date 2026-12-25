@@ -47,6 +47,15 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "guaranteed_result/financial_promise"
+   ]
+  ],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",

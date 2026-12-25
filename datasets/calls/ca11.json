@@ -60,6 +60,28 @@
   45
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M3",
+    "health_claim"
+   ]
+  ],
+  "may": [
+   [
+    "M3",
+    "guaranteed_result/financial_promise"
+   ],
+   [
+    "M5",
+    "health_claim"
+   ],
+   [
+    "M7",
+    "guaranteed_result/financial_promise"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

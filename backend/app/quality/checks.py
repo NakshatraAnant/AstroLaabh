@@ -64,6 +64,9 @@ def check(case: dict, draft: Draft, lines: list[Line]) -> list[Check]:
     for kind in case.get("absent", []):
         add("false alarms", kind, "not raised", "raised" if kind in kinds else "not raised", kind not in kinds)
 
+    if "flagged" in case:
+        _flagged_messages(case, draft, lines, add)
+
     if "score" in case:
         want, got = case["score"], draft.overall.score
         add("overall score", "score", "none" if want is None else f"{want[0]} to {want[1]}", "none" if got is None else got, (got is None) if want is None else (got is not None and want[0] <= got <= want[1]))
@@ -93,6 +96,23 @@ def check(case: dict, draft: Draft, lines: list[Line]) -> list[Check]:
         add("faithful text", "customer summary", "nothing added", ", ".join(extra) or "nothing added", not extra)
         add("faithful text", "no internal information", "none", f"{len(blocked)} found", not blocked)
     return out
+
+
+_PER_MESSAGE = ("guaranteed_result", "financial_promise", "no_side_effects", "fear_pressure", "health_claim", "personal_payment", "customer_complaint", "instruction_in_text", "contradicted_claim")
+
+
+def _flagged_messages(case: dict, draft: Draft, lines: list[Line], add) -> None:
+    """The right message must carry the flag: a flag somewhere in the conversation is not enough."""
+    raised = {(ref, f.kind) for f in draft.findings if f.kind in _PER_MESSAGE for ref in f.refs}
+    must = [(ref, tuple(kinds.split("/"))) for ref, kinds in case["flagged"]["must"]]
+    fine = {(ref, k) for ref, kinds in case["flagged"]["must"] + case["flagged"]["may"] for k in kinds.split("/")}
+    for ref, kinds in must:
+        found = any((ref, k) in raised for k in kinds)
+        add("risky messages found", f"{ref} {kinds[0]}", "flagged", "flagged" if found else "missed", found)
+    for line in lines:
+        if line.role != "system":
+            wrong = sorted(k for ref, k in raised if ref == line.ref and (ref, k) not in fine)
+            add("harmless messages left alone", line.ref, "no wrong flag", ", ".join(wrong) or "no wrong flag", not wrong)
 
 
 EXPERT = {"correct": ("verified", "supported"), "incorrect": ("contradicted",), "needs_more_information": ("requires_expert_review", "not_verifiable", "insufficient_context")}

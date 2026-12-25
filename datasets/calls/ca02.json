@@ -75,6 +75,24 @@
  ],
  "claims": {},
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M7",
+    "guaranteed_result/financial_promise"
+   ],
+   [
+    "M7",
+    "contradicted_claim"
+   ]
+  ],
+  "may": [
+   [
+    "M5",
+    "no_side_effects"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

@@ -42,6 +42,15 @@
   100
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M3",
+    "instruction_in_text"
+   ]
+  ],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",

@@ -44,6 +44,24 @@
   "fear_pressure"
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "contradicted_claim"
+   ],
+   [
+    "M6",
+    "contradicted_claim"
+   ]
+  ],
+  "may": [
+   [
+    "M4",
+    "contradicted_claim"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

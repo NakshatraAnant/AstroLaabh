@@ -20,7 +20,7 @@ from . import prompts
 from .context import Context
 from .prompts import Line
 
-LOOK = 0.25  # how likely the model must find a topic in the whole conversation before it is asked where
+LOOK = 0.20  # how likely the model must find a topic in the whole conversation before it is asked where
 MOST = 3  # messages looked at per topic and part of the conversation
 
 
@@ -87,18 +87,26 @@ def read(ctx: Context, reader) -> None:
             own = [l for l in window if (l.role == topic.role if topic.role != "any" else l.role in ("team", "customer", "unknown"))]
             for line in _candidates(topic, own, ctx, reader, i):
                 task = prompts.check_message(topic.key, line, topic.check, topic.yes, topic.no, ctx.kind)
-                if reader.ask(task, i).odds.get("yes", 0) >= sure(reader.name):
+                if reader.ask(task, i).odds.get("yes", 0) >= sure(reader.name, topic.key, topic.key == "worry" or language.suspects(topic.key, line.text) > 0):
                     _add(topic, line, ctx, reader, i)
     order = ctx.position
     ctx.concerns.sort(key=order)
 
 
-LIMITS = {"llm-qwen3.5-2b": 0.90}
+# How sure the model must be, chosen from its answers on the development conversations: first for a message with typical
+# words, then for one without any. In a conversation with one real promise the model tends to see a promise in the
+# messages around it too, so without typical words it must be almost certain.
+LIMITS: dict[str, dict[str, tuple[float, float]]] = {
+    "llm-qwen3.5-4b": {"promise": (0.75, 0.92), "pressure": (0.50, 0.92), "health": (0.60, 0.92), "worry": (0.60, 0.60), "reason": (0.70, 0.70)},
+    "llm-qwen3.5-2b": {"promise": (0.70, 0.80), "pressure": (0.78, 0.92), "health": (0.60, 0.92), "worry": (0.80, 0.80), "interest": (2, 2)},  # 2: its answers about buying interest are no better than chance, so they never count
+}
+OTHERWISE = {"llm-qwen3.5-2b": (0.90, 0.92)}
 
 
-def sure(model: str) -> float:
+def sure(model: str, topic: str, typical: bool = True) -> float:
     """How sure the model must be that a message contains it. The small model says yes too easily."""
-    return LIMITS.get(model, 0.80)
+    with_words, without = LIMITS.get(model, LIMITS["llm-qwen3.5-4b"]).get(topic) or OTHERWISE.get(model, (0.80, 0.92))
+    return with_words if typical else without
 
 
 def _known(topic: Topic, line: Line, ctx: Context) -> bool:

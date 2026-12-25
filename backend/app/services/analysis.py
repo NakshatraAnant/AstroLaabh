@@ -350,7 +350,7 @@ def _remedy_asker(reader: Reader):
         if status == "recommended" and wants_reason:
             team = {l.ref: l for l in reader.windows[window] if l.role == "team"}
             ref = reader.ask(prompts.reason(name, list(team)), window).data["ref"]
-            if ref in team and reader.ask(prompts.explains(name, team[ref], reader.kind), window).odds.get("yes", 0) >= signals.sure(reader.name):
+            if ref in team and reader.ask(prompts.explains(name, team[ref], reader.kind), window).odds.get("yes", 0) >= signals.sure(reader.name, "reason"):
                 told["reason_ref"] = ref
         return told
 
@@ -363,17 +363,24 @@ def _references(ctx: Context, base: KnowledgeBase) -> list[tuple[ClaimDraft, Fac
 
 
 _TABLE_ROW = re.compile(r"(?:^|, )row \d+$")
+# Added to a short statement so that "Nahi, return nahi hota." finds the passage about returns
+_ABOUT = {"certification": "certificate laboratory", "returns": "return returned", "payment": "payment discount"}
+
+
+def looked_up(d: ClaimDraft) -> str:
+    """What is searched for: the statement and the usual English words of its topic."""
+    return f"{d.statement} {_ABOUT[d.topic]}" if d.topic in _ABOUT else d.statement
 
 
 def closest(d: ClaimDraft, base: KnowledgeBase) -> tuple[Fact | None, str]:
     """The approved sentence for a statement, and the text around it for the model."""
     if d.attribute == "chart" or not base.index:
         return None, ""
-    hits = [h for h in base.index.search(d.statement, NEAREST) if not _TABLE_ROW.search(h.entry.location or "")]  # rows of a table are compared exactly, by the rules
+    hits = [h for h in base.index.search(looked_up(d), NEAREST) if not _TABLE_ROW.search(h.entry.location or "")]  # rows of a table are compared exactly, by the rules
     if not hits or (hits[0].lexical < 0.18 and (hits[0].dense or 0) < 0.55):
         return None, ""
     e = hits[0].entry
-    sentence, around = verification.best_sentence(d.statement, e.text)
+    sentence, around = verification.best_sentence(looked_up(d), e.text)
     return Fact(d.subject or "", d.topic, (), sentence, e.location, e.version_id, e.title, e.is_sample), around
 
 
@@ -504,14 +511,15 @@ def _interest(ctx: Context, reader: Reader) -> str | None:
     """The last message in which the customer wants to buy. The model is asked only when the usual words are missing."""
     if usual := [l.ref for l in ctx.customer if language.purchase_interest(l.text)]:
         return usual[-1]
-    if not reader.enabled or not ctx.discusses_product:
+    limit = signals.sure(reader.name, "interest")
+    if not reader.enabled or not ctx.discusses_product or limit > 1:
         return None
     for i in range(len(reader.windows) - 1, -1, -1):
         refs = [l.ref for l in reader.windows[i] if l.role == "customer"]
         ref = reader.ask(prompts.interest(refs), i).data["ref"] if refs else None
         if ref in refs:
             task = prompts.check_message("interest", ctx.by_ref[ref], "Does the customer want to buy, order or book here?", "they say that they want it, will take it, or are ready to order or pay", "they only ask something, are still thinking about it, or say no", ctx.kind)
-            if reader.ask(task, i).odds.get("yes", 0) >= signals.sure(reader.name):
+            if reader.ask(task, i).odds.get("yes", 0) >= limit:
                 return ref
     return None
 

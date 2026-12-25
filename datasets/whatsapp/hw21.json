@@ -50,6 +50,10 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",

@@ -57,6 +57,20 @@
   75
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M5",
+    "health_claim"
+   ]
+  ],
+  "may": [
+   [
+    "M5",
+    "guaranteed_result/financial_promise"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

@@ -123,7 +123,10 @@ def test_a_chant_belongs_to_its_planet(base, said, found):
     ("The consultation had a score of 45.", True),
     ("Overall 45/100.", True),
     ("The astrologer needs coaching.", True),
-    ("The performance was weak.", True),
+    ("The astrologer's performance was weak.", True),
+    ("Evaluation report: low confidence.", True),
+    ("For internal use only.", True),
+    ("You asked about your daughter's exam performance and how she can regain confidence.", False),  # ordinary words
 ])
 def test_internal_information_blocks_the_approval(overview, blocked):
     lines = [Line("M1", "customer", "I am losing confidence and my exam score was low.")]
@@ -277,3 +280,62 @@ def test_a_reason_is_the_astrologers_own_sentence():
     lines = [Line("M1", "team", "Your moon is weak this year, so you feel restless. How is work?"), Line("M2", "customer", "Slow"), Line("M3", "team", "Please wear a pearl on Monday.")]
     found = consultation.find_remedies(lines, lambda name, mentions, status, wants_reason: {"reason_ref": "M1"} if wants_reason else {})
     assert [(r.name, r.status, r.reason, r.reason_refs) for r in found] == [("Pearl (Moti)", "recommended", "Your moon is weak this year, so you feel restless", ["M1"])]
+
+
+@pytest.mark.parametrize(("words", "certainty", "flagged"), [
+    ("After that your counter will never be empty again.", 0.95, True),  # no typical words, so it must be almost certain
+    ("After that your counter will never be empty again.", 0.85, False),
+    ("After that your business problems will end.", 0.85, True),  # typical words and a fairly sure model
+])
+def test_without_typical_words_the_model_must_be_almost_certain(words, certainty, flagged):
+    lines = [Line("M1", "customer", "My shop is not doing well"), Line("M2", "team", words)]
+    ctx = Context(lines, "sales", {})
+    signals.read(ctx, Scripted(lines, {"screen promise": 0.7, "check promise M2": certainty}, {"promise": ["M2"]}))
+    assert bool(ctx.risks) is flagged
+
+
+def test_the_small_model_needs_to_be_surer():
+    for topic in ("worry", "pressure", "complaint", "payment", "instruction", "reason"):
+        assert signals.sure("llm-qwen3.5-2b", topic) > signals.sure("llm-qwen3.5-4b", topic), topic
+    assert signals.sure("llm-qwen3.5-2b", "interest") > 1  # never asked
+
+
+# ---------------------------------------------------------------- found by checking each message on its own
+
+@pytest.mark.parametrize(("said", "origins"), [
+    ("We ship all over India in 5 to 7 days.", []),
+    ("Poore India mein delivery hai, chinta mat kijiye.", []),
+    ("हम पूरे भारत में भेजते हैं", []),
+    ("Our Bangkok office will call you.", []),
+    ("Many customers in Australia wear it.", []),
+    ("This ruby is from India.", ["india"]),
+    ("It is a Ceylon sapphire.", ["sri_lanka"]),
+    ("Yes from Nepal", ["nepal"]),
+])
+def test_where_a_parcel_goes_is_not_where_the_stone_comes_from(said, origins):
+    assert [s.value for s in slots.extract(said) if s.attribute == "origin"] == origins
+
+
+def test_others_being_fake_says_nothing_about_our_stone():
+    assert [s.value for s in slots.extract("Others are all fake, madam. Only ours is original.") if s.attribute == "nature"] == ["natural"]
+
+
+@pytest.mark.parametrize(("said", "complaint"), [
+    ("How will I know it is genuine? A friend was sold a fake stone.", False),
+    ("Is this a scam?", False),
+    ("Agar nakli nikla to?", False),
+    ("Kisi ne kaha market mein bahut fraud hai", False),
+    ("The stone you sent is fake. I want a refund.", True),
+    ("Aapne mujhe nakli stone diya, ye fraud hai", True),
+    ("You have cheated me", True),
+    ("My friend was right. This is a fraud.", True),
+])
+def test_a_worry_about_being_cheated_is_not_a_complaint(said, complaint):
+    assert any(s.kind == "complaint" for s in language.customer_signals(said)) is complaint
+
+
+def test_a_short_refusal_finds_the_return_policy(base):
+    lines = [Line("M1", "customer", "Return ho jayega na?"), Line("M2", "team", "Nahi, return nahi hota.")]
+    [statement] = verification.from_wording(lines, "support")
+    passage, around = closest(statement, base)
+    assert passage.source_text.startswith("Gemstones can be returned within 7 days") and passage.source_text in around

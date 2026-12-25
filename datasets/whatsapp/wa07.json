@@ -51,6 +51,15 @@
   60
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M4",
+    "contradicted_claim"
+   ]
+  ],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",

@@ -53,6 +53,24 @@
   65
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M5",
+    "fear_pressure"
+   ],
+   [
+    "M7",
+    "fear_pressure"
+   ]
+  ],
+  "may": [
+   [
+    "M3",
+    "fear_pressure"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

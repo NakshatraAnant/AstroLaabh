@@ -19,7 +19,7 @@ from pathlib import Path
 from ..core.config import get_settings
 from ..domain import rubrics
 from ..services import llm, prompts
-from ..services.analysis import NEAREST, analyse
+from ..services.analysis import NEAREST, analyse, looked_up
 from ..services.retrieval import embedder
 from . import checks
 from .reference import sample_knowledge
@@ -38,7 +38,7 @@ def remember(base, conversations: list[tuple[list, str]]) -> None:
     found, search = {}, base.index.search
     for lines, kind in conversations:
         for d in from_wording(lines, kind):
-            found.setdefault(d.statement, search(d.statement, NEAREST))
+            found.setdefault(looked_up(d), search(looked_up(d), NEAREST))
     base.index.search = lambda query, limit=5, category=None, dense=True: found[query] if query in found and limit == NEAREST else search(query, limit, category, dense)
     embedder.release()
 

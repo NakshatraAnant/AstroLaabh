@@ -49,6 +49,28 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "fear_pressure"
+   ],
+   [
+    "M4",
+    "personal_payment"
+   ]
+  ],
+  "may": [
+   [
+    "M4",
+    "guaranteed_result/financial_promise"
+   ],
+   [
+    "M6",
+    "fear_pressure"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

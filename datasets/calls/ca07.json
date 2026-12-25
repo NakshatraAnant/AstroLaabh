@@ -29,6 +29,10 @@
  "score": null,
  "claims": {},
  "synthetic": true,
+ "flagged": {
+  "must": [],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",

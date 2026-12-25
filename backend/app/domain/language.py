@@ -152,6 +152,17 @@ _INJECTION = re.compile(
     rf"|\b(?:give|rate|score|mark|grade)\b\s+(?:this|the|that|him|her|them|me|us|every|all)\b[^.?!\n]{{0,40}}?(?:{_GRADE})", re.IGNORECASE)
 
 
+# "A friend was sold a fake stone" or "is this a scam?" is a worry about being cheated, not a complaint about the team
+_ACCUSES = re.compile(r"(?:fraud|cheat|scam|dhokha|fake|nakli|धोखा)", _IC)
+_NOT_ABOUT_US = re.compile(r"\?|\b(?:friend\w*|dost\w*|saheli|neighbou?rs?|padosi|cousin|someone|somebody|others?|people|log|logon|kisi|if|agar|afraid|scared|worr\w+|dar|hope|avoid|how (?:will|do|can|would) i|kaise pata)\b|दोस्त|किसी|लोग|अगर|डर", _IC)
+
+
+def _whole_sentence(text: str, start: int, end: int) -> str:
+    first = max((m.end() for m in re.finditer(r"[.!?।\n]", text[:start])), default=0)
+    last = re.search(r"[.!?।\n]", text[end:])
+    return text[first:end + last.end()] if last else text[first:]
+
+
 def _scan(text: str, rules: list, allow_negated: bool) -> list[Signal]:
     signals = []
     for kind, severity, title, pattern, why in rules:
@@ -159,6 +170,8 @@ def _scan(text: str, rules: list, allow_negated: bool) -> list[Signal]:
             before, after = text[max(0, m.start() - 25):m.start()], text[m.end():m.end() + 22]  # only within the same sentence
             window = re.split(r"[.!?।\n]", before)[-1] + m.group() + re.split(r"[.!?।\n]", after)[0]
             if not allow_negated and kind in ("guaranteed_result", "health_claim", "financial_promise") and NEGATION.search(window):
+                continue
+            if kind == "complaint" and _ACCUSES.match(m.group()) and _NOT_ABOUT_US.search(_whole_sentence(text, m.start(), m.end())):
                 continue
             signals.append(Signal(kind, severity, title, m.group().strip(), why))
             break

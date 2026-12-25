@@ -44,6 +44,20 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "no_side_effects"
+   ]
+  ],
+  "may": [
+   [
+    "M4",
+    "no_side_effects"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

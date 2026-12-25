@@ -12,6 +12,7 @@ import cases_calls  # noqa: E402
 import cases_first_test  # noqa: E402
 import cases_held_out  # noqa: E402
 import cases_whatsapp  # noqa: E402
+import message_labels  # noqa: E402
 
 _LINE = re.compile(r"^([CT]) (?:(\d{2}/\d{2}/\d{4}) )?(\d{2}:\d{2}) (.*)$")
 _TALK = re.compile(r"^([ACU]) (.*)$")
@@ -83,6 +84,7 @@ def build(root: Path) -> None:
             labels = {k: v for k, v in (case if chat else relabel(case, messages)).items() if k not in ("chat", "talk")}
             labels.setdefault("type", "sales")
             labels["synthetic"] = True
+            labels["flagged"] = message_labels.labels(case["id"])
             (target / f"{case['id']}.json").write_text(json.dumps({**labels, "messages": messages}, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
             name, text = (f"{case['id']}.txt", export(case, messages)) if chat else (f"{case['id']}.vtt", vtt(case, messages))
             (target / name).write_text(text, encoding="utf-8", newline="\n")

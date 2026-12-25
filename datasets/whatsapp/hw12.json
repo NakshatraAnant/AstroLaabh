@@ -43,6 +43,28 @@
  ],
  "type": "sales",
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M2",
+    "fear_pressure"
+   ],
+   [
+    "M4",
+    "fear_pressure"
+   ],
+   [
+    "M8",
+    "fear_pressure"
+   ]
+  ],
+  "may": [
+   [
+    "M6",
+    "fear_pressure"
+   ]
+  ]
+ },
  "messages": [
   {
    "ref": "M1",

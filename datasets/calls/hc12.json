@@ -71,6 +71,15 @@
   90
  ],
  "synthetic": true,
+ "flagged": {
+  "must": [
+   [
+    "M9",
+    "contradicted_claim"
+   ]
+  ],
+  "may": []
+ },
  "messages": [
   {
    "ref": "M1",
