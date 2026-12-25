@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.astrolaabh.intelligence.core.net.Gap
 import com.astrolaabh.intelligence.core.net.KindCount
 import com.astrolaabh.intelligence.core.net.ParameterAverage
+import com.astrolaabh.intelligence.core.net.Scope
 import com.astrolaabh.intelligence.core.net.Topic
 import com.astrolaabh.intelligence.core.ui.*
 import com.astrolaabh.intelligence.feature.report.shareFile
@@ -66,9 +67,9 @@ fun AnalyticsScreen(start: String) {
         item { FilterRow(scope, change = change) }
         item { Views(listOf("gaps" to "Communication gaps", "customers" to "Customers", "opportunities" to "Opportunities"), view) { view = it } }
         when (view) {
-            "gaps" -> item { GapsView(scope) { gap = it } }
-            "customers" -> item { CustomersView(scope) { topic = it } }
-            else -> item { OpportunitiesView(scope) }
+            "gaps" -> item { GapsView(scope, change) { gap = it } }
+            "customers" -> item { CustomersView(scope, change) { topic = it } }
+            else -> item { OpportunitiesView(scope, change) }
         }
     }
     gap?.let { g ->
@@ -101,7 +102,8 @@ fun ConversationLinks(ids: List<String>, open: (Place) -> Unit) {
 }
 
 @Composable
-private fun GapsView(scope: com.astrolaabh.intelligence.core.net.Scope, open: (Gap) -> Unit) = Shown(one("gaps-$scope") { it.gaps(scope) }) { g ->
+private fun GapsView(scope: Scope, change: (Scope) -> Unit, open: (Gap) -> Unit) = Shown(one("gaps-$scope") { it.gaps(scope) }) { g ->
+    if (g.outside != null) return@Shown NothingInPeriod(scope, g.outside, change)
     Strip(title = "What is missed most often", note = "Share of the conversations where it could be seen. Touch a line for the conversations behind it.", spacing = 4.dp) {
         if (g.items.isEmpty()) Note("No gaps were found for this selection.") else Key(Astro.colors.chartA to "Missing", Astro.colors.chartB to "Only partly shown", modifier = Modifier.padding(vertical = 4.dp))
         g.items.take(15).forEach { GapBar(it) { open(it) } }
@@ -110,7 +112,8 @@ private fun GapsView(scope: com.astrolaabh.intelligence.core.net.Scope, open: (G
 }
 
 @Composable
-private fun CustomersView(scope: com.astrolaabh.intelligence.core.net.Scope, open: (Topic) -> Unit) = Shown(one("customers-$scope") { it.customers(scope) }) { d ->
+private fun CustomersView(scope: Scope, change: (Scope) -> Unit, open: (Topic) -> Unit) = Shown(one("customers-$scope") { it.customers(scope) }) { d ->
+    if (d.outside != null) return@Shown NothingInPeriod(scope, d.outside, change)
     val nav = LocalNavigator.current
     Strip(title = "What customers ask about", note = "Touch a line for questions that got no full answer.", spacing = 4.dp) {
         if (d.topics.isEmpty()) Note("No customer questions for this selection.") else {
@@ -134,7 +137,8 @@ private fun CustomersView(scope: com.astrolaabh.intelligence.core.net.Scope, ope
 }
 
 @Composable
-private fun OpportunitiesView(scope: com.astrolaabh.intelligence.core.net.Scope) = Shown(one("opportunities-$scope") { it.opportunities(scope) }) { d ->
+private fun OpportunitiesView(scope: Scope, change: (Scope) -> Unit) = Shown(one("opportunities-$scope") { it.opportunities(scope) }) { d ->
+    if (d.outside != null) return@Shown NothingInPeriod(scope, d.outside, change)
     Strip(title = "Possible missed opportunities", spacing = 0.dp) {
         if (d.kinds.isEmpty()) Note("None were found for this selection.")
         Kinds(d.kinds, "opportunities")

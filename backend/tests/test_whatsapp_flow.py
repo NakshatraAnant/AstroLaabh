@@ -241,6 +241,7 @@ def test_approved_corrections_become_a_test_set(as_, analysed, worker):
     wanted = "unanswered" if question["status"] != "unanswered" else "answered"
     reviewer.put(f"/questions/{question['id']}", {"status": wanted, "reason": "The reply came by phone."})
     row = next(f for f in reviewer.get("/feedback")["items"] if f["target"] == "question" and f["conversation_id"] == analysed)
+    assert row["own"] and not next(f for f in manager.get("/feedback")["items"] if f["id"] == row["id"])["own"], "the app asks a second person"
     reviewer.request("PUT", f"/feedback/{row['id']}", 403, json={"status": "approved"})  # a second person decides
     manager.put(f"/feedback/{row['id']}", {"status": "approved"})
     run = manager.post("/evaluation/runs", {"dataset": "reviewed", "rules_only": True}, 202)["run"]

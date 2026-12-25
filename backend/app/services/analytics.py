@@ -8,7 +8,7 @@ import csv
 import io
 import uuid
 from collections import Counter, defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from sqlalchemy import Select, and_, case, func, literal_column, select, true
@@ -64,6 +64,16 @@ def _current(f: Filter) -> Select:
     return select(m.Analysis.id).join(m.Conversation, m.Conversation.id == m.Analysis.conversation_id).where(m.Analysis.is_current, *_where(f))
 
 
+def outside_period(s: Session, f: Filter) -> dict | None:
+    """When the chosen period holds no analysed conversation but other days do: how many there are, and the newest day.
+    An empty page can then say so, instead of seeming to say that nothing was found."""
+    if not (f.since or f.until):
+        return None
+    inside = and_(*([WHEN >= f.since] if f.since else []), *([WHEN < f.until] if f.until else []))
+    within, count, newest = s.execute(select(func.count().filter(inside), func.count(), func.max(WHEN)).select_from(m.Analysis).join(m.Conversation, m.Conversation.id == m.Analysis.conversation_id).where(m.Analysis.is_current, *_where(replace(f, since=None, until=None)))).one()
+    return {"conversations": count, "newest": newest.isoformat()} if count and not within else None
+
+
 def _mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 1) if values else None
 
@@ -92,7 +102,7 @@ def dashboard(s: Session, f: Filter) -> dict:
         "quality": {"conversations": average(lambda r: r.type != "consultation"), "consultations": average(lambda r: r.type == "consultation"), "coverage": _mean([r.evidence_coverage for r in rows])},
         "attention": {"conversations": sum(r.needs_attention for r in rows), "high_risk": risks.get("high", 0), "medium_risk": risks.get("medium", 0), "unanswered_questions": questions.get("unanswered", 0), "partly_answered": questions.get("partly", 0), "pending_follow_ups": pending, "overdue_follow_ups": overdue,
                       "statements_to_review": review, "contradicted_statements": wrong, "reports_to_approve": waiting},
-        "trend": trend(s, f), "gaps": gaps(s, f)[:5], "parameters": parameters(s, f), "topics": topics(s, f)[:6],
+        "trend": trend(s, f), "gaps": gaps(s, f)[:5], "parameters": parameters(s, f), "topics": topics(s, f)[:6], "outside_period": outside_period(s, f),
     }
 
 
@@ -162,6 +172,7 @@ def person(s: Session, f: Filter, staff: m.Staff) -> dict:
         "staff": {"id": str(staff.id), "name": staff.display_name, "kind": staff.kind, "team": staff.team, "is_demo": staff.is_demo}, "summary": summary, "parameters": parameters(s, own), "trend": trend(s, own), "recurring_gaps": recurring[:6], "single_gaps": [g for g in found if g not in recurring][:6],
         "coaching": [{"title": g["parameter"], "advice": g["improve"], "because": f"{g['behaviour']} Missing or partial in {g['missing'] + g['partly']} of {g['observed']} conversations where it could be seen.", "conversation_ids": g["conversation_ids"]} for g in recurring if g["improve"]][:4],
         "strengths": sorted(strong, key=lambda x: -x["times"])[:5], "questions": {"asked": asked, "unanswered": unanswered}, "risks": _counts(s, own, "risk"), "note": None if summary and summary["enough_data"] else "Based on few conversations. Read the individual reports before drawing conclusions.",
+        "outside_period": outside_period(s, own),
     }
 
 

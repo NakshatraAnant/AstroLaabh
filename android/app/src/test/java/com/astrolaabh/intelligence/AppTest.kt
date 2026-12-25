@@ -14,6 +14,8 @@ import com.astrolaabh.intelligence.core.data.SignIn
 import com.astrolaabh.intelligence.navigation.*
 import java.io.File
 import java.time.Duration
+import mockwebserver3.MockResponse
+import mockwebserver3.RecordedRequest
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -30,9 +32,12 @@ abstract class AppTest {
     protected var scenario: ActivityScenario<MainActivity>? = null
     protected val app get() = RuntimeEnvironment.getApplication() as TestApp
 
+    /** Answers that differ from the saved ones, by path. */
+    protected val special = mutableMapOf<String, (RecordedRequest) -> MockResponse>()
+
     @Before fun startServer() {
         server = TestServer { request, path ->
-            when (path) {
+            special[path]?.invoke(request) ?: when (path) {
                 "auth/me" -> answer(admin())
                 "auth/login", "auth/refresh" -> answer("""{"access_token":"a","refresh_token":"b","user":${admin()}}""")
                 else -> sampleReply(request, path)

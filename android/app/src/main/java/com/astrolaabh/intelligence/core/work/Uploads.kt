@@ -2,6 +2,7 @@ package com.astrolaabh.intelligence.core.work
 
 import android.content.Context
 import android.net.Uri
+import android.util.Log
 import android.provider.OpenableColumns
 import android.webkit.MimeTypeMap
 import androidx.work.BackoffPolicy
@@ -26,6 +27,7 @@ import java.nio.file.Files
 import java.nio.file.StandardCopyOption
 import java.util.UUID
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -125,6 +127,9 @@ class Uploads(private val context: Context, private val enqueue: (String, Boolea
         find(id)?.let(::write)
     }
 
+    /** Starts what was not finished. Android keeps this work itself, but it can lose it, for example when it ends the app. */
+    fun resume() = state.value.filter { it.open }.forEach { enqueue(it.id, false) }
+
     fun retry(id: String, extra: Pair<String, Boolean>? = null) {
         change(id) { it.copy(status = Pending.WAITING, message = null, code = null, result = null, request = if (extra == null) it.request else JsonObject(it.request + (extra.first to JsonPrimitive(extra.second)))) }
         enqueue(id, true)
@@ -176,6 +181,9 @@ class Sender(private val api: Api, private val uploads: Uploads) {
             uploads.finish(id, create(job, ids))
             api.changed()
             true
+        } catch (e: CancellationException) { // Android stopped this work, for example because the phone changed its network, and starts it again by itself
+            uploads.change(id) { if (it.open) it.copy(status = Pending.WAITING, message = null) else it }
+            throw e
         } catch (e: Failure) {
             if (e.temporary || e.status == 429) {
                 uploads.change(id) { it.copy(status = Pending.WAITING, message = e.message) }
@@ -185,6 +193,10 @@ class Sender(private val api: Api, private val uploads: Uploads) {
                 uploads.change(id) { it.copy(status = Pending.FAILED, message = e.message, code = e.code, result = earlier) }
                 true
             }
+        } catch (e: Exception) { // never leaves an upload that seems to go on for ever. The log names the kind of problem only, because a message could hold what customers wrote
+            Log.w("AstroLaabh", "an upload stopped: ${generateSequence<Throwable>(e) { it.cause }.take(5).joinToString(" < ") { "${it.javaClass.name} at ${it.stackTrace.firstOrNull()}" }}")
+            uploads.change(id) { it.copy(status = Pending.FAILED, message = "The upload stopped because of a problem in this app. Nothing is lost. Try again.", code = "app_problem") }
+            true
         }
     }
 

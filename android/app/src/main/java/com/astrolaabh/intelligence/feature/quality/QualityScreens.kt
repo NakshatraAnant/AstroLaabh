@@ -177,5 +177,8 @@ private fun CorrectionBlock(f: Feedback, may: Boolean, open: (Place) -> Unit, de
     Text(f.target.replace('_', ' ').capital(), color = Astro.colors.ink, style = Type.strong)
     Column { Detail("The AI said", plain(f.original)); Detail("Corrected to", plain(f.corrected)); Detail("Reason", f.reason); Detail("By", listed(f.reviewer, dateTime(f.createdAt))) }
     if (f.conversationId != null) Entry(f.conversation ?: "Open the conversation", icon = Icons.Chats) { open(ConversationPlace(f.conversationId)) }
-    if (may) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { Secondary("Do not use", Modifier.weight(1f)) { decide(false) }; Primary("Use as example", Modifier.weight(1f)) { decide(true) } }
+    if (may && f.own) {
+        Note("This is your own correction. Someone else has to approve it before it is used as an example.")
+        Secondary("Do not use", Modifier.fillMaxWidth()) { decide(false) }
+    } else if (may) Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) { Secondary("Do not use", Modifier.weight(1f)) { decide(false) }; Primary("Use as example", Modifier.weight(1f)) { decide(true) } }
 }

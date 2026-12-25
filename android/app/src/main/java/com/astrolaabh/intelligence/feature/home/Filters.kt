@@ -16,8 +16,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.astrolaabh.intelligence.core.net.Outside
 import com.astrolaabh.intelligence.core.net.Scope
 import com.astrolaabh.intelligence.core.ui.Choice
+import com.astrolaabh.intelligence.core.ui.Empty
 import com.astrolaabh.intelligence.core.ui.Icons
 import com.astrolaabh.intelligence.core.ui.LocalParts
 import com.astrolaabh.intelligence.core.ui.Pick
@@ -26,6 +28,7 @@ import com.astrolaabh.intelligence.core.ui.Primary
 import com.astrolaabh.intelligence.core.ui.Quiet
 import com.astrolaabh.intelligence.core.ui.Selector
 import com.astrolaabh.intelligence.core.ui.Sheet
+import com.astrolaabh.intelligence.core.ui.date
 import com.astrolaabh.intelligence.core.ui.one
 
 val PERIODS = listOf(7 to "7 days", 30 to "30 days", 90 to "90 days", 365 to "12 months", null to "All time")
@@ -38,12 +41,14 @@ fun <T> List<Pair<T, String>>.orAny(any: String): List<Pair<T?, String>> = listO
 
 private val ScopeSaver = listSaver<Scope, Any?>({ listOf(it.days, it.team, it.staffId, it.staffName, it.type, it.source, it.risk) }, { Scope(it[0] as Int?, it[1] as String?, it[2] as String?, it[3] as String?, it[4] as String?, it[5] as String?, it[6] as String?) })
 
-/** The filter of a page. Whether sample data is shown is a setting of the whole app. */
+/** The filter of a page. The period stays the same from page to page, and whether sample data is shown is a setting of the whole app. */
 @Composable
 fun rememberScope(): Pair<Scope, (Scope) -> Unit> {
-    val saved by LocalParts.current.store.values.collectAsState()
+    val parts = LocalParts.current
+    val saved by parts.store.values.collectAsState()
+    val days by parts.period.collectAsState()
     var scope by rememberSaveable(stateSaver = ScopeSaver) { mutableStateOf(Scope()) }
-    return scope.copy(demo = saved.demo) to { scope = it }
+    return scope.copy(days = days, demo = saved.demo) to { scope = it; parts.period.value = it.days }
 }
 
 @Composable
@@ -56,6 +61,14 @@ fun FilterRow(scope: Scope, modifier: Modifier = Modifier, people: Boolean = tru
     }
     if (open) FilterSheet(scope, people, { open = false }) { change(it); open = false }
 }
+
+/** The figures count the day of a conversation, not the day it was added. So an older chat can be analysed and still be missing here. */
+@Composable
+fun NothingInPeriod(scope: Scope, outside: Outside, change: (Scope) -> Unit) = Empty(
+    "Nothing in the last ${PERIODS.named(scope.days)}",
+    if (outside.conversations == 1) "One analysed conversation took place on ${date(outside.newest)}." else "${outside.conversations} analysed conversations are older. The newest took place on ${date(outside.newest)}.",
+    Icons.Calendar, "Show all time" to { change(scope.copy(days = null)) },
+)
 
 @Composable
 private fun FilterSheet(start: Scope, people: Boolean, close: () -> Unit, apply: (Scope) -> Unit) {

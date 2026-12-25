@@ -24,6 +24,7 @@ import com.astrolaabh.intelligence.core.ui.*
 import com.astrolaabh.intelligence.feature.home.ConversationLinks
 import com.astrolaabh.intelligence.feature.home.FilterRow
 import com.astrolaabh.intelligence.feature.home.GapBar
+import com.astrolaabh.intelligence.feature.home.NothingInPeriod
 import com.astrolaabh.intelligence.feature.home.ParameterRows
 import com.astrolaabh.intelligence.feature.home.rememberScope
 import com.astrolaabh.intelligence.navigation.*
@@ -37,7 +38,8 @@ fun PeopleScreen(kind: String) {
     Page(if (kind == "astrologer") "Astrologers" else "Employees", nav.back, refreshing = model.busy && model.value != null, refresh = model::reload) {
         item(key = "filter") { FilterRow(scope, people = false, change = change) }
         loaded(model) { d ->
-            if (d.items.isEmpty()) item { Empty("No results for this selection", "People appear here once a conversation is assigned to them and analysed.", Icons.People) }
+            if (d.outside != null) item(key = "period") { NothingInPeriod(scope, d.outside, change) }
+            else if (d.items.isEmpty()) item { Empty("No results for this selection", "People appear here once a conversation is assigned to them and analysed.", Icons.People) }
             else item(key = "note") { Note("In alphabetical order, not ranked. An average needs at least ${d.minimum} scored conversations.", Modifier.padding(horizontal = 20.dp, vertical = 4.dp)) }
             items(d.items, key = { it.id }) { PersonLine(it) { nav.open(PersonPlace(it.id, it.name)) } }
         }
@@ -68,7 +70,7 @@ fun PersonScreen(id: String, name: String) {
         loaded(model) { d ->
             val s = d.summary
             if (s == null || s.conversations == 0) {
-                item { Empty("Nothing analysed in this period", d.note, Icons.Chart) }
+                item { if (d.outside != null) NothingInPeriod(scope, d.outside, change) else Empty("Nothing analysed yet", "Results appear here once a conversation with ${d.staff.name} has been analysed.", Icons.Chart) }
                 return@loaded
             }
             item(key = "summary") {

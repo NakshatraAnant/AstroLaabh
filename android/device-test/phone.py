@@ -103,6 +103,9 @@ class Phone:
     def screen(self) -> list[Node]:
         """Everything that can be seen now, from top to bottom."""
         for attempt in range(8):
+            if attempt == 3 and self.keyboard:  # the keyboard of Android 9 never rests, and then Android does not describe the screen
+                self.interruptions.append("the keyboard was closed, because the screen could not be read while it was open")
+                self.back()
             raw = self.adb("exec-out", f"rm -f {DUMP}; uiautomator dump {DUMP} >/dev/null 2>&1; cat {DUMP} 2>/dev/null", check=False).decode("utf-8", "replace")
             if "<hierarchy" in raw:
                 nodes: list[Node] = []
@@ -294,8 +297,12 @@ class Phone:
             time.sleep(0.3)
         raise Missing(f"The field “{label}” does not accept text")
 
+    @property
+    def keyboard(self) -> bool:
+        return "mInputShown=true" in self.shell("dumpsys input_method")
+
     def hide_keyboard(self) -> None:
-        if "mInputShown=true" in self.shell("dumpsys input_method"):
+        if self.keyboard:
             self.back()
             time.sleep(0.5)
 
@@ -327,9 +334,7 @@ class Phone:
             time.sleep(0.3)
         node = self.look(file)
         if not node:
-            self.tap(re.compile("^Show roots$"))
-            self.tap(re.compile("^Downloads$"))
-            time.sleep(1)
+            self.downloads()
             node = self.bring(file)
         self.touch(node)
         end = time.monotonic() + 15
@@ -337,6 +342,14 @@ class Phone:
             if time.monotonic() > end:
                 raise Missing(f"The file picker is still open after touching {file}")
             time.sleep(0.3)
+
+    def downloads(self) -> None:
+        """Opens the Download folder in Android's file app. Its entries can be pressed, but Android does not say so."""
+        self.tap(re.compile("^Show roots$"))
+        self.wait(re.compile("^Downloads$"), 20)
+        time.sleep(0.6)  # the drawer slides in
+        self.touch(self.wait(re.compile("^Downloads$"), 20))
+        time.sleep(1.2)
 
     def picture(self, file: Path) -> None:
         file.write_bytes(self.adb("exec-out", "screencap -p", check=False))
@@ -348,6 +361,12 @@ class Phone:
 
     def stop(self) -> None:
         self.shell(f"am force-stop {APP}")
+
+    def own_log(self) -> str:
+        """What Android wrote about the app: lines of its processes, and lines of the system that name it."""
+        log = self.adb("logcat", "-d", "-v", "time", "-b", "main,system,crash", check=False).decode("utf-8", "replace").replace("\r", "")
+        own = {n for pair in re.findall(rf"(?:Start proc (\d+):{re.escape(APP)}/|\bpid[= ](\d+)[^\n]{{0,40}}{re.escape(APP)}\b)", log) for n in pair if n} | set(self.shell(f"pidof {APP}").split())
+        return "\n".join(line for line in log.splitlines() if APP in line or (m := re.search(r"\(\s*(\d+)\):", line)) and m[1] in own)
 
     def network(self, on: bool) -> None:
         self.shell(f"svc wifi {'enable' if on else 'disable'}; svc data {'enable' if on else 'disable'}")

@@ -11,8 +11,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.astrolaabh.intelligence.core.data.SignIn
+import com.astrolaabh.intelligence.navigation.AnalyticsPlace
+import com.astrolaabh.intelligence.navigation.CorrectionsPlace
+import com.astrolaabh.intelligence.navigation.HomePlace
+import com.astrolaabh.intelligence.navigation.PeoplePlace
+import com.astrolaabh.intelligence.navigation.PersonPlace
 import com.astrolaabh.intelligence.navigation.RubricPlace
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -68,6 +74,41 @@ class ScreensTest : AppTest() {
         settle()
         assertTrue(texts().contains("Overview"))
         assertTrue(server.asked.any { it.url.encodedPath.endsWith("auth/login") && it.body!!.utf8().contains("admin@test.example") })
+    }
+
+    /** The figures count the day of a conversation. Old chats that were just added would otherwise seem to be lost. */
+    @Test fun anEmptyPeriodLeadsToOlderConversations() {
+        val outside = """"outside_period":{"conversations":3,"newest":"2026-11-18T10:00:00+00:00"}"""
+        val empty = mapOf("dashboard" to "dashboard", "gaps" to "gaps", "customers" to "customers", "opportunities" to "opportunities", "staff" to "staff_analytics", "staff/x" to "person_analytics")
+        empty.forEach { (path, sample) ->
+            special["analytics/$path"] = { answer(if (it.url.queryParameter("since") == null) sample(sample) else """{"staff":{"id":"x","name":"Riya Sharma"},$outside}""") }
+        }
+        fun says(start: String) = texts().any { it.startsWith(start) }
+        launch()
+        listOf(HomePlace, AnalyticsPlace(), AnalyticsPlace("customers"), AnalyticsPlace("opportunities"), PeoplePlace("employee"), PersonPlace("x", "Riya Sharma")).forEachIndexed { n, place ->
+            app.parts.period.value = 30
+            open(place)
+            rule.waitUntil(15_000) { says("Nothing in the last 30 days") }
+            assertTrue(texts().toString(), texts().any { it.startsWith("3 analysed conversations are older") && "18 Nov 2026" in it })
+            picture("empty-period-$n")
+            rule.onNodeWithText("Show all time").performClick()
+            rule.waitUntil(15_000) { !says("Nothing in the last") && "All time" in texts() && "Loading" !in texts() }
+        }
+        open(AnalyticsPlace())
+        assertTrue("the next page keeps the period", "All time" in texts() && !says("Nothing in the last"))
+    }
+
+    @Test fun nobodyApprovesTheirOwnCorrection() {
+        fun row(id: String, own: Boolean) = """{"id":"$id","target":"score","original":{"score":5},"corrected":{"score":4},"reason":"Reason $id","reviewer":"Demo","own":$own}"""
+        special["feedback"] = { answer("""{"items":[${row("a", true)}]}""") }
+        launch()
+        open(CorrectionsPlace)
+        assertTrue(texts().any { it.startsWith("This is your own correction") }); assertFalse("Use as example" in texts()); assertTrue("Do not use" in texts())
+        picture("corrections-own")
+        special["feedback"] = { answer("""{"items":[${row("b", false)}]}""") }
+        app.parts.api.changed()
+        rule.waitUntil(15_000) { "Use as example" in texts() }
+        assertFalse(texts().any { it.startsWith("This is your own correction") })
     }
 
     private fun type(label: String, value: String) = rule.onNode(hasContentDescription(label) and hasSetTextAction()).performTextInput(value)

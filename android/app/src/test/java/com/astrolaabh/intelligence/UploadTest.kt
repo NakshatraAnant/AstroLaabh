@@ -15,8 +15,10 @@ import java.io.ByteArrayOutputStream
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.RecordedRequest
@@ -106,6 +108,47 @@ class UploadTest {
         uploads.retry(id, "allow_duplicate" to true)
         assertTrue(sender.send(id))
         assertTrue(created!!.contains("\"allow_duplicate\":true")); assertEquals(Pending.DONE, uploads.find(id)!!.status)
+    }
+
+    /** On Android 8 an upload once stayed at 100% for ever, although the server had everything. */
+    @Test fun anUploadThatAndroidStopsWaitsAndThenContinues() = runBlocking {
+        val id = begin()
+        lateinit var work: Job
+        val normal = createAnswer
+        createAnswer = { work.cancel(); normal() } // stopped exactly while the server answers
+        work = launch(Dispatchers.IO) { sender.send(id) }
+        work.join()
+        assertEquals(Pending.WAITING, uploads.find(id)!!.status)
+        createAnswer = normal
+        assertTrue(sender.send(id))
+        assertEquals(Pending.DONE, uploads.find(id)!!.status); assertArrayEquals("nothing was sent twice", content, received.toByteArray())
+    }
+
+    @Test fun anAnswerThatTheAppCannotReadEndsWithAMessage() = runBlocking {
+        createAnswer = { answer("""{"something":"else"}""", 201) }
+        val id = begin()
+        assertTrue(sender.send(id))
+        val p = uploads.find(id)!!
+        assertEquals(Pending.FAILED, p.status); assertEquals("unexpected_answer", p.code); assertTrue(p.message!!.contains("different versions"))
+    }
+
+    @Test fun aProblemInTheAppEndsWithAMessage() = runBlocking {
+        val id = begin()
+        uploads.change(id) { it.copy(files = it.files + it.files.first().copy(name = "missing.txt"), request = body("title" to "x")) }
+        java.io.File(uploads.file(id, 0).parentFile, "1.part").mkdirs() // a folder instead of a file cannot be read
+        assertTrue(sender.send(id))
+        assertEquals(Pending.FAILED, uploads.find(id)!!.status); assertTrue(uploads.find(id)!!.message!!.isNotBlank())
+    }
+
+    @Test fun whatWasNotFinishedStartsAgainWithTheApp() = runBlocking {
+        val id = begin()
+        val started = mutableListOf<Pair<String, Boolean>>()
+        fun reopened() = Uploads(context) { which, replace -> started += which to replace }
+        reopened().resume()
+        assertEquals("the work that Android still knows is not replaced", listOf(id to false), started)
+        assertTrue(sender.send(id))
+        started.clear(); reopened().resume()
+        assertTrue(started.isEmpty())
     }
 
     @Test fun anEmptyFileIsRefusedAtOnce() = runBlocking {

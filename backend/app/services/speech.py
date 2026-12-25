@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import bisect
 import gc
+import itertools
 import logging
 import os
 import threading
@@ -249,6 +250,20 @@ class Heard:
         return sum(w.probability * (w.end - w.start) for w in self.words)
 
 
+def _stretch_of(start: float, end: float, begins: list[float], levels: np.ndarray) -> int:
+    """Which stretch of speech a word belongs to, when the pauses between them were left out.
+
+    The model often lets the first word after a pause begin a little too early, at the silent end of the sentence before.
+    So a word that lies across a joint belongs to the side on which it can be heard.
+    """
+    first, last = (max(0, bisect.bisect_right(begins, t) - 1) for t in (start + 0.01, max(start + 0.01, end - 0.01)))
+    if first == last:
+        return first
+    edges = [start, *begins[first + 1:last + 1], end]
+    loud = [levels[int(a * 50):max(int(a * 50) + 1, int(b * 50))].max(initial=-140) for a, b in itertools.pairwise(edges)]
+    return first + int(np.argmax(loud))
+
+
 def _listen(samples: np.ndarray, part: list[Stretch], name: str, language: str | None, channel: int | None, prompt: str | None) -> Heard:
     """One look at one part. Pauses are left out, and the times are put back to where the words are in the recording.
 
@@ -266,16 +281,16 @@ def _listen(samples: np.ndarray, part: list[Stretch], name: str, language: str |
     for a, b in part:
         begins.append(at)
         at += b - a
-    words, weak = [], False
+    words, weak, levels = [], False, loudness(cut)
     for s in segments:
         doubtful = s.compression_ratio > 2.4 or s.avg_logprob < -1.0
         weak = weak or doubtful
         for w in s.words or []:
-            n = max(0, bisect.bisect_right(begins, w.start + 0.01) - 1)
+            n = _stretch_of(w.start, w.end, begins, levels)
             (a, b), begin = part[n], begins[n]
-            start = min(b, a + w.start - begin)
+            start, end = (min(b, max(a, a + t - begin)) for t in (w.start, w.end))
             text = w.word if w.word.startswith(" ") or words and words[-1].end - words[-1].start > 0 and not w.word[:1].isalnum() else f" {w.word}"
-            words.append(Word(text, start, max(start, min(b, a + w.end - begin)), min(w.probability, 0.2) if doubtful else float(w.probability), channel))
+            words.append(Word(text, start, max(start, end), min(w.probability, 0.2) if doubtful else float(w.probability), channel))
     if MODELS[name]["latin"]:  # these models write "nan" when nothing was said
         words = [w for w in words if w.text.strip(" .,?!").lower() != "nan"]
     return Heard(words, weak, info.language)

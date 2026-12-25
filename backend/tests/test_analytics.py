@@ -66,6 +66,16 @@ def test_empty_period_shows_no_numbers_instead_of_zero_scores(as_):
     assert d["totals"]["analysed"] == 0 and d["quality"]["conversations"]["average"] is None and d["trend"] == []
 
 
+def test_an_empty_period_says_where_the_conversations_are(as_, team):
+    get = as_("manager").get
+    assert get("/analytics/dashboard?team=Figures team")["totals"]["analysed"] == 3
+    for path in ("dashboard?team=Figures team", "staff?team=Figures team", "customers?team=Figures team", "opportunities?team=Figures team", "gaps?team=Figures team", f"staff/{team[0]['id']}?demo=false"):
+        assert get(f"/analytics/{path}")["outside_period"] is None, "nothing can be left out without a period"
+        assert get(f"/analytics/{path}&since=2001-01-01T00:00:00Z")["outside_period"] is None, "something was found"
+        hint = get(f"/analytics/{path}&since=2001-01-01T00:00:00Z&until=2001-02-01T00:00:00Z")["outside_period"]
+        assert hint["conversations"] == 3 and hint["newest"].startswith("2026-"), path
+
+
 def test_people_are_not_ranked_and_small_samples_are_marked(as_, team):
     people = as_("manager").get("/analytics/staff")["items"]
     assert [p["name"] for p in people] == sorted(p["name"] for p in people)

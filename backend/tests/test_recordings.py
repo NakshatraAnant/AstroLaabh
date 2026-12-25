@@ -175,6 +175,17 @@ def test_long_speech_is_cut_in_pauses():
     assert speech._halves([(0.0, 5.0)], levels) == []
 
 
+def test_the_first_word_after_a_pause_is_kept():
+    """Pauses are left out before the model listens, and it places the first word after a joint a little too early."""
+    levels = np.full(50 * 10, -20.0, dtype=np.float32)
+    levels[int(2.75 * 50):int(3.2 * 50)] = -70  # the silent end of the first sentence, up to the joint at 3.18 s
+    begins = [0.0, 3.18, 5.09]
+    assert speech._stretch_of(3.04, 3.48, begins, levels) == 1, "it can be heard after the joint"
+    assert speech._stretch_of(2.30, 3.25, begins, levels) == 0, "it can be heard before the joint"
+    assert speech._stretch_of(0.10, 0.40, begins, levels) == 0 and speech._stretch_of(5.09, 5.30, begins, levels) == 2
+    assert speech._stretch_of(3.18, 3.18, begins, levels) == 1, "a word without a length"
+
+
 def test_quiet_voices_on_phone_lines_are_found():
     labels = json.loads((ROOT / "datasets" / "audio" / "au03.json").read_text("utf-8"))
     with audio.open_recording(ROOT / "datasets" / "audio" / labels["file"], max_seconds=600, temp_dir=get_settings().temp_dir) as recording:

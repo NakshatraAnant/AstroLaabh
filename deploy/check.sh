@@ -7,7 +7,8 @@ cd "$(dirname "$0")"
 for file in .env server.env database.env; do
   if [ -e "$file" ]; then echo "deploy/$file exists. This check only runs in a fresh copy of the project, so that it never touches a real installation." >&2; exit 1; fi
 done
-export COMPOSE_FILE=compose.yml:compose.testing.yml
+export COMPOSE_FILE=compose.yml:compose.testing.yml ASTRO_TEST_PORT="${ASTRO_TEST_PORT:-8443}"
+port="$ASTRO_TEST_PORT"
 compose() { docker compose "$@"; }
 step() { echo; echo "== $*"; }
 finish() {
@@ -28,13 +29,13 @@ compose ps
 
 step "HTTPS through the proxy, with the certificate that the app would accept"
 code="$(compose exec -T api python -m app.localenv certificate)"
-shown="$(openssl s_client -connect localhost:443 < /dev/null 2> /dev/null | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2)"
+shown="$(openssl s_client -connect localhost:$port < /dev/null 2> /dev/null | openssl x509 -noout -fingerprint -sha256 | cut -d= -f2)"
 [ "$code" = "$shown" ] || { echo "The proxy shows another certificate: $shown instead of $code"; exit 1; }
-curl -fsSk https://localhost/ready; echo
-curl -fsSk https://127.0.0.1/ready > /dev/null && echo "It also answers when only its number is known, as in an office network"
-headers="$(curl -sSkI -X GET https://localhost/health)"
+curl -fsSk https://localhost:$port/ready; echo
+curl -fsSk https://127.0.0.1:$port/ready > /dev/null && echo "It also answers when only its number is known, as in an office network"
+headers="$(curl -sSkI -X GET https://localhost:$port/health)"
 grep -qi '^strict-transport-security' <<< "$headers" && grep -qi '^x-content-type-options: nosniff' <<< "$headers"
-[ "$(curl -sSk -o /dev/null -w '%{http_code}' https://localhost/api/v1/conversations)" = 401 ] && echo "Without a sign-in nothing is shown"
+[ "$(curl -sSk -o /dev/null -w '%{http_code}' https://localhost:$port/api/v1/conversations)" = 401 ] && echo "Without a sign-in nothing is shown"
 
 step "The application's database login cannot change tables or read past its rights"
 compose exec -T api python - <<'PY'
@@ -61,8 +62,8 @@ sql "select 'Analysed with ' || v.model_key || ', score ' || coalesce(round(a.ov
 
 step "A restart keeps everything"
 compose restart api worker > /dev/null
-for _ in $(seq 40); do curl -fsSk https://localhost/ready > /dev/null 2>&1 && break; sleep 2; done
-curl -fsSk https://localhost/ready; echo
+for _ in $(seq 40); do curl -fsSk https://localhost:$port/ready > /dev/null 2>&1 && break; sleep 2; done
+curl -fsSk https://localhost:$port/ready; echo
 docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
 
 step "Another administrator, for the case that the last one has lost the password"

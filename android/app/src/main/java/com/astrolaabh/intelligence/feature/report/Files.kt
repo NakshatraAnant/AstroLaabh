@@ -4,21 +4,28 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipDescription
 import android.content.ClipboardManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.PersistableBundle
 import androidx.core.content.FileProvider
+import com.astrolaabh.intelligence.MainActivity
 import com.astrolaabh.intelligence.core.net.Failure
 import java.io.File
 
 private fun Context.link(file: File) = FileProvider.getUriForFile(this, "$packageName.files", file)
 
-/** Opens the phone's own share list. The person using the app decides where the file goes. */
+/** Opens the phone's own share list. This app is left out: it takes files in, so Android would offer it for its own reports too. */
+private fun Context.offer(send: Intent, title: String) = startActivity(
+    Intent.createChooser(send, title).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this, MainActivity::class.java))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+)
+
+/** The person using the app decides where the file goes. */
 fun shareFile(context: Context, file: File, type: String, title: String) {
     val send = Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, context.link(file)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = ClipData.newRawUri(null, context.link(file))
-    context.startActivity(Intent.createChooser(send, title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    context.offer(send, title)
 }
 
 fun openFile(context: Context, file: File, type: String) {
@@ -30,7 +37,7 @@ fun openFile(context: Context, file: File, type: String) {
 }
 
 fun shareText(context: Context, text: String, title: String) {
-    context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), title).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    context.offer(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), title)
 }
 
 fun copyText(context: Context, text: String, label: String = "Customer summary") {

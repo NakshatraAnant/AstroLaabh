@@ -92,9 +92,11 @@ docker compose -p astrolaabh-testing exec api cat /srv/.runtime/first-logins.txt
 docker compose -p astrolaabh-testing exec api python -m app.demo load --server http://127.0.0.1:8000
 ```
 
+The test server answers on port 8443, so enter an address such as `192.168.1.20:8443` in the app. `ASTRO_TEST_PORT=9443 ./start-testing.sh` uses another port.
+
 `bash deploy/check.sh` does all of this in a fresh copy of the project, recovers a backup on an empty server and removes everything again.
 
-If the start stops with “address already in use”, another program uses port 80 or 443. `sudo ss -ltnp` shows which one.
+If a start stops with “address already in use”, another program uses the port: 80 or 443 for the real server, 8443 for the test server. `sudo ss -ltnp` shows which one.
 
 ## 4. Development on Windows
 

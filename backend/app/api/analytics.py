@@ -34,7 +34,7 @@ def dashboard(f: Chosen, s: Db) -> dict:
 @router.get("/staff")
 def staff(f: Chosen, s: Db, kind: Literal["employee", "astrologer"] | None = None) -> dict:
     """People in alphabetical order. Scores are not a ranking: conversations differ in type and difficulty."""
-    return {"items": analytics.staff_list(s, f, kind), "minimum_for_average": analytics.ENOUGH, "teams": sorted(t for t in s.scalars(select(m.Staff.team).where(m.Staff.is_demo == f.demo, m.Staff.team.is_not(None)).distinct()))}
+    return {"items": analytics.staff_list(s, f, kind), "minimum_for_average": analytics.ENOUGH, "teams": sorted(t for t in s.scalars(select(m.Staff.team).where(m.Staff.is_demo == f.demo, m.Staff.team.is_not(None)).distinct())), "outside_period": analytics.outside_period(s, f)}
 
 
 @router.get("/staff/{staff_id}")
@@ -49,19 +49,19 @@ def person(staff_id: uuid.UUID, f: Chosen, s: Db) -> dict:
 @router.get("/customers")
 def customers(f: Chosen, s: Db) -> dict:
     """What customers ask about, where answers are missing, their objections and complaints."""
-    return analytics.customers(s, f)
+    return {**analytics.customers(s, f), "outside_period": analytics.outside_period(s, f)}
 
 
 @router.get("/opportunities")
 def opportunities(f: Chosen, s: Db) -> dict:
     """Possible missed opportunities. These are signals in conversations, never an amount of money."""
-    return analytics.opportunities(s, f)
+    return {**analytics.opportunities(s, f), "outside_period": analytics.outside_period(s, f)}
 
 
 @router.get("/gaps")
 def gaps(f: Chosen, s: Db) -> dict:
     """Behaviours that are often missing, with how many conversations could be judged."""
-    return {"items": analytics.gaps(s, f), "parameters": analytics.parameters(s, f)}
+    return {"items": analytics.gaps(s, f), "parameters": analytics.parameters(s, f), "outside_period": analytics.outside_period(s, f)}
 
 
 @router.get("/export.csv")

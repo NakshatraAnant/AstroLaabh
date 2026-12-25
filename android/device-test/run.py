@@ -46,6 +46,7 @@ REFS = re.compile(r"^M\d+( M\d+)*( and \d+ more)?$")
 STATE = ["Not answered", "Answered in part", "Answered", "Unclear"]
 CLAIMS = ["Verified against approved source", "Supported by available evidence", "Contradicted by available source", "Requires expert review", "Not verifiable", "Insufficient context"]
 INTERNAL = re.compile(r"\bscore\b|\brubric\b|\bM\d+\b|coaching|not observable|high risk|performance|needs attention", re.I)
+IN_ORDER = re.compile("^In alphabetical order, not ranked")
 UNREACHABLE = re.compile(r"^The server cannot be reached")
 
 
@@ -102,17 +103,28 @@ class App:
             self.phone.swipe(True, nodes, share=0.2)
         raise Missing(f"“{option}” was not found below “{label}”")
 
-    def after(self, text: str | re.Pattern, options: list[str]) -> str | None:
-        """The first of these words that follows a text on the page, such as the tag below a question."""
-        self.phone.bring(text)
-        for _ in range(4):
+    def after(self, text: str | re.Pattern, options: list[str], below: str | None = None) -> str | None:
+        """The first of these words that follows a text on the page, such as the tag of a question. The same text can stand in several places, so [below] names the heading that is meant."""
+        self.phone.bring(below or text)
+        for _ in range(20 if below else 4):
             nodes = self.phone.screen()
-            at = next((i for i, n in enumerate(nodes) if n.says(text)), None)
+            start = next((i for i, n in enumerate(nodes) if n.says(below)), -1) if below else -1  # once the heading has left the screen, everything on it comes later
+            at = next((i for i, n in enumerate(nodes) if i > start and n.says(text)), None)
             found = next((n.text for n in nodes[at + 1:] if n.text in options), None) if at is not None else None
             if found:
                 return found
             self.phone.swipe(True, nodes, share=0.2)
         return None
+
+    def period(self, note: list[str], wanted: str | re.Pattern) -> None:
+        """Management pages show the last 30 days and count the day of a conversation. When the samples are older, the page has to say so and offer them."""
+        empty = re.compile("^Nothing in the last")
+        n, node = self.phone.wait_any([empty, wanted], 40)
+        if n == 0:
+            note.append(f"“{node.text}”, so “Show all time” was used")
+            self.phone.go("Show all time")
+            self.phone.gone(empty)
+            self.phone.wait(wanted, 40)
 
     # ------------------------------------------------------------ installation and sign-in
 
@@ -200,7 +212,9 @@ class App:
         self.phone.go(entry)
         self.phone.go(button)
         self.phone.choose(file)
-        self.phone.wait(file, 30)
+        self.phone.wait("Upload", 30)
+        self.phone.top()  # old versions of Android jump to the first field after a file was chosen
+        self.phone.bring(file)
 
     def member(self, name: str) -> None:
         self.under("Team member (optional)", "Not known")
@@ -337,7 +351,8 @@ def whatsapp(a: App) -> None:
         p.top()
         a.parameters(CHAT, note)
     with a.step("The open question about delivery was found") as note:
-        state = a.after(re.compile("delivery to Pune"), STATE)
+        p.top()
+        state = a.after(re.compile("delivery to Pune"), STATE, below="Customer questions")
         note.append(f"“And how many days for delivery to Pune?”: {state}")
         if state != "Not answered":
             raise Missing(f"It was judged as: {state}")
@@ -368,6 +383,7 @@ def whatsapp(a: App) -> None:
     with a.step("The dashboard counts exactly what was analysed") as note:
         a.tab("Home")
         p.wait("Overview")
+        a.period(note, DIAL)
         shown = a.score()
         note.append(f"dashboard: {shown}")
         nodes = p.bring("WhatsApp chats") and p.screen()
@@ -378,7 +394,7 @@ def whatsapp(a: App) -> None:
             raise Missing(f"One conversation has {first}, but the dashboard shows {shown}")
     with a.step("Look at the analytics and share them as a table") as note:
         a.more("Management analytics")
-        p.bring("What is missed most often")
+        a.period(note, "What is missed most often")
         a.journal.shot("gaps")
         p.go("Customers")
         time.sleep(2)
@@ -429,7 +445,7 @@ def whatsapp(a: App) -> None:
             time.sleep(0.5)
         time.sleep(2)
         a.journal.shot("picker")
-        photo = p.wait(re.compile(r"^(Photo|Media item|Image) taken|^sc\d\d\.png$", re.I), 30, press=True)
+        photo = p.wait(re.compile(r"^(Photo|Media item|Image) taken|^sc\d\d\.png$", re.I), 30)
         p.touch(photo)
         time.sleep(1)
         done = p.look(re.compile(r"^(Add|Done|Select|Open)( \(\d+\))?$", re.I), press=True)
@@ -622,8 +638,9 @@ def consultation(a: App) -> None:
             raise Missing("Nothing happened after “Open the PDF”")
     with a.step("The astrologer appears in the overview of astrologers") as note:
         a.more("Astrologers")
+        a.period(note, IN_ORDER)
+        note.append(p.wait(IN_ORDER).text)
         p.bring("Acharya Dev")
-        note.append(p.bring(re.compile("^In alphabetical order, not ranked")).text)
 
 
 def knowledge(a: App) -> None:
@@ -642,8 +659,7 @@ def knowledge(a: App) -> None:
     with a.step("Nothing is called right or wrong without a reference") as note:
         for words in ("set in silver", "Sunday morning", "Coober Pedy"):
             p.top()
-            p.bring("Statements about products and remedies")
-            state = a.after(re.compile(words), CLAIMS)
+            state = a.after(re.compile(words), CLAIMS, below="Statements about products and remedies")
             note.append(f"“…{words}…”: {state}")
             if state not in ("Not verifiable", "Requires expert review"):
                 raise Missing(f"“{words}” is shown as: {state}")
@@ -654,7 +670,7 @@ def knowledge(a: App) -> None:
         p.choose("sample_new_arrivals_guide.pdf")
         p.wait("sample_new_arrivals_guide.pdf", 30)
         p.typed("Title", "New arrivals wearing guide")
-        p.go("Approved wearing instructions")
+        p.go("Wearing instructions")
         p.go("This is sample data")
         p.go("Upload")
         p.tap("Open the document", 180)
@@ -686,8 +702,7 @@ def knowledge(a: App) -> None:
         expected = {"set in silver": ("Verified against approved source", "Supported by available evidence"), "Sunday morning": ("Contradicted by available source",), "Coober Pedy": ("Not verifiable", "Requires expert review")}
         for words, states in expected.items():
             p.top()
-            p.bring("Statements about products and remedies")
-            state = a.after(re.compile(words), CLAIMS)
+            state = a.after(re.compile(words), CLAIMS, below="Statements about products and remedies")
             note.append(f"“…{words}…”: {state}")
             if state not in states:
                 raise Missing(f"“{words}” is shown as: {state}")
@@ -810,7 +825,7 @@ def uncertainty(a: App) -> None:
 
 
 def office(a: App) -> None:
-    p = a.phone
+    p, reason = a.phone, "Clear, but one answer was very long"
     a.begin()
     with a.step("Weights that do not add up to 100% cannot be saved") as note:
         a.more("Scoring rubrics")
@@ -855,31 +870,36 @@ def office(a: App) -> None:
         p.go("Correct this score")
         p.wait(f"Correct {CHAT[1].lower()}")
         p.go(better)
-        p.typed("Reason", "Clear, but one answer was very long")
+        p.typed("Reason", reason)
         p.go("Save correction")
         note.append(p.wait(re.compile("^A reviewer changed this score"), 40).text)
         a.home()
-    with a.step("The correction becomes an example for later tests, after approval") as note:
+    with a.step("Nobody can approve the own correction as an example for later tests") as note:
         a.more("Corrections")
-        p.bring("Clear, but one answer was very long")
-        p.go("Use as example")
-        p.gone("Clear, but one answer was very long", 40)
-        p.go("Approved")
-        note.append("approved: " + p.wait("Clear, but one answer was very long", 40).text)
+        p.bring(reason)
+        note.append(p.bring(re.compile("^This is your own correction")).text)
+        if p.look("Use as example", press=True):
+            raise Missing("The same person could approve the own correction")
     with a.step("Measure the fixed rules on the labelled cases") as note:
         a.more("AI quality tests")
         p.go("Run the tests")
         p.wait("Fixed rules only")
         p.go("Start")
         p.gone("Fixed rules only")
-        p.wait(re.compile("^Finished"), 600)
+        end = time.monotonic() + 600
+        while not (state := p.bring(re.compile("^(Waiting|Running|Finished|Failed)")).text).startswith("Finished"):
+            if state.startswith("Failed") or time.monotonic() > end:
+                raise Missing(f"The tests did not finish: {state}")
+            time.sleep(3)
+        note.append(state)
         p.go(re.compile("^Last run"))
         p.wait("Test run", 40)
         p.wait("All cases", 60)
         note += [t for t in p.texts() if re.search(r"\d+ of \d+", t)][:3]
     with a.step("One conversation is not enough for an average of a person") as note:
         a.more("Employees")
-        note.append(p.wait(re.compile("^In alphabetical order, not ranked"), 40).text)
+        a.period(note, IN_ORDER)
+        note.append(p.wait(IN_ORDER).text)
         p.go("Meera Pillai")
         p.wait_any(["Average by parameter", re.compile("^One conversation|^Strengths$|^Seen once$")], 40)
         p.bring("Average by parameter")
@@ -904,6 +924,13 @@ def office(a: App) -> None:
         p.typed("New password again", own, secret=True)
         p.go("Save password")
         p.wait("More", 60)
+    with a.step("A second person approves the correction as an example for later tests") as note:
+        a.more("Corrections")
+        p.bring(reason)
+        p.go("Use as example")
+        p.gone(reason, 40)
+        p.go("Approved")
+        note.append("approved: " + p.wait(reason, 40).text)
     with a.step("Add an account. Its temporary password is shown once") as note:
         a.more("Accounts")
         p.go("Add an account")
@@ -1021,13 +1048,12 @@ def trouble(a: App) -> None:
         p.shell(f"am start -n {manager}/com.android.documentsui.files.FilesActivity")
         time.sleep(3)
         if not p.look("wa02.txt"):
-            p.tap("Show roots")
-            p.tap("Downloads")
-            time.sleep(1.5)
+            p.downloads()
         p.touch(p.bring("wa02.txt"), hold=True)
         time.sleep(1)
         p.tap("Share")
-        n, node = p.wait_any(["Analyse in AstroLaabh", "AstroLaabh", re.compile("^AstroLaabh")], 40)
+        time.sleep(2)
+        node = p.bring(re.compile("^(Analyse in )?AstroLaabh"), up=False)  # the first row holds the apps that were used most
         note.append(f"offered as “{node.text or node.desc}”")
         a.journal.shot("share-list")
         p.touch(node)
@@ -1207,6 +1233,7 @@ def main() -> int:
             crashes(app)
         except Exception as e:  # noqa: BLE001
             print(f"Part “{part}”: {str(e)[:200]}", flush=True)
+        (journal.folder / f"phone-{part}.log").write_text(phone.own_log(), encoding="utf-8")
         write(journal)
     tell_github(journal)
     failed = sum(not r["ok"] for r in journal.rows)

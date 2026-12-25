@@ -295,7 +295,7 @@ def feedback(user: User, s: Db, status: Literal["pending", "approved", "rejected
     base = select(m.ReviewerFeedback, m.Conversation.title, m.User.full_name).join(m.Conversation, m.Conversation.id == m.ReviewerFeedback.conversation_id).outerjoin(m.User, m.User.id == m.ReviewerFeedback.reviewer_id).where(*where)
     total = s.scalar(select(func.count()).select_from(base.subquery()))
     rows = s.execute(base.order_by(m.ReviewerFeedback.created_at.desc()).offset(offset).limit(limit)).all()
-    return page([{"id": str(f.id), "conversation_id": str(f.conversation_id), "conversation": title, "target": f.target_type, "original": f.original, "corrected": f.corrected, "reason": f.reason, "reviewer": name, "status": f.dataset_status, "created_at": iso(f.created_at)} for f, title, name in rows], total, offset, limit)
+    return page([{"id": str(f.id), "conversation_id": str(f.conversation_id), "conversation": title, "target": f.target_type, "original": f.original, "corrected": f.corrected, "reason": f.reason, "reviewer": name, "own": f.reviewer_id == user.id, "status": f.dataset_status, "created_at": iso(f.created_at)} for f, title, name in rows], total, offset, limit)
 
 
 class FeedbackDecision(Body):

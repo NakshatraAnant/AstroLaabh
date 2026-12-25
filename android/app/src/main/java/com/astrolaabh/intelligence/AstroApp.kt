@@ -13,11 +13,15 @@ import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The long-lived objects of the app, created once and passed to the screens. */
 class Parts(context: Context, val scope: CoroutineScope, val store: Store, val uploads: Uploads = Uploads(context)) {
     val api = Api(Http(store))
     val sender = Sender(api, uploads)
+
+    /** The days that the management pages look back, or null for everything. */
+    val period = MutableStateFlow<Int?>(30)
 
     /** Files opened or shared from the app. Emptied at every start and on sign-out. */
     val shared = File(context.cacheDir, "shared")
@@ -40,6 +44,7 @@ open class AstroApp : Application() {
         super.onCreate()
         parts = create(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
         parts.session.resume()
+        parts.uploads.resume()
     }
 
     protected open fun create(scope: CoroutineScope) = Parts(this, scope, Store(this, scope))

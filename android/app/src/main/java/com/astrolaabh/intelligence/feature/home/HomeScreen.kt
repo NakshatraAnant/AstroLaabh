@@ -50,7 +50,7 @@ private fun Overview() {
     Page("Overview", refreshing = model.busy && model.value != null, refresh = model::reload, actions = { BellAction() }) {
         item { FilterRow(scope, change = change) }
         loaded(model) { d ->
-            if (d.totals.analysed == 0) item { Start(d, scope) } else overview(d, open)
+            if (d.outside != null) item { NothingInPeriod(scope, d.outside, change) } else if (d.totals.analysed == 0) item { Start(d, scope) } else overview(d, open)
         }
     }
 }

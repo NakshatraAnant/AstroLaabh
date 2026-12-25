@@ -1,5 +1,6 @@
 # A test server with sample data: invented people, demo accounts, a certificate of its own instead of a domain name.
 #   docker compose -f compose.yml -f compose.testing.yml up -d --build
+# It answers on port 8443, like the test server on Windows, so that it does not need the ports 80 and 443. In the app, enter the address with this port.
 # The code to compare in the app at the first sign-in:  docker compose -p astrolaabh-testing exec api python -m app.localenv certificate
 # The first passwords of all accounts:                  docker compose -p astrolaabh-testing exec api cat /srv/.runtime/first-logins.txt
 name: astrolaabh-testing
@@ -16,5 +17,6 @@ services:
     environment: {ASTRO_ENVIRONMENT: testing}
   proxy:
     environment: {ASTRO_DOMAIN: ":443", ASTRO_TLS: tls /runtime/tls/server.crt /runtime/tls/server.key}
+    ports: !override ["${ASTRO_TEST_PORT:-8443}:443"]
     volumes: ["runtime:/runtime:ro"]
     cap_add: [NET_BIND_SERVICE, DAC_READ_SEARCH] # the key may only be read by the account of the server

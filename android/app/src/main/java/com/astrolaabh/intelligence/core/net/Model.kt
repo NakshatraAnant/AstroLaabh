@@ -159,23 +159,25 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class ParameterAverage(val key: String = "", val name: String = "", val scored: Int = 0, @SerialName("not_observable") val notObservable: Int = 0, val average: Double? = null, val low: Int = 0)
 @Serializable data class AskedExample(val text: String = "", val ref: String = "", val status: String = "", val title: String = "", @SerialName("conversation_id") val conversationId: String = "")
 @Serializable data class Topic(val topic: String = "", val label: String = "", val asked: Int = 0, val unanswered: Int = 0, val partly: Int = 0, val unclear: Int = 0, val examples: List<AskedExample> = emptyList())
-@Serializable data class Dashboard(@SerialName("generated_at") val generatedAt: String? = null, val demo: Boolean = false, val totals: Totals = Totals(), val quality: Averages = Averages(), val attention: Attention = Attention(), val trend: List<Week> = emptyList(), val gaps: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList(), val topics: List<Topic> = emptyList())
+/** Set when the chosen period holds no analysed conversation, but other days do. */
+@Serializable data class Outside(val conversations: Int = 0, val newest: String? = null)
+@Serializable data class Dashboard(@SerialName("generated_at") val generatedAt: String? = null, val demo: Boolean = false, val totals: Totals = Totals(), val quality: Averages = Averages(), val attention: Attention = Attention(), val trend: List<Week> = emptyList(), val gaps: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList(), val topics: List<Topic> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
 @Serializable data class Person(
     val id: String, val name: String, val kind: String = "employee", val team: String? = null, val conversations: Int = 0, val scored: Int = 0, val average: Double? = null, val coverage: Double? = null, @SerialName("with_high_risk") val highRisk: Int = 0, @SerialName("enough_data") val enough: Boolean = false, val note: String? = null,
 )
-@Serializable data class People(val items: List<Person> = emptyList(), @SerialName("minimum_for_average") val minimum: Int = 3, val teams: List<String> = emptyList())
+@Serializable data class People(val items: List<Person> = emptyList(), @SerialName("minimum_for_average") val minimum: Int = 3, val teams: List<String> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
 @Serializable data class KindCount(val kind: String = "", val title: String = "", val severity: String = "", val count: Int = 0, val open: Int = 0)
 @Serializable data class Coaching(val title: String = "", val advice: String = "", val because: String = "", @SerialName("conversation_ids") val conversationIds: List<String> = emptyList())
 @Serializable data class StrengthCount(val behaviour: String = "", val parameter: String = "", val times: Int = 0)
 @Serializable data class Asked(val asked: Int = 0, val unanswered: Int = 0)
 @Serializable data class PersonPage(
     val staff: StaffRow, val summary: Person? = null, val parameters: List<ParameterAverage> = emptyList(), val trend: List<Week> = emptyList(), @SerialName("recurring_gaps") val recurring: List<Gap> = emptyList(), @SerialName("single_gaps") val single: List<Gap> = emptyList(), val coaching: List<Coaching> = emptyList(),
-    val strengths: List<StrengthCount> = emptyList(), val questions: Asked = Asked(), val risks: List<KindCount> = emptyList(), val note: String? = null,
+    val strengths: List<StrengthCount> = emptyList(), val questions: Asked = Asked(), val risks: List<KindCount> = emptyList(), val note: String? = null, @SerialName("outside_period") val outside: Outside? = null,
 )
 @Serializable data class ConcernRow(val text: String = "", @SerialName("conversation_id") val conversationId: String = "", val title: String = "")
-@Serializable data class Customers(val topics: List<Topic> = emptyList(), val sentiment: Map<String, Int> = emptyMap(), val concerns: List<ConcernRow> = emptyList(), @SerialName("concern_count") val concernCount: Int = 0, val complaints: List<KindCount> = emptyList())
-@Serializable data class Opportunities(val kinds: List<KindCount> = emptyList(), val note: String = "")
-@Serializable data class Gaps(val items: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList())
+@Serializable data class Customers(val topics: List<Topic> = emptyList(), val sentiment: Map<String, Int> = emptyMap(), val concerns: List<ConcernRow> = emptyList(), @SerialName("concern_count") val concernCount: Int = 0, val complaints: List<KindCount> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
+@Serializable data class Opportunities(val kinds: List<KindCount> = emptyList(), val note: String = "", @SerialName("outside_period") val outside: Outside? = null)
+@Serializable data class Gaps(val items: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
 
 // ------------------------------------------------------------ knowledge
 
@@ -212,7 +214,7 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class TestSet(val key: String, val title: String = "", val description: String = "", val cases: Int = 0, val synthetic: Boolean = false, @SerialName("last_run") val lastRun: Run? = null, val due: String? = null, @SerialName("case_list") val caseList: List<CaseInfo> = emptyList())
 @Serializable data class Examples(val approved: Int = 0, val pending: Int = 0)
 @Serializable data class Evaluation(val sets: List<TestSet> = emptyList(), val versions: Map<String, String?> = emptyMap(), @SerialName("reviewer_examples") val examples: Examples = Examples())
-@Serializable data class Feedback(val id: String, @SerialName("conversation_id") val conversationId: String? = null, val conversation: String? = null, val target: String = "", val original: JsonElement? = null, val corrected: JsonElement? = null, val reason: String = "", val reviewer: String? = null, val status: String = "pending", @SerialName("created_at") val createdAt: String? = null)
+@Serializable data class Feedback(val id: String, @SerialName("conversation_id") val conversationId: String? = null, val conversation: String? = null, val target: String = "", val original: JsonElement? = null, val corrected: JsonElement? = null, val reason: String = "", val reviewer: String? = null, val own: Boolean = false, val status: String = "pending", @SerialName("created_at") val createdAt: String? = null)
 
 // ------------------------------------------------------------ administration
 

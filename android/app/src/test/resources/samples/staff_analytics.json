@@ -43,5 +43,6 @@
  "minimum_for_average": 3,
  "teams": [
   "Test team"
- ]
+ ],
+ "outside_period": null
 }

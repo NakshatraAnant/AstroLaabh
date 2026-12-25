@@ -18,6 +18,7 @@ import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
@@ -169,6 +170,8 @@ class Http(private val store: Store) {
             throw e
         } catch (e: IOException) {
             throw explain(e)
+        } catch (e: SerializationException) {
+            throw Failure("unexpected_answer", "The server's answer could not be read. The app and the server may have different versions.", cause = e)
         }
     }
 

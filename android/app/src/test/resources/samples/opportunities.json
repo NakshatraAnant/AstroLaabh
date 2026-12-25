@@ -8,5 +8,6 @@
    "open": 1
   }
  ],
- "note": "These are possible sales opportunities found in conversations. No revenue is shown, because no order or payment data is connected."
+ "note": "These are possible sales opportunities found in conversations. No revenue is shown, because no order or payment data is connected.",
+ "outside_period": null
 }
