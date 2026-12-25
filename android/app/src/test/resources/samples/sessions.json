@@ -1,14 +1,14 @@
 [
  {
-  "session_id": "72767870-bb59-411d-a0cb-b67baeb09c20",
+  "session_id": "1f00bd61-4050-40a6-91ca-856795a36588",
   "device": null,
-  "last_used_at": "2026-12-25T06:33:54.259070+00:00",
+  "last_used_at": "2026-12-25T15:17:20.089019+00:00",
   "current": false
  },
  {
-  "session_id": "691cdb3b-1b0e-4ad7-9353-2dc3d2f4c804",
+  "session_id": "6093e325-c3df-493f-89db-476279872f93",
   "device": null,
-  "last_used_at": "2026-12-25T06:33:53.693837+00:00",
+  "last_used_at": "2026-12-25T15:17:19.791410+00:00",
   "current": true
  }
 ]

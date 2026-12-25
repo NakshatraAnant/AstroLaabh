@@ -13,6 +13,8 @@ import pytest
 from app.core.config import PROJECT_ROOT
 from app.services import speech
 
+from . import contract
+from .conftest import application
 from .test_consultation_flow import VTT, consultation
 from .test_whatsapp_flow import CHAT, confirm
 
@@ -68,3 +70,16 @@ def test_samples_match_the_server(samples):
         saved = json.loads((FOLDER / f"{name}.json").read_text(encoding="utf-8"))
         gone = {f for f in shape(saved) - shape(body) if f.count("[]") < 2 and ".facts" not in f and ".metrics" not in f and ".detail." not in f}  # free-form, different for each entry
         assert not gone, f"{name}: fields the app may use are missing: {sorted(gone)[:5]}"
+
+
+def test_the_contract_lists_what_the_server_accepts():
+    """The app's tests check every request against this file. After a change of an address or a field, it is written again as described in contract.py."""
+    assert contract.read()["accepted"] == contract.accepted(application), "run the server tests with ASTRO_RECORD_ANSWERS and then: python -m tests.contract <folder>"
+
+
+def test_kept_answers_show_every_state_of_a_field():
+    answers: dict[str, list] = {}
+    given = [{"id": "1", "staff": {"name": "Riya"}, "items": [1, 2, 3]}, {"id": "2", "staff": {"name": "Kabir"}, "items": [7]}, {"id": "3", "staff": {"name": None}, "items": [1]}, {"id": "4", "staff": None, "items": [1]}, {"id": "5", "staff": None, "items": []}, {"id": "6", "items": []}]
+    for a in given:
+        contract.add(answers, "GET /x", a)
+    assert [a["id"] for a in answers["GET /x"]] == ["1", "3", "4", "5", "6"] and answers["GET /x"][0]["items"] == [1]

@@ -143,7 +143,7 @@ fun LazyListScope.summary(c: SummaryContent) {
         }
     }
     points("observations", "Observations shared by the astrologer", c.observations, "No observations were shared in the conversation.")
-    remedies("gemstones", "Recommended gemstones", c.gemstones, "No gemstone was recommended.")
+    remedies("gemstones", "Recommended gemstones", c.gemstones, if (c.clarifications.any { it.about == "gemstones" }) "Not clear yet. See the points to confirm below." else "No gemstone was recommended.")
     remedies("mantras", "Mantras and rituals", c.mantrasRituals, "None were suggested.")
     remedies("other", "Other remedies", c.otherRemedies, "None were discussed.")
     points("next", "Next steps", c.nextSteps, "No next steps were agreed.")

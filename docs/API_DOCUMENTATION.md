@@ -56,6 +56,17 @@ If the same phone repeats step 3 because the answer was lost, it gets the conver
 
 `GET /system/limits` lists the formats and sizes the server accepts.
 
+## What some answers mean
+
+- **Created conversations and documents.** `POST /conversations` and `POST /meet/import` answer `{"conversation": …, "job": …}`, `POST /knowledge/documents` answers `{"version": …, "job": …}`. Without a `title` a conversation is named after its kind, its source and its day.
+- **Nobody chosen.** `staff` is always there. When nobody was identified, its `id` and `name` are `null` and `attribution` is `unknown`.
+- **Corrected scores.** A score that a reviewer changed carries `corrected: true`, the original in `ai_score`, and the reviewer's words in `correction_reason`.
+- **Open points of a customer summary.** A point in `clarifications` may carry `about: "gemstones"`. The summary then says “Not clear yet” instead of “None recommended”.
+- **Empty periods.** The management pages count the day on which a conversation took place. When the chosen period holds nothing but other days do, the answer carries `outside_period` with the number of those conversations and the newest day.
+- **Own corrections.** Rows of `GET /feedback` carry `own: true` when the signed-in person made the correction. Somebody else has to approve it as a test example.
+
+The app's tests check every request and every kind of answer against [contract.json](../android/app/src/test/resources/contract.json), which the server's own tests write.
+
 ## Long work
 
 Reading, transcribing, analysing, importing and testing run in the background. These calls answer `202` with a `job`. Its `status` is `queued`, `running`, `succeeded`, `failed` or `cancelled`, with a `progress` in percent and a readable `stage`. Ask `GET /jobs/{id}` or `GET /conversations/{id}` for the current state. A job that stops because of a temporary problem is tried again, three times in total.

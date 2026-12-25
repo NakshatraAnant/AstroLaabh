@@ -63,7 +63,7 @@ fun sampleReply(request: RecordedRequest, path: String): MockResponse {
     val consultation = Regex("\"id\": ?\"([0-9a-f-]{36})\"").find(sample("consultation"))!!.groupValues[1]
     if (path == "health") return answer("""{"status":"ok","service":"astrolaabh-intelligence","version":"1.0.0"}""")
     if (path == "auth/refresh" || path == "auth/login") return answer(tokens("access", "next"))
-    if (request.method != "GET") return answer(if (path.startsWith("customer-reports/") || path.endsWith("/customer-report")) sample("customer_report") else if (path.startsWith("rubrics")) sample("rubric") else "{}")
+    if (request.method != "GET") return Contract.find(request.method, path)?.let { a -> Contract.answers(a).firstOrNull()?.let { answer(it.toString()) } ?: MockResponse.Builder().code(204).build() } ?: problem(404, "not_found", "The server does not know ${request.method} $path")
     val part = path.split('/')
     val session = part.getOrNull(1) == consultation
     val name = when {

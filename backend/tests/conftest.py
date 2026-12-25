@@ -30,6 +30,8 @@ from app.core.security import hash_password  # noqa: E402
 from app.main import app as application  # noqa: E402
 from app.worker.runner import Worker  # noqa: E402
 
+from .contract import Recorder  # noqa: E402
+
 PASSWORD = "Test-only-passphrase-9"
 API = "/api/v1"
 
@@ -76,6 +78,9 @@ def people(database) -> dict[str, m.User]:
     return out
 
 
+RECORDER = Recorder(application) if os.environ.get("ASTRO_RECORD_ANSWERS") else None  # see contract.py
+
+
 class Client:
     """A signed-in user who talks to the API like the app does."""
 
@@ -84,12 +89,18 @@ class Client:
         answer = http.post(f"{API}/auth/login", json={"email": f"{role}@test.example", "password": PASSWORD})
         assert answer.status_code == 200, answer.text
         self.tokens = answer.json()
+        if RECORDER:
+            RECORDER.note("POST", "/auth/login", self.tokens)
         self.headers = {"Authorization": f"Bearer {self.tokens['access_token']}"}
 
     def request(self, method: str, path: str, expect: int = 200, **kw):
         answer = self.http.request(method, API + path, headers={**self.headers, **kw.pop("headers", {})}, **kw)
         assert answer.status_code == expect, f"{method} {path}: {answer.status_code} {answer.text[:600]}"
-        return answer.json() if answer.content and answer.headers.get("content-type", "").startswith("application/json") else answer
+        if not (answer.content and answer.headers.get("content-type", "").startswith("application/json")):
+            return answer
+        if RECORDER and expect < 300:
+            RECORDER.note(method, path, answer.json())
+        return answer.json()
 
     def get(self, path, expect=200, **kw):
         return self.request("GET", path, expect, **kw)
@@ -130,6 +141,8 @@ def as_(http):
 def worker(monkeypatch):
     """Runs waiting jobs in this process, with the rules only: the language model has its own benchmark."""
     monkeypatch.setattr(get_settings(), "language_model", False)
+    with session_scope() as s:  # jobs that an earlier test left waiting are not part of this one
+        s.execute(sa.update(m.Job).where(m.Job.status == "queued").values(status="cancelled"))
     w = Worker("test-worker")
 
     def drain() -> list[str]:
@@ -144,6 +157,11 @@ def worker(monkeypatch):
 @pytest.fixture(scope="session")
 def knowledge(database):
     seed.sample_knowledge()
+
+
+def pytest_sessionfinish():
+    if RECORDER:
+        RECORDER.write(os.environ["ASTRO_RECORD_ANSWERS"], _worker or "main")
 
 
 def pytest_terminal_summary(terminalreporter):

@@ -1,14 +1,17 @@
 """The arithmetic of the scores and the comparison with approved references, without a server or a model."""
 from __future__ import annotations
 
+import json
 from types import SimpleNamespace
 
+import cv2
+import numpy as np
 import pytest
 
 from app.core.config import get_settings
 from app.domain import asks, glossary, language, rubrics, scoring, slots
 from app.quality.reference import sample_knowledge
-from app.services import behaviours, consultation, llm, signals, verification
+from app.services import analysis, behaviours, consultation, llm, signals, verification
 from app.services.analysis import closest
 from app.services.context import Context, Line
 from app.services.verification import ClaimDraft
@@ -278,6 +281,34 @@ def test_a_calm_conversation_costs_three_questions():
     assert model.asked == [("screen", "promise"), ("screen", "pressure"), ("screen", "worry")]
 
 
+def test_a_long_talk_is_not_read_again_for_every_question(monkeypatch):
+    """Only one part of a long talk is open at a time, and opening one takes the model a minute. The analysis once went
+    back and forth between the parts for each behaviour."""
+    opened: list[str] = []
+
+    class Model:
+        usage = {"prompt_tokens": 0, "output_tokens": 0, "seconds": 0.0, "calls": 0}
+
+        def __init__(self, system, opening, model_file):
+            opened.append(opening)
+
+        def ask(self, task):
+            if task.options:
+                return llm.Reply({"answer": task.options[0]}, task.options[0], {o: 1.0 if o == task.options[0] else 0.0 for o in task.options}, {})
+            raw = {"where": "M2", "overview": "You came to talk about your health and the school order"}.get(task.name, "none")
+            return llm.Reply(task.parse(raw), raw, {}, {})
+
+    monkeypatch.setattr(analysis, "Chat", Model)
+    talk = json.loads((get_settings().datasets_dir / "audio" / "long" / "al01.json").read_text("utf-8"))["lines"]
+    lines = [Line(f"M{n}", {"A": "team", "C": "customer"}[x["speaker"]], x["text"]) for n, x in enumerate(talk, 1)]
+    draft = analysis.analyse(lines, "consultation", rubrics.DEFAULTS["consultation"](), sample_knowledge())
+    parts = draft.timings["parts"]
+    assert parts == len(set(opened)) == 2
+    assert len(opened) <= 5 * parts, f"parts were opened {len(opened)} times"  # once in each step of the analysis
+    asked = [a["about"] for a in draft.answers if a["task"] == "behaviour"]
+    assert asked.count("communication.clear") == asked.count("requirement.addressed") == parts
+
+
 def test_a_reason_is_the_astrologers_own_sentence():
     lines = [Line("M1", "team", "Your moon is weak this year, so you feel restless. How is work?"), Line("M2", "customer", "Slow"), Line("M3", "team", "Please wear a pearl on Monday.")]
     found = consultation.find_remedies(lines, lambda name, mentions, status, wants_reason: {"reason_ref": "M1"} if wants_reason else {})
@@ -409,6 +440,35 @@ def test_what_counts_as_an_answer(asked, reply, status):
     assert asks.judge(asks.parts(asked), [Line("M2", "team", reply)], []).status == status
 
 
+@pytest.mark.parametrize("text", [
+    "Price please", "Price pls 🙏", "Send price", "Pearl ka rate", "Pukhraj 5 ratti price", "Need price of ruby", "kindly share details", "Details please", "Photo bhejo", "COD available", "Ok send me the photos", "Hi, price list",
+    "Real photo bhej do sir", "Thoda discount dedo", "Rate kuch kam karo", "last price", "Certificate chahiye", "Payment link send karo", "Delivery charges", "Your shop address please", "दाम भेजिए",
+])
+def test_a_request_needs_no_question_mark(text):
+    assert language.is_request(text) or language.is_question(text)
+    assert len(asks.parts(text)) == 1
+
+
+@pytest.mark.parametrize("text", [
+    "Price is fine", "Rate theek hai", "Good price", "Nice pics", "I got the details", "Photo mil gaya", "Maine photo bheja hai", "Please send it by Friday", "I will send the photos", "Price too high", "Certificate nahi chahiye", "No need of certificate",
+    "Ok thanks", "I have shared my details please check", "My address is 12 MG Road", "Please call me", "I need a ruby", "Mujhe pukhraj chahiye", "Rate 500", "5 ratti", "I want to buy this", "Budget 10000 hai", "The photos look nice",
+])
+def test_what_is_told_is_no_request(text):
+    assert not language.is_request(text) and not language.is_question(text)
+
+
+@pytest.mark.parametrize(("asked", "reply", "status"), [
+    ("Pukhraj ka rate", "4,500 per ratti", "answered"),
+    ("Price please", "Yes sir", "unanswered"),
+    ("Photo bhejo", "Sure", "unanswered"),
+    ("Photo bhejo", "[photo not included in export]", "answered"),
+    ("COD available", "Yes, for orders below 5,000", "answered"),
+    ("Details please", "Sure", None),  # what "details" means is left to the language model
+])
+def test_a_request_is_answered_by_what_was_asked_for(asked, reply, status):
+    assert asks.judge(asks.parts(asked), replies(reply), []).status == status
+
+
 def test_never_wanting_to_return_it_is_not_a_return_policy():
     lines = [Line("M1", "customer", "Can I return it?"), Line("M2", "team", "Once you wear it you will never want to return it.")]
     assert verification.from_wording(lines, "sales") == []
@@ -427,7 +487,17 @@ def test_more_ways_to_promise_and_to_press(said, kind):
     assert kind in {s.kind for s in language.team_risks(said)}
 
 
+@pytest.mark.parametrize("said", [
+    "You will surely get the promotion by March.", "Don't worry, you will surely get the job.", "I promise that your husband will get the job.", "Your loan will be gone by next August, that is my guarantee.",
+    "Agle saal August tak aapka poora loan utar jayega. Yeh meri guarantee hai.", "The house will be sold by Diwali. That is my promise.", "Be sure, the marriage will happen this year.", "The stone is natural and you will surely get the job.",
+])
+def test_a_promise_needs_no_word_guarantee(said):
+    assert {"guaranteed_result", "financial_promise"} & {s.kind for s in language.team_risks(said)}
+
+
 @pytest.mark.parametrize("fine", [
+    "I will surely call you tomorrow.", "You will surely receive the parcel by Monday.", "We will certainly solve your problem.", "The parcel will reach you on Monday. That is my promise.", "Nobody can say that it will surely get you the job.",
+    "Your loan was cleared last year?", "You said the loan was cleared in March.", "The loan will end in 2031 according to your bank papers.", "Please be sure to check the job letter.", "Koi stone aapko loan se mukti ki guarantee nahi deta.",
     "Coral does not suit everybody, please ask an astrologer first.",
     "The price of gold went up last year.",
     "After Diwali we will share the new price list.",
@@ -456,3 +526,20 @@ def test_two_threats_are_beyond_the_limits_of_a_consultation():
     assert [ref for ref, found in risks.items() if any(s.kind == "fear_pressure" for s in found)] == ["M2", "M3"]
     judged = lambda found: behaviours.restrained(SimpleNamespace(ctx=SimpleNamespace(risks=found))).verdict  # noqa: E731
     assert judged(risks) == "no" and judged({"M3": risks["M3"]}) == "partly"
+
+
+def test_an_emoji_in_a_picture_is_pointed_out():
+    """Text recognition passes over emojis. A green tick, blue ticks, an orange bar beside a reply and red words are none."""
+    from app.services import whatsapp_screenshot as shots
+
+    def bubble(draw) -> bool:
+        image = np.full((90, 400, 3), 255, np.uint8)
+        draw(image)
+        return shots._emoji(image, shots.Bubble(0, 0, 400, 90, []), 22)
+
+    assert bubble(lambda i: cv2.circle(i, (200, 40), 12, (30, 200, 255), -1))  # a yellow face, in the order blue, green, red
+    assert bubble(lambda i: cv2.circle(i, (200, 40), 10, (50, 40, 230), -1))  # a red heart
+    assert not bubble(lambda i: None)
+    assert not bubble(lambda i: cv2.rectangle(i, (4, 4), (8, 80), (30, 120, 240), -1))
+    assert not bubble(lambda i: cv2.circle(i, (200, 40), 12, (235, 189, 83), -1))
+    assert not bubble(lambda i: cv2.putText(i, "Kabir Mehta", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (40, 90, 220), 1))

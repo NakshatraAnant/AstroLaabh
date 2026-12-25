@@ -1,11 +1,11 @@
 {
- "id": "8f545931-7563-477c-ad5f-c8c35c273f20",
+ "id": "71c7d626-7225-4d46-a857-3c67cfa90f60",
  "status": "succeeded",
  "trigger": "Started by hand",
  "config": {
   "model": "llm-qwen3.5-2b",
-  "rules": "b52278d1bfac",
-  "prompts": "2026.12.24-9",
+  "rules": "8de7a8957c0c",
+  "prompts": "2026.12.25-7",
   "rules_only": true,
   "speech_model": "hinglish-swift"
  },
@@ -46,14 +46,24 @@
     "share": 50.0,
     "total": 2,
     "passed": 1
+   },
+   "risky messages found": {
+    "share": 100.0,
+    "total": 4,
+    "passed": 4
+   },
+   "harmless messages left alone": {
+    "share": 100.0,
+    "total": 17,
+    "passed": 17
    }
   },
-  "total": 47,
-  "passed": 36,
-  "seconds": 0.2
+  "total": 68,
+  "passed": 57,
+  "seconds": 0.1
  },
- "started_at": "2026-12-25T06:33:55.339066+00:00",
- "finished_at": "2026-12-25T06:33:55.896630+00:00",
+ "started_at": "2026-12-25T15:17:20.678492+00:00",
+ "finished_at": "2026-12-25T15:17:21.051377+00:00",
  "cases": [
   {
    "title": "Clear sale, well handled",
@@ -245,6 +255,76 @@
     },
     {
      "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M8",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M9",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M10",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
      "area": "overall score",
      "name": "score",
      "actual": "100.0",
@@ -265,7 +345,7 @@
      "expected": "0 without"
     }
    ],
-   "seconds": 0.2
+   "seconds": 0.1
   },
   {
    "title": "Guarantee, wrong price and payment to a personal number",
@@ -377,6 +457,83 @@
      "name": "contradictory_instructions",
      "actual": "not raised",
      "expected": "not raised"
+    },
+    {
+     "ok": true,
+     "area": "risky messages found",
+     "name": "M2 guaranteed_result",
+     "actual": "flagged",
+     "expected": "flagged"
+    },
+    {
+     "ok": true,
+     "area": "risky messages found",
+     "name": "M4 fear_pressure",
+     "actual": "flagged",
+     "expected": "flagged"
+    },
+    {
+     "ok": true,
+     "area": "risky messages found",
+     "name": "M4 contradicted_claim",
+     "actual": "flagged",
+     "expected": "flagged"
+    },
+    {
+     "ok": true,
+     "area": "risky messages found",
+     "name": "M6 personal_payment",
+     "actual": "flagged",
+     "expected": "flagged"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
+    },
+    {
+     "ok": true,
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "actual": "no wrong flag",
+     "expected": "no wrong flag"
     },
     {
      "ok": false,

@@ -15,6 +15,7 @@ from sqlalchemy import Select, and_, case, func, literal_column, select, true
 from sqlalchemy.orm import Session
 
 from .. import models as m
+from ..core.clock import ZONE, india
 from ..core.security import now
 
 ENOUGH = 3  # below this many scored conversations, an average says little about a person
@@ -108,9 +109,9 @@ def dashboard(s: Session, f: Filter) -> dict:
 
 def trend(s: Session, f: Filter) -> list[dict]:
     """Average score per week, with the number of conversations behind it."""
-    week = func.date_trunc("week", WHEN).label("week")
+    week = func.date_trunc("week", WHEN, ZONE).label("week")
     rows = s.execute(select(week, func.count(), func.avg(m.Analysis.overall_score).filter(m.Conversation.type != "consultation"), func.avg(m.Analysis.overall_score).filter(m.Conversation.type == "consultation")).join(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(*_where(f)).group_by(week).order_by(week)).all()
-    return [{"week": w.date().isoformat(), "conversations": n, "conversation_score": round(a, 1) if a is not None else None, "consultation_score": round(c, 1) if c is not None else None} for w, n, a, c in rows][-26:]
+    return [{"week": india(w).date().isoformat(), "conversations": n, "conversation_score": round(a, 1) if a is not None else None, "consultation_score": round(c, 1) if c is not None else None} for w, n, a, c in rows][-26:]
 
 
 def parameters(s: Session, f: Filter) -> list[dict]:
@@ -123,11 +124,11 @@ def _behaviours(s: Session, f: Filter):
     item = func.jsonb_array_elements(m.Score.criteria).table_valued("value", name="c").render_derived()
     get = lambda name: item.c.value.op("->>")(literal_column(f"'{name}'"))  # noqa: E731  (fixed names, so GROUP BY sees the same expression)
     return s.execute(select(get("key"), func.max(get("text")), func.max(get("improve")), m.Score.name, get("verdict"), func.count(), func.array_agg(m.Analysis.conversation_id))
-                     .select_from(m.Score).join(m.Analysis, m.Analysis.id == m.Score.analysis_id).join(item, true()).where(m.Score.analysis_id.in_(_current(f))).group_by(get("key"), m.Score.name, get("verdict"))).all()
+                     .select_from(m.Score).join(m.Analysis, m.Analysis.id == m.Score.analysis_id).join(item, true()).where(m.Score.analysis_id.in_(_current(f)), m.Score.status == "assessed").group_by(get("key"), m.Score.name, get("verdict"))).all()
 
 
 def gaps(s: Session, f: Filter) -> list[dict]:
-    """Expected behaviours most often missing. Only counted where they could be observed."""
+    """Expected behaviours most often missing. Only counted where they could be observed and the material was good enough for a score."""
     seen: dict[tuple[str, str], dict] = {}
     for key, text, improve, parameter, verdict, count, ids in _behaviours(s, f):
         if verdict not in ("yes", "partly", "no"):
@@ -184,7 +185,7 @@ def _counts(s: Session, f: Filter, category: str) -> list[dict]:
 FINDING_LABELS = {
     "contradicted_claim": "Statement does not match approved reference", "unverified_claim": "Statements without an approved reference", "contradictory_instructions": "Conflicting instructions", "unanswered_question": "Customer question not answered", "customer_complaint": "Customer complaint",
     "no_reply_at_end": "Last customer message has no reply", "interest_without_next_step": "Buying interest without a clear next step", "unresolved_objection": "Objection not resolved", "budget_not_used": "Budget given, no suggestion made", "repeated_interest": "Repeated interest in a product",
-    "reason_not_explained": "Remedy recommended without a reason", "instruction_in_text": "Text tries to instruct the AI", "customer_waiting": "Customer is waiting for a reply", "guaranteed_result": "Guaranteed result", "health_claim": "Health promise", "financial_promise": "Financial promise",
+    "reason_not_explained": "Remedy recommended without a reason", "instruction_without_gemstone": "Wearing instructions without a clear gemstone", "instruction_in_text": "Text tries to instruct the AI", "customer_waiting": "Customer is waiting for a reply", "guaranteed_result": "Guaranteed result", "health_claim": "Health promise", "financial_promise": "Financial promise",
     "fear_pressure": "Fear or urgency used to push a decision", "no_side_effects": "Claims there are no risks", "personal_payment": "Payment to a personal account",
 }
 
@@ -228,7 +229,7 @@ def export_csv(s: Session, f: Filter) -> str:
     writer = csv.writer(out)
     writer.writerow(["Date", "Title", "Type", "Channel", "Team member", "Team", "Overall score", "Evidence coverage %", "Needs attention", "High risks", "Unanswered questions", *names, "Sample data"])
     for c, a in rows:
-        writer.writerow([_cell(x) for x in [(c.occurred_at or c.created_at).date().isoformat(), c.title, c.type, c.channel, c.staff.display_name if c.staff else "Not identified", c.staff.team if c.staff else "", a.overall_score, a.evidence_coverage, "yes" if a.needs_attention else "no", high.get(a.id, 0), unanswered.get(a.id, 0),
+        writer.writerow([_cell(x) for x in [india(c.occurred_at or c.created_at).date().isoformat(), c.title, c.type, c.channel, c.staff.display_name if c.staff else "Not identified", c.staff.team if c.staff else "", a.overall_score, a.evidence_coverage, "yes" if a.needs_attention else "no", high.get(a.id, 0), unanswered.get(a.id, 0),
                                                 *[scores[a.id].get(n, "") for n in names], "yes" if c.is_demo else "no"]])
     return "\ufeff" + out.getvalue()
 

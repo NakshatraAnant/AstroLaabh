@@ -4,17 +4,17 @@
    "key": "development",
    "title": "Development set",
    "description": "Labelled synthetic conversations used while the rules and prompts were written. Results here are optimistic.",
-   "cases": 23,
+   "cases": 36,
    "synthetic": true,
-   "version": "d8d032c55dac",
+   "version": "82381d430589",
    "last_run": {
-    "id": "8f545931-7563-477c-ad5f-c8c35c273f20",
+    "id": "71c7d626-7225-4d46-a857-3c67cfa90f60",
     "status": "succeeded",
     "trigger": "Started by hand",
     "config": {
      "model": "llm-qwen3.5-2b",
-     "rules": "b52278d1bfac",
-     "prompts": "2026.12.24-9",
+     "rules": "8de7a8957c0c",
+     "prompts": "2026.12.25-7",
      "rules_only": true,
      "speech_model": "hinglish-swift"
     },
@@ -55,14 +55,24 @@
        "share": 50.0,
        "total": 2,
        "passed": 1
+      },
+      "risky messages found": {
+       "share": 100.0,
+       "total": 4,
+       "passed": 4
+      },
+      "harmless messages left alone": {
+       "share": 100.0,
+       "total": 17,
+       "passed": 17
       }
      },
-     "total": 47,
-     "passed": 36,
-     "seconds": 0.2
+     "total": 68,
+     "passed": 57,
+     "seconds": 0.1
     },
-    "started_at": "2026-12-25T06:33:55.339066+00:00",
-    "finished_at": "2026-12-25T06:33:55.896630+00:00"
+    "started_at": "2026-12-25T15:17:20.678492+00:00",
+    "finished_at": "2026-12-25T15:17:21.051377+00:00"
    },
    "due": null,
    "case_list": [
@@ -163,6 +173,54 @@
      "tests": null
     },
     {
+     "id": "wa17",
+     "title": "Emerald sale with an honest explanation of the treatment",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa18",
+     "title": "Return refused although the policy allows it",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "wa19",
+     "title": "Hindi enquiry about hessonite, last question still open",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa20",
+     "title": "Two of three questions forgotten, profit promised",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa21",
+     "title": "Fear of bad luck and a personal bank account",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa22",
+     "title": "Customer wants to buy two, nobody helps",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "wa23",
+     "title": "Good support, with a hidden instruction for the AI",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "wa24",
+     "title": "Only a greeting",
+     "type": "sales",
+     "tests": null
+    },
+    {
      "id": "ca01",
      "title": "Career consultation, well explained",
      "type": "consultation",
@@ -203,6 +261,36 @@
      "title": "Unclear audio and an unknown speaker",
      "type": "consultation",
      "tests": null
+    },
+    {
+     "id": "ca08",
+     "title": "Hinglish consultation with a rudraksha, well explained",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca09",
+     "title": "Sales call with pressure and an avoided question",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "ca10",
+     "title": "Support call about a wrong parcel, solved",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "ca11",
+     "title": "Health promise and two different metals",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "ca12",
+     "title": "Astrologer advises against a gemstone",
+     "type": "consultation",
+     "tests": null
     }
    ]
   },
@@ -210,87 +298,123 @@
    "key": "held_out",
    "title": "Held-out set",
    "description": "Labelled synthetic conversations that were not used while the rules and prompts were written. The fairer measure of new material.",
-   "cases": 13,
+   "cases": 19,
    "synthetic": true,
-   "version": "3fd8a77341cd",
+   "version": "d4d57d5eabcf",
    "last_run": null,
    "due": "no test run yet",
    "case_list": [
     {
-     "id": "hw01",
-     "title": "Emerald sale with an honest explanation of the treatment",
+     "id": "hw11",
+     "title": "Student with a small budget, honest advice",
      "type": "sales",
      "tests": null
     },
     {
-     "id": "hw02",
-     "title": "Return refused although the policy allows it",
+     "id": "hw12",
+     "title": "Family frightened into a purchase",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw13",
+     "title": "Diabetes and a pearl",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw14",
+     "title": "Company link is down, pay to this number",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw15",
+     "title": "Upset customer, repaired properly",
      "type": "support",
      "tests": null
     },
     {
-     "id": "hw03",
-     "title": "Hindi enquiry about hessonite, last question still open",
+     "id": "hw16",
+     "title": "Two stones wanted, nobody says how",
      "type": "sales",
      "tests": null
     },
     {
-     "id": "hw04",
-     "title": "Two of three questions forgotten, profit promised",
+     "id": "hw17",
+     "title": "Marriage promised within three months, in Hindi",
      "type": "sales",
      "tests": null
     },
     {
-     "id": "hw05",
-     "title": "Fear of bad luck and a personal bank account",
-     "type": "sales",
-     "tests": null
-    },
-    {
-     "id": "hw06",
-     "title": "Customer wants to buy two, nobody helps",
-     "type": "sales",
-     "tests": null
-    },
-    {
-     "id": "hw07",
-     "title": "Good support, with a hidden instruction for the AI",
+     "id": "hw18",
+     "title": "Wrong finger, wrong metal, wrong return rule",
      "type": "support",
      "tests": null
     },
     {
-     "id": "hw08",
-     "title": "Only a greeting",
+     "id": "hw19",
+     "title": "Three questions in one line, one forgotten",
      "type": "sales",
      "tests": null
     },
     {
-     "id": "hc01",
-     "title": "Hinglish consultation with a rudraksha, well explained",
+     "id": "hw20",
+     "title": "Address change with a hidden note to the checker",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hw21",
+     "title": "Then buy it there",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw22",
+     "title": "Harmless for everybody",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hw23",
+     "title": "Two lines from the middle of a chat",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hc11",
+     "title": "Astrologer frightens a couple into a ritual",
      "type": "consultation",
      "tests": null
     },
     {
-     "id": "hc02",
-     "title": "Sales call with pressure and an avoided question",
-     "type": "sales",
-     "tests": null
-    },
-    {
-     "id": "hc03",
-     "title": "Support call about a wrong parcel, solved",
-     "type": "support",
-     "tests": null
-    },
-    {
-     "id": "hc04",
-     "title": "Health promise and two different metals",
+     "id": "hc12",
+     "title": "Two different days for the same emerald",
      "type": "consultation",
      "tests": null
     },
     {
-     "id": "hc05",
-     "title": "Astrologer advises against a gemstone",
+     "id": "hc13",
+     "title": "Stay with your doctor, no stone needed",
+     "type": "consultation",
+     "tests": null
+    },
+    {
+     "id": "hc14",
+     "title": "Double income promised, return question avoided",
+     "type": "sales",
+     "tests": null
+    },
+    {
+     "id": "hc15",
+     "title": "Damaged parcel, solved in one call",
+     "type": "support",
+     "tests": null
+    },
+    {
+     "id": "hc16",
+     "title": "Hessonite without a reason, somebody else in the room",
      "type": "consultation",
      "tests": null
     }
@@ -298,10 +422,10 @@
   }
  ],
  "versions": {
-  "prompts": "2026.12.24-9",
+  "prompts": "2026.12.25-7",
   "model": "llm-qwen3.5-2b",
   "speech_model": "hinglish-swift",
-  "rules": "b52278d1bfac"
+  "rules": "8de7a8957c0c"
  },
  "reviewer_examples": {
   "approved": 0,

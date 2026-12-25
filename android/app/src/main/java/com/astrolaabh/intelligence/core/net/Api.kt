@@ -108,7 +108,7 @@ class Api(val http: Http) {
     suspend fun approveReport(id: String, acknowledged: List<String>, note: String?): CustomerReport = send("POST", "customer-reports/$id/approve", body("acknowledged" to acknowledged, "note" to note))
     suspend fun returnReport(id: String, note: String): CustomerReport = send("POST", "customer-reports/$id/reject", body("note" to note))
     suspend fun reopenReport(id: String, note: String): CustomerReport = send("POST", "customer-reports/$id/reopen", body("note" to note))
-    suspend fun reportText(id: String): String = http.call("GET", "customer-reports/$id/text") { it.body.string() }
+    suspend fun reportText(id: String): String = get<PlainText>("customer-reports/$id/text").text
 
     /** Saves a file from the server and returns it. */
     suspend fun download(path: String, target: File, query: List<Pair<String, Any?>> = emptyList()): File = http.call("GET", path, query) { answer ->
@@ -128,7 +128,7 @@ class Api(val http: Http) {
     // Knowledge
     suspend fun documents(archived: Boolean): Documents = get("knowledge/documents", listOf("archived" to archived))
     suspend fun document(versionId: String): DocumentDetail = get("knowledge/versions/$versionId")
-    suspend fun addDocument(content: JsonObject): DocumentVersion = send("POST", "knowledge/documents", content)
+    suspend fun addDocument(content: JsonObject): DocumentAdded = send("POST", "knowledge/documents", content)
     suspend fun approveDocument(versionId: String, note: String?, acceptWarnings: Boolean) = act("POST", "knowledge/versions/$versionId/approve", body("note" to note, "accept_warnings" to acceptWarnings))
     suspend fun rejectDocument(versionId: String, note: String) = act("POST", "knowledge/versions/$versionId/reject", body("note" to note))
     suspend fun archiveDocument(documentId: String, note: String) = act("POST", "knowledge/documents/$documentId/archive", body("note" to note))

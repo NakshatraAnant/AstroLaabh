@@ -17,7 +17,7 @@ import androidx.work.workDataOf
 import com.astrolaabh.intelligence.AstroApp
 import com.astrolaabh.intelligence.core.net.Api
 import com.astrolaabh.intelligence.core.net.Created
-import com.astrolaabh.intelligence.core.net.DocumentVersion
+import com.astrolaabh.intelligence.core.net.DocumentAdded
 import com.astrolaabh.intelligence.core.net.Failure
 import com.astrolaabh.intelligence.core.net.JSON_TYPE
 import com.astrolaabh.intelligence.core.net.json
@@ -235,7 +235,7 @@ class Sender(private val api: Api, private val uploads: Uploads) {
         val content = JsonObject(job.request + key).toString().toRequestBody(JSON_TYPE)
         return api.http.call("POST", job.target, body = content) {
             val text = it.body.string()
-            if (job.target == Pending.DOCUMENT) json.decodeFromString<DocumentVersion>(text).id else json.decodeFromString<Created>(text).conversation.id
+            if (job.target == Pending.DOCUMENT) json.decodeFromString<DocumentAdded>(text).version.id else json.decodeFromString<Created>(text).conversation.id
         }
     }
 

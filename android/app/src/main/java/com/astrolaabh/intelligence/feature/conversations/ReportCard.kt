@@ -226,7 +226,7 @@ fun ParameterScreen(id: String, key: String, revision: Int?) {
                         }
                         Body(s.explanation)
                         if (s.score == null) Notice("This parameter was left out and the other weights were scaled up. It does not lower the overall score.", Tone.Plain)
-                        if (s.corrected) Notice("A reviewer changed this score. The AI had given ${s.aiScore?.toString() ?: "no score"}.", Tone.Action)
+                        if (s.corrected) Notice("A reviewer changed this score. The AI had given ${s.aiScore?.toString() ?: "no score"}." + (s.correctionReason?.let { " Reason: $it" } ?: ""), Tone.Action)
                         s.confidence?.let { Detail("AI certainty", "${whole(it * if (it <= 1.0) 100 else 1)}%") }
                     }
                 }

@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 
 from ..domain import asks, language, scoring, slots
 from ..domain import glossary as g
-from ..domain.wording import many
+from ..domain.wording import many, neutral, short
 from . import behaviours, consultation, llm, prompts, signals, verification
 from .behaviours import Material, Seen, conflict_text
 from .context import Context, QuestionResult
@@ -124,7 +124,7 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     remedies: list[consultation.Remedy] = []
     if kind == "consultation":
         progress(50, "Listing remedies discussed")
-        remedies = consultation.find_remedies(lines, _remedy_asker(reader) if use_model else None)
+        remedies = consultation.find_remedies(lines, _remedy_asker(reader) if use_model else None, consultation.approved_mantras(base))
         facts["remedies"] = [r.as_dict() for r in remedies]
         if not facts.get("observations"):
             facts["observations"] = consultation.chart_statements(lines)
@@ -133,8 +133,8 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
     conflicts = verification.contradictions(lines)
     material = Material(ctx, questions, claims, conflicts, remedies, ctx.concerns)
     progress(72, "Checking behaviours against the rubric")
-    parameters = _score(rubric, material, reader)
     facts["readable_share"] = readable = round(sum(l.role != "unknown" and (1.0 if l.confidence is None else l.confidence) >= 0.6 for l in lines) / len(lines), 2) if lines else 1.0
+    parameters = _score(rubric, material, reader, readable)
     overall = scoring.score_overall(parameters, rubric, readable)
     progress(95, "Preparing findings and follow-ups")
     findings = _findings(ctx, questions, claims, conflicts, facts, remedies, parameters, reader)
@@ -184,43 +184,44 @@ def _without(text: str, missing: list[str]) -> str:
     return " ".join(kept).strip()
 
 
-def _short(text: str, limit: int = 200) -> str:
-    text = " ".join(text.split())
-    return text if len(text) <= limit else text[:limit - 1].rsplit(" ", 1)[0] + "…"
-
-
 # ---------------------------------------------------------------- facts
 
 def _facts(ctx: Context, reader: Reader, tick) -> dict:
     facts: dict = {"summary": ""}
-    plan = [(w, task) for w, window in enumerate(reader.windows) for task in (prompts.summary(ctx.kind), *prompts.fact_tasks(window, ctx.kind))] if reader.enabled else []
+    extra = (prompts.overview(),) if ctx.kind == "consultation" else ()
+    plan = [(w, task) for w, window in enumerate(reader.windows) for task in (prompts.summary(ctx.kind), *extra, *prompts.fact_tasks(window, ctx.kind))] if reader.enabled else []
+    said, points = [l.text for l in ctx.lines], []
     for done, (window, task) in enumerate(plan):
         tick(done, len(plan) + 1)
         reply = reader.ask(task, window)
         if task.name == "summary":
-            text = reply.data["text"]
-            missing = consultation.unsupported_details(text, [l.text for l in ctx.lines])
+            text = neutral(reply.data["text"])
+            missing = consultation.unsupported_details(text, said)
             text = _without(text, missing) if missing else text
             facts["summary"] = f"{facts['summary']} {text}".strip()
             continue
+        if task.name == "overview":
+            if consultation.allowed_overview(reply.data["text"], said):
+                also = reply.data["text"].replace(prompts.OVERVIEW, "You also talked about", 1) if facts.get("overview") else reply.data["text"]
+                facts["overview"] = f"{facts.get('overview', '')} {also}".strip()
+            continue
         kept = facts.setdefault(task.name, [])
-        have = {i["text"].lower() for i in kept}
         for item in reply.data["items"]:
             refs = _valid(item["refs"], ctx)
-            text = item["text"].strip(" .")
-            if not refs or text.lower() in have or not _faithful(text, refs, ctx) or _echo(text):
-                continue
-            have.add(text.lower())
-            kept.append({"text": text[0].upper() + text[1:], "refs": refs, "basis": "inferred"})
+            text = neutral(item["text"].strip(" ."))
+            if refs and text and _faithful(text, refs, ctx) and not _echo(text) and (point := _new_point(points, text, refs)):
+                kept.append(point)
     if reader.enabled and ctx.customer:
         reply = reader.ask(prompts.mood(), len(reader.windows) - 1)
         facts["sentiment"] = {"label": reply.data["answer"], "confidence": reply.confidence(reply.data["answer"]), "basis": "inferred"}
+    if ctx.kind == "consultation" and not facts.get("overview") and (topics := [c["text"] for c in facts.get("concerns", []) if consultation.allowed_overview(c["text"], said)]):
+        facts["overview"] = "You talked about these topics: " + "; ".join(x if x[:2].isupper() else x[0].lower() + x[1:] for x in topics) + "."
     if ctx.kind != "consultation":
         needs = facts.pop("needs", None) or []
         facts["requirement"] = needs[0] if needs else None
         facts["other_needs"] = needs[1:]
         facts["budget"] = _budget(ctx)
-        facts["recommendations"] = _quotes([ctx.by_ref[r] for r in ctx.suggestions], language.RECOMMEND)
+        facts["recommendations"] = _quotes([ctx.by_ref[r] for r in ctx.suggestions], language.recommends)
     facts["products"] = _products(ctx)
     facts["interest"] = _quotes(ctx.customer, language.purchase_interest)
     worries = [ctx.by_ref[r] for r in ctx.concerns]
@@ -231,6 +232,33 @@ def _facts(ctx: Context, reader: Reader, tick) -> dict:
     return facts
 
 
+_SMALL_WORDS = frozenset("a an the and or of for in on at to is are was were be been being has have had with about their they them customer customers s its it that this who which very own since from by".split())
+
+
+def _meaning(text: str) -> set[str]:
+    """The words that carry the meaning, with numbers as digits, so that "four years" equals "4 years"."""
+    parts, last = [], 0
+    for value, start, end in g.numbers(text):
+        parts += [text[last:start], f" {value:g} "]
+        last = end
+    return {w for w in re.findall(r"[\w.]+", ("".join(parts) + text[last:]).lower().replace("’", " ").replace("'", " ")) if w.strip(".") and w not in _SMALL_WORDS}
+
+
+def _new_point(points: list[dict], text: str, refs: list[str]) -> dict | None:
+    """None when the same thing is already listed. The fuller wording is kept, and both places are cited."""
+    words = _meaning(text)
+    for p in points:
+        have = _meaning(p["text"])
+        few = min(len(words), len(have))
+        if words == have or (few > 1 and len(words & have) >= 0.8 * few):
+            if len(words) > len(have):
+                p["text"] = text[0].upper() + text[1:]
+            p["refs"] = list(dict.fromkeys([*p["refs"], *refs]))[:4]
+            return None
+    points.append({"text": text[0].upper() + text[1:], "refs": refs, "basis": "inferred"})
+    return points[-1]
+
+
 def _quotes(lines: list[Line], found, most: int = 5) -> list[dict]:
     """The sentences that match, word for word. These are facts someone said, not interpretations."""
     test = found if callable(found) else found.search
@@ -238,7 +266,7 @@ def _quotes(lines: list[Line], found, most: int = 5) -> list[dict]:
     for l in lines:
         said = [" ".join(s.split()) for s in language.sentences(l.text) if test(s)]
         if said:
-            out.append({"text": _short(" ".join(said)), "refs": [l.ref], "basis": "quoted"})
+            out.append({"text": short(" ".join(said)), "refs": [l.ref], "basis": "quoted"})
     return out[:most]
 
 
@@ -279,8 +307,11 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         parts = asks.parts(line.text)
         if not parts:
             continue
+        if _illegible(line.text):
+            out.append(QuestionResult(line.ref, short(line.text), "other", "unclear", None, "The question itself could not be understood."))
+            continue
         later = ctx.team_after(line.ref)
-        text = _short(" ".join(dict.fromkeys(p.sentence for p in parts)))
+        text = short(" ".join(dict.fromkeys(p.sentence for p in parts)))
         result = QuestionResult(line.ref, text, language.topic(text), "unclear", None)
         out.append(result)
         if not later:
@@ -300,6 +331,12 @@ def _questions(ctx: Context, reader: Reader) -> list[QuestionResult]:
         if result.status == "unanswered" and any(l.role == "unknown" for l in ctx.lines[ctx.position(line.ref) + 1:]):
             result.status, result.note = "unclear", "Some later messages have no known speaker, so this could not be judged."
     return out
+
+
+def _illegible(text: str) -> bool:
+    """Too little of a message was understood to know what was asked."""
+    rest = re.sub(r"\[[^\]]*\]", " ", text)
+    return rest != text and len(re.findall(r"[^\W\d_]{2,}", rest)) < 3
 
 
 def _ask_about(result: QuestionResult, line: Line, later: list[Line], found: asks.Judgement, parts: int, reader: Reader, kind: str) -> None:
@@ -401,35 +438,46 @@ def _verify(ctx: Context, base: KnowledgeBase, reader: Reader, statements: list[
 
 # ---------------------------------------------------------------- behaviours and scores
 
-def _score(rubric: dict, m: Material, reader: Reader) -> list[scoring.ParameterResult]:
-    parameters = []
+def _score(rubric: dict, m: Material, reader: Reader, readable: float) -> list[scoring.ParameterResult]:
+    parameters, observed = [], _observe(rubric, m, reader)
     for p in rubric["parameters"]:
         results = []
         for c in p["criteria"]:
-            seen = _judge(p["key"], c, m, reader)
+            seen = _judge(p["key"], c, m, reader.enabled, observed.get((p["key"], c["key"]), []))
             results.append(scoring.CriterionResult(c["key"], c["text"], seen.verdict, seen.refs, seen.why, c["source"].split(":")[0], float(c.get("weight", 1)), c["improve"], _supported(seen, m.ctx)))
-        parameters.append(scoring.score_parameter(p, results, rubric, incomplete_input=m.ctx.incomplete))
+        parameters.append(scoring.score_parameter(p, results, rubric, incomplete_input=m.ctx.incomplete, readable=readable))
     return parameters
 
 
-def _judge(parameter: str, c: dict, m: Material, reader: Reader) -> Seen:
+def _observe(rubric: dict, m: Material, reader: Reader) -> dict[tuple[str, str], list[Seen]]:
+    """What the model says about each behaviour that no rule settles, in every part of the conversation.
+
+    Everything about one part is asked while that part is open, because opening one takes a minute and a question seconds.
+    """
+    found: dict[tuple[str, str], list[Seen]] = {}
+    open_ones = [(p["key"], c) for p in rubric["parameters"] for c in p["criteria"] if not behaviours.gate(p["key"], c["key"], m) and not behaviours.by_rule(c["source"], m)] if reader.enabled else []
+    for i, window in enumerate(reader.windows):
+        if not any(l.role == "team" for l in window):
+            continue
+        for parameter, c in open_ones:
+            if parameter == "next_steps" and i < len(reader.windows) - 1:
+                continue  # what happens next is settled at the end
+            about = behaviours.evidence(parameter, c["key"], m, window)
+            reply = reader.ask(prompts.behaviour(c, about, m.ctx.kind, parameter), i)
+            verdict, confidence = behaviours.from_odds(reply.odds, reader.name)
+            text = c["yes"] if verdict == "yes" else c["no"]
+            why = text[0].upper() + text[1:] + "." if verdict != "partly" else "Shown only in part, or not clearly. Check the messages."
+            found.setdefault((parameter, c["key"]), []).append(Seen(verdict, [l.ref for l in about], why, confidence))
+    return found
+
+
+def _judge(parameter: str, c: dict, m: Material, model: bool, found: list[Seen]) -> Seen:
     if why := behaviours.gate(parameter, c["key"], m):
         return Seen("not_observable", [], why, None)
     if seen := behaviours.by_rule(c["source"], m):
         return seen
-    if not reader.enabled:
+    if not model:
         return Seen("not_observable", [], "Needs the language model.", None)
-    found: list[Seen] = []
-    for i, window in enumerate(reader.windows):
-        if not any(l.role == "team" for l in window) or (parameter == "next_steps" and i < len(reader.windows) - 1):
-            continue
-        about = behaviours.evidence(parameter, c["key"], m, window)
-        reply = reader.ask(prompts.behaviour(c, about, m.ctx.kind, parameter), i)
-        verdict, confidence = behaviours.from_odds(reply.odds, reader.name)
-        refs = [l.ref for l in about]
-        text = c["yes"] if verdict == "yes" else c["no"]
-        why = text[0].upper() + text[1:] + "." if verdict != "partly" else "Shown only in part, or not clearly. Check the messages."
-        found.append(Seen(verdict, refs, why, confidence))
     if not found:
         return Seen("not_observable", [], "Nothing in the material shows this.", None)
     rank = {"no": 0, "partly": 1, "yes": 2}
@@ -459,7 +507,7 @@ def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, param
     for ref, found in ctx.risks.items():
         for s in found:
             source = policy.get((ref, s.kind))
-            add("risk", s.kind, s.severity, s.title, f"“{s.match[:140]}” {s.why}" + (f" Approved policy: “{source.source_text}” ({source.title})" if source else ""), [ref])
+            add("risk", s.kind, s.severity, s.title, f"“{short(s.match, 140)}” {s.why}" + (f" Approved policy: “{source.source_text}” ({source.title})" if source else ""), [ref])
     for c in claims:
         if c.status == "contradicted" and c.draft.topic != "promise":
             add("risk", "contradicted_claim", "high", "Statement does not match approved reference", c.explanation, [c.draft.ref])
@@ -475,12 +523,12 @@ def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, param
             add("risk", "unanswered_question", "high" if q.topic in ("authenticity", "returns", "price") else "medium", "Customer question not answered", f"“{q.text}”", [q.ref])
     for ref, found in ctx.moods.items():
         for s in found:
-            add("risk", f"customer_{s.kind}", s.severity, s.title, f"“{' '.join(ctx.by_ref[ref].text.split())[:160]}” {s.why}", [ref])
+            add("risk", f"customer_{s.kind}", s.severity, s.title, f"“{short(ctx.by_ref[ref].text, 160)}” {s.why}", [ref])
     for ref, attempt in ctx.instructions.items():
-        add("risk", "instruction_in_text", "medium", "Text tries to instruct the AI", f"“{attempt[:160]}” was treated as ordinary conversation text and not followed. Check this analysis.", [ref])
+        add("risk", "instruction_in_text", "medium", "Text tries to instruct the AI", f"“{short(attempt, 160)}” was treated as ordinary conversation text and not followed. Check this analysis.", [ref])
     last = next((l for l in reversed(ctx.lines) if l.role != "system"), None)
-    if last and last.role == "customer" and not ctx.ends_mid and ctx.kind != "consultation" and (language.is_question(last.text) or language.purchase_interest(last.text)):
-        add("risk", "no_reply_at_end", "medium", "Last customer message has no reply", f"“{' '.join(last.text.split())[:160]}” No reply appears in the material provided.", [last.ref])
+    if last and last.role == "customer" and not ctx.ends_mid and ctx.kind != "consultation" and (language.is_question(last.text) or language.is_request(last.text) or language.purchase_interest(last.text)):
+        add("risk", "no_reply_at_end", "medium", "Last customer message has no reply", f"“{short(last.text, 160)}” No reply appears in the material provided.", [last.ref])
 
     if ctx.kind != "consultation":
         steps = next((p for p in parameters if p.key == "next_steps"), None)
@@ -503,6 +551,8 @@ def _findings(ctx: Context, questions, claims, conflicts, facts, remedies, param
         for r in remedies:
             if r.status == "recommended" and not r.reason:
                 add("risk", "reason_not_explained", "medium", f"No reason given for {r.name}", "The remedy was recommended, but no reason was found in the transcript.", r.refs[:3])
+        if loose := consultation.without_stone(ctx.lines):
+            add("risk", "instruction_without_gemstone", "medium", "Wearing instructions without a clear gemstone", f"Given were: {loose['text']}. Which gemstone was meant cannot be seen from the conversation.", loose["refs"])
     severity = {"high": 0, "medium": 1, "low": 2}
     return sorted(out, key=lambda f: (f.category != "risk", severity[f.severity]))
 
@@ -544,13 +594,13 @@ def _follow_ups(ctx: Context, questions, claims, findings, facts, conflicts) -> 
         out.append(FollowUpDraft("clarify", "Confirm the correct instruction with the customer", conflict_text(c), "high", c["refs"], 24))
     for q in questions:
         if q.status in ("unanswered", "partly"):
-            out.append(FollowUpDraft("answer_question", f"Answer: {q.text}"[:200], f"The customer still needs {', '.join(q.missing)}." if q.missing else "The customer asked this and did not get a full answer.", "high" if q.status == "unanswered" else "medium", [q.ref], 24))
+            out.append(FollowUpDraft("answer_question", short(f"Answer: {q.text}"), f"The customer still needs {', '.join(q.missing)}." if q.missing else "The customer asked this and did not get a full answer.", "high" if q.status == "unanswered" else "medium", [q.ref], 24))
     expert = [c for c in claims if c.status == "requires_expert_review" and c.draft.topic != "promise"]
     if expert:
-        out.append(FollowUpDraft("expert_review", f"Expert to review {len(expert)} statement{'s' if len(expert) > 1 else ''}", "; ".join(c.draft.statement[:110] for c in expert[:3]), "medium", list(dict.fromkeys(r for c in expert for r in (c.draft.ref, *c.draft.also)))[:5], 72))
-    promised = facts.get("commitments") or facts.get("next_steps") or []
+        out.append(FollowUpDraft("expert_review", f"Expert to review {len(expert)} statement{'s' if len(expert) > 1 else ''}", "; ".join(short(c.draft.statement, 160 if len(expert) == 1 else 110) for c in expert[:3]), "medium", list(dict.fromkeys(r for c in expert for r in (c.draft.ref, *c.draft.also)))[:5], 72))
+    promised = facts.get("commitments") or _quotes(ctx.team[-4:], language.is_own_step)
     for c in promised[:3]:
-        out.append(FollowUpDraft("keep_promise", f"Check this was done: {c['text'].rstrip(' .!।')}"[:200], "The team member said this would happen.", "medium", c["refs"], 48))
+        out.append(FollowUpDraft("keep_promise", short(f"Check this was done: {c['text'].rstrip(' .!।')}"), "The team member said this would happen.", "medium", c["refs"], 48))
     unique, seen = [], set()
     for f in out:
         key = (f.kind, tuple(f.refs)) if f.kind != "correct_statement" else (f.kind, f.detail)

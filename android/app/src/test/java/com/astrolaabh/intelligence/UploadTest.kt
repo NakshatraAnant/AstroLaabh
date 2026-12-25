@@ -20,6 +20,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import mockwebserver3.MockResponse
 import mockwebserver3.RecordedRequest
 import org.junit.After
@@ -43,7 +45,8 @@ class UploadTest {
     private val received = ByteArrayOutputStream()
     private val broken = AtomicBoolean(false)
     private var created: String? = null
-    private var createAnswer: () -> MockResponse = { answer("""{"conversation":${sample("conversation")},"job":null}""", 201) }
+    private fun real(address: String) = Contract.answers(Contract.addresses.first { it.name == address }).first()
+    private var createAnswer: () -> MockResponse = { answer(real("POST /conversations").toString(), 201) }
     private var total = 0L
     private lateinit var server: TestServer
     private lateinit var uploads: Uploads
@@ -62,6 +65,7 @@ class UploadTest {
             else { assertEquals(received.size().toString(), request.url.queryParameter("offset")); received.write(request.body!!.toByteArray()); answer(state()) }
         }
         path == "conversations" -> { created = request.body!!.utf8(); createAnswer() }
+        path == "knowledge/documents" -> { created = request.body!!.utf8(); answer(real("POST /knowledge/documents").toString(), 201) }
         else -> problem(404, "not_found", path)
     }
 
@@ -85,6 +89,16 @@ class UploadTest {
         assertEquals(Pending.DONE, done.status); assertEquals(1f, done.share); assertFalse(uploads.file(id, 0).exists())
     }
 
+    /** The first phone test showed that the app could not read this answer, so a document that had arrived was reported as failed. */
+    @Test fun aKnowledgeDocumentArrivesAndCanBeOpened() = runBlocking {
+        val id = uploads.start("Prices", Pending.DOCUMENT, body("title" to "Prices", "category" to "catalogue"), listOf(Picked(uri, "prices.csv", content.size.toLong())))
+        assertTrue(sender.send(id))
+        assertEquals("""{"title":"Prices","category":"catalogue","upload_id":"up1"}""", created)
+        val done = uploads.find(id)!!
+        val version = real("POST /knowledge/documents").jsonObject["version"]!!.jsonObject["id"]!!.jsonPrimitive.content
+        assertEquals(Pending.DONE, done.status); assertEquals(version, done.result)
+    }
+
     @Test fun anInterruptedUploadContinuesWhereItStopped() = runBlocking {
         val id = begin()
         broken.set(true)
@@ -104,7 +118,7 @@ class UploadTest {
         assertTrue(sender.send(id))
         val p = uploads.find(id)!!
         assertEquals(Pending.FAILED, p.status); assertEquals("duplicate_upload", p.code); assertEquals("c-earlier", p.result)
-        createAnswer = { answer("""{"conversation":${sample("conversation")}}""", 201) }
+        createAnswer = { answer(real("POST /conversations").toString(), 201) }
         uploads.retry(id, "allow_duplicate" to true)
         assertTrue(sender.send(id))
         assertTrue(created!!.contains("\"allow_duplicate\":true")); assertEquals(Pending.DONE, uploads.find(id)!!.status)

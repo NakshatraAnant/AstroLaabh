@@ -3,21 +3,25 @@ package com.astrolaabh.intelligence
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.os.Looper
+import androidx.compose.runtime.snapshots.ObserverHandle
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.isRoot
-import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
 import com.astrolaabh.intelligence.core.data.Saved
 import com.astrolaabh.intelligence.core.data.SignIn
 import com.astrolaabh.intelligence.navigation.*
 import java.io.File
 import java.time.Duration
+import java.util.concurrent.CopyOnWriteArrayList
 import mockwebserver3.MockResponse
 import mockwebserver3.RecordedRequest
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.robolectric.RuntimeEnvironment
@@ -28,6 +32,7 @@ const val PHONE_AT_NIGHT = "w412dp-h915dp-night-420dpi"
 
 /** The real app on a simulated phone, talking to a server that gives saved answers of the real one. */
 abstract class AppTest {
+    /** Version 2 brings answers back to the main thread, as a phone does. With version 1 about one page in 2,400 stayed on "Loading" although its answer was there. */
     @get:Rule val rule = createEmptyComposeRule()
     protected lateinit var server: TestServer
     protected var scenario: ActivityScenario<MainActivity>? = null
@@ -36,12 +41,22 @@ abstract class AppTest {
     /** Answers that differ from the saved ones, by path. */
     protected val special = mutableMapOf<String, (RecordedRequest) -> MockResponse>()
 
+    /** Answers in which everything is empty that can be empty. */
+    protected val barest = mutableMapOf<Contract.Address, String>()
+
+    /** Places in the app that changed what a page shows on another thread than the main one. Such a change can get lost, and the page then says "Loading" for ever. */
+    private val elsewhere = CopyOnWriteArrayList<String>()
+    private lateinit var watching: ObserverHandle
+
     @Before fun startServer() {
+        watching = Snapshot.registerGlobalWriteObserver {
+            if (Looper.myLooper() != Looper.getMainLooper()) elsewhere += Thread.currentThread().name.substringBefore("-worker") + ": " + Throwable().stackTrace.filter { it.className.startsWith("com.astrolaabh") }.drop(1).take(3).joinToString()
+        }
         server = TestServer { request, path ->
             special[path]?.invoke(request) ?: when (path) {
                 "auth/me" -> answer(admin())
                 "auth/login", "auth/refresh" -> answer("""{"access_token":"a","refresh_token":"b","user":${admin()}}""")
-                else -> sampleReply(request, path)
+                else -> barest[Contract.find(request.method, path)]?.let { answer(it) } ?: sampleReply(request, path)
             }
         }
     }
@@ -50,6 +65,10 @@ abstract class AppTest {
         scenario?.close()
         server.close()
         TestApp.start = Saved()
+        watching.dispose()
+        val refused = server.asked.flatMap(Contract::problems).distinct()
+        assertTrue("The real server would refuse:\n" + refused.joinToString("\n"), refused.isEmpty())
+        assertTrue("Changed outside the main thread:\n" + elsewhere.distinct().joinToString("\n"), elsewhere.isEmpty())
     }
 
     /** An administrator sees every page. */

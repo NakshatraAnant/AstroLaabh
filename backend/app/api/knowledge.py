@@ -17,7 +17,7 @@ from ..domain import glossary as g
 from ..services import files, jobs, pipeline, verification
 from . import uploads
 from .deps import Db, User, log
-from .schemas import Body, Reason, Short, iso, page
+from .schemas import Body, Reason, Title, iso, page
 
 router = APIRouter(prefix="/knowledge", tags=["knowledge"])
 
@@ -54,7 +54,7 @@ def documents(user: User, s: Db, category: Category | None = None, archived: boo
 
 class NewDocument(Body):
     upload_id: uuid.UUID
-    title: Short
+    title: Title
     category: Category
     document_id: uuid.UUID | None = None  # set to add a new version of an existing document
     is_sample: bool = False

@@ -20,6 +20,19 @@ def test_accounts_can_be_managed(as_, http):
     as_("manager").post("/users", {"email": "x@test.example", "name": "X", "role": "admin", "password": PASSWORD}, 403)
 
 
+def test_a_team_member_can_be_changed_and_leaves_the_list_of_names(as_):
+    admin, manager = as_("admin"), as_("manager")
+    made = admin.post("/staff", {"kind": "employee", "name": "Tara", "team": "  "}, 201)
+    assert made["team"] is None and made["aliases"] == []
+    changed = admin.patch(f"/staff/{made['id']}", {"name": "Tara Joshi", "team": " Support ", "aliases": ["Tara AstroLaabh"]})
+    assert (changed["name"], changed["team"], changed["aliases"], changed["is_active"]) == ("Tara Joshi", "Support", ["Tara AstroLaabh"], True)
+    manager.patch(f"/staff/{made['id']}", {"name": "X"}, 403)
+    assert "Tara Joshi" in [p["name"] for p in manager.get("/staff?kind=employee")["items"]] and "Tara Joshi" not in [p["name"] for p in manager.get("/staff?kind=astrologer")["items"]]
+    admin.patch(f"/staff/{made['id']}", {"is_active": False})
+    assert "Tara Joshi" not in [p["name"] for p in manager.get("/staff")["items"]] and "Tara Joshi" in [p["name"] for p in admin.get("/staff")["items"]]
+    admin.patch(f"/staff/{made['id'][:-4]}0000", {"name": "Nobody"}, 404)
+
+
 def test_unknown_fields_are_refused(as_):
     answer = as_("admin").post("/staff", {"kind": "employee", "name": "A", "is_demo": True}, 422)
     assert answer["error"]["details"][0]["field"] == "is_demo"

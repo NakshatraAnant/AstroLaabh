@@ -60,7 +60,7 @@ The decisions that shape the system, in the order in which they matter. Each one
 
 ### 11. The customer summary is assembled, not written
 
-**Decision.** Names, reasons and instructions come from the transcript. A last check compares every number and gemstone with the source and blocks the approval if one is missing there. Internal scores are not part of the data the summary is built from.
+**Decision.** Names, reasons and instructions come from the transcript. A last check compares every number and gemstone with the source. Whatever is missing there has to be confirmed or removed by the person who approves, and internal wording blocks the approval. Internal scores are not part of the data the summary is built from.
 **Consequence.** The text is plainer than a freely written one. People can improve the wording, and the check runs again.
 
 ### 12. The phone holds as little as possible

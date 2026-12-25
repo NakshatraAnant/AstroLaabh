@@ -91,6 +91,11 @@
    "default": "medium"
   },
   {
+   "kind": "instruction_without_gemstone",
+   "label": "Wearing instructions without a clear gemstone",
+   "default": "medium"
+  },
+  {
    "kind": "interest_without_next_step",
    "label": "Buying interest without a clear next step",
    "default": "medium"

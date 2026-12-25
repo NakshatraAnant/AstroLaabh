@@ -63,10 +63,6 @@
   {
    "id": "hinglish-swift",
    "label": "Whisper Hindi2Hinglish Swift (base)"
-  },
-  {
-   "id": "whisper-small",
-   "label": "Whisper small, multilingual"
   }
  ]
 }

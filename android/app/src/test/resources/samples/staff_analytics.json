@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+   "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
    "name": "Test astrologer",
    "kind": "astrologer",
    "team": "Test team",
@@ -14,7 +14,7 @@
    "note": "1 of 3 scored conversations needed for a reliable average"
   },
   {
-   "id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+   "id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
    "name": "Test employee",
    "kind": "employee",
    "team": "Test team",
@@ -27,7 +27,7 @@
    "note": "1 of 3 scored conversations needed for a reliable average"
   },
   {
-   "id": "c9fa6be3-2a07-43fe-9401-fca68664d6f1",
+   "id": "b5e05959-49c6-409c-9757-7326dd26392b",
    "name": "Test employee2",
    "kind": "employee",
    "team": "Test team",

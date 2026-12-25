@@ -62,6 +62,7 @@ class Settings(BaseSettings):
     llm_model: str = "auto"  # auto (by memory) | llm-qwen3.5-4b | llm-qwen3.5-2b; with ASTRO_LLM_URL, the name of the model that server runs. Written into every report
     llm_port: int = 55480  # only reachable from the same computer
     llm_context: int = 8192  # tokens; longer conversations are read in overlapping parts
+    llm_memory_mb: int = 1024  # room in which the model keeps the parts it has read, so that it need not read them again. 0 = none
     llm_threads: int = 0  # 0 = physical performance and efficiency cores
     llm_gpu_layers: int = 0  # 99 = the whole model on the graphics card
     llm_timeout_seconds: int = 900  # longest wait for one answer

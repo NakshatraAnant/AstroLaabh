@@ -1,8 +1,8 @@
 {
  "items": [
   {
-   "id": "f98f0f7b-cd30-4544-8daa-ce1cc9245d5c",
-   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "id": "7de11f2c-fb93-478d-9545-a8a2496f6b7b",
+   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
    "category": "risk",
    "kind": "contradicted_claim",
    "severity": "high",
@@ -11,7 +11,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "created_at": "2026-12-25T15:17:19.544380+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -24,7 +24,7 @@
     }
    ],
    "conversation": {
-    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "id": "37e2413f-5377-46b7-add6-e661054513b7",
     "title": "Consultation – Google Meet transcript, 25 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
@@ -32,8 +32,8 @@
    }
   },
   {
-   "id": "5138c6d6-666e-42e6-aab3-8e3f7d35440b",
-   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "id": "f5d1c5cd-98e5-43c3-81b3-3d70a736d701",
+   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
    "category": "risk",
    "kind": "contradictory_instructions",
    "severity": "high",
@@ -42,7 +42,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "created_at": "2026-12-25T15:17:19.544380+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -64,7 +64,7 @@
     }
    ],
    "conversation": {
-    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "id": "37e2413f-5377-46b7-add6-e661054513b7",
     "title": "Consultation – Google Meet transcript, 25 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
@@ -72,8 +72,8 @@
    }
   },
   {
-   "id": "71da4db5-7f80-457a-be63-fa502922968e",
-   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "id": "63dd10e4-683a-405b-afb8-7fe33216ff28",
+   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
    "category": "risk",
    "kind": "guaranteed_result",
    "severity": "high",
@@ -82,7 +82,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "created_at": "2026-12-25T15:17:18.162536+00:00",
    "evidence": [
     {
      "ref": "M5",
@@ -95,7 +95,7 @@
     }
    ],
    "conversation": {
-    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "id": "21fea569-35c8-497c-9167-858237f04bb4",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -103,8 +103,8 @@
    }
   },
   {
-   "id": "cde16163-a07d-4349-a591-0a5a105271bb",
-   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "id": "63d513ea-d9ac-4e6d-b006-4808232e87ec",
+   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
    "category": "risk",
    "kind": "unanswered_question",
    "severity": "high",
@@ -113,7 +113,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "created_at": "2026-12-25T15:17:18.162536+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -126,7 +126,7 @@
     }
    ],
    "conversation": {
-    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "id": "21fea569-35c8-497c-9167-858237f04bb4",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -134,8 +134,8 @@
    }
   },
   {
-   "id": "a9323549-d6f1-4425-9b7b-b7165fe05aef",
-   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "id": "68d4ac9b-939a-434f-919a-d01d4987b509",
+   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
    "category": "risk",
    "kind": "reason_not_explained",
    "severity": "medium",
@@ -144,7 +144,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "created_at": "2026-12-25T15:17:19.544380+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -157,7 +157,7 @@
     }
    ],
    "conversation": {
-    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "id": "37e2413f-5377-46b7-add6-e661054513b7",
     "title": "Consultation – Google Meet transcript, 25 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
@@ -165,8 +165,8 @@
    }
   },
   {
-   "id": "3879aac9-643f-4d6c-906f-1a97c0d276e8",
-   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "id": "19ec427b-d0bf-4745-ac75-2bbd83b67ac0",
+   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
    "category": "risk",
    "kind": "no_reply_at_end",
    "severity": "medium",
@@ -175,7 +175,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "created_at": "2026-12-25T15:17:18.162536+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -188,7 +188,7 @@
     }
    ],
    "conversation": {
-    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "id": "21fea569-35c8-497c-9167-858237f04bb4",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -196,8 +196,8 @@
    }
   },
   {
-   "id": "0d2fe371-c393-42dd-b8da-34917ee4fe20",
-   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "id": "6d7f2fc5-6365-4474-9c51-a6ba45dcb48e",
+   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
    "category": "opportunity",
    "kind": "interest_without_next_step",
    "severity": "medium",
@@ -206,7 +206,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "created_at": "2026-12-25T15:17:18.162536+00:00",
    "evidence": [
     {
      "ref": "M2",
@@ -219,7 +219,7 @@
     }
    ],
    "conversation": {
-    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "id": "21fea569-35c8-497c-9167-858237f04bb4",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -227,8 +227,8 @@
    }
   },
   {
-   "id": "b2085645-641b-4cd9-baa0-cc7d90cf21d2",
-   "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+   "id": "6aba16f5-975c-4872-a3eb-b58fc1dbce43",
+   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
    "category": "risk",
    "kind": "unverified_claim",
    "severity": "low",
@@ -237,7 +237,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:53.282928+00:00",
+   "created_at": "2026-12-25T15:17:19.544380+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -250,7 +250,7 @@
     }
    ],
    "conversation": {
-    "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+    "id": "37e2413f-5377-46b7-add6-e661054513b7",
     "title": "Consultation – Google Meet transcript, 25 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
@@ -258,8 +258,8 @@
    }
   },
   {
-   "id": "4e3474d1-9949-4063-b62b-e4f1d9107b53",
-   "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+   "id": "80087c7e-5e3c-4e43-9e16-dc34828f0e0d",
+   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
    "category": "risk",
    "kind": "unverified_claim",
    "severity": "low",
@@ -268,7 +268,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T06:33:51.708229+00:00",
+   "created_at": "2026-12-25T15:17:18.162536+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -281,7 +281,7 @@
     }
    ],
    "conversation": {
-    "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+    "id": "21fea569-35c8-497c-9167-858237f04bb4",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",

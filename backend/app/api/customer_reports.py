@@ -72,6 +72,7 @@ class Item(Body):
 class Point(Body):
     text: str = Field(min_length=1, max_length=1000)
     refs: list[str] = Field(default_factory=list, max_length=20)
+    about: Literal["gemstones"] | None = None  # set on an open point that is the reason why no gemstone is listed
 
 
 class Content(Body):

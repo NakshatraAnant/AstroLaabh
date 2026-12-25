@@ -40,6 +40,14 @@ Missing information is never a bad mark. A parameter gets no score when less tha
 
 Product knowledge has one extra condition. If product statements were made but none of them could be checked, there is no knowledge score, however fluent the answers were.
 
+A chat that has only just begun lacks nothing yet: when the customer's first message is the last one, a missing next step is not a mark against anybody.
+
+## Promises and pressure
+
+Fixed rules look for promised results (“you will surely get married by March”, “100% guaranteed”), promises about money, health or legal matters, fear, and pressure to pay at once. A guarantee for AstroLaabh's own goods, such as a certificate or a replacement, is not a promise of a result.
+
+One serious promise, or promises or pressure in two or more messages, counts as **no** for “Avoided guaranteed or exaggerated results”. A single mild one counts as **partly**. Each of them also appears as a flag in the risk centre with its message, whatever the score.
+
 ## The overall score
 
 `Final score = SUM(score × weight) / 5`, on a scale from 0 to 100.

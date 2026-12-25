@@ -13,7 +13,7 @@ Four demonstrations, about 25 minutes in total. Everything shown is made up: peo
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
    ```
-3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc08.png`, `sc09.png` from `datasets/screenshots`, `wa02.txt` and `wa08.txt` from `datasets/whatsapp`, `au01.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
+3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc08.png`, `sc09.png` from `datasets/screenshots`, `wa02.txt`, `wa08.txt` and `wa16.txt` from `datasets/whatsapp`, `au01.mp3` and `au05.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
 4. Install the app ([ANDROID_INSTALLATION_GUIDE.md](ANDROID_INSTALLATION_GUIDE.md)), enter the server's address and compare the code of its certificate.
 5. Sign in as `demo.manager@example.com`. The password is in `.runtime\first-logins.txt`.
 6. On “More”, switch on “Show sample data”. A banner stays visible, so nobody takes the figures for real ones.
@@ -53,7 +53,7 @@ Four demonstrations, about 25 minutes in total. Everything shown is made up: peo
 | 8 | “Management report” | Internal, with scores, open questions and passages. It can be shared as a PDF |
 | 9 | Back, “Customer summary”, “Write the draft” | No scores, no comments, only what was said |
 | 10 | “Edit”, add a sentence, “Save” | Each version is kept |
-| 11 | “Submit”, “Approve” | Without approval there is no PDF and no text to copy |
+| 11 | “Submit”, “Approve” | Everything the computer could not find in the recording has to be confirmed point by point. Without approval there is no PDF and no text to copy |
 | 12 | “Copy text” or “Share PDF” | The app sends nothing by itself. A person shares it |
 
 ## Demo 3: Checking statements against approved knowledge (5 minutes)
@@ -84,9 +84,11 @@ This demo uses the chat `opal_chat.txt` from `android/device-test/files`. In it 
 
 With the sample data loaded, all these situations also exist as finished conversations.
 
+**A long consultation.** `al01.ogg` from `datasets/audio/long` lasts 20 minutes. The metal of the ring is said twice, nine minutes apart and differently, and one question is answered 17 minutes after it was asked. It takes too long for a live demonstration, so load it the day before: `scripts\demo.ps1 -Only al01`.
+
 ## Management view
 
-With the sample data loaded: “Home” (what needs attention), “More”, then “Management analytics”, “Employees”, “Astrologers”, “Risks and interventions”. Names are in alphabetical order. An average appears only after enough conversations, so that nobody is judged by a single chat.
+With the sample data loaded: “Home” (what needs attention), “More”, then “Management analytics”, “Employees”, “Astrologers”, “Risks and interventions”. Names are in alphabetical order. An average appears only after enough conversations, so that nobody is judged by a single chat. The period at the top applies to all these pages. When it holds nothing, “Show all time” brings back older conversations.
 
 ## Questions that will come
 

@@ -8,13 +8,13 @@ import io
 import re
 import zipfile
 from collections import Counter
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from itertools import pairwise
 
+from ..core.clock import IST
 from ..domain.wording import many
 from .extraction import MAX_UNZIPPED, Extraction, ExtractionError, Item, mask_phone
 
-IST = timezone(timedelta(hours=5, minutes=30))
 _DATE = r"(\d{1,4})[/.\-](\d{1,2})[/.\-](\d{1,4})"
 _TIME = r"(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([AaPp]\.?\s?[Mm]\.?)?"
 _ANDROID = re.compile(rf"^{_DATE},?\s+{_TIME}\s+[-–]\s+(.*)$")

@@ -1,5 +1,5 @@
 {
- "id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+ "id": "37e2413f-5377-46b7-add6-e661054513b7",
  "title": "Consultation – Google Meet transcript, 25 Dec 2026",
  "channel": "meet_transcript",
  "channel_label": "Google Meet transcript",
@@ -8,14 +8,14 @@
  "status": "analysed",
  "is_demo": false,
  "staff": {
-  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
   "name": "Test astrologer",
   "kind": "astrologer",
   "attribution": "suggested"
  },
  "customer": "Meera Test",
  "occurred_at": null,
- "created_at": "2026-12-25T06:33:52.296049+00:00",
+ "created_at": "2026-12-25T15:17:18.586688+00:00",
  "score": 76.9,
  "coverage": 65.0,
  "needs_attention": true,
@@ -27,7 +27,7 @@
  "changed_since_analysis": false,
  "job": null,
  "last_job": {
-  "id": "eec60765-f6ed-49c6-a234-5174884a6882",
+  "id": "50dd7f33-d60a-4a18-b6de-281c5e31f511",
   "kind": "analyse",
   "label": "Analysing the conversation",
   "status": "succeeded",
@@ -35,11 +35,11 @@
   "progress": 100,
   "attempts": 1,
   "max_attempts": 3,
-  "conversation_id": "041e1836-20c5-45d4-a730-5d4e2e229bd3",
+  "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
   "error": null,
-  "created_at": "2026-12-25T06:33:52.749926+00:00",
-  "started_at": "2026-12-25T06:33:52.784300+00:00",
-  "finished_at": "2026-12-25T06:33:53.672504+00:00"
+  "created_at": "2026-12-25T15:17:19.005550+00:00",
+  "started_at": "2026-12-25T15:17:19.041622+00:00",
+  "finished_at": "2026-12-25T15:17:19.776291+00:00"
  },
  "quality": {
   "notes": [],
@@ -65,7 +65,7 @@
    "Alias astrologer": {
     "why": "The name matches a team member.",
     "role": "team",
-    "staff_id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+    "staff_id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
     "confidence": 0.95
    }
   }
@@ -74,10 +74,10 @@
   "confirmed": true,
   "note": null
  },
- "retain_until": "2027-12-25T06:33:52.331017+00:00",
+ "retain_until": "2027-12-25T15:17:18.612273+00:00",
  "media": [
   {
-   "id": "ef38775f-c9fc-4098-8f04-20f890634511",
+   "id": "5eea8b7d-21b1-4d8c-8700-a410e428c6a2",
    "kind": "transcript",
    "name": "session.vtt",
    "mime": "text/vtt",
@@ -95,7 +95,7 @@
   "timings": {}
  },
  "customer_report": {
-  "id": "5ee8a7e8-bf16-4a42-bc95-7f27bb755bc2",
+  "id": "97c83bb1-77f0-47b7-9cab-3e3305a4f4e8",
   "status": "draft",
   "revision": 1
  },

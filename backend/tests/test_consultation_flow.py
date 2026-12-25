@@ -1,9 +1,12 @@
 """A consultation transcript up to the approved customer summary."""
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
+
+from app.core.config import PROJECT_ROOT
 
 VTT = """WEBVTT
 
@@ -122,6 +125,18 @@ def test_editing_is_protected_and_checked(as_, session):
     assert c.post(f"/customer-reports/{r['id']}/submit", expect=409)["error"]["code"] == "must_be_fixed"
 
 
+def test_starting_over_brings_the_first_draft_back(as_, session):
+    c, expert = as_("astrologer"), as_("expert")
+    first = c.get(f"/conversations/{session}/customer-report")
+    c.put(f"/customer-reports/{first['id']}", edited(first, overview="Something else", gemstones=[]))
+    again = c.post(f"/conversations/{session}/customer-report", {}, 201)
+    assert again["content"] == first["content"] and again["id"] == first["id"] and not again["edited"] and again["lock_version"] > first["lock_version"]
+    sent = c.post(f"/customer-reports/{first['id']}/submit")
+    c.post(f"/conversations/{session}/customer-report", {}, 422)  # what is being checked cannot be replaced
+    expert.post(f"/customer-reports/{first['id']}/approve", {"acknowledged": [x["id"] for x in sent["checks"] if x["severity"] == "confirm"]})
+    c.post(f"/conversations/{session}/customer-report", {}, 422)
+
+
 def test_links_must_be_real_web_addresses(as_, session):
     c = as_("astrologer")
     r = c.get(f"/conversations/{session}/customer-report")
@@ -190,11 +205,23 @@ def test_mantra_given_as_a_plain_instruction_reaches_the_customer(as_, worker, k
     assert found["name"] == "Om Brim Brihaspataye Namah" and {i["label"]: i["value"] for i in found["instructions"]} == {"Repetitions": "108 baar", "Time": "Morning"}
 
 
+def test_an_instruction_without_a_clear_stone_stays_open(as_, worker, knowledge):
+    """The name of the stone was not understood. The customer must not read that no gemstone was recommended."""
+    text = VTT.replace("isliye main pukhraj recommend karta hoon", "isliye ek ratna pehnna accha rahega").replace("5.25 ratti ka pukhraj sone ki", "5.25 ratti ka [unclear speech] sone ki")
+    found = consultation(as_, worker, text)
+    c = as_("astrologer")
+    r = c.get(f"/conversations/{found}/customer-report")
+    assert r["content"]["gemstones"] == []
+    point = next(p for p in r["content"]["clarifications"] if p.get("about") == "gemstones")
+    assert "gold" in point["text"].lower() and "index finger" in point["text"].lower()
+    assert any(f["kind"] == "instruction_without_gemstone" for f in as_("reviewer").get(f"/conversations/{found}/analysis")["findings"])
+
+
 def test_anything_left_out_is_pointed_out_to_the_reviewer(as_, session):
     c = as_("astrologer")
     r = c.get(f"/conversations/{session}/customer-report")
     saved = c.put(f"/customer-reports/{r['id']}", edited(r, gemstones=[]))
-    assert any(x["code"] == "left_out" and "Yellow Sapphire" in x["message"] and x["severity"] == "confirm" for x in saved["checks"])
+    assert {"left_out", "overview_differs"} <= {x["code"] for x in saved["checks"] if "Yellow Sapphire" in x["message"] and x["severity"] == "confirm"}
 
 
 def test_question_about_results_is_not_a_delivery_question(as_, session):
@@ -202,3 +229,22 @@ def test_question_about_results_is_not_a_delivery_question(as_, session):
     question = next(q for q in card["questions"] if "asar" in q["text"])
     assert question["status"] == "answered"
     assert not any("delivery" in f["detail"] for f in card["follow_ups"])
+
+
+def test_a_consultation_of_twenty_minutes_goes_through_to_both_reports(as_, worker, knowledge):
+    """188 lines: what was asked in the first minute is still known in the last, and both files can be made."""
+    lines = json.loads((PROJECT_ROOT / "datasets/audio/long/al01.json").read_text("utf-8"))["lines"]
+    people = {"A": "Alias astrologer", "C": "Meera Test"}
+
+    def clock(seconds: float) -> str:
+        return f"{int(seconds // 3600):02}:{int(seconds % 3600 // 60):02}:{seconds % 60:06.3f}"
+
+    text = "WEBVTT\n\n" + "\n\n".join(f"{clock(x['start'])} --> {clock(x['end'])}\n<v {people[x['speaker']]}>{x['text']}" for x in lines)
+    found = consultation(as_, worker, text)
+    get = as_("manager").get
+    card = get(f"/conversations/{found}/analysis")
+    kinds = {f["kind"] for f in card["findings"]}
+    assert {"guaranteed_result", "contradictory_instructions"} <= kinds  # the loan at 12:46, silver at 8:59 and gold at 18:20
+    assert get(f"/conversations/{found}/internal-report.pdf").content.startswith(b"%PDF")
+    summary = get(f"/conversations/{found}/customer-report")["content"]
+    assert [g["name"] for g in summary["gemstones"]] == ["Emerald (Panna)"]  # the blue sapphire was advised against

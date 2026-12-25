@@ -142,6 +142,10 @@ class Meet:
                 break
         return out
 
+    def started(self, record: str) -> datetime:
+        """When this meeting began."""
+        return _time(self._get(f"{MEET}/{record}")["startTime"])
+
     def recording(self, record: str) -> tuple[str, int, Iterator[bytes]]:
         """(file name, size, content) of the first finished recording."""
         found = next((r for r in self._pages(f"{MEET}/{record}/recordings", "recordings") if r.get("state") == "FILE_GENERATED"), None)

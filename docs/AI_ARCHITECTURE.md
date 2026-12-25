@@ -41,11 +41,12 @@ The parser reads Android and iPhone exports, with 12 or 24-hour times and Indian
 ### 3. Recordings
 
 1. The sound is converted and measured: volume, distortion, background noise.
-2. Speech is found and transcribed with a time for every word.
-3. Voices are separated, and each word is given to the voice that covers it.
-4. Words the model made up in silence are removed. Whisper models are known for this, so words without any sound behind them are detected.
-5. Speech that produced no words is listed as “[unclear speech]” with its time.
-6. Hindi in Latin letters is brought into the spelling people use in chats. The original wording is kept beside it.
+2. Speech is found, also when it is quiet, and the recording is cut at pauses into parts with at most 25 seconds of speech. Each part is transcribed once, with a time for every word.
+3. Parts that came out badly are halved and tried again. Where somebody clearly spoke but no words were found, the model listens once more. Those words are used only when the model is sure enough.
+4. When a call has one side on each channel, each side is transcribed on its own, and a faint echo of the other side is left out. Otherwise voices are separated, and each word is given to the voice that covers it.
+5. Words the model made up in silence are removed. Whisper models are known for this, so words without any sound behind them are detected.
+6. Speech that still produced no words is listed as “[unclear speech]” with its time.
+7. Hindi in Latin letters is brought into the spelling people use in chats. The original wording is kept beside it.
 
 Speakers are only numbered. A suggestion of who belongs to AstroLaabh comes from the wording, and a person confirms it before anything is analysed.
 
@@ -110,7 +111,15 @@ See [EVALUATION_RUBRICS.md](EVALUATION_RUBRICS.md).
 
 The summary is assembled from checked parts, not written freely by a model. Names of remedies come from a vocabulary. Reasons are the astrologer's own words. Fingers, metals, days, weights and repetitions are read from the transcript by rules. If the astrologer gave two different instructions, the summary says that this needs clarification. What was not discussed is listed as not discussed.
 
-Before a person can approve a summary, every figure and every gemstone in it is compared with the transcript once more. Anything without a source blocks the approval.
+- **One sentence comes from the language model:** what the customer came to talk about. It has to begin with “You came to talk about”. It is thrown away when it names a stone, gives advice, makes a promise or contains a detail nobody said. The topics are then listed by a rule.
+- **Mantras.** What somebody typed is never changed. In a recording, an approved spelling is used only when every heard word fits it. Otherwise the summary says “Mantra (exact words to be confirmed)”, and the approver sees what was understood.
+- **Instructions without a clear stone.** If a finger, a metal or a weight was named but the stone was not understood, the summary says “Not clear yet” instead of “None recommended”. The point is listed for confirmation and flagged for the reviewer.
+
+Before a person can approve a summary, it is compared with the transcript once more. Internal wording, such as a score, blocks the approval. Everything else has to be confirmed point by point: figures and stones without a source, remedies that were left out, promises, passages that were not understood, uncertain mantras, and an overview that differs from the list below it.
+
+### 10. Wording about people
+
+The language model sometimes guesses whether a customer is a man or a woman. Its notes are therefore changed to “they” and “their”, unless the person before them was named as a wife, son or similar.
 
 ## Protection against instructions hidden in conversations
 
@@ -138,7 +147,7 @@ The brief lists 15 possible agents and asks for no unnecessary ones. Each respon
 | Speaker attribution | `speech.separate`, `speakers` | voice model, rules |
 | Consultation intelligence | `consultation` | rules first, then language model |
 | Risk detection | `language`, `signals` | rules first, then language model |
-| Customer summary | `consultation.customer_report` | no |
+| Customer summary | `consultation.customer_report` | rules, language model for one sentence |
 | Management intelligence | `analytics` | no |
 | Follow-up recommendation | `analysis` (follow-ups) | no |
 | Quality assurance | `quality`, `consultation.review_checks` | no |

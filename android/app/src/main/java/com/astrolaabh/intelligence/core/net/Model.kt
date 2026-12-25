@@ -4,8 +4,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
-// The shapes the server sends. Every field that may be missing has a default, so an older app keeps working.
-// Checked against real answers in src/test/resources/samples.
+// The shapes the server sends. Only what identifies something is required: an answer of the wrong kind is noticed, and a
+// single empty text never makes a whole page unreadable. Checked against real answers in src/test/resources.
 
 @Serializable data class Health(val status: String = "", val service: String = "", val version: String = "")
 @Serializable data class Tokens(@SerialName("access_token") val accessToken: String, @SerialName("refresh_token") val refreshToken: String, val user: Me)
@@ -26,7 +26,7 @@ import kotlinx.serialization.json.JsonElement
 
 // ------------------------------------------------------------ conversations
 
-@Serializable data class StaffRef(val id: String? = null, val name: String, val kind: String? = null, val attribution: String = "unknown")
+@Serializable data class StaffRef(val id: String? = null, val name: String? = null, val kind: String? = null, val attribution: String = "unknown")
 @Serializable data class JobError(val code: String? = null, val message: String? = null)
 @Serializable data class Job(
     val id: String, val kind: String = "", val label: String = "", val status: String = "", val stage: String? = null, val progress: Int = 0, val attempts: Int = 0, @SerialName("max_attempts") val maxAttempts: Int = 0,
@@ -38,14 +38,14 @@ import kotlinx.serialization.json.JsonElement
 
 @Serializable data class Note(val code: String = "", val message: String = "", val severity: String = "info")
 @Serializable data class Suggestion(val role: String = "unknown", val confidence: Float = 0f, val why: String = "")
-@Serializable data class Media(val id: String, val kind: String, val name: String, val mime: String = "", val size: Long = 0, @SerialName("duration_ms") val durationMs: Long? = null, val position: Int = 0)
+@Serializable data class Media(val id: String, val kind: String, val name: String = "", val mime: String = "", val size: Long = 0, @SerialName("duration_ms") val durationMs: Long? = null, val position: Int = 0)
 @Serializable data class TranscriptInfo(val source: String = "", val language: String? = null, @SerialName("duration_ms") val durationMs: Long? = null, @SerialName("speech_model") val speechModel: String? = null, @SerialName("speaker_method") val speakerMethod: String? = null)
 @Serializable data class Consent(val confirmed: Boolean = false, val note: String? = null)
 @Serializable data class Quality(val notes: List<Note> = emptyList())
 @Serializable data class ReportRef(val id: String, val status: String = "", val revision: Int = 1)
 
 @Serializable data class Conversation(
-    val id: String, val title: String, val channel: String = "", @SerialName("channel_label") val channelLabel: String = "", val type: String = "sales", @SerialName("type_label") val typeLabel: String = "", val status: String = "", @SerialName("is_demo") val demo: Boolean = false,
+    val id: String, val title: String = "", val channel: String = "", @SerialName("channel_label") val channelLabel: String = "", val type: String = "sales", @SerialName("type_label") val typeLabel: String = "", val status: String = "", @SerialName("is_demo") val demo: Boolean = false,
     val staff: StaffRef? = null, val customer: String? = null, @SerialName("occurred_at") val occurredAt: String? = null, @SerialName("created_at") val createdAt: String? = null, val score: Double? = null, val coverage: Double? = null,
     @SerialName("needs_attention") val needsAttention: Boolean = false, @SerialName("attention_reasons") val attentionReasons: List<String> = emptyList(), @SerialName("open_high_risks") val openHighRisks: Int? = null,
     @SerialName("changed_since_analysis") val changedSinceAnalysis: Boolean = false, val job: Job? = null, @SerialName("last_job") val lastJob: Job? = null, val quality: Quality = Quality(), val consent: Consent? = null, @SerialName("retain_until") val retainUntil: String? = null,
@@ -69,33 +69,35 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class Unplaced(val screenshot: Int = 1, val text: String = "")
 @Serializable data class Messages(val items: List<Message> = emptyList(), val suggestions: Map<String, Suggestion> = emptyMap(), val notes: List<Note> = emptyList(), @SerialName("unplaced_text") val unplaced: List<Unplaced> = emptyList())
 @Serializable data class Created(val conversation: Conversation, val job: Job? = null)
+@Serializable data class DocumentAdded(val version: DocumentVersion, val job: Job? = null)
+@Serializable data class PlainText(val text: String)
 
 // ------------------------------------------------------------ analysis
 
 @Serializable data class Evidence(val ref: String, val quote: String = "", val role: String? = null, val time: String? = null, @SerialName("start_ms") val startMs: Long? = null, @SerialName("sent_at") val sentAt: String? = null, @SerialName("changed_since") val changedSince: Boolean = false)
 @Serializable data class Behaviour(val key: String = "", val text: String = "", val verdict: String = "", @SerialName("verdict_label") val verdictLabel: String = "", val why: String? = null, val refs: List<String> = emptyList(), val improve: String? = null, val source: String = "")
 @Serializable data class Score(
-    val id: String, val key: String, val name: String, val weight: Double = 0.0, val status: String = "", @SerialName("status_label") val statusLabel: String = "", val score: Int? = null, @SerialName("score_label") val scoreLabel: String? = null, @SerialName("ai_score") val aiScore: Int? = null,
-    val corrected: Boolean = false, val confidence: Double? = null, val explanation: String = "", val improvement: String? = null, val behaviours: List<Behaviour> = emptyList(), val evidence: List<Evidence> = emptyList(),
+    val id: String, val key: String, val name: String = "", val weight: Double = 0.0, val status: String = "", @SerialName("status_label") val statusLabel: String = "", val score: Int? = null, @SerialName("score_label") val scoreLabel: String? = null, @SerialName("ai_score") val aiScore: Int? = null,
+    val corrected: Boolean = false, @SerialName("correction_reason") val correctionReason: String? = null, val confidence: Double? = null, val explanation: String = "", val improvement: String? = null, val behaviours: List<Behaviour> = emptyList(), val evidence: List<Evidence> = emptyList(),
 )
-@Serializable data class Question(val id: String, val ref: String, val text: String, val topic: String = "", val status: String = "", @SerialName("answer_ref") val answerRef: String? = null, val note: String? = null, val time: String? = null)
+@Serializable data class Question(val id: String, val ref: String, val text: String = "", val topic: String = "", val status: String = "", @SerialName("answer_ref") val answerRef: String? = null, val note: String? = null, val time: String? = null)
 @Serializable data class Source(val title: String = "", val excerpt: String? = null, val location: String? = null, @SerialName("is_sample") val sample: Boolean = false, @SerialName("version_id") val versionId: String? = null)
-@Serializable data class ConversationRef(val id: String, val title: String, val type: String = "", val staff: String? = null, val customer: String? = null)
+@Serializable data class ConversationRef(val id: String, val title: String = "", val type: String = "", val staff: String? = null, val customer: String? = null)
 @Serializable data class Claim(
-    val id: String, @SerialName("conversation_id") val conversationId: String, val ref: String, val statement: String, val subject: String? = null, val topic: String = "", @SerialName("stated_value") val statedValue: String? = null, val status: String = "", @SerialName("status_label") val statusLabel: String = "",
+    val id: String, @SerialName("conversation_id") val conversationId: String, val ref: String, val statement: String = "", val subject: String? = null, val topic: String = "", @SerialName("stated_value") val statedValue: String? = null, val status: String = "", @SerialName("status_label") val statusLabel: String = "",
     val explanation: String = "", @SerialName("expert_decision") val expertDecision: String? = null, @SerialName("expert_reason") val expertReason: String? = null, val evidence: List<Evidence> = emptyList(), val source: Source? = null, val conversation: ConversationRef? = null,
 )
 @Serializable data class Finding(
-    val id: String, @SerialName("conversation_id") val conversationId: String, val category: String = "risk", val kind: String = "", val severity: String = "low", val title: String, val explanation: String = "", val status: String = "open", @SerialName("resolution_reason") val resolutionReason: String? = null,
+    val id: String, @SerialName("conversation_id") val conversationId: String, val category: String = "risk", val kind: String = "", val severity: String = "low", val title: String = "", val explanation: String = "", val status: String = "open", @SerialName("resolution_reason") val resolutionReason: String? = null,
     @SerialName("created_at") val createdAt: String? = null, val evidence: List<Evidence> = emptyList(), val conversation: ConversationRef? = null,
 )
 @Serializable data class FollowUp(
-    val id: String, @SerialName("conversation_id") val conversationId: String, val source: String = "ai", val kind: String = "", val title: String, val detail: String = "", val priority: String = "medium", val status: String = "open", @SerialName("due_at") val dueAt: String? = null,
+    val id: String, @SerialName("conversation_id") val conversationId: String, val source: String = "ai", val kind: String = "", val title: String = "", val detail: String = "", val priority: String = "medium", val status: String = "open", @SerialName("due_at") val dueAt: String? = null,
     @SerialName("assigned_to") val assignedTo: String? = null, @SerialName("assigned_name") val assignedName: String? = null, val note: String? = null, val overdue: Boolean = false, val evidence: List<Evidence> = emptyList(), val conversation: ConversationRef? = null,
 )
 @Serializable data class Quoted(val text: String = "", val refs: List<String> = emptyList(), val basis: String = "quoted", val times: List<String> = emptyList(), val key: String? = null)
 @Serializable data class Instruction(val label: String = "", val value: String = "", val refs: List<String> = emptyList(), val conflict: Boolean = false)
-@Serializable data class Remedy(val name: String, val type: String = "", val gem: String? = null, val status: String = "", val reason: String? = null, val refs: List<String> = emptyList(), @SerialName("reason_refs") val reasonRefs: List<String> = emptyList(), val instructions: List<Instruction> = emptyList(), val notes: List<String> = emptyList())
+@Serializable data class Remedy(val name: String = "", val type: String = "", val gem: String? = null, val status: String = "", val reason: String? = null, val refs: List<String> = emptyList(), @SerialName("reason_refs") val reasonRefs: List<String> = emptyList(), val instructions: List<Instruction> = emptyList(), val notes: List<String> = emptyList(), val heard: String? = null)
 @Serializable data class Mood(val label: String? = null, val confidence: Double? = null, val basis: String? = null)
 @Serializable data class Limit(val code: String = "", val label: String = "", val message: String = "", val refs: List<String> = emptyList())
 @Serializable data class Point(val text: String = "", val parameter: String = "", val refs: List<String> = emptyList(), val improve: String? = null)
@@ -120,18 +122,18 @@ import kotlinx.serialization.json.JsonElement
 // ------------------------------------------------------------ reports
 
 @Serializable data class ReportSection(
-    val key: String, val title: String, val items: List<Quoted> = emptyList(), val empty: String? = null, val note: String? = null, val score: Score? = null, val remedies: List<Remedy> = emptyList(), val claims: List<Claim> = emptyList(), val questions: List<Question> = emptyList(),
+    val key: String, val title: String = "", val items: List<Quoted> = emptyList(), val empty: String? = null, val note: String? = null, val score: Score? = null, val remedies: List<Remedy> = emptyList(), val claims: List<Claim> = emptyList(), val questions: List<Question> = emptyList(),
     val findings: List<Finding> = emptyList(), @SerialName("follow_ups") val followUps: List<FollowUp> = emptyList(),
 )
 @Serializable data class InternalReport(
-    val title: String, val type: String = "", @SerialName("type_label") val typeLabel: String = "", @SerialName("channel_label") val channelLabel: String = "", val staff: String? = null, @SerialName("staff_confirmed") val staffConfirmed: Boolean = false, val customer: String? = null,
+    val title: String = "", val type: String = "", @SerialName("type_label") val typeLabel: String = "", @SerialName("channel_label") val channelLabel: String = "", val staff: String? = null, @SerialName("staff_confirmed") val staffConfirmed: Boolean = false, val customer: String? = null,
     @SerialName("occurred_at") val occurredAt: String? = null, @SerialName("is_demo") val demo: Boolean = false, val summary: String? = null, val sections: List<ReportSection> = emptyList(), val analysis: Analysis,
 )
 
-@Serializable data class SummaryPoint(val text: String, val refs: List<String> = emptyList())
-@Serializable data class SummaryDetail(val label: String, val value: String, val refs: List<String> = emptyList())
-@Serializable data class SummaryLink(val name: String, val url: String)
-@Serializable data class SummaryItem(val name: String, val reason: String? = null, @SerialName("reason_refs") val reasonRefs: List<String> = emptyList(), val instructions: List<SummaryDetail> = emptyList(), val refs: List<String> = emptyList(), val link: SummaryLink? = null)
+@Serializable data class SummaryPoint(val text: String = "", val refs: List<String> = emptyList(), val about: String? = null)
+@Serializable data class SummaryDetail(val label: String = "", val value: String = "", val refs: List<String> = emptyList())
+@Serializable data class SummaryLink(val name: String = "", val url: String)
+@Serializable data class SummaryItem(val name: String = "", val reason: String? = null, @SerialName("reason_refs") val reasonRefs: List<String> = emptyList(), val instructions: List<SummaryDetail> = emptyList(), val refs: List<String> = emptyList(), val link: SummaryLink? = null)
 @Serializable data class SummaryContent(
     @SerialName("customer_name") val customerName: String? = "", @SerialName("astrologer_name") val astrologerName: String? = "", val overview: String? = "", val observations: List<SummaryPoint> = emptyList(), val gemstones: List<SummaryItem> = emptyList(), @SerialName("mantras_rituals") val mantrasRituals: List<SummaryItem> = emptyList(),
     @SerialName("other_remedies") val otherRemedies: List<SummaryItem> = emptyList(), @SerialName("next_steps") val nextSteps: List<SummaryPoint> = emptyList(), val clarifications: List<SummaryPoint> = emptyList(), val note: String? = "",
@@ -142,7 +144,7 @@ import kotlinx.serialization.json.JsonElement
     val id: String, @SerialName("conversation_id") val conversationId: String, @SerialName("conversation_title") val title: String = "", val revision: Int = 1, val status: String = "draft", val content: SummaryContent = SummaryContent(), val edited: Boolean = false, val checks: List<Check> = emptyList(),
     @SerialName("lock_version") val lockVersion: Int = 0, @SerialName("updated_at") val updatedAt: String? = null, val history: List<HistoryEntry> = emptyList(), @SerialName("can_edit") val canEdit: Boolean = false, @SerialName("can_approve") val canApprove: Boolean = false, val text: String = "", @SerialName("is_demo") val demo: Boolean = false,
 )
-@Serializable data class CustomerReportRow(val id: String, @SerialName("conversation_id") val conversationId: String, val title: String, val customer: String? = null, val staff: String? = null, val status: String = "draft", val revision: Int = 1, @SerialName("open_checks") val openChecks: Int = 0, @SerialName("updated_at") val updatedAt: String? = null)
+@Serializable data class CustomerReportRow(val id: String, @SerialName("conversation_id") val conversationId: String, val title: String = "", val customer: String? = null, val staff: String? = null, val status: String = "draft", val revision: Int = 1, @SerialName("open_checks") val openChecks: Int = 0, @SerialName("updated_at") val updatedAt: String? = null)
 @Serializable data class SummaryEdit(val content: SummaryContent, @SerialName("lock_version") val lockVersion: Int)
 
 // ------------------------------------------------------------ analytics
@@ -154,7 +156,7 @@ import kotlinx.serialization.json.JsonElement
     val conversations: Int = 0, @SerialName("high_risk") val highRisk: Int = 0, @SerialName("medium_risk") val mediumRisk: Int = 0, @SerialName("unanswered_questions") val unanswered: Int = 0, @SerialName("partly_answered") val partly: Int = 0, @SerialName("pending_follow_ups") val followUps: Int = 0, @SerialName("overdue_follow_ups") val overdue: Int = 0,
     @SerialName("statements_to_review") val statements: Int = 0, @SerialName("contradicted_statements") val contradicted: Int = 0, @SerialName("reports_to_approve") val approvals: Int = 0,
 )
-@Serializable data class Week(val week: String, val conversations: Int = 0, @SerialName("conversation_score") val conversationScore: Double? = null, @SerialName("consultation_score") val consultationScore: Double? = null)
+@Serializable data class Week(val week: String = "", val conversations: Int = 0, @SerialName("conversation_score") val conversationScore: Double? = null, @SerialName("consultation_score") val consultationScore: Double? = null)
 @Serializable data class Gap(val key: String = "", val behaviour: String = "", val parameter: String = "", val improve: String? = null, val observed: Int = 0, val missing: Int = 0, val partly: Int = 0, val share: Double = 0.0, @SerialName("conversation_ids") val conversationIds: List<String> = emptyList())
 @Serializable data class ParameterAverage(val key: String = "", val name: String = "", val scored: Int = 0, @SerialName("not_observable") val notObservable: Int = 0, val average: Double? = null, val low: Int = 0)
 @Serializable data class AskedExample(val text: String = "", val ref: String = "", val status: String = "", val title: String = "", @SerialName("conversation_id") val conversationId: String = "")
@@ -163,7 +165,7 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class Outside(val conversations: Int = 0, val newest: String? = null)
 @Serializable data class Dashboard(@SerialName("generated_at") val generatedAt: String? = null, val demo: Boolean = false, val totals: Totals = Totals(), val quality: Averages = Averages(), val attention: Attention = Attention(), val trend: List<Week> = emptyList(), val gaps: List<Gap> = emptyList(), val parameters: List<ParameterAverage> = emptyList(), val topics: List<Topic> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
 @Serializable data class Person(
-    val id: String, val name: String, val kind: String = "employee", val team: String? = null, val conversations: Int = 0, val scored: Int = 0, val average: Double? = null, val coverage: Double? = null, @SerialName("with_high_risk") val highRisk: Int = 0, @SerialName("enough_data") val enough: Boolean = false, val note: String? = null,
+    val id: String, val name: String = "", val kind: String = "employee", val team: String? = null, val conversations: Int = 0, val scored: Int = 0, val average: Double? = null, val coverage: Double? = null, @SerialName("with_high_risk") val highRisk: Int = 0, @SerialName("enough_data") val enough: Boolean = false, val note: String? = null,
 )
 @Serializable data class People(val items: List<Person> = emptyList(), @SerialName("minimum_for_average") val minimum: Int = 3, val teams: List<String> = emptyList(), @SerialName("outside_period") val outside: Outside? = null)
 @Serializable data class KindCount(val kind: String = "", val title: String = "", val severity: String = "", val count: Int = 0, val open: Int = 0)
@@ -183,8 +185,8 @@ import kotlinx.serialization.json.JsonElement
 
 @Serializable data class VersionStats(val facts: Int = 0, val errors: Int = 0, val passages: Int = 0, val products: Int = 0, val warnings: Int = 0)
 @Serializable data class DocumentVersion(val id: String, @SerialName("document_id") val documentId: String, val version: Int = 1, val status: String = "", @SerialName("file_name") val fileName: String = "", val size: Long = 0, val stats: VersionStats? = null, @SerialName("review_note") val reviewNote: String? = null, @SerialName("created_at") val createdAt: String? = null)
-@Serializable data class KnowledgeDocument(val id: String, val title: String, val category: String = "", @SerialName("category_label") val categoryLabel: String = "", @SerialName("is_sample") val sample: Boolean = false, val approved: DocumentVersion? = null, val latest: DocumentVersion? = null, val versions: Int = 1)
-@Serializable data class Category(val key: String, val label: String)
+@Serializable data class KnowledgeDocument(val id: String, val title: String = "", val category: String = "", @SerialName("category_label") val categoryLabel: String = "", @SerialName("is_sample") val sample: Boolean = false, val approved: DocumentVersion? = null, val latest: DocumentVersion? = null, val versions: Int = 1)
+@Serializable data class Category(val key: String, val label: String = "")
 @Serializable data class Documents(val items: List<KnowledgeDocument> = emptyList(), val categories: List<Category> = emptyList(), @SerialName("waiting_for_review") val waiting: Int = 0)
 @Serializable data class Issue(val severity: String = "warning", val message: String = "", val location: String? = null)
 @Serializable data class Fact(val subject: String = "", val attribute: String = "", val values: List<JsonElement> = emptyList(), @SerialName("source_text") val sourceText: String = "", val location: String? = null)
@@ -224,13 +226,13 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class MeetSession(val id: String, val route: String = "", @SerialName("route_label") val routeLabel: String = "", @SerialName("created_at") val createdAt: String? = null, val conversation: Conversation? = null)
 @Serializable data class ConnectUrl(val url: String)
 @Serializable data class UserRow(
-    val id: String, val email: String, val name: String, val role: String, @SerialName("staff_id") val staffId: String? = null, @SerialName("staff_name") val staffName: String? = null, @SerialName("is_active") val active: Boolean = true, @SerialName("must_change_password") val mustChange: Boolean = false, val locked: Boolean = false,
+    val id: String, val email: String = "", val name: String = "", val role: String = "", @SerialName("staff_id") val staffId: String? = null, @SerialName("staff_name") val staffName: String? = null, @SerialName("is_active") val active: Boolean = true, @SerialName("must_change_password") val mustChange: Boolean = false, val locked: Boolean = false,
     @SerialName("last_login_at") val lastLogin: String? = null,
 )
-@Serializable data class Role(val id: String, val name: String, val description: String = "", val permissions: List<String> = emptyList())
+@Serializable data class Role(val id: String, val name: String = "", val description: String = "", val permissions: List<String> = emptyList())
 @Serializable data class Users(val items: List<UserRow> = emptyList(), val roles: List<Role> = emptyList())
-@Serializable data class PersonRef(val id: String, val name: String, val role: String = "")
-@Serializable data class StaffRow(val id: String, val kind: String = "employee", val name: String, val team: String? = null, @SerialName("is_active") val active: Boolean = true, val aliases: List<String>? = null)
+@Serializable data class PersonRef(val id: String, val name: String = "", val role: String = "")
+@Serializable data class StaffRow(val id: String, val kind: String = "employee", val name: String = "", val team: String? = null, @SerialName("is_active") val active: Boolean = true, val aliases: List<String>? = null)
 @Serializable data class Criterion(val key: String, val text: String = "", val yes: String? = null, val no: String? = null, val improve: String? = null, val weight: Double? = null)
 @Serializable data class RubricParameter(val key: String, val name: String = "", val weight: Double = 0.0, val strong: String? = null, val weak: String? = null, val why: String? = null, val criteria: List<Criterion> = emptyList())
 @Serializable data class RubricDefinition(val name: String = "", val scale: Map<String, String> = emptyMap(), val anchors: Map<String, String> = emptyMap(), @SerialName("min_coverage_for_overall") val minimumCoverage: Double = 40.0, val parameters: List<RubricParameter> = emptyList())

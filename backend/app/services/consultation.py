@@ -9,9 +9,11 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+from rapidfuzz import fuzz
+
 from ..domain import glossary as g
 from ..domain import language, slots
-from ..domain.wording import many
+from ..domain.wording import many, short
 from .prompts import Line
 
 INSTRUCTIONS = {
@@ -35,10 +37,11 @@ class Remedy:
     reason_refs: list[str] = field(default_factory=list)
     instructions: list[dict] = field(default_factory=list)
     notes: list[str] = field(default_factory=list)
+    heard: str | None = None  # a mantra whose exact words are not certain: what the speech recognition wrote
 
     def as_dict(self) -> dict:
         return {"name": self.name, "type": self.type, "status": self.status, "gem": self.gem, "refs": self.refs, "reason": self.reason, "reason_refs": self.reason_refs,
-                "instructions": self.instructions, "notes": self.notes}
+                "instructions": self.instructions, "notes": self.notes, "heard": self.heard}
 
 
 # ---------------------------------------------------------------- faithfulness
@@ -95,6 +98,8 @@ _DO = re.compile(
     r"|pehn(?:na chahiye|iye|o|ein|lo|en)|pehen(?:na chahiye|iye|o| lena| lijiye| lo)|pahen(?:na chahiye|iye|o| lena| lijiye)|dhaa?ran (?:kare\w*|kar\w*|kijiye)|(?:kar(?:iye|en|ein|na chahiye|o|lena)|kijiye|kar (?:lijiye|len[a]?|lo|dijiye)|jaap kar\w*|padh(?:iye|o|en|na)|rakh(?:iye|o|en|na)|jala(?:iye|o|na)|chadha(?:iye|o|na)|chahiye|le (?:lijiye|lo|lena)))\b"
     r"|पहन(?:िए|ें|ना चाहिए|िये|ो)|धारण कर|कीजिए|करें|करिए|जाप|रखें|रखिए|चाहिए|सलाह (?:द|है)|सुझाव (?:द|है)", re.IGNORECASE)
 _TO_DO = re.compile(r"\b(?:bol|jap|padh|sun|likh|gaa|kar|le|de|rakh|jala|chadha|pehn|pehen|pahan|pahen|pahn)(?:na|ni)(?:\s+(?:hai|hoga|hogi|rahega|padega))?\s*(?:[.,;!।]|$)|(?:बोल|पढ़|जप|कर|पहन|रख|जला|चढ़ा|ले|दे)ना(?:\s+(?:है|होगा))?\s*(?:[.,;!।]|$)", re.IGNORECASE)
+_SAY = re.compile(r"\b(?:say|repeat|recite|chant|jap(?:iye|iyega|o|en|ein|e|na)|bol(?:iye|iyega|o|en|ein|na)|padh(?:iye|iyega|o|en|ein|na)|begin with|start with)\b|जप(?:िए|ें|ो|ना)|बोल(?:िए|ें|ो|ना)|पढ़(?:िए|ें|ो|ना)", re.IGNORECASE)
+_WE_SAY = re.compile(r"\b(?:i|we|they|people|some)\s+(?:\w+\s+)?(?:say|repeat|recite|chant)\b", re.IGNORECASE)
 _OWN_PLAN = re.compile(r"\b(?:main|mai|mein|hum|mujhe|mujhko|humein|i|we)\b|मैं|मुझे|हम", re.IGNORECASE)
 _BECAUSE = re.compile(r"\b(?:because|since|as (?=it\b|it's|your\b|you\b|the\b|this\b|he\b|she\b|his\b|her\b)|kyunki|kyuki|kyonki|kyon ki|so that|taaki|taki|which will|which helps?(?= you| with| your))\b\s*|(?:क्योंकि|ताकि)\s*", re.IGNORECASE)
 _THEREFORE = re.compile(r"\s*[,;]?\s*\b(?:so|therefore|that is why|that's why|isliye|is liye|isi liye|is wajah se|to aap|hence)\b\s*|\s*[,;]?\s*इसलिए\s*", re.IGNORECASE)
@@ -131,6 +136,44 @@ def _own_words(text: str, mention: _Mention) -> str:
     return " ".join(best.split()).strip(" ,;.!।")
 
 
+# ---------------------------------------------------------------- mantras
+
+MANTRA_OPEN = "Mantra (exact words to be confirmed)"
+_MANTRA_WORDS = frozenset(
+    "om aum namah namaha namo nama shivaya shivay bhagavate bhagwate vasudevaya vasudevay narayanaya narayanay narayana vishnave ramaya hanumate hanumataye ganapataye ganpataye ganeshaya gan gam durgayai durgaye lakshmyai laxmyai saraswatyai kalikayai"
+    " suryaya ghrini adityaya hram hrim hreem hraum hroum som somaya chandraya shram shrim shreem shraum kram krim kreem kraum kroum bhaum bhaumaya mangalaya angarakaya bum budhaya bram brim breem braum broum gram grim greem graum groum"
+    " gurave guruve brihaspataye dram drim dreem draum droum shum shukraya sham shanaishcharaya shanaischaraya shanicharaya pram prim preem praum proum ram rahave bhram bhrim bhreem bhraum bhroum kem ketave stram strim streem straum stroum sah saha klim kleem aim ye".split())
+# Speech recognition often writes "on" or nothing for "Om". "Chant … namah" and "… namah 108 times" still show that it was a mantra.
+_CHANTED = re.compile(
+    r"\b(?:chant|recite|repeat|jaap|jap|mantra(?:\s+(?:is|hai))?|say)\s+((?:[a-z]+\s+){0,6}?[a-z]*nam(?:aha|ah|a|o))\b"
+    r"|((?:\b[a-z]+\s+){1,4}?[a-z]*nam(?:aha|ah|a|o))\b\W+(?:\w+\W+){0,4}?(?:times|baar|bar|mala)\b", re.IGNORECASE)
+# "Say the mantra of Mercury": recommended, but its words are not there
+_WORDLESS = re.compile(r"\b(?:chant|recite|repeat|say|do|begin with|start with)\s+(?:the|a|this|that|your)\s+((?:\w+\s+){0,2}mantra(?:\s+(?:of|for)\s+(?:the\s+)?\w+)?)|\b((?:\w+\s+(?:ka|ke|ki)\s+)?mantra)\s+(?:ka\s+jaap\s+|ko\s+)?(?:bol|padh|jap|kar|kijiy|kariy)\w*", re.IGNORECASE)
+
+
+def _mantra(said: str, spoken: bool, approved: list[str]) -> tuple[str, str | None]:
+    """The name to show and, when the words are not certain, what was heard.
+
+    Written messages are taken as they are. Speech recognition writes mantras by ear, so its spelling is replaced by an approved one,
+    but only when every single word fits: no word is ever added, left out or guessed."""
+    said = " ".join(said.split())
+    if not spoken:
+        return said, None
+    words = re.findall(r"[a-z]+", said.lower())
+    if words and all(w in _MANTRA_WORDS for w in words):
+        return said, None
+    for one in approved:
+        right = re.findall(r"[a-z]+", one.lower())
+        if len(right) == len(words) and fuzz.ratio(" ".join(words), " ".join(right)) >= 85 and all(fuzz.ratio(a, b) >= 65 for a, b in zip(words, right, strict=True)):
+            return one, None
+    return (said, None) if re.search(r"[\u0900-\u097f]", said) and not words else (MANTRA_OPEN, said)
+
+
+def approved_mantras(base) -> list[str]:
+    """As they are written in the approved references."""
+    return list(dict.fromkeys(str(v) for (_, attribute), facts in base.facts.items() if attribute == "mantra" for f in facts for v in f.values)) if base else []
+
+
 @dataclass
 class _Mention:
     key: tuple
@@ -140,9 +183,10 @@ class _Mention:
     line: Line
     start: int
     end: int
+    heard: str | None = None
 
 
-def _mentions(lines: list[Line]) -> list[_Mention]:
+def _mentions(lines: list[Line], mantras: list[str]) -> list[_Mention]:
     """Every remedy named by the astrologer, found by vocabulary."""
     out: list[_Mention] = []
     for line in lines:
@@ -151,17 +195,23 @@ def _mentions(lines: list[Line]) -> list[_Mention]:
             continue
         taken: list[tuple[int, int]] = []
 
-        def add(key: tuple, name: str, kind: str, start: int, end: int, gem: str | None = None, taken=taken) -> None:
+        def add(key: tuple, name: str, kind: str, start: int, end: int, gem: str | None = None, heard: str | None = None, taken=taken) -> None:
             if any(start < e and s < end for s, e in taken):
                 return
             taken.append((start, end))
-            out.append(_Mention(key, name, kind, gem, line, start, end))  # noqa: B023
+            out.append(_Mention(key, name, kind, gem, line, start, end, heard))  # noqa: B023
 
         for key, start, end in g.find("gemstone", text):
             add(("gem", key), g.label("gemstone", key), "gemstone", start, end, key)
-        for s in slots.extract(text):
-            if s.attribute == "mantra":
-                add(("mantra", g.fold(str(s.value))), str(s.value), "mantra", s.start, s.start + len(s.text))
+        spoken = line.start_ms is not None
+        named = [(str(s.value), s.start, s.start + len(s.text)) for s in slots.extract(text) if s.attribute == "mantra"]
+        if spoken:
+            named += [(m.group(1) or m.group(2), m.start(1) if m.group(1) else m.start(2), m.end(1) if m.group(1) else m.end(2)) for m in _CHANTED.finditer(text)]
+        for said, start, end in named:
+            name, heard = _mantra(said, spoken, mantras)
+            add(("mantra", g.fold(name)), name, "mantra", start, end, heard=heard)
+        if not named and not any(re.search(pattern, text, re.IGNORECASE) for pattern in _CHANTS.values()) and (m := _WORDLESS.search(text)):
+            add(("mantra", g.fold(MANTRA_OPEN)), MANTRA_OPEN, "mantra", m.start(), m.end(), heard=m.group(1) or m.group(2))
         for table, kind in ((_CHANTS, "mantra"), (_RITUALS, "ritual")):
             for name, pattern in table.items():
                 if m := re.search(pattern, text, re.IGNORECASE):
@@ -194,12 +244,29 @@ def _stance(text: str, mention: _Mention) -> str | None:
     clause = _clause(text[low:high], mention.gem) if mention.gem else text[low:high]
     if _AGAINST.search(clause):
         return "advised_against"
-    if _DO.search(clause) or (_TO_DO.search(clause) and not _OWN_PLAN.search(clause)):
+    if _DO.search(clause) or (_TO_DO.search(clause) and not _OWN_PLAN.search(clause)) or (mention.type == "mantra" and _SAY.search(clause) and not _WE_SAY.search(clause)):
         return "recommended"
     return None
 
 
-def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
+def _joined(mentions: list[_Mention], at: dict[str, int]) -> list[_Mention]:
+    """A mantra that was understood in one place and garbled or only mentioned in another is the same mantra."""
+    clear = [x for x in mentions if x.type == "mantra" and not x.heard and re.match(r"om\b|aum\b|ॐ|ओम", x.name, re.IGNORECASE)]
+    for x in mentions:
+        if not x.heard:
+            continue
+        planet = set(g.keys("planet", x.heard))
+        if "mantra" in x.heard.lower():  # "the mantra of Mercury"
+            same = [c for c in clear if planet & set(g.keys("planet", c.name))] if planet else [c for c in clear if len({c.key for c in clear}) == 1]
+        else:
+            same = [c for c in clear if fuzz.ratio(g.fold(x.heard), g.fold(c.name)) >= 60]
+        if same:
+            nearest = min(same, key=lambda c: abs(at[c.line.ref] - at[x.line.ref]))
+            x.key, x.name, x.heard = nearest.key, nearest.name, None
+    return mentions
+
+
+def find_remedies(lines: list[Line], ask=None, mantras: list[str] | None = None) -> list[Remedy]:
     """One entry per remedy. Rules find them, read the instructions and quote the reason; `ask` may settle unclear ones.
 
     ask(name, mentions, status) returns {"status": ..., "reason_ref": ...} from the language model. It only judges and
@@ -207,7 +274,7 @@ def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
     """
     at = {l.ref: i for i, l in enumerate(lines)}
     groups: dict[tuple, list[_Mention]] = {}
-    for mention in _mentions(lines):
+    for mention in _joined(_mentions(lines, mantras or []), at):
         groups.setdefault(mention.key, []).append(mention)
     instructions = _instructions(lines)
     out: list[Remedy] = []
@@ -237,7 +304,9 @@ def find_remedies(lines: list[Line], ask=None) -> list[Remedy]:
         if not status:
             status = "only_discussed"
             notes.append("Mentioned by the astrologer; not clearly recommended.")
-        remedy = Remedy(first.name, first.type, status, refs, first.gem, reason, reason_refs, [], notes)
+        remedy = Remedy(first.name, first.type, status, refs, first.gem, reason, reason_refs, [], notes, first.heard)
+        if first.heard:
+            notes.append(f"Heard as “{first.heard}”.")
         if remedy.gem:
             remedy.instructions = instructions.get(remedy.gem, [])
         else:
@@ -303,6 +372,30 @@ def _value(attribute: str, value) -> str:
     return g.label(attribute, str(value)) if attribute in g.LABELS else str(value)
 
 
+_NOT_A_STONE = re.compile(r"rudraks\w*|bracelet|kada\b|kavach|yantra|thread|dhaa?ga|kalava|रुद्राक्ष|धागा", re.IGNORECASE)
+
+
+def without_stone(lines: list[Line]) -> dict | None:
+    """Wearing instructions that were given although nobody can say for which gemstone, for example because its name was not understood."""
+    from .verification import subject_at
+
+    found: dict[str, list[str]] = {}
+    refs: list[str] = []
+    for i, line in enumerate(lines):
+        if line.role != "team" or line.text.rstrip().endswith("?") or not _WEAR.search(line.text) or _NOT_A_STONE.search(line.text):
+            continue
+        for s in slots.extract(line.text):
+            if s.attribute in ("weight_ratti", "weight_carat", "metal", "finger", "hand") and subject_at(lines, i, s.start, window=10) is None:
+                shown = _value(s.attribute, s.value)
+                if shown not in found.setdefault(s.attribute, []):
+                    found[s.attribute].append(shown)
+                refs.append(line.ref)
+    if len(found) < 2:  # one stray word such as "gold" is not an instruction
+        return None
+    place = {"metal": "in ", "finger": "on the "}
+    return {"text": ", ".join(place.get(a, "") + " or ".join(v).lower() for a, v in found.items()), "refs": list(dict.fromkeys(refs))[:5]}
+
+
 def _instructions(lines: list[Line]) -> dict[str, list[dict]]:
     from .verification import subject_at
 
@@ -352,15 +445,59 @@ def _repetitions(remedy: Remedy, lines: list[Line], at: dict[str, int]) -> list[
 
 # ---------------------------------------------------------------- customer summary
 
+_NOT_FOR_OVERVIEW = re.compile(r"astrolog|recommend|suggest|advi[sc]|wear|\bstone|gem|remed|puja|pooja|mantra|\bring\b|guarantee|promis|assur|sure(?:ly)?\b|certain|definite", re.IGNORECASE)
+_WILL = re.compile(r"\bwill\b|\bgoing to\b", re.IGNORECASE)
+_ASKING = re.compile(r"\b(?:whether|when|if|what|how|why|who)\b", re.IGNORECASE)
+
+
+def allowed_overview(text: str, said: list[str]) -> bool:
+    """The first sentence says why the customer came. A promise, a stone or an instruction has no place in it, and neither has anything nobody said."""
+    if not text or _NOT_FOR_OVERVIEW.search(text) or g.keys("gemstone", text) or language.team_risks(text) or unsupported_details(text, said):
+        return False
+    return all(_ASKING.search(text[:m.start()]) for m in _WILL.finditer(text))  # "whether they will get the job" is a question, "the loan will be gone" is a promise
+
+
+def _overview(facts: dict, remedies: list[Remedy], stone_open: bool) -> str:
+    stones = [r.name for r in remedies if r.status == "recommended" and r.type == "gemstone"]
+    others = sum(r.status == "recommended" and r.type != "gemstone" for r in remedies)
+    told = [*stones, *([("another remedy" if stones else "a remedy") if others == 1 else "other remedies" if stones else "remedies"] if others else [])]
+    if told:
+        second = f"Your astrologer recommended {', '.join(told[:-1])}{' and ' if len(told) > 1 else ''}{told[-1]}. You find the details below."
+    else:
+        second = "" if stone_open or any(r.status == "unclear" for r in remedies) else "No gemstone or remedy was clearly recommended."
+    return f"{facts.get('overview') or ''} {second}".strip()
+
+
+def unclear_passages(lines: list[Line]) -> list[Line]:
+    """What somebody from the team, or somebody unknown, said and nobody could understand."""
+    return [l for l in lines if l.role in ("team", "unknown") and ("unclear" in l.flags or re.search(r"\[unclear", l.text, re.IGNORECASE))]
+
+
+_ABOUT_A_STONE = re.compile(r"\b(?:gem\w*|stone|ratna|nag|nagina|patt?har)\b|रत्न|पत्थर", re.IGNORECASE)
+
+
+def _stone_not_understood(remedies: list[Remedy], lines: list[Line]) -> list[str]:
+    """Passages about a stone that were not understood. Then nobody can say that no stone was recommended."""
+    if any(r.type == "gemstone" and r.status in ("recommended", "unclear") for r in remedies):
+        return []
+    return [l.ref for l in unclear_passages(lines) if _ABOUT_A_STONE.search(l.text) or g.keys("gemstone", l.text)]
+
+
 def customer_report(facts: dict, remedies: list[Remedy], lines: list[Line], base, conflicts: list[dict]) -> dict:
     clarify: list[dict] = []
+    if loose := without_stone(lines):
+        clarify.append({"text": f"Wearing instructions were given ({loose['text']}), but it was not clear for which gemstone. Please confirm with your astrologer.", "refs": loose["refs"], "about": "gemstones"})
+    if refs := _stone_not_understood(remedies, lines):
+        clarify.append({"text": "Something was said about a gemstone that could not be understood. Please ask your astrologer what was meant.", "refs": refs[:5], "about": "gemstones"})
     gemstones, practices, others = [], [], []
     for r in remedies:
         if r.status == "unclear":
-            clarify.append({"text": f"Whether {r.name} is recommended for you was not clear. Please confirm with your astrologer.", "refs": r.refs[:3]})
+            clarify.append({"text": f"Whether {r.name} is recommended for you was not clear. Please confirm with your astrologer.", "refs": r.refs[:3], **({"about": "gemstones"} if r.type == "gemstone" else {})})
             continue
         if r.status != "recommended":
             continue
+        if r.heard:
+            clarify.append({"text": "A mantra was recommended, but its exact words are not certain. Please ask your astrologer for them.", "refs": r.refs[:3]})
         details = []
         for i in r.instructions:
             if i["conflict"]:
@@ -376,7 +513,7 @@ def customer_report(facts: dict, remedies: list[Remedy], lines: list[Line], base
         else:
             others.append(item)
     return {
-        "overview": facts.get("summary") or "", "observations": [{"text": o["text"], "refs": o["refs"]} for o in facts.get("observations", [])],
+        "overview": _overview(facts, remedies, any(c.get("about") == "gemstones" for c in clarify)), "observations": [{"text": o["text"], "refs": o["refs"]} for o in facts.get("observations", []) if not language.team_risks(o["text"])],
         "gemstones": gemstones, "mantras_rituals": practices, "other_remedies": others,
         "next_steps": [{"text": f"Your astrologer said: “{s['text']}”", "refs": s["refs"]} for s in facts.get("next_steps", [])], "clarifications": clarify,
     }
@@ -415,7 +552,7 @@ _LEFT_OUT = {"recommended": "was recommended", "unclear": "was mentioned, but it
 
 
 def _left_out(content: dict, remedies: list[dict]) -> list[dict]:
-    shown = g.fold(" ".join(text for _, text in texts(content)))
+    shown = g.fold(" ".join(text for place, text in texts(content) if place not in ("Overview", "Key observations")))  # named there only is not enough
     stones = set(g.keys("gemstone", " ".join(i.get("name", "") for i in content.get("gemstones", []))))
     out = []
     for r in remedies:
@@ -434,12 +571,22 @@ def review_checks(content: dict, lines: list[Line], claims: list[dict], remedies
     for place, text in texts(content):
         if found := next((f for f in _INTERNAL.finditer(text) if f.group().lower() not in said), None):
             checks.append({"severity": "block", "code": "internal_information", "place": place, "message": f"“{found.group()}” looks like internal information. Remove it before approving."})
+        if place not in ("To confirm", "Personal note") and (risk := next(iter(language.team_risks(text)), None)):
+            checks.append({"severity": "confirm", "code": "promise", "place": place, "message": f"“{short(risk.match, 90)}” reads like a promise or puts pressure on the customer. Leave it out or word it differently."})
         missing = unsupported_details(text, spoken)
         if missing:
             checks.append({"severity": "confirm", "code": "not_in_transcript", "place": place, "message": f"{', '.join(f'“{x}”' for x in missing[:4])} does not appear in the transcript."})
+    if unclear := unclear_passages(lines):
+        checks.append({"severity": "confirm", "code": "unclear_passages", "place": "Whole summary", "message": f"{many(len(unclear), 'passage was', 'passages were')} not understood ({', '.join(l.ref for l in unclear[:8])}). Check the original there: a remedy or an instruction may be missing."})
+    for r in remedies or []:
+        if r.get("heard") and r["status"] == "recommended":
+            checks.append({"severity": "confirm", "code": "mantra_words", "place": "Mantras and rituals", "message": f"The exact words of a mantra are not certain. Understood was only “{r['heard']}” ({', '.join(r['refs'][:3])}). Write them down after checking, or leave the point open."})
     checks += _left_out(content, remedies or [])
     recommended = " ".join(i.get("name", "") for i in content.get("gemstones", []))
     stones = set(g.keys("gemstone", recommended))
+    for key in g.keys("gemstone", content.get("overview") or ""):
+        if key not in stones:
+            checks.append({"severity": "confirm", "code": "overview_differs", "place": "Overview", "message": f"The overview names {g.label('gemstone', key)}, but it is not among the recommended gemstones below."})
     for c in claims:
         if c["status"] == "contradicted" and c.get("subject") in stones:
             checks.append({"severity": "confirm", "code": "differs_from_reference", "place": "Gemstones", "message": f"{c['explanation']} ({c['ref']})"})

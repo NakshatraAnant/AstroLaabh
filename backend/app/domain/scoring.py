@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 VALUE = {"yes": 1.0, "partly": 0.5, "no": 0.0}
+TOO_UNCLEAR = "Insufficient context: too much of this conversation could not be understood to judge this fairly. Left out of the overall score, not counted against the team member."
 
 
 @dataclass
@@ -49,7 +50,8 @@ def band(share: float, bands: list[list[float]]) -> int:
     return 1
 
 
-def score_parameter(definition: dict, results: list[CriterionResult], rubric: dict, *, incomplete_input: bool) -> ParameterResult:
+def score_parameter(definition: dict, results: list[CriterionResult], rubric: dict, *, incomplete_input: bool, readable: float = 1.0) -> ParameterResult:
+    """readable: the share of messages that could be understood and have a known speaker. Below the limit nothing is scored: what is missing may have been said."""
     total = sum(r.weight for r in results)
     observed = [r for r in results if r.verdict in VALUE]
     observed_weight = sum(r.weight for r in observed)
@@ -58,7 +60,9 @@ def score_parameter(definition: dict, results: list[CriterionResult], rubric: di
 
     status, score, share = "assessed", None, None
     unchecked = any(r.key == definition.get("must_verify") for r in unverifiable)  # statements were made, but nobody can say yet whether they were right
-    if unchecked or observed_share < rubric.get("min_observed_share", 0.5) or not observed:
+    if not _legible(readable, rubric):
+        status = "insufficient_context"
+    elif unchecked or observed_share < rubric.get("min_observed_share", 0.5) or not observed:
         if unverifiable:
             status = "requires_verification"
         elif observed or incomplete_input:
@@ -76,8 +80,12 @@ def score_parameter(definition: dict, results: list[CriterionResult], rubric: di
     return ParameterResult(
         definition["key"], definition["name"], float(definition["weight"]), status, score,
         None if share is None else round(share, 3), round(observed_share, 3), confidence,
-        _explain(status, score, rubric, observed, results, unverifiable), improvement if status == "assessed" else None, results,
+        _explain(status, score, rubric, observed, results, unverifiable) if _legible(readable, rubric) else TOO_UNCLEAR, improvement if status == "assessed" else None, results,
     )
+
+
+def _legible(readable: float, rubric: dict) -> bool:
+    return 100 * readable >= rubric.get("min_readable_for_overall", 60)
 
 
 def _explain(status: str, score: int | None, rubric: dict, observed: list, results: list, unverifiable: list) -> str:
@@ -111,7 +119,7 @@ def score_overall(parameters: list[ParameterResult], rubric: dict, readable: flo
     coverage = round(100 * assessed_weight / total, 1) if total else 0.0
     excluded = [{"key": p.key, "name": p.name, "weight": p.weight, "status": p.status} for p in parameters if p.status != "assessed"]
     minimum = rubric.get("min_coverage_for_overall", 40)
-    if 100 * readable < rubric.get("min_readable_for_overall", 60):
+    if not _legible(readable, rubric):
         return Overall(None, coverage, excluded, f"No overall score: {100 * (1 - readable):.0f}% of the messages are hard to understand or have no known speaker.")
     if not assessed or coverage < minimum:
         return Overall(None, coverage, excluded, f"No overall score: only {coverage:g}% of the rubric could be assessed and at least {minimum:g}% is needed.")

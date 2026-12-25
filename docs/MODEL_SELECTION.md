@@ -41,21 +41,25 @@ Not chosen: the 9B model would need about twice the memory and time on a process
 
 ### Speech to text
 
-Eight made-up recordings, 6.5 minutes in total, in Hinglish, Hindi and English, some noisy or with low volume. Measured on the development PC (Intel i3, 8 GB of memory).
+Made-up recordings with computer voices, in Hinglish, Hindi and English. Measured on GitHub computers with 4 processors and no graphics card. The first three rows are the first measurement of six short, difficult recordings (noise, telephone sound, three voices) that nobody had used before. The faults they showed were then repaired, so the later rows are no longer blind. The long consultation was recorded after that and measured once.
 
 | Criterion | whisper-small | Swift | **Apex** |
 |---|---|---|---|
-| Wrong words | 40.4% | 22.4% | **16.7%** |
-| Wrong words, when different spellings of the same word count as right | 25.2% | 18.1% | **12.3%** |
-| Important details kept: stones, weights, days, prices (43) | 67% | 79% | **84%** |
-| Details in the text that nobody said | 0 | 0 | 1 |
+| **Six unseen recordings, first measurement:** wrong words | 60.4% | 26.7% | **20.4%** |
+| Wrong words, when different spellings of the same word count as right | 36.2% | 19.1% | **12.7%** |
+| Important details kept: stones, weights, days, prices (40) | 60% | 70% | **85%** |
+| **The same six after the repairs:** wrong words | 54.1% | 20.0% | **14.0%** |
+| Different spellings count as right | 29.0% | 12.1% | **6.5%** |
+| Important details kept (40) | 70% | 85% | **90%** |
+| Clear passages wrongly marked as unclear | 1.8% | 1.8% | **0%** |
+| **One unseen consultation of 20.5 minutes:** wrong words | not tested | 10.1% | **6.6%** |
+| Different spellings count as right | not tested | 6.5% | **3.5%** |
+| Important details kept (46) | not tested | 89% | **98%** |
 | Unclear passages found | 100% | 100% | 100% |
-| Clear passages wrongly marked as unclear | 2.7% | 4.1% | **0%** |
-| Time compared with the length of the recording | 1.0× | **0.8×** | 2.7× |
-| Memory at the peak | 3.5 GB | **2.2 GB** | 4.8 GB |
+| Time compared with the length, short recordings | 0.28× | **0.10×** | 0.76× |
+| Time compared with the length, 20 and 59 minutes | not tested | **0.08× and 0.11×** | 0.30× and 0.63× |
+| Memory at the peak | 1.2 GB | **0.5 to 1.3 GB** | 1.4 to 2.1 GB |
 | Licence | MIT | Apache-2.0 | Apache-2.0 |
-
-The figures of whisper-small are from an earlier version of the program. The later corrections would have helped it a little too.
 
 **Decision.** Apex on a server, because lost weights and mantras are expensive mistakes. Swift on small computers. Both can be picked for a single upload.
 
@@ -63,8 +67,9 @@ The figures of whisper-small are from an earlier version of the program. The lat
 
 | Criterion | pyannote segmentation 3.0 + CAM++ with sherpa-onnx | pyannote community-1 |
 |---|---|---|
-| Words given to the right speaker, own test | 95.0% (with Apex) | not tested |
-| Right number of speakers | 8 of 8 when told, 5 of 8 when not | not tested |
+| Words given to the right speaker, six unseen recordings | 95.5% when the number of speakers was given, 89.5% when not | not tested |
+| Words given to the right speaker, consultation of 20.5 minutes | 96.3% | not tested |
+| Right number of speakers, six unseen recordings | 5 of 6 when given, 4 of 6 when not | not tested |
 | Published error on phone calls | none | 26.7% |
 | Needs | 35 MB | PyTorch and a signed-in download |
 | Deployment | same runtime as the other models | PyTorch as an extra framework |

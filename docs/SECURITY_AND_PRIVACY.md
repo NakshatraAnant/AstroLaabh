@@ -30,7 +30,10 @@ The platform handles private conversations, voices and birth details. This docum
 | Administrator, Manager | all | yes | edit and approve |
 | Quality reviewer | all | yes | edit |
 | Domain expert | all | yes | edit and approve |
-| Employee, Astrologer | only their own | no | see the tables in [API_DOCUMENTATION.md](API_DOCUMENTATION.md) |
+| Astrologer | only their own | no | edit the ones of their own consultations |
+| Employee | only their own | no | no |
+
+The full table of permissions is in [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
 
 Somebody else's conversation looks to an employee as if it did not exist.
 
@@ -60,7 +63,7 @@ Deleting a conversation removes its files, text, results, summaries and tasks. T
 
 ## Instructions hidden in uploads
 
-Uploaded text is treated as data. It is marked as such for the language model, which can answer only with fixed words or a fixed form, and has no tools and no access to other data. Scores are calculated from many small answers. The test set contains chats that try to change the result. See [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md).
+Uploaded text is treated as data. It is marked as such for the language model, which can answer only with fixed words or a fixed form, and has no tools and no access to other data. Scores are calculated from many small answers. A message that addresses the AI is flagged by fixed rules, whoever wrote it, so a reviewer sees the attempt. The test set contains a chat that asks for a perfect score and one that asks for the lowest. Neither changed the result. See [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md).
 
 ## Before real customer data is used
 

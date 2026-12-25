@@ -35,7 +35,7 @@ import com.astrolaabh.intelligence.navigation.*
 private val FLAGS = linkedMapOf(
     "unclear" to "Unclear", "unclear_text" to "Unclear text", "low_confidence" to "Not read with certainty", "check_numbers" to "Check the numbers", "no_text" to "No text found", "speaker_unknown" to "Speaker not known", "speaker_uncertain" to "Speaker not certain", "overlapping_speech" to "People spoke at once",
     "order_uncertain" to "Order not certain", "out_of_order" to "Out of order", "no_timestamp" to "Time not visible", "timestamp_unreadable" to "Time not readable", "deleted" to "Deleted by the sender", "media_not_included" to "Picture or file, not included",
-    "cut_off_top" to "Cut off at the top", "cut_off_bottom" to "Cut off at the bottom", "edited_in_whatsapp" to "Edited in WhatsApp", "empty" to "Empty message",
+    "cut_off_top" to "Cut off at the top", "cut_off_bottom" to "Cut off at the bottom", "edited_in_whatsapp" to "Edited in WhatsApp", "emoji_not_read" to "Emoji not read", "empty" to "Empty message",
 )
 private val ROLES = listOf("team" to "Team", "customer" to "Customer", "unknown" to "Not sure")
 

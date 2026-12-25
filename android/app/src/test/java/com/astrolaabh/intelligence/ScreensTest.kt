@@ -41,11 +41,21 @@ class ScreensTest : AppTest() {
             nodes().filter { it.config.getOrNull(SemanticsActions.OnClick) != null && it.label().isBlank() }.forEach { problems += "$name: a button without a name at ${it.boundsInRoot}" }
         }
         assertTrue(problems.joinToString("\n"), problems.isEmpty())
-        val missing = server.asked.filter { it.method == "GET" }.distinctBy { it.url.encodedPath }.filter { sampleReply(it, it.url.encodedPath.removePrefix("/api/v1/")).code == 404 }.map { it.url.encodedPath }
+        val missing = server.asked.filter { it.method == "GET" }.distinctBy { it.url.encodedPath }.filter { it.url.encodedPath.removePrefix("/api/v1/").let { path -> Contract.find("GET", path) !in barest && sampleReply(it, path).code == 404 } }.map { it.url.encodedPath }
         assertEquals("addresses the real server does not have", emptyList<String>(), missing)
     }
 
     @Test fun everyScreenOpens() { launch(); visitAll("") }
+
+    /** Nobody chosen, no score, no customer, empty lists: every field that the server ever left empty is empty at once. */
+    @Test fun everyScreenOpensWithAlmostNothing() {
+        Contract.addresses.filter { it.name.startsWith("GET ") }.forEach { a -> Contract.least(a)?.let { barest[a] = it.toString() } }
+        launch()
+        visitAll("-bare")
+        val shown = mutableListOf<String>()
+        places.forEach { (name, place) -> open(place); shown += texts().filter { t -> Regex("\\bnull\\b|\\{\\}|\\[\\]").containsMatchIn(t) }.map { "$name: $it" } }
+        assertTrue("technical words on the page: $shown", shown.isEmpty())
+    }
 
     @Test @Config(qualifiers = PHONE_AT_NIGHT) fun everyScreenOpensInTheDark() { launch(); visitAll("-dark") }
 

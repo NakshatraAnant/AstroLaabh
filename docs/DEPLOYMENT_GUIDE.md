@@ -25,7 +25,7 @@ There are three environments. They use the same code and the same database chang
 | System | A current Linux with Docker 24 or newer and Compose 2.24 or newer | The same, plus the NVIDIA driver and Container Toolkit |
 | Network | Ports 80 and 443 open to the internet, everything else closed | The same |
 
-Recordings take about 1 MB per minute as MP3 and about 10 MB per minute as WAV. Prices are in [COST_ESTIMATION.md](COST_ESTIMATION.md).
+Recordings take about 1 MB per minute as MP3 and about 10 MB per minute as WAV. Plan about twice the size of the stored files, because the daily backup keeps them a second time. Prices are in [COST_ESTIMATION.md](COST_ESTIMATION.md).
 
 ## 2. Production in containers
 
@@ -51,7 +51,7 @@ flowchart LR
    ./new-secrets.sh intelligence.example.com admin@example.com "Admin Name"
    ```
    Save a copy of `server.env` in a password manager now. **Without `ASTRO_STORAGE_KEY` no uploaded file and no backup can ever be opened again.**
-4. Start everything. The first start builds the image and downloads about 3.5 GB of models, each checked against its checksum:
+4. Start everything. The first start builds the image and downloads about 5 GB of models, each checked against its checksum:
    ```bash
    docker compose up -d --build --wait
    ```
@@ -123,6 +123,7 @@ powershell -ExecutionPolicy Bypass -File scripts\android.ps1 :app:assembleReleas
 ```
 
 - The signing key is read from `.runtime\android-signing.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`) or from the file given with `-Pastro.signing=…`. It is never part of the repository. **Keep a copy of the key: updates of the app must be signed with the same one.**
+- A build that was made elsewhere, for example by the checks on GitHub, is signed on the computer that has the key: `scripts\release\sign.ps1 -Apk <file>`. The finished app is then in `release/`, with its checksum.
 - `-Pastro.server=intelligence.example.com` puts your address into the first screen as a suggestion. The app contains no password, key or other secret.
 - Raise `versionCode` in `android/app/build.gradle.kts` for every release.
 
@@ -177,6 +178,7 @@ All settings are environment variables. In production they are in `server.env`, 
 | `ASTRO_LLM_MODEL` | str | `"auto"` | auto (by memory) \| llm-qwen3.5-4b \| llm-qwen3.5-2b; with ASTRO_LLM_URL, the name of the model that server runs. Written into every report |
 | `ASTRO_LLM_PORT` | int | `55480` | only reachable from the same computer |
 | `ASTRO_LLM_CONTEXT` | int | `8192` | tokens; longer conversations are read in overlapping parts |
+| `ASTRO_LLM_MEMORY_MB` | int | `1024` | room in which the model keeps the parts it has read, so that it need not read them again. 0 = none |
 | `ASTRO_LLM_THREADS` | int | `0` | 0 = physical performance and efficiency cores |
 | `ASTRO_LLM_GPU_LAYERS` | int | `0` | 99 = the whole model on the graphics card |
 | `ASTRO_LLM_TIMEOUT_SECONDS` | int | `900` | longest wait for one answer |

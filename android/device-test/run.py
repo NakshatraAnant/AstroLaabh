@@ -266,6 +266,14 @@ class App:
         node = self.phone.bring(DIAL)
         return node.desc or node.text
 
+    def averages(self) -> tuple[str, str]:
+        """The two dials of the dashboard: conversations on the left, consultations on the right."""
+        self.phone.bring(DIAL)
+        found = sorted((n for n in self.phone.screen() if n.says(DIAL)), key=lambda n: n.box[0])
+        if len(found) < 2 or found[0].box[0] == found[-1].box[0]:
+            raise Missing(f"The dashboard shows {len(found)} dials instead of two")
+        return tuple(n.desc or n.text for n in (found[0], found[-1]))
+
     def parameters(self, names: list[str], note: list[str]) -> None:
         """Opens every parameter: its score, what was looked for and the evidence."""
         for name in names:
@@ -289,6 +297,8 @@ class App:
         time.sleep(1.5)
         there = p.texts()
         found = next((t for t in there if name.search(t)), None) or next((t for t in there if t == title), None)  # before Android 10 only the title is shown
+        if not found and "No apps can perform this action." in there:  # Android's own words on a phone without any app for such a file
+            found = "nothing: this phone has no app for such a file, and Android says so"
         self.journal.shot("share")
         for _ in range(3):
             if p.front == APP:
@@ -396,14 +406,16 @@ def whatsapp(a: App) -> None:
         a.tab("Home")
         p.wait("Overview")
         a.period(note, DIAL)
-        shown = a.score()
-        note.append(f"dashboard: {shown}")
+        shown, sessions = a.averages()
+        note.append(f"conversations: {shown}; consultations: {sessions}")
         nodes = p.bring("WhatsApp chats") and p.screen()
         at = next(i for i, n in enumerate(nodes) if n.text == "WhatsApp chats")
         chats = next(n.text for n in reversed(nodes[:at]) if n.text.isdigit())
         note.append(f"WhatsApp chats: {chats}")
         if chats == "1" and shown.split(",")[0] != first.split(",")[0]:
             raise Missing(f"One conversation has {first}, but the dashboard shows {shown}")
+        if not sessions.startswith("No overall score"):
+            raise Missing(f"No consultation was analysed, but the dashboard shows {sessions}")
     with a.step("Look at the analytics and share them as a table") as note:
         a.more("Management analytics")
         a.period(note, "What is missed most often")
@@ -457,7 +469,9 @@ def whatsapp(a: App) -> None:
             time.sleep(0.5)
         time.sleep(2)
         a.journal.shot("picker")
-        photo = p.wait(re.compile(r"^(Photo|Media item|Image) taken|^sc\d\d\.png$", re.I), 30)
+        wanted = re.compile(r"^(Photo|Media item|Image) taken|^sc\d\d\.png$", re.I)
+        p.wait_any([wanted, "Show roots"], 30)  # Android 8 has no picker for photos and shows its list of files instead
+        photo = p.bring(wanted)
         p.touch(photo)
         time.sleep(1)
         done = p.look(re.compile(r"^(Add|Done|Select|Open)( \(\d+\))?$", re.I), press=True)
@@ -615,12 +629,14 @@ def consultation(a: App) -> None:
         for keys in ("input keyevent 279", "input keycombination 113 50"):
             p.shell(keys)
             time.sleep(1)
-            text = p.wait("Or paste the chat", field=True).text
+            text = max((n.text for n in p.screen() if n.kind == "EditText"), key=len, default="")  # a long text moves the name of the field out of sight
             if len(text) > 100:
                 break
         p.hide_keyboard()
         if len(text) < 100:
             raise Missing("The copied text could not be pasted")
+        if not text.lstrip().startswith("Namaste"):
+            raise Missing(f"The copied text does not begin like a message: {text[:80]}")
         inside = INTERNAL.search(text)
         if inside:
             raise Missing(f"The customer's text contains “{inside[0]}”")
@@ -906,8 +922,8 @@ def office(a: App) -> None:
         note.append(state)
         p.go(re.compile("^Last run"))
         p.wait("Test run", 40)
-        p.wait("All cases", 60)
-        note += [t for t in p.texts() if re.search(r"\d+ of \d+", t)][:3]
+        note += [f"{a_} {b_}" for a_, b_ in zip(p.texts(), p.texts()[1:], strict=False) if re.fullmatch(r"\d+ of \d+", b_)][:12]
+        p.bring("All cases")
     with a.step("One conversation is not enough for an average of a person") as note:
         a.more("Employees")
         a.period(note, IN_ORDER)

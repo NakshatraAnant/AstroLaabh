@@ -109,8 +109,8 @@ One module with clear layers. `core/net` holds the server connection and data ty
 | | Development | Testing | Production |
 |---|---|---|---|
 | `ASTRO_ENVIRONMENT` | `development` | `testing` | `production` |
-| Database | local PostgreSQL | a schema of its own per test run | separate server or container |
-| Certificate | self-made, compared once by its fingerprint | not used | from a public authority |
+| Database | local PostgreSQL | a container with its own data; the automatic tests use a schema of their own per run | a container with its own data |
+| Certificate | self-made, compared once by its fingerprint | the same, on port 8443 | from a public authority |
 | API description | on | on | off |
 | Sample accounts and data | allowed | allowed | refused |
 

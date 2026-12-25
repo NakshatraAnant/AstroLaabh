@@ -80,6 +80,16 @@ def test_a_second_run_adds_nothing(samples, http):
     assert again.made == {}
 
 
+def test_the_loader_signs_out_even_after_an_hour(samples, http):
+    """A long sample outlasts the access of the accounts that only wait. This once made a finished run fail at its last step."""
+    late = demo.Loader(http, get_settings().datasets_dir, set(), lambda text: None)
+    waiting, gone = late.as_("manager"), late.as_("reviewer")
+    waiting.tokens["access_token"] = "run-out"
+    gone.tokens = {"access_token": "run-out", "refresh_token": "run-out-too"}
+    late.close()
+    assert http.get(f"{demo.API}/auth/me", headers={"Authorization": f"Bearer {waiting.tokens['access_token']}"}).status_code == 401
+
+
 def test_sample_people_never_appear_in_real_conversations(samples, as_, worker):
     c = as_("manager")
     made = c.chat("01/12/26, 10:03 am - Customer: Kya ye original hai?\n01/12/26, 10:04 am - Riya: Haan ji, certificate milega.\n")["conversation"]["id"]

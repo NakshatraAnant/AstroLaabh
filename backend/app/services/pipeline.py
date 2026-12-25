@@ -73,14 +73,14 @@ def save_extraction(s: Session, conversation: m.Conversation, found: Extraction,
     conversation.status = "needs_review"
     if not conversation.occurred_at:
         conversation.occurred_at = next((i.sent_at for i in found.items if i.sent_at), None)
-    team = next((n for n, x in guesses.items() if x["role"] == "team"), None)
+    team = next((n for n, x in guesses.items() if x["role"] == "team" and not speakers.placeholder(n)), None)
     if team and conversation.staff_attribution != "confirmed":
         conversation.staff_label = conversation.staff_label or team[:120]
         if guesses[team].get("staff_id") and not conversation.staff_id:
             conversation.staff_id, conversation.staff_attribution = uuid.UUID(guesses[team]["staff_id"]), "suggested"
     if not conversation.customer_label:
         customer = next((n for n, x in guesses.items() if x["role"] == "customer"), None) or found.quality.get("chat_title")
-        conversation.customer_label = customer[:120] if customer else None
+        conversation.customer_label = customer[:120] if customer and not speakers.placeholder(customer) else None
 
 
 def extract_whatsapp(conversation_id: uuid.UUID, progress: Progress) -> dict:
@@ -327,7 +327,7 @@ def _replace_follow_ups(s: Session, conversation: m.Conversation, analysis: m.An
 
 def new_customer_report(s: Session, conversation: m.Conversation, analysis: m.Analysis, content: dict, checks: list) -> m.CustomerReport:
     revision = (s.scalar(select(func.max(m.CustomerReport.revision)).where(m.CustomerReport.conversation_id == conversation.id)) or 0) + 1
-    content = {**content, "customer_name": conversation.customer_label or "", "astrologer_name": (conversation.staff.display_name if conversation.staff else conversation.staff_label) or "", "note": ""}
+    content = {**content, "customer_name": speakers.real_name(conversation.customer_label) or "", "astrologer_name": conversation.staff.display_name if conversation.staff else speakers.real_name(conversation.staff_label) or "", "note": ""}
     report = m.CustomerReport(conversation_id=conversation.id, analysis_id=analysis.id, revision=revision, content=content, ai_content=content, checks=checks)
     s.add(report)
     s.flush()
@@ -449,18 +449,24 @@ def apply_retention() -> dict:
 
 def import_meet(conversation_id: uuid.UUID, payload: dict, progress: Progress) -> dict:
     """Fetches a finished meeting, then continues like an uploaded recording or transcript."""
-    from . import files, google_meet
+    from . import files, google_meet, reports
 
     settings, record = get_settings(), payload["conference_record"]
     with google_meet.client() as client:
         progress(3, "Connecting to Google")
         with session_scope() as s:
             meet = google_meet.Meet(s, client)
+        began = meet.started(record)
+        with session_scope() as s:
+            c = s.get(m.Conversation, conversation_id)
+            c.occurred_at = began  # figures count the day of the meeting, not the day of the import
+            if not payload.get("named", True):
+                c.title = reports.default_title(c.type, c.channel, began)
+                s.execute(update(m.MeetSession).where(m.MeetSession.conversation_id == conversation_id).values(title=c.title))
         if payload["use"] == "transcript":
             found = meet.transcript(record, settings.max_messages)
             with session_scope() as s:
                 c = s.get(m.Conversation, conversation_id)
-                c.occurred_at = found.items[0].sent_at
                 save_extraction(s, c, found, [])
                 s.add(m.Transcript(conversation_id=conversation_id, source="provided", duration_ms=max(i.end_ms for i in found.items)))
                 _meet_done(s, conversation_id)

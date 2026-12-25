@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.25-6"
+PROMPT_VERSION = "2026.12.25-7"
 READY = "Ready."
 
 
@@ -123,6 +123,15 @@ def choice(raw: str, options: tuple[str, ...]) -> tuple[str, str]:
 def summary(kind: str) -> Task:
     what = "what did the customer come for, and what was discussed" if kind == "consultation" else "what did the customer want, and what happened"
     return Task("summary", f"In one or two short sentences, {what}? Give no opinion on quality.", f"root ::= {_words(48, 5)}{_WORD}", 130, lambda raw: {"text": raw.strip()})
+
+
+OVERVIEW = "You came to talk about"
+
+
+def overview() -> Task:
+    """Why the customer came, in one sentence written to them. Everything else in their summary is assembled by rules."""
+    return Task("overview", "Write one short sentence to the customer about why they came. Name only their own worries, questions or goals. Leave out stones, remedies, advice, promises and what the astrologer said.",
+                f'root ::= "{OVERVIEW} " {_words(26, 2)}{_WORD}', 70, lambda raw: {"text": raw.strip(" .") + "."})
 
 
 def listing(name: str, ask: str, example: str, refs: list[str], most: int = 3, words: int = 18, reason: bool = False) -> Task:

@@ -16,17 +16,21 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase import pdfmetrics, ttfonts
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether, PageTemplate, Paragraph, Spacer, Table, TableStyle
 
+from ..core.clock import india
 from ..core.config import get_settings
+from ..domain.wording import short
 
 log = logging.getLogger("astro.pdf")
 INK, MUTED, TEAL, BRASS, LINE, PAPER, WASH = (HexColor(c) for c in ("#12262B", "#50646A", "#0F5257", "#7F5613", "#D5DFE0", "#FFFFFF", "#EEF3F3"))
 RED, AMBER, GREEN = HexColor("#A33327"), HexColor("#7D5200"), HexColor("#25684A")
 _DEVANAGARI = re.compile(r"[\u0900-\u097F\u200c\u200d]+")
 WIDTH = A4[0] - 36 * mm
+# Joined letters such as "ft" and "fi" look the same but are lost when somebody copies text out of the PDF ("after" becomes "aer").
+ttfonts.shapeFragWord.__defaults__[0].update(liga=False, dlig=False)
 
 
 @lru_cache
@@ -84,7 +88,10 @@ def _bullet(text: str) -> Paragraph:
 
 
 def _date(value: str | None) -> str:
-    return datetime.fromisoformat(value).astimezone().strftime("%d %b %Y, %I:%M %p").lstrip("0") if value else "Not known"
+    if not value:
+        return "Not known"
+    at = india(datetime.fromisoformat(value))
+    return f"{at.day} {at:%b %Y}, {at.hour % 12 or 12}:{at:%M %p} IST"
 
 
 class Dial(Flowable):
@@ -174,7 +181,7 @@ def _cite(evidence: list[dict], most: int = 4) -> list:
     for e in evidence[:most]:
         when = f", {e['time']}" if e.get("time") else ""
         who = {"team": "AstroLaabh", "customer": "Customer"}.get(e.get("role") or "", "Speaker unknown")
-        out.append(_p(f'<font color="#7F5613"><b>{e["ref"]}</b></font> <font color="#50646A">{who}{when}</font>  “{mark(e["quote"][:260])}”', QUOTE))
+        out.append(_p(f'<font color="#7F5613"><b>{e["ref"]}</b></font> <font color="#50646A">{who}{when}</font>  “{mark(short(e["quote"], 260))}”', QUOTE))
     return out
 
 
@@ -193,6 +200,14 @@ def _grid(rows: list[list], widths: list[float], head: bool = True) -> Table:
 
 
 SEVERITY = {"high": "High risk", "medium": "Medium risk", "low": "Low risk"}
+
+
+def _why(x: dict) -> str:
+    """The reason for a score. A changed score must not stand next to an explanation that belongs to another number."""
+    if not x["corrected"]:
+        return mark(x["explanation"])
+    before = f"{x['ai_score']} of 5" if x["ai_score"] else "no score"
+    return f"<b>Changed by a reviewer.</b> {mark(x.get('correction_reason') or '')} The AI had given {before}: {mark(x['explanation'])}"
 
 
 def _tone(value: str) -> str:
@@ -217,7 +232,7 @@ def internal(r: dict) -> bytes:
     if a["attention_reasons"]:
         story += [_p("Needs attention", HEAD), *[_bullet(mark(x)) for x in a["attention_reasons"]]]
     story += [_p("Scores", HEAD), _grid([[_p("<b>Parameter</b>"), _p("<b>Weight</b>"), _p("<b>Result</b>"), _p("<b>Why</b>")]] + [[
-        _p(mark(x["name"])), _p(f"{x['weight']:g}%"), [Bar(x["score"]), _p(f"{x['score']} – {x['score_label']}" if x["score"] else x["status_label"], SMALL)], _p(mark(x["explanation"]) + (" <i>Corrected by a reviewer.</i>" if x["corrected"] else ""), SMALL)] for x in a["scores"]],
+        _p(mark(x["name"])), _p(f"{x['weight']:g}%"), [Bar(x["score"]), _p(f"{x['score']} – {x['score_label']}" if x["score"] else x["status_label"], SMALL)], _p(_why(x), SMALL)] for x in a["scores"]],
         [40 * mm, 15 * mm, 30 * mm, WIDTH - 85 * mm])]
     for s in r["sections"]:
         block = _section(s)
@@ -242,7 +257,7 @@ def internal(r: dict) -> bytes:
 def _section(s: dict) -> list:
     out: list = []
     if x := s.get("score"):
-        out += [_p(f"<b>{x['score']} of 5, {x['score_label']}</b>" if x["score"] else f"<b>{x['status_label']}</b>"), _p(mark(x["explanation"])), *_cite(x["evidence"], 3)]
+        out += [_p(f"<b>{x['score']} of 5, {x['score_label']}</b>" if x["score"] else f"<b>{x['status_label']}</b>"), _p(_why(x)), *_cite(x["evidence"], 3)]
     for i in s["items"]:
         out.append(_bullet(mark(i["text"]) + _refs(i["refs"], i.get("times")) + (' <font color="#50646A" size="8.5">(AI reading)</font>' if i.get("basis") == "inferred" else "")))
     for r in s.get("remedies") or []:
@@ -255,7 +270,7 @@ def _section(s: dict) -> list:
     for c in s.get("claims") or []:
         spoken.setdefault((c["ref"], c["statement"]), []).append(c)
     for (ref, statement), claims in spoken.items():  # one sentence can hold several details; it is quoted once
-        lines = [_p(f"{mark(statement[:300]) if '“' in statement else f'“{mark(statement[:300])}”'}{_refs([ref])}")]
+        lines = [_p(f"{mark(short(statement, 300)) if '“' in statement else f'“{mark(short(statement, 300))}”'}{_refs([ref])}")]
         sources: dict[tuple, dict] = {}
         for c in claims:
             decided = f" Expert decision: {c['expert_decision'].replace('_', ' ')}. {mark(c['expert_reason'])}" if c["expert_decision"] else ""
@@ -265,7 +280,7 @@ def _section(s: dict) -> list:
                 sources.setdefault((c["source"]["title"], c["source"].get("location"), c["source"]["excerpt"]), {**c["source"], "word": word})
         for x in sources.values():
             place = f", {mark(x['location'])}" if x.get("location") else ""
-            lines.append(_p(f"{x['word']}: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark((x['excerpt'] or '')[:240].strip(' ;'))}”", SMALL))
+            lines.append(_p(f"{x['word']}: {mark(x['title'])}{place}{' (sample data)' if x['is_sample'] else ''}. “{mark(short((x['excerpt'] or '').strip(' ;'), 240))}”", SMALL))
         out.append(KeepTogether([*lines, Spacer(1, 5)]))
     for q in s.get("questions") or []:
         out.append(_bullet(f"{mark(q['text'])}{_refs([q['ref']], [q['time']] if q.get('time') else None)} – {'partly answered' if q['status'] == 'partly' else 'not answered'}"))
@@ -284,7 +299,7 @@ def _section(s: dict) -> list:
 
 def customer(content: dict, sample: bool = False) -> bytes:
     """Receives only the approved content. It has no access to scores, flags or claims."""
-    from .reports import NOT_GIVEN
+    from .reports import no_gemstones
 
     _fonts()
     name, astrologer = content.get("customer_name"), content.get("astrologer_name")
@@ -293,7 +308,7 @@ def customer(content: dict, sample: bool = False) -> bytes:
         story += [_p("Overview", HEAD), _p(mark(content["overview"]))]
     if content.get("observations"):
         story += [_p("What the astrologer shared", HEAD), *[_bullet(mark(o["text"])) for o in content["observations"]]]
-    story += [_p("Gemstones recommended", HEAD), *([_item(i, True) for i in content.get("gemstones") or []] or [_p(NOT_GIVEN)])]
+    story += [_p("Gemstones recommended", HEAD), *([_item(i, True) for i in content.get("gemstones") or []] or [_p(no_gemstones(content))])]
     if content.get("mantras_rituals"):
         story += [_p("Mantras and rituals", HEAD), *[_item(i) for i in content["mantras_rituals"]]]
     if content.get("other_remedies"):

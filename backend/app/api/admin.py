@@ -297,7 +297,7 @@ SETTINGS: dict[str, dict] = {
 }
 DEFAULT_SEVERITY = {
     "contradicted_claim": "high", "contradictory_instructions": "high", "customer_complaint": "high", "personal_payment": "high", "guaranteed_result": "high", "health_claim": "high", "financial_promise": "high", "unanswered_question": "medium", "no_reply_at_end": "medium", "customer_waiting": "medium", "fear_pressure": "medium", "no_side_effects": "medium",
-    "reason_not_explained": "medium", "interest_without_next_step": "medium", "unresolved_objection": "medium", "unverified_claim": "low",
+    "reason_not_explained": "medium", "instruction_without_gemstone": "medium", "interest_without_next_step": "medium", "unresolved_objection": "medium", "unverified_claim": "low",
 }
 
 

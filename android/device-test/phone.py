@@ -103,10 +103,7 @@ class Phone:
     def screen(self) -> list[Node]:
         """Everything that can be seen now, from top to bottom."""
         for attempt in range(8):
-            if attempt == 3 and self.keyboard:  # the keyboard of Android 9 never rests, and then Android does not describe the screen
-                self.interruptions.append("the keyboard was closed, because the screen could not be read while it was open")
-                self.back()
-            raw = self.adb("exec-out", f"rm -f {DUMP}; uiautomator dump {DUMP} >/dev/null 2>&1; cat {DUMP} 2>/dev/null", check=False).decode("utf-8", "replace")
+            raw = self.adb("exec-out", f"rm -f {DUMP}; uiautomator dump {DUMP} 2>&1; cat {DUMP} 2>/dev/null", check=False).decode("utf-8", "replace")
             if "<hierarchy" in raw:
                 nodes: list[Node] = []
 
@@ -131,8 +128,19 @@ class Phone:
                     continue
                 if any(n.visible for n in nodes):
                     return [n for n in nodes if n.visible]
+            if "could not get idle state" in raw and not self.leave_field():
+                self.interruptions.append("the screen did not come to rest")
             time.sleep(0.4 + attempt / 4)
-        raise Missing("The screen could not be read")
+        raise Missing(f"The screen could not be read. Android says: {' '.join(raw.split())[:200]}")
+
+    def leave_field(self) -> bool:
+        """Android 9 reports a change with every blink of the cursor, and its tool describes a screen only after a second without changes.
+        So the cursor has to leave the field first: the keyboard is closed and the focus moves on. Nothing is pressed or typed by that."""
+        if self.level != 28:
+            return False
+        self.hide_keyboard()
+        self.shell("input keyevent 261")  # "next field", which no text field takes for a letter
+        return True
 
     def texts(self) -> list[str]:
         return [t for n in self.screen() for t in (n.text or n.desc,) if t]
@@ -274,7 +282,10 @@ class Phone:
         """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb."""
         field = self.field(label, below)
         self.touch(field)
-        self.wait_focus(label)
+        if self.level == 28:
+            self.wait_keyboard(label)
+        else:
+            self.wait_focus(label)
         if end or (clear and field.text):
             self.shell("input keyevent " + " ".join(["20"] * 12) + " 123")  # to the end of the last line
         if clear and field.text:
@@ -282,6 +293,7 @@ class Phone:
         for at in range(0, len(text), 60):  # long lines get lost on slow phones
             self.shell("input text " + shlex.quote(text[at:at + 60].replace(" ", "%s")))
         self.hide_keyboard()
+        self.leave_field()
         shown = (self.field(label, below) if below else self.wait(label, field=True)).text
         if secret:
             if len(shown) != len(text):
@@ -293,6 +305,16 @@ class Phone:
         end = time.monotonic() + 8
         while time.monotonic() < end:
             if any(n.kind == "EditText" and "focused" in n.flags and n.says(label) for n in self.screen()):
+                return
+            time.sleep(0.3)
+        raise Missing(f"The field “{label}” does not accept text")
+
+    def wait_keyboard(self, label: str) -> None:
+        """On Android 9 the screen cannot be read while a field has the focus. The keyboard tells that it has."""
+        end = time.monotonic() + 8
+        while time.monotonic() < end:
+            if self.keyboard:
+                time.sleep(0.7)  # until it has slid in, letters can get lost
                 return
             time.sleep(0.3)
         raise Missing(f"The field “{label}” does not accept text")

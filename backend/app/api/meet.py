@@ -16,10 +16,10 @@ from ..core.db import session_scope
 from ..core.errors import AppError, conflict, invalid
 from ..core.ratelimit import limiter
 from ..core.security import now
-from ..services import google_meet, jobs
+from ..services import google_meet, jobs, reports
 from .conversations import _retention, _staff, summary
 from .deps import Db, User, log
-from .schemas import Body, Kind, iso, page
+from .schemas import Body, Kind, Title, iso, page
 
 router = APIRouter(prefix="/meet", tags=["google meet"])
 
@@ -100,7 +100,7 @@ class Import(Body):
     conference_record: str = Field(pattern=r"^conferenceRecords/[A-Za-z0-9_-]{1,100}$")
     use: Literal["recording", "transcript"]
     type: Kind = "consultation"
-    title: str = Field(min_length=1, max_length=200)
+    title: Title | None = None  # without one: the kind and the day of the meeting
     staff_id: uuid.UUID | None = None
     customer_label: str | None = Field(default=None, max_length=120)
     speakers: int | None = Field(default=None, ge=1, le=6)
@@ -121,13 +121,14 @@ def start_import(body: Import, user: User, s: Db) -> dict:
     if s.scalar(select(m.MeetSession.id).where(m.MeetSession.conference_record == body.conference_record, m.MeetSession.conversation_id.is_not(None))):
         raise conflict("already_imported", "This meeting was already imported.")
     staff = _staff(s, body.staff_id, demo=False) if body.staff_id else None
-    c = m.Conversation(channel="meet_recording" if body.use == "recording" else "meet_transcript", type=body.type, title=body.title.strip(), staff=staff, staff_attribution="confirmed" if staff else "unknown", staff_label=staff.display_name if staff else None, customer_label=body.customer_label,
+    channel = "meet_recording" if body.use == "recording" else "meet_transcript"
+    c = m.Conversation(channel=channel, type=body.type, title=body.title or reports.default_title(body.type, channel), staff=staff, staff_attribution="confirmed" if staff else "unknown", staff_label=staff.display_name if staff else None, customer_label=body.customer_label,
                        consent_confirmed=True, consent_note=body.consent_note, created_by=user.id, retain_until=now() + timedelta(days=_retention(s)), options={"speakers": body.speakers})
     s.add(c)
     s.flush()
     s.execute(m.MeetSession.__table__.delete().where(m.MeetSession.conference_record == body.conference_record))
     s.add(m.MeetSession(title=c.title, conference_record=body.conference_record, route="workspace_api", conversation_id=c.id, status="importing", created_by=user.id))
-    job = jobs.enqueue(s, "meet_import", conversation_id=c.id, user_id=user.id, payload={"conference_record": body.conference_record, "use": body.use}, key=f"meet:{c.id}")
+    job = jobs.enqueue(s, "meet_import", conversation_id=c.id, user_id=user.id, payload={"conference_record": body.conference_record, "use": body.use, "named": body.title is not None}, key=f"meet:{c.id}")
     log(s, user, "meet.import_requested", "conversation", c.id, use=body.use)
     s.flush()
     return {"conversation": summary(s, c, user), "job": jobs.view(job)}

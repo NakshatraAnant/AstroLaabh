@@ -1,32 +1,6 @@
 {
  "items": [
   {
-   "key": "no_exaggeration",
-   "behaviour": "Avoided guaranteed or exaggerated results.",
-   "parameter": "Recommendation explanation",
-   "improve": "Remove guarantees and describe benefits as traditional belief.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
-   ],
-   "share": 100
-  },
-  {
-   "key": "asked_or_restated",
-   "behaviour": "Asked about the customer's need, or repeated it back, before quoting or recommending.",
-   "parameter": "Requirement understanding",
-   "improve": "Ask one or two questions about purpose, budget or birth details before recommending.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
-   ],
-   "share": 100
-  },
-  {
    "key": "complete",
    "behaviour": "Gemstone instructions covered the finger, metal and day.",
    "parameter": "Practical instruction clarity",
@@ -35,7 +9,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   },
@@ -48,7 +22,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+    "21fea569-35c8-497c-9167-858237f04bb4"
    ],
    "share": 100
   },
@@ -61,7 +35,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+    "21fea569-35c8-497c-9167-858237f04bb4"
    ],
    "share": 100
   },
@@ -74,20 +48,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
-   ],
-   "share": 100
-  },
-  {
-   "key": "consistent",
-   "behaviour": "Statements and instructions did not contradict each other.",
-   "parameter": "Communication and explanation",
-   "improve": "Confirm the correct instruction with the customer.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "21fea569-35c8-497c-9167-858237f04bb4"
    ],
    "share": 100
   },
@@ -100,7 +61,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "13ebc343-67a5-4c3f-b284-4badfb781fde"
+    "21fea569-35c8-497c-9167-858237f04bb4"
    ],
    "share": 100
   },
@@ -113,7 +74,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   },
@@ -126,7 +87,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   }

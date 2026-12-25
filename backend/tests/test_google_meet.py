@@ -84,6 +84,7 @@ def test_transcript_import_keeps_names_and_exact_times(as_, connected, worker):
     assert [(x["speaker"], x["start_ms"]) for x in items] == [("Lata Test", 12000), ("Alias astrologer", 20000), ("Unknown participant", 26000)]
     assert items[2]["role"] == "unknown" and "speaker_unknown" in items[2]["flags"]
     assert as_("manager").post("/meet/import", {**body, "consent_confirmed": True}, 409)["error"]["code"] == "already_imported"
+    assert as_("manager").get(f"/conversations/{made}")["occurred_at"].startswith("2026-12-01T10:00")
     assert as_("manager").get("/meet/sessions")["items"][0]["route"] == "workspace_api"
 
 
@@ -92,7 +93,9 @@ def test_recording_that_google_refuses_ends_with_a_clear_message(as_, connected,
 
     with session_scope() as s:
         s.execute(delete(m.MeetSession))
-    made = as_("manager").post("/meet/import", {"conference_record": RECORD, "use": "recording", "title": "No access", "consent_confirmed": True}, 202)
+    made = as_("manager").post("/meet/import", {"conference_record": RECORD, "use": "recording", "consent_confirmed": True}, 202)
     results = worker()
     seen = as_("manager").get(f"/jobs/{made['job']['id']}")
+    named = as_("manager").get(f"/conversations/{made['conversation']['id']}")
+    assert named["title"] == "Consultation – Google Meet recording, 01 Dec 2026" and named["occurred_at"].startswith("2026-12-01T10:00")  # nobody gave a title: the day of the meeting, not of the import
     assert results == ["failed"] and seen["error"]["code"] == "google_no_access"

@@ -13,6 +13,22 @@ _INTRODUCES = re.compile(r"(?:welcome to|calling from|this is|i am|main|speaking
 _MINE = re.compile(r"\b(?:my|mera|meri|mere|mujhe|main)\b|मेर[ाीे]|मुझे", re.IGNORECASE)
 _YOURS = re.compile(r"\b(?:your|aapka|aapki|aapke|aapko)\b|आपक[ाीे]|आपको", re.IGNORECASE)
 
+_PLACEHOLDER = re.compile(
+    r"(?:unknown|unnamed|unidentified)(?: (?:speaker|caller|person|user))?|(?:speaker|person|participant|voice|user|guest)(?:[ _-]?\d+|[ _-]\w)?"
+    r"|(?:the )?(?:customer|client|caller|host|astrologer|agent|employee|consultant|support|sales|team(?: member)?|admin|owner|me|you)(?: \d+)?", re.IGNORECASE)
+
+
+def placeholder(label: str | None) -> bool:
+    """"Speaker 2" or "Customer" says nothing about who it was."""
+    return bool(_PLACEHOLDER.fullmatch(" ".join((label or "").split()).strip(" .:,-")))
+
+
+def real_name(label: str | None) -> str | None:
+    """The label, if it can be a person's name. Nobody may be greeted as "Unknown", as "Speaker 2" or with a phone number."""
+    name = _COMPANY.sub(" ", " ".join((label or "").split()))
+    name = " ".join(name.split()).strip(" .:,-–|()")
+    return name if any(c.isalpha() for c in name) and "@" not in name and sum(c.isdigit() for c in name) < 3 and not placeholder(name) else None
+
 
 def _signs(text: str) -> float:
     """Above zero sounds like the company, below zero like a customer."""
@@ -21,7 +37,7 @@ def _signs(text: str) -> float:
         value += 4
     for sentence in language.sentences(text):
         asks = language.is_question(sentence)
-        if language.RECOMMEND.search(sentence) and not asks:
+        if language.recommends(sentence) and not asks:
             value += 1.0
         if language.NEXT_STEP.search(sentence) and not asks:
             value += 0.7
@@ -34,6 +50,8 @@ def _signs(text: str) -> float:
         if language.purchase_interest(sentence):
             value -= 1.0
         if asks and language.topic(sentence) in ("price", "delivery", "authenticity", "returns", "wearing", "benefit"):
+            value -= 1.0
+        elif language.is_request(sentence) and language.topic(sentence) in ("price", "delivery", "returns"):  # "Pukhraj ka rate"
             value -= 1.0
         if language.NEED.search(sentence) and asks:
             value += 0.8

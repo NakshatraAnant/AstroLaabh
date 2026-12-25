@@ -1,6 +1,6 @@
 {
- "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
- "document_id": "957211ac-0ce0-4b05-8c91-38e6b604de3e",
+ "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+ "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
  "version": 1,
  "status": "approved",
  "file_name": "sample_catalogue.csv",
@@ -13,8 +13,8 @@
   "warnings": 0
  },
  "review_note": "Sample data, approved by the demo setup and not by an expert.",
- "reviewed_at": "2026-12-25T06:33:48.096867+00:00",
- "created_at": "2026-12-25T06:33:47.655472+00:00",
+ "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
+ "created_at": "2026-12-25T15:17:14.795470+00:00",
  "title": "Sample gemstone catalogue",
  "category": "catalogue",
  "category_label": "Gemstone catalogue and prices",
@@ -543,8 +543,8 @@
  ],
  "history": [
   {
-   "id": "1f0c319b-f26b-4409-b0c5-90277d98d2ba",
-   "document_id": "957211ac-0ce0-4b05-8c91-38e6b604de3e",
+   "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+   "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
    "version": 1,
    "status": "approved",
    "file_name": "sample_catalogue.csv",
@@ -557,8 +557,8 @@
     "warnings": 0
    },
    "review_note": "Sample data, approved by the demo setup and not by an expert.",
-   "reviewed_at": "2026-12-25T06:33:48.096867+00:00",
-   "created_at": "2026-12-25T06:33:47.655472+00:00"
+   "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
+   "created_at": "2026-12-25T15:17:14.795470+00:00"
   }
  ]
 }

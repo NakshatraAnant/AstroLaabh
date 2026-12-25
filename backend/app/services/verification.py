@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from .. import models as m
 from ..domain import asks, language, slots
 from ..domain import glossary as g
+from ..domain.wording import short
 from .prompts import Line
 
 RATTI_IN_CARATS = 0.91  # the common trade conversion; printed in explanations when used
@@ -333,10 +334,10 @@ def from_wording(lines: list[Line], kind: str) -> list[ClaimDraft]:
                     if not subject and not (_REMEDY_WORD.search(plain) and subject_at(lines, i, 0)):
                         break
                     subject = subject or subject_at(lines, i, 0)
-                out.append(ClaimDraft(line.ref, plain[:300], topic, subject))
+                out.append(ClaimDraft(line.ref, short(plain, 300), topic, subject))
                 break
     if chart:
-        example = chart[0][1][:160]
+        example = short(chart[0][1], 90)
         text = example if len(chart) == 1 else f"{len(chart)} statements about the chart, for example “{example}”"
         refs = list(dict.fromkeys(r for r, _ in chart))
         out.append(ClaimDraft(refs[0], text, "astrology", None, "chart", also=refs[1:]))

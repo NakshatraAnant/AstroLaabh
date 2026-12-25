@@ -13,10 +13,10 @@ import cv2
 import numpy as np
 from rapidfuzz import fuzz
 
+from ..core.clock import IST
 from ..domain.wording import many
 from .extraction import Extraction, ExtractionError, Item, mask_phone
 from .ocr import TextLine, sharpness
-from .whatsapp_export import IST
 
 LOW, UNREADABLE = 0.80, 0.50
 _CLOCK = re.compile(r"(?<!\d)(\d{1,2})\s?[:.;]\s?(\d{2})\s*([AaPp]\s?\.?\s?[Mm]\.?)?(?:\s*[^\w\s]{0,3}|\s*[vVwWJjIl/\\]{1,3})?\s*$")
@@ -186,6 +186,8 @@ def read_page(image: np.ndarray, lines: list[TextLine], index: int, today: date 
         b.side_confidence = round(min(0.99, 0.6 + abs(gap) * 2.2), 2)
         b.cut_top, b.cut_bottom = _cut(image, b, top, bottom)
         items.append(_message(b, index, day))
+        if "no_text" not in items[-1].flags and _emoji(image, b, body):
+            items[-1].flag("emoji_not_read")
     placed = [i for i in items if i.role != "system"]
     if not placed and lines:
         rows = _rows(lines)
@@ -210,6 +212,17 @@ def _cut(image: np.ndarray, b: Bubble, top: int, bottom: int) -> tuple[bool, boo
     return b.y0 <= top + 3 and square(b.y0 + 1, middle), b.y1 >= bottom - 3 and square(b.y1 - 2, middle)
 
 
+def _emoji(image: np.ndarray, b: Bubble, size: float) -> bool:
+    """Text recognition passes over emojis without a word. Nearly all of them hold a compact patch of strong yellow, orange or red, which letters, ticks and the bar of a reply do not."""
+    part = image[max(0, b.y0):b.y1, max(0, b.x0):b.x1].astype(int)
+    if part.size == 0:
+        return False
+    blue, green, red = part[..., 0], part[..., 1], part[..., 2]
+    warm = (red > 150) & (red >= green) & (green >= blue - 20) & (red - blue > 0.5 * red)
+    count, _, boxes, _ = cv2.connectedComponentsWithStats(warm.astype(np.uint8), connectivity=8)
+    return any(0.45 * size < w < 2.2 * size and 0.45 * size < h < 2.2 * size and area > 0.5 * w * h for _, _, w, h, area in boxes[1:count])
+
+
 def _message(b: Bubble, index: int, day: date | None) -> Item:
     rows = _rows(b.lines)
     clock, flags = None, []
@@ -229,7 +242,7 @@ def _message(b: Bubble, index: int, day: date | None) -> Item:
     text = " ".join(x for x in body if x).strip()
     scores = [l.score for l in b.lines]
     confidence = round(min(float(np.mean(scores)), min(scores) + 0.1), 3) if scores else 0.0
-    item = Item(text=text or "[no readable text; possibly a photo, sticker or voice message]", speaker=b.side, speaker_confidence=b.side_confidence, confidence=confidence if text else 0.0,
+    item = Item(text=text or "[no readable text; possibly a photo, sticker, emoji or voice message]", speaker=b.side, speaker_confidence=b.side_confidence, confidence=confidence if text else 0.0,
                 time_text=clock, media_index=index, flags=flags, meta={"box": [b.x0, b.y0, b.x1, b.y1], "side": b.side})
     if b.quoted:
         item.meta["quoted"] = " ".join(l.text for l in sorted(b.quoted, key=lambda l: (l.y0, l.x0)))

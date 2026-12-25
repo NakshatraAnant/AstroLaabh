@@ -170,10 +170,33 @@ def android_libraries() -> str:
     return table(["Library", "Version", "Licence", "Where"], rows)
 
 
+def cases() -> str:
+    """Every labelled case with what a right result looks like."""
+    from .services.analytics import FINDING_LABELS
+
+    def rows(pattern: str, make):
+        found = [json.loads(p.read_text("utf-8")) for p in sorted((PROJECT_ROOT / "datasets").glob(pattern))]
+        return [[f"`{d['id']}`", d["title"], *make(d)] for d in found]
+
+    def conversation(d):
+        asked = [v[0] for v in d["questions"].values()]
+        open_ = sum(a in ("unanswered", "partly") for a in asked)
+        questions = "none" if not asked else f"{len(asked)}, all answered" if not open_ else f"{len(asked)}, {open_} of them not or only partly answered"
+        return [d["type"], questions, ", ".join(FINDING_LABELS.get(f.split("/")[0], f.replace("_", " ")).lower() for f in d["findings"]) or "none", "not checked" if "score" not in d else "no overall score" if d["score"] is None else "{} to {}".format(*d["score"])]
+
+    talks = ["Case", "Title", "Type", "Customer questions", "Warnings expected", "Score expected"]
+    media = ["Case", "Title", "What it tests"]
+    parts = [("Chats, development set", talks, rows("whatsapp/wa*.json", conversation)), ("Calls and consultations, development set", talks, rows("calls/ca*.json", conversation)),
+             ("Second set, unseen until it was measured", talks, rows("whatsapp/hw*.json", conversation) + rows("calls/hc*.json", conversation)),
+             ("Screenshots", media, rows("screenshots/*.json", lambda d: [d["purpose"]])), ("Recordings", media, [r for folder in ("audio", "audio/held_out", "audio/long") for r in rows(f"{folder}/*.json", lambda d: [d["purpose"]])])]
+    return f"{sum(len(r) for _, _, r in parts)} cases.\n\n" + "\n\n".join(f"### {name}\n\n{table(head, r)}" for name, head, r in parts)
+
+
 PARTS = {
     "API_DOCUMENTATION.md": {"roles": roles, "endpoints": endpoints}, "DATABASE_ARCHITECTURE.md": {"tables": tables}, "DEPLOYMENT_GUIDE.md": {"settings": settings},
     "EVALUATION_RUBRICS.md": {"rubrics": scoring_rubrics},
     "LICENSE_AND_DEPENDENCY_AUDIT.md": {"models": ai_models, "python": python_packages, "android": android_libraries},
+    "TESTING_REPORT.md": {"cases": cases},
 }
 
 

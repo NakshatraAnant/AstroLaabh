@@ -14,22 +14,24 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 | Limit | What it means |
 |---|---|
 | No live connection | Chats are uploaded as screenshots or exports. The official way is described in [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later) and not built |
-| Screenshots have no sender names | Left and right are recognised. Who that is has to be confirmed. In group chats, names are read when they are visible |
+| Screenshots have no sender names | Left and right are recognised. Who that is has to be confirmed. In a group chat, everybody on the left counts as one side, and the name above a message is read as part of its text. Use the export for groups |
 | “Today” and “Yesterday” | Are not turned into dates |
 | Photos of a screen, unusual themes, stylised fonts | Not tested. Drawn screenshots with light, dark and WhatsApp's usual colours were |
 | Voice notes, pictures and documents inside a chat | Are listed as media. Their content is not analysed. A voice note can be uploaded as a recording |
-| Emojis | Are often not read from screenshots. Exports keep them |
+| Emojis | Are not read from screenshots. The message is marked “Emoji not read”, so that a person can add it. Exports keep them |
 
 ## Recordings
 
 | Limit | What it means |
 |---|---|
-| Wrong words | About one word in six is wrong or spelled differently with the large model on synthetic Hinglish. Names, chants and weights are the most frequent important mistakes |
+| Wrong words | With the large model, one word in fifteen was wrong or spelled differently in a clear consultation of 20 minutes, and one in five in short recordings with noise or telephone sound when they were measured for the first time. All voices were made by a computer. Names, chants and weights are the most frequent important mistakes |
+| Mantras | Are often misheard. Unless every word fits an approved mantra, the customer summary asks for the exact words |
+| Short replies | A quick “yes” or “fine” is sometimes added to the sentence of the other person |
 | Who is speaking | Voices are numbered. People who talk at the same time are not separated: the passage goes to one of them |
 | Number of speakers | Should be given on upload. Without it, similar voices are sometimes counted as one |
 | Languages | Hindi, English and both mixed. Other Indian languages were not tested |
 | Length | 60 minutes and 300 MB per recording |
-| Time | Without a graphics card, a long recording takes a good part of its length or longer |
+| Time | On 4 processors without a graphics card, the large model needs between a third of the recording's length and the full length, the small one about a tenth. The analysis comes on top |
 
 ## Google Meet
 
@@ -39,7 +41,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 
 ## Analysis and scores
 
-- **Answers near a limit can change.** The same conversation on another processor gave the same result in 97% of the checks. Scores differed by 1.4 points on average, and by 9 points in the worst case.
+- **Answers near a limit can change.** The same conversation on another processor gave the same result in 97% of the checks. Scores differed by 1 to 2 points on average, and by 9 points in the worst case.
 - **The small model is clearly weaker**, and does not compare statements with references. Reports name the model that was used.
 - **Without a language model** less than half of the risks are found. The report says that only fixed rules were used. In this mode a forbidden promise may be missing from the score, because too little of the parameter could be judged. It is still raised as a high risk.
 - **Known mistakes that remain:** an answer that does not name its topic can be missed (“Yes any time, even after a month”). “7k max” is not recognised as a budget. A second gemstone name in passing can change what a price is taken to belong to.

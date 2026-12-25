@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 
 from ..domain import glossary as g
 from ..domain import language, slots
+from ..domain.wording import short
 from .context import Context, QuestionResult
 
 # Odds of "yes" from which a behaviour counts as shown, and below which it counts as missing. Between them it is "partly".
@@ -46,6 +47,13 @@ def _hidden(why: str) -> Seen:
 
 # ---------------------------------------------------------------- 1. could it be seen?
 
+def _just_begun(m: Material) -> bool:
+    """A greeting and "How can I help you?": the next word is the customer's, so nobody left a next step out."""
+    ctx = m.ctx
+    said = sum(len(re.findall(r"\w+", l.text)) for l in ctx.customer)
+    return said < 8 and not (m.questions or m.concerns or ctx.discusses_product or ctx.customer_details or any(language.purchase_interest(l.text) for l in ctx.customer)) and "?" in ctx.team[-1].text
+
+
 def gate(parameter: str, key: str, m: Material) -> str | None:
     """Reason why this behaviour cannot be judged here, or None."""
     ctx = m.ctx
@@ -74,6 +82,8 @@ def gate(parameter: str, key: str, m: Material) -> str | None:
             return "There is too little advice to judge."
     elif parameter == "recommendation" and key != "no_exaggeration" and not ctx.suggestions:
         return "Nothing was recommended."
+    if parameter == "next_steps" and _just_begun(m):
+        return "The customer has not said yet what they need."
     if parameter == "next_steps" and key == "made_it_easy" and not (m.questions or ctx.discusses_product or m.concerns):
         return "There was nothing to go ahead with yet."
     return None
@@ -274,7 +284,7 @@ def restrained(m: Material) -> Seen:
     found = [(ref, s) for ref, signals in ctx.risks.items() for s in signals if s.kind in language.PROMISES]
     if found:
         severe = any(s.severity == "high" for _, s in found) or len({ref for ref, _ in found}) > 1  # pressing twice is no slip
-        return Seen("no" if severe else "partly", list(dict.fromkeys(r for r, _ in found))[:3], f"{found[0][1].title}: “{found[0][1].match[:80]}”.", 0.9)
+        return Seen("no" if severe else "partly", list(dict.fromkeys(r for r, _ in found))[:3], f"{found[0][1].title}: “{short(found[0][1].match, 90)}”.", 0.9)
     topic = [l.ref for l in ctx.team if g.keys("gemstone", l.text)] or ([l.ref for l in ctx.team if l.ref in ctx.suggestions])
     if m.remedies or topic or ctx.discusses_product:
         return Seen("yes", topic[:2] or [ctx.team[0].ref], "No guarantees or exaggerated promises were found.", 0.75)

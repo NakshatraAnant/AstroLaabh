@@ -23,7 +23,7 @@ from ..domain.wording import many
 from ..services import files, jobs, pipeline, reports
 from . import uploads
 from .deps import Db, Principal, User, log
-from .schemas import Body, Kind, Reason, Short, ident, iso, page
+from .schemas import Body, Kind, Reason, Title, ident, iso, page
 
 router = APIRouter(tags=["conversations"])
 SCREENSHOT, EXPORT, RECORDING, MEET_RECORDING, MEET_TRANSCRIPT = m.CHANNELS
@@ -137,7 +137,7 @@ def _title(body: NewConversation, name: str, channel: str) -> str:
     if m_ := re.match(r"whatsapp chat (?:with|-) (.+?)\.(?:txt|zip)$", name, re.IGNORECASE):
         from ..services.extraction import mask_phone
         return f"Chat with {mask_phone(m_.group(1))}"[:200]
-    return f"{reports.TYPES[body.type]} – {reports.CHANNELS[channel]}, {(body.occurred_at or now()).astimezone().strftime('%d %b %Y')}"
+    return reports.default_title(body.type, channel, body.occurred_at)
 
 
 def _staff(s: Session, staff_id: uuid.UUID, demo: bool) -> m.Staff:
@@ -405,7 +405,7 @@ def set_speakers(conversation_id: uuid.UUID, body: Speakers, user: User, s: Db) 
 
 
 class Details(Body):
-    title: Short | None = None
+    title: Title | None = None
     type: Kind | None = None
     staff_id: uuid.UUID | None = None
     clear_staff: bool = False

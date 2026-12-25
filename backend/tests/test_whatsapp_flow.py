@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import uuid
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import select, text
@@ -111,6 +112,26 @@ def test_follow_ups_name_the_responsible_person_everywhere(as_, analysed):
     answers += [next(f for f in shown if f["id"] == task["id"]) for shown in (c.get(f"/conversations/{analysed}/analysis")["follow_ups"], c.get(f"/follow-ups?conversation_id={analysed}")["items"])]
     assert all(a["assigned_name"] == person["name"] and a["overdue"] for a in answers)
     assert not c.patch(f"/follow-ups/{task['id']}", {"status": "done"})["overdue"]
+
+
+def test_a_task_added_by_hand_reaches_the_person_who_has_to_do_it(as_, people, analysed):
+    c, colleague = as_("employee"), as_("employee2")
+    made = c.post("/follow-ups", {"conversation_id": analysed, "title": "Call about the ring size", "detail": "After 5 pm", "priority": "high", "due_at": "2026-12-28T17:00:00+05:30", "assigned_to": str(people["employee2"].id)}, 201)
+    assert (made["source"], made["status"], made["priority"], made["assigned_name"]) == ("human", "open", "high", "Test employee2") and datetime.fromisoformat(made["due_at"]) == datetime(2026, 12, 28, 11, 30, tzinfo=UTC)
+    c.post("/follow-ups", {"conversation_id": analysed, "title": "X", "assigned_to": "00000000-0000-0000-0000-000000000000"}, 422)
+    as_("astrologer").post("/follow-ups", {"conversation_id": analysed, "title": "Not my conversation"}, 404)
+
+    told = colleague.get("/notifications?unread=true")
+    notice = next(n for n in told["items"] if n["body"] == "Call about the ring size")
+    assert notice["title"] == "Follow-up assigned to you" and not notice["read"]
+    colleague.post("/notifications/read", {"ids": [notice["id"]]})
+    assert notice["id"] not in [n["id"] for n in colleague.get("/notifications?unread=true")["items"]] and next(n for n in colleague.get("/notifications")["items"] if n["id"] == notice["id"])["read"]
+    as_("manager").post("/notifications/read", {})  # without a list: all of one's own
+    assert as_("manager").get("/notifications")["unread"] == 0
+
+    done = c.patch(f"/follow-ups/{made['id']}", {"status": "done", "note": "Called, size 17"})
+    assert done["status"] == "done" and done["note"] == "Called, size 17"
+    assert made["id"] not in [f["id"] for f in c.get(f"/follow-ups?conversation_id={analysed}")["items"]] and made["id"] in [f["id"] for f in c.get(f"/follow-ups?conversation_id={analysed}&status=done")["items"]]
 
 
 def test_messages_can_be_added_removed_and_reordered(as_, chat):

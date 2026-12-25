@@ -32,7 +32,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {part: chats, tests: test_rules.py test_whatsapp_flow.py test_uploads.py test_auth.py}
+          - {part: chats, tests: test_rules.py test_report_texts.py test_whatsapp_flow.py test_uploads.py test_auth.py}
           - {part: consultations, tests: test_consultation_flow.py test_analytics.py test_admin.py test_app_samples.py test_reference.py}
           - {part: knowledge, tests: test_knowledge.py test_worker.py test_google_meet.py test_demo_backup.py}
           - {part: recordings, tests: test_recordings.py, speech: true}
@@ -76,7 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {part: parts, tests: "--tests *NetworkTest --tests *UploadTest --tests *SmallPartsTest --tests *SamplesTest"}
+          - {part: parts, tests: "--tests *NetworkTest --tests *UploadTest --tests *SmallPartsTest --tests *SamplesTest --tests *ContractTest"}
           - {part: screens, tests: "--tests *ScreensTest"}
           - {part: buttons, tests: "--tests *ButtonsTest*"}
     steps:

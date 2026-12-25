@@ -61,6 +61,18 @@ def test_logout_ends_access_at_once(http, people):
     assert http.get(f"{API}/auth/me", headers=c.headers).status_code == 401
 
 
+def test_another_device_can_be_signed_out(http, people):
+    here, lost = Client(http, "reviewer"), Client(http, "reviewer")
+    found = here.get("/auth/sessions")
+    assert sum(x["current"] for x in found) == 1 and len(found) >= 2
+    other = next(x for x in lost.get("/auth/sessions") if x["current"])
+    Client(http, "expert").request("DELETE", f"/auth/sessions/{other['session_id']}", 204)  # somebody else's session stays
+    assert lost.get("/auth/me")["role"] == "reviewer"
+    here.request("DELETE", f"/auth/sessions/{other['session_id']}", 204)
+    assert http.get(f"{API}/auth/me", headers=lost.headers).status_code == 401 and here.get("/auth/me")["role"] == "reviewer"
+    assert http.post(f"{API}/auth/refresh", json={"refresh_token": lost.tokens["refresh_token"]}).status_code == 401
+
+
 def test_first_password_must_be_changed(http, people):
     with session_scope() as s:
         s.add(m.User(email="fresh@test.example", full_name="Fresh", role_id="employee", password_hash=people["employee"].password_hash, must_change_password=True))

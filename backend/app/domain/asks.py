@@ -59,7 +59,7 @@ def _ask(key: str, label: str, asked: str, given: Callable[[str], bool], yes_no:
 
 
 ASKS = [
-    _ask("price", "the price", r"\b(?:price|cost|rate|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t)) or slots.price_alone(t) is not None),
+    _ask("price", "the price", r"\b(?:prices?|costs?|rates?|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t)) or slots.price_alone(t) is not None),
     _ask("delivery", "the delivery time", r"\b(?:how (?:many|long)[^.?!]{0,25}(?:day|deliver|reach|arrive|take|ship)\w*|when will (?:it|i|my|the)[^.?!]{0,30}(?:arrive|reach|come|get|receive|deliver)|delivery (?:time|date|kab|kitne)|kitne din(?:o)? (?:me|mein|lag)|kab (?:tak )?(?:milega|milegi|mil jayega|aayega|ayega|pahunch\w*|deliver)|deliver\w* (?:kab|kitne))\b|कितने दिन|कब (?:तक )?(?:मिलेगा|मिलेगी|आएगा|पहुँचेगा)",
          lambda t: any(_slot("days", "weeks", "months", "hours")(x) or (_ARRIVES.search(x) and (_slot("day")(x) or _WHEN.search(x))) for x in language.sentences(t))),
     _ask("effect", "when to expect a result", rf"\b(?:kab|kitne|kitna|how (?:long|soon|many)|when)\b[^.?!]{{0,40}}(?:{_EFFECT})|(?:{_EFFECT})[^.?!]{{0,25}}\b(?:kab|kitne|how (?:long|soon)|when)\b|(?:कब|कितने|कितना)[^.?!]{{0,30}}(?:असर|फायदा|फ़ायदा|परिणाम)",
@@ -78,6 +78,8 @@ ASKS = [
          _says(r"discount|\boffer\b|\boff\b|fixed|concession|special price|best price|kam (?:nahi|kar|ho)|(?:%|percent)|छूट|डिस्काउंट|कम (?:नहीं|कर)"), True),
     _ask("payment", "how it can be paid", r"\b(?:instal?ments?|emi|kist\w*|part payment|cash on delivery|cod|(?:pay|payment)[^.?!]{0,20}(?:later|half|parts?|online|cash|card|upi|kaise|how)|how (?:can|do|should) (?:i|we) pay)\b|किस्त|भुगतान कैसे",
          _says(r"instal?ment|\bemi\b|\bkist|\bcod\b|cash|\bupi\b|\bcard\b|payment|\bpay\b|prepaid|advance|transfer|किस्त|भुगतान|पेमेंट"), True),
+    _ask("photo", "a photo or video", r"\b(?:send|share|show|see|need|want|have|please|pls|plz|kindly|more|real|actual|koi|bhej\w*|dikha\w*)\b[^.?!]{0,25}(?<!in the )(?<!like the )(?<!as the )\b(?:photos?|pics?|pictures?|images?|videos?)\b|\b(?:photos?|pics?|pictures?|images?|videos?)\s+(?:please|pls|plz|bhej\w*|dikha\w*|send|share|chahiye|mil\w*|hai|available)\b|फोटो (?:भेज|दिखा)",
+         _says(r"photo|\bpics?\b|picture|image|video|not included in export|no readable text|\blink\b|https?://|फोटो|वीडियो"), True),
     _ask("returns", "the return policy", r"\b(?:returns?|refund|exchange|replace(?:ment)?|wapas|vapas|money back)\b|वापस|रिटर्न", _returns_told, True),
     _ask("availability", "whether it is available", r"\b(?:do you (?:have|sell|keep)|is (?:it|this) available|available|in stock|stock (?:me|mein)|milega kya|mil jayega|mil sakta|rakhte (?:ho|hain))\b|उपलब्ध|मिल (?:जाएगा|सकता)", _says(r"\b(?:available|in stock|stock (?:me|mein)|we have|out of stock|not available|mil jayega|hamare paas)\b|उपलब्ध"), True),
 ]
@@ -109,6 +111,7 @@ class Part:
     yes_no: bool = False
     earlier: bool = False  # points back to questions asked before
     sentence: str = ""  # the whole sentence it was said in
+    request: bool = False  # "photo bhejo": a polite "sure" is no answer to it
 
 
 def parts(text: str) -> list[Part]:
@@ -118,12 +121,15 @@ def parts(text: str) -> list[Part]:
     found = []
     for whole, sentence, several in ((s, c, len(cs) > 1) for s in language.sentences(text) for cs in [clauses(s)] for c in cs):
         again = _AGAIN.search(sentence)
-        if not again and not several and not language.is_question(sentence):
+        if not again and not several and not language.is_question(sentence) and not language.is_request(sentence):
             continue
         asks = [a for a in ASKS if a.asked.search(sentence)]
         if any(a.key == "effect" for a in asks) and not re.search(r"deliver|reach|arriv|pahunch|pahuch|parcel|courier|order|डिलीवर|पहुँच|पहुंच", sentence, _I):
             asks = [a for a in asks if a.key != "delivery"]  # "in how many days will I see a result?"
-        part = Part(sentence, asks, bool(not _WH.search(sentence) and not again), bool(_EARLIER.search(sentence)), whole)
+        if any(a.key == "payment" for a in asks) and re.search(r"\b(?:cod|cash on delivery|emi|instal?ments?)\b[^.?!]{0,12}\bavailable\b", sentence, _I):
+            asks = [a for a in asks if a.key not in ("availability", "delivery")]  # "COD available?" is about paying
+        request = not language.is_question(sentence) and language.is_request(sentence)
+        part = Part(sentence, asks, bool(not _WH.search(sentence) and not again and not (request and not asks)), bool(_EARLIER.search(sentence)), sentence=whole, request=request)
         found.append(part)
     return found
 
@@ -157,7 +163,8 @@ def judge(found: list[Part], replies: list, earlier_open: list[Ask]) -> Judgemen
     given: dict[str, str] = {}
     for a in asks:
         hit = next((r.ref for r in replies if a.given(r.text)), None)
-        if hit is None and direct and a.yes_no and sum(x.yes_no for x in asks) == 1 and not any(p.asks and _WH.search(p.text) and a in p.asks for p in found):
+        sent_later = a.key == "photo" and any(p.request and a in p.asks for p in found)
+        if hit is None and direct and a.yes_no and not sent_later and sum(x.yes_no for x in asks) == 1 and not any(p.asks and _WH.search(p.text) and a in p.asks for p in found):
             hit = first.ref
         if hit:
             given[a.key] = hit

@@ -5,11 +5,13 @@ Nothing is written or judged here. Every line comes from stored results and keep
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import datetime
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import models as m
+from ..core.clock import india
 from ..core.security import now
 from ..domain import glossary as g
 from ..domain import rubrics
@@ -23,6 +25,11 @@ TYPES = {"sales": "Sales", "support": "Support", "consultation": "Consultation"}
 CHANNELS = {"whatsapp_screenshot": "WhatsApp screenshots", "whatsapp_export": "WhatsApp chat export", "recording": "Uploaded recording", "meet_recording": "Google Meet recording", "meet_transcript": "Google Meet transcript"}
 
 
+def default_title(kind: str, channel: str, when: datetime | None = None) -> str:
+    """For conversations that nobody gave a title."""
+    return f"{TYPES[kind]} – {CHANNELS[channel]}, {india(when or now()).strftime('%d %b %Y')}"
+
+
 def clock(ms: int | None) -> str | None:
     if ms is None:
         return None
@@ -33,7 +40,8 @@ def clock(ms: int | None) -> str | None:
 
 def quoted(e: m.Evidence, u: m.Utterance | None) -> dict:
     """The message a result points to, as it was when it was judged. "changed_since" says that somebody corrected or removed it afterwards."""
-    return {"ref": e.ref, "quote": e.quote, "role": u.role if u else None, "time": clock(u.start_ms) if u else None, "start_ms": u.start_ms if u else None, "sent_at": u.sent_at.isoformat() if u and u.sent_at else None,
+    cut = bool(u and len(e.quote) == 400 and len(u.text) > 400)  # only the beginning of a very long message is kept
+    return {"ref": e.ref, "quote": e.quote.rsplit(" ", 1)[0] + "…" if cut else e.quote, "role": u.role if u else None, "time": clock(u.start_ms) if u else None, "start_ms": u.start_ms if u else None, "sent_at": u.sent_at.isoformat() if u and u.sent_at else None,
             "changed_since": bool(u and (u.text[:400] != e.quote or "removed" in (u.flags or [])))}
 
 
@@ -48,9 +56,10 @@ def card(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> dict
     order = {r: i for i, r in enumerate(sorted(rows, key=lambda r: rows[r].seq))}
     for found in evidence.values():
         found.sort(key=lambda x: order.get(x["ref"], 0))
+    why = {f.target_id: f.reason for f in s.scalars(select(m.ReviewerFeedback).where(m.ReviewerFeedback.analysis_id == analysis.id, m.ReviewerFeedback.target_type == "score").order_by(m.ReviewerFeedback.created_at))}  # the latest reason
     scores = [{
         "id": str(x.id), "key": x.parameter_key, "name": x.name, "weight": x.weight, "status": x.status, "status_label": STATUS[x.status], "score": x.score, "score_label": rubric.definition["scale"].get(str(x.score)) if x.score else None,
-        "ai_score": x.ai_score, "corrected": x.score != x.ai_score, "confidence": x.confidence, "explanation": x.explanation, "improvement": x.improvement, "behaviours": [{**c, "verdict_label": VERDICTS[c["verdict"]]} for c in x.criteria], "evidence": evidence[("score", x.id)],
+        "ai_score": x.ai_score, "corrected": x.score != x.ai_score, "correction_reason": why.get(x.id) if x.score != x.ai_score else None, "confidence": x.confidence, "explanation": x.explanation, "improvement": x.improvement, "behaviours": [{**c, "verdict_label": VERDICTS[c["verdict"]]} for c in x.criteria], "evidence": evidence[("score", x.id)],
     } for x in s.scalars(select(m.Score).where(m.Score.analysis_id == analysis.id).order_by(m.Score.position))]
     questions = [{"id": str(q.id), "ref": q.ref, "text": q.text, "topic": q.topic, "status": q.status, "answer_ref": q.answer_ref, "note": q.note, "time": clock(rows[q.ref].start_ms) if q.ref in rows else None}
                  for q in s.scalars(select(m.Question).where(m.Question.analysis_id == analysis.id).order_by(m.Question.position))]
@@ -69,7 +78,7 @@ def card(s: Session, conversation: m.Conversation, analysis: m.Analysis) -> dict
         "evidence_coverage": analysis.evidence_coverage, "confidence": analysis.confidence, "score_note": analysis.facts.get("score_note"), "needs_attention": analysis.needs_attention, "attention_reasons": analysis.attention_reasons,
         "facts": {k: v for k, v in analysis.facts.items() if k != "score_note"}, "limits": analysis.limits, "scores": scores, "questions": questions, "claims": claims, "findings": findings, "follow_ups": follow_ups,
         "strengths": [{"text": b["yes_text"] if "yes_text" in b else b["text"], "parameter": x["name"], "refs": b["refs"]} for x, b in behaviours if b["verdict"] == "yes" and (x["score"] or 0) >= 4][:6],
-        "weaknesses": [{"text": b["why"], "parameter": x["name"], "refs": b["refs"], "improve": b.get("improve")} for x, b in behaviours if b["verdict"] in ("no", "partly")][:8],
+        "weaknesses": [{"text": b["why"], "parameter": x["name"], "refs": b["refs"], "improve": b.get("improve")} for x, b in behaviours if b["verdict"] in ("no", "partly") and x["status"] == "assessed"][:8],
         "produced_by": {"rubric": f"{rubric.name}, version {rubric.version}", "rubric_id": str(rubric.id), "model": (model.details.get("base_model") or model.model_key) if model else None, "prompt_version": analysis.prompt_version,
                         "knowledge": analysis.timings.get("knowledge", []), "seconds": analysis.timings.get("total_seconds")},
     }
@@ -145,6 +154,12 @@ def staff_name(conversation: m.Conversation) -> str | None:
 # ---------------------------------------------------------------- customer summary as text
 
 NOT_GIVEN = "Not discussed in this consultation."
+NOT_CLEAR = "Not clear yet. Please see the points to confirm below."
+
+
+def no_gemstones(content: dict) -> str:
+    """What to say when no gemstone is listed. Something that was not understood must not read as if it had never been said."""
+    return NOT_CLEAR if any(c.get("about") == "gemstones" for c in content.get("clarifications") or []) else NOT_GIVEN
 
 
 def customer_text(content: dict) -> str:
@@ -156,7 +171,7 @@ def customer_text(content: dict) -> str:
     if content.get("observations"):
         out += ["*What the astrologer shared*", *[f"• {o['text']}" for o in content["observations"]], ""]
     out.append("*Gemstones recommended*")
-    out += _items(content.get("gemstones") or [], wearing=True) or [NOT_GIVEN]
+    out += _items(content.get("gemstones") or [], wearing=True) or [no_gemstones(content)]
     out.append("")
     if content.get("mantras_rituals"):
         out += ["*Mantras and rituals*", *_items(content["mantras_rituals"]), ""]

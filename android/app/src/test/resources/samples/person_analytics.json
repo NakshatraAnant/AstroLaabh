@@ -1,13 +1,13 @@
 {
  "staff": {
-  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
   "name": "Test astrologer",
   "kind": "astrologer",
   "team": "Test team",
   "is_demo": false
  },
  "summary": {
-  "id": "26b2288f-afbe-4443-bf57-a3e6f9a0799d",
+  "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
   "name": "Test astrologer",
   "kind": "astrologer",
   "team": "Test team",
@@ -96,20 +96,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
-   ],
-   "share": 100
-  },
-  {
-   "key": "consistent",
-   "behaviour": "Statements and instructions did not contradict each other.",
-   "parameter": "Communication and explanation",
-   "improve": "Confirm the correct instruction with the customer.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   },
@@ -122,7 +109,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   },
@@ -135,7 +122,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "041e1836-20c5-45d4-a730-5d4e2e229bd3"
+    "37e2413f-5377-46b7-add6-e661054513b7"
    ],
    "share": 100
   }

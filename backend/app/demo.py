@@ -20,6 +20,7 @@ import ssl
 import sys
 import time
 import uuid
+from contextlib import suppress
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -85,9 +86,10 @@ class Phone:
     def send(self, method: str, path: str, body=None, **more) -> httpx.Response:
         for _ in range(60):
             answer = self.http.request(method, API + path, headers={"Authorization": f"Bearer {self.tokens['access_token']}"}, **({"json": body} if body is not None else {}), **more)
-            if answer.status_code == 401 and path != "/auth/logout":
+            if answer.status_code == 401:
                 renewed = self.http.post(f"{API}/auth/refresh", json={"refresh_token": self.tokens["refresh_token"]})
-                renewed.raise_for_status()
+                if renewed.status_code != 200:
+                    break
                 self.tokens = renewed.json()
             elif answer.status_code == 429:
                 time.sleep(min(20.0, float(answer.headers.get("retry-after") or 5)))
@@ -97,6 +99,11 @@ class Phone:
             error = answer.json().get("error", {}) if "json" in answer.headers.get("content-type", "") else {}
             raise Refused(answer.status_code, error.get("code", "error"), error.get("message", answer.text[:200]), error.get("details"))
         return answer
+
+    def leave(self) -> None:
+        """Signs out. A long sample can take an hour, and until then the other accounts' access has run out."""
+        with suppress(Refused):
+            self("POST", "/auth/logout")
 
     def upload(self, name: str, data: bytes) -> str:
         found = self("POST", "/uploads", {"file_name": name, "size": len(data)})
@@ -295,7 +302,7 @@ class Loader:
 
     def close(self) -> None:
         for phone in self.phones.values():
-            phone("POST", "/auth/logout")
+            phone.leave()
 
 
 def _file(folder: Path, name: str) -> Path:
@@ -354,7 +361,7 @@ def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
             "Every person, message and recording is invented. The results are not: they are exactly what the server produced, mistakes included.", "", "| Sample | Title | Input | Score | Evidence for | Results |", "|---|---|---|---|---|---|"]
     target.mkdir(parents=True, exist_ok=True)
     (target / "README.md").write_text("\n".join([*head, *rows, ""]), "utf-8")
-    who("POST", "/auth/logout")
+    who.leave()
     return len(rows)
 
 

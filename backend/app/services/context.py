@@ -92,7 +92,7 @@ class Context:
         """Team messages that suggest or push a product, not ones that only quote a price asked for. Promising a result is a way of pushing it."""
         if not self.discusses_product and self.kind != "sales":
             return []
-        return [l.ref for l in self.team if language.RECOMMEND.search(l.text) or any(s.kind in language.PROMISES for s in self.risks.get(l.ref, []))]
+        return [l.ref for l in self.team if language.recommends(l.text) or any(s.kind in language.PROMISES for s in self.risks.get(l.ref, []))]
 
     @cached_property
     def customer_details(self) -> dict[str, tuple[str, object]]:

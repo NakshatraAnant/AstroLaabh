@@ -43,6 +43,9 @@ class SamplesTest {
             name in allowed || OPTIONAL.any { (end, names) -> place.endsWith(end) && name in names.split(' ') }
         }
         assertTrue("never sent by the server: $real", real.isEmpty())
+        // The answers recorded for ContractTest hold every state. A name that is optional here must appear there. Only a language model finds the background of a customer.
+        val unknown = OPTIONAL.values.flatMap { it.split(' ') }.toSortedSet() - Contract.names - "background"
+        assertTrue("in no recorded answer: $unknown", unknown.isEmpty())
     }
 
     /** Names in the type that no object at this place contains. */
@@ -81,6 +84,8 @@ class SamplesTest {
             "internal_report.analysis" to "history", "strengths[]" to "improve", "mantras_rituals[]" to "link",
             // The conversation is the one on screen.
             "analysis.claims[]" to "conversation", "analysis.findings[]" to "conversation", "analysis.follow_ups[]" to "conversation", "sections[].claims[]" to "conversation", "sections[].findings[]" to "conversation", "sections[].follow_ups[]" to "conversation",
+            // Only when the stone of an instruction was not understood.
+            "clarifications[]" to "about", "next_steps[]" to "about",
             // Consultations and other conversations collect different facts. Concerns, background and mood come from the language model, which these samples do not use.
             "facts" to "background budget concerns observations other_needs recommendations remedies requirement sentiment",
             // Only products have a key, only the internal report adds times.

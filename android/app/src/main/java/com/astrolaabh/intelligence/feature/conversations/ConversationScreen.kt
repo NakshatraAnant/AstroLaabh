@@ -146,7 +146,7 @@ fun DetailsSheet(c: Conversation, close: () -> Unit) {
     val staff = one("details-staff-${c.demo}") { it.staff(null, c.demo) }
     if (picking) return PickSheet("Team member", staff.value?.items.orEmpty(), { it.name }, { picking = false }, { listed(it.kind.capital(), it.team) }, none = "Not known") { staffId = it?.id; staffName = it?.name; picking = false }
     Sheet("Change details", close) {
-        Field("Title", title, { title = it.take(120) })
+        Field("Title", title, { title = it.take(200) })
         Choice(KINDS, type, label = "Type of conversation", help = if (type != c.type) "Another type uses another rubric. Analyse again after saving." else null) { type = it }
         Selector("Team member", staffName, placeholder = "Not known") { picking = true }
         Field("Customer", customer, { customer = it.take(120) }, help = "A name or a short label. Leave out phone numbers.")

@@ -1,5 +1,5 @@
 {
- "id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+ "id": "21fea569-35c8-497c-9167-858237f04bb4",
  "title": "Pukhraj enquiry",
  "channel": "whatsapp_export",
  "channel_label": "WhatsApp chat export",
@@ -8,14 +8,14 @@
  "status": "analysed",
  "is_demo": false,
  "staff": {
-  "id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+  "id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
   "name": "Test employee",
   "kind": "employee",
   "attribution": "suggested"
  },
  "customer": "Aarav Test",
  "occurred_at": "2026-11-12T04:32:00+00:00",
- "created_at": "2026-12-25T06:33:49.395856+00:00",
+ "created_at": "2026-12-25T15:17:16.731797+00:00",
  "score": 64.0,
  "coverage": 50.0,
  "needs_attention": true,
@@ -29,7 +29,7 @@
  "changed_since_analysis": false,
  "job": null,
  "last_job": {
-  "id": "b04eab9a-3301-43c3-9af8-482062c032f1",
+  "id": "fc15bfb7-7948-4929-9d13-19405a9333b7",
   "kind": "analyse",
   "label": "Analysing the conversation",
   "status": "succeeded",
@@ -37,11 +37,11 @@
   "progress": 100,
   "attempts": 1,
   "max_attempts": 3,
-  "conversation_id": "13ebc343-67a5-4c3f-b284-4badfb781fde",
+  "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
   "error": null,
-  "created_at": "2026-12-25T06:33:51.261446+00:00",
-  "started_at": "2026-12-25T06:33:51.292078+00:00",
-  "finished_at": "2026-12-25T06:33:51.980460+00:00"
+  "created_at": "2026-12-25T15:17:17.825919+00:00",
+  "started_at": "2026-12-25T15:17:17.849380+00:00",
+  "finished_at": "2026-12-25T15:17:18.343442+00:00"
  },
  "quality": {
   "notes": [
@@ -84,7 +84,7 @@
    "Alias employee": {
     "why": "The name matches a team member.",
     "role": "team",
-    "staff_id": "a6e89312-40ae-4066-9a2d-823dd575099e",
+    "staff_id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
     "confidence": 0.95
    }
   }
@@ -93,10 +93,10 @@
   "confirmed": false,
   "note": null
  },
- "retain_until": "2027-12-25T06:33:49.406060+00:00",
+ "retain_until": "2027-12-25T15:17:16.740660+00:00",
  "media": [
   {
-   "id": "6c8a1a25-accd-48dd-a124-14bf81f139bc",
+   "id": "fdcb93c6-aee3-427b-9884-f4600f28a807",
    "kind": "text",
    "name": "Pasted text.txt",
    "mime": "text/plain",

@@ -103,7 +103,7 @@ class LlamaServer:
         threads = settings.llm_threads or max(2, os.cpu_count() or 4)
         args = [str(settings.llama_server), "-m", str(model), "-c", str(settings.llm_context), "-np", "1", "-t", str(threads), "-ngl", str(settings.llm_gpu_layers),
                 "--host", "127.0.0.1", "--port", str(settings.llm_port), "--jinja", "--reasoning-budget", "0", "--no-webui", "--no-warmup",
-                "--cache-ram", "0", "-b", "1024", "-ub", "256"]  # small working buffers; one conversation is kept at a time
+                "--cache-ram", str(settings.llm_memory_mb), "-b", "1024", "-ub", "256"]  # small working buffers
         available, _ = memory_mb()
         if available and available < 1.6 * (model.stat().st_size >> 20):
             # Reads the weights straight from the file. Slower, but the system can reclaim that memory at any time.

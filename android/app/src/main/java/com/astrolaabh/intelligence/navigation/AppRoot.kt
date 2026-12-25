@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -178,7 +179,7 @@ private fun Tabs(nav: NavHostController, current: Int) {
         TABS.forEachIndexed { n, tab ->
             val on = n == current
             Column(
-                Modifier.weight(1f).clip(RoundedCornerShape(10.dp)).selectable(on, role = Role.Tab) {
+                Modifier.weight(if (tab.name.length > 10) 1.5f else 1f).clip(RoundedCornerShape(10.dp)).selectable(on, role = Role.Tab) {
                     nav.navigate(tab.place) {
                         popUpTo(nav.graph.findStartDestination().id) { saveState = !on }
                         launchSingleTop = true
@@ -188,7 +189,7 @@ private fun Tabs(nav: NavHostController, current: Int) {
                 Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,
             ) {
                 Icon(tab.icon, null, Modifier.size(24.dp), if (on) c.teal else c.muted)
-                Text(tab.name, color = if (on) c.teal else c.muted, style = Type.tiny, maxLines = 1)
+                Text(tab.name, color = if (on) c.teal else c.muted, style = Type.tiny, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
             }
         }
     }

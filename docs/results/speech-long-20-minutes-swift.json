@@ -1,0 +1,1834 @@
+{
+ "about": "First measurement of the long consultation, 20.5 minutes. No rule was written or changed for it before. 25 December 2026, commit 3484809, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
+ "summary": {
+  "model": "hinglish-swift",
+  "settings": {
+   "asr_beam_size": 2,
+   "asr_compute_type": "int8",
+   "speaker_threshold": 0.65,
+   "speakers_told": true
+  },
+  "measured_at": "2026-12-25 10:35",
+  "recordings": 1,
+  "minutes": 20.5,
+  "word_error_rate": 10.1,
+  "word_error_rate_by_sound": 6.5,
+  "details_kept_percent": 89.1,
+  "details_total": 46,
+  "details_not_said": 2,
+  "speaker_right_percent": 96.3,
+  "speaker_count_right": 1,
+  "start_error_median_s": 0.07,
+  "start_error_p90_s": 2.41,
+  "unclear_found_percent": null,
+  "clear_flagged_percent": 0.0,
+  "real_time_factor": 0.08,
+  "peak_memory_mb": 766
+ },
+ "recordings": [
+  {
+   "id": "al01",
+   "title": "Long consultation with Sunita",
+   "seconds": 1230.6,
+   "words": 3014,
+   "strict_errors": 304,
+   "sound_errors": 196,
+   "details": 46,
+   "details_missing": [
+    "day saturday",
+    "weight_ratti 4",
+    "day saturday",
+    "weight_ratti 4",
+    "gemstone blue_sapphire"
+   ],
+   "details_extra": [
+    "days 1",
+    "days 1"
+   ],
+   "processing_seconds": 102.5,
+   "memory_mb": 766,
+   "warnings": [
+    "unclear_passages",
+    "uncertain_speakers"
+   ],
+   "timings": {
+    "transcription_seconds": 39.3,
+    "speaker_seconds": 61.5
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.408,
+     "end": 9.368,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Namaste sunita ji, this is aachaary dev from AstroLaabh. Can you hear me clearly? Namaste. Namaste aachaary ji."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 10.476,
+     "end": 11.815,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Yes, I can hear you very well."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 12.675,
+     "end": 22.415,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Before we begin, this call is being recorded so that our team can send you a written summary. Is that all right with you? Yes, that is fine."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 23.451,
+     "end": 24.471,
+     "confidence": 0.84,
+     "flags": [],
+     "text": "Please record it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 25.427,
+     "end": 29.372,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Thank you. Then tell me what is on your mind today?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 29.972,
+     "end": 40.904,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Aachaary ji, even a small tailoring shop in jaypur. For almost 2 years the business has been going down. Earlier 5 girls were working with us and now there are only 2."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 41.523,
+     "end": 45.455,
+     "confidence": 0.85,
+     "flags": [],
+     "text": "I see since when exactly the trouble start?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 46.364,
+     "end": 56.651,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "It started after divaali 2 years ago. First my biggest customer stopped ordering a school that took all its uniform from us. Then the rent went up."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 57.267,
+     "end": 60.087,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Was there a fight with the school or did they just stop?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 60.968,
+     "end": 70.139,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "No fight at all. The old principal retired and the new 1 gave the work to somebody else. Tell me when will the school order from us again?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 70.639,
+     "end": 76.964,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "I will look at that carefully and come back to it at the end. First, I want to understand everything."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 78.212,
+     "end": 79.852,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Did you take a loan in this time?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 80.8,
+     "end": 85.996,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Yes, that is my biggest tension. We took a loan of 4 lakh rupees for new machines."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 87.264,
+     "end": 91.924,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "The installment is 11000 every month and some months I cannot pay on time."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 92.76,
+     "end": 98.076,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "That is a heavy load. Is the loan in your name or in your husband's name?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 98.696,
+     "end": 104.467,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "It is in my name. My husband works in a private company and his salary runs the house."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 105.351,
+     "end": 109.172,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "All right. And how is everybody's health at home?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 109.812,
+     "end": 117.967,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "My husband has had blood pressures since last year. He takes a tablet every morning. My mother in law is old but she is fine."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 118.764,
+     "end": 132.272,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Let me repeat what I understood so that nothing is missed. The sharp has been losing work for 2 years. The installment is difficult and you worry about your husband's health. Is there anything else?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 132.752,
+     "end": 145.172,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "1 more thing, my daughter kaavy finish school in March. She wants to study fashion design and my husband wants her to take calmas. There is an argument at home every evening."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 145.971,
+     "end": 154.859,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Good that you told me. We will talk about kaavyas as well. Now please give me your date of birth the time and the place."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 155.459,
+     "end": 159.78,
+     "confidence": 0.77,
+     "flags": [],
+     "text": "14 August nineteen eighty 2 at 640 in the morning in ajmer."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 160.16,
+     "end": 174.067,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "14 August nineteen eighty 2 640 in the morning ajmer. Please wait a moment while I open the chart. Yes please take your time. So your ascendant is Leo."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 175.032,
+     "end": 182.727,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "People with this ascendant work hard and they do not like to ask others for help. Do you recognize yourself in that?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 183.484,
+     "end": 188.16,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Yes, completely. My sister always says that I should ask for help earlier."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 189.232,
+     "end": 202.612,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Your sister is right. Now look at murkury. For your ascendant murkury looks after income and savings. In your chart murkury is weak because it stands very close to the sun."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 203.448,
+     "end": 215.26,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "What does that mean for the shop? It means that money comes, but it does not stay. Agreements get delayed and people forget to pay. Does that match what you see?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 215.999,
+     "end": 216.42,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Exactly."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 217.684,
+     "end": 224.504,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "2 customers have not paid me since July. 1 of them is a bullthick and she owns me 32000 rupees."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 225.144,
+     "end": 227.064,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Do you write a bill for every order?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 227.684,
+     "end": 231.976,
+     "confidence": 0.8,
+     "flags": [],
+     "text": "Honestly no. With old customers, I only write it in my notebook."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 233.048,
+     "end": 244.52,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "When please start with bills from today, the best remedy for muckery is clean paper work. Muckery is the planet of accounts, of writing and of clear speech."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 245.196,
+     "end": 249.412,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "That I can do. My daurae can make a bill format on the computer."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 249.992,
+     "end": 260.464,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Very good. Since October of last year, you are also in a period of saaran. Saaran brings delay, but saaran also rewards steady work."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 261.26,
+     "end": 265.288,
+     "confidence": 0.88,
+     "flags": [],
+     "text": "Is saaran bad for me? Everybody scales me with saaran."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 266.184,
+     "end": 268.124,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Now there is no need to be afraid."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 269.344,
+     "end": 274.72,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Saaran asks for discipline. It becomes difficult only when we cut corners."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 275.548,
+     "end": 282.008,
+     "confidence": 0.85,
+     "flags": [],
+     "text": "Last year I also did a pager for the sharp. The police took 21000 rupees and nothing changed."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 282.904,
+     "end": 284.324,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Which puja was it?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 284.744,
+     "end": 291.032,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "He called it a puja for saaraan. It went on for 3 hours and we did not understand much of it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 291.336,
+     "end": 300.328,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "A puja is good when you know why you do it, but it does not replace the work in the shop. It will not ask you to repeat it."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 300.792,
+     "end": 304.968,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Thank you. Also had the feeling that he only wanted the money."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 305.428,
+     "end": 311.992,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Let us look forward. You said that 2 girls are working with you now. Are they good? Good."
+    },
+    {
+     "speaker": null,
+     "start": 311.992,
+     "end": 312.904,
+     "confidence": 0.0,
+     "flags": [
+      "unclear",
+      "speaker_unknown"
+     ],
+     "text": "[unclear speech]"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 312.904,
+     "end": 319.707,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Very good. 1 of them mina has been with me for 9 years. The other 1 is still learning."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 320.675,
+     "end": 322.155,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Do you pay them on time? Time."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 322.927,
+     "end": 327.691,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Always. I pay them first and only then I look up what is left for me."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 328.232,
+     "end": 344.312,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "That is a good habit and saran likes exactly that. Saran stands for the people who work for us. I did not know that. When you treat them well, this period will treat you well. If you can, give them something sweet on saara days."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 345.039,
+     "end": 347.76,
+     "confidence": 0.99,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "We already drink tea together every saara day after"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 347.76,
+     "end": 349.259,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "closing. Woh"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 349.131,
+     "end": 354.104,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Then keep that. What kind of work brings you the most money at the moment."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 354.724,
+     "end": 356.044,
+     "confidence": 0.76,
+     "flags": [],
+     "text": "Bloves and alterations."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 357.383,
+     "end": 364.28,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Alterations are small but people pay at once. Uniforms were big but the school paid only after 60 days."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 365.112,
+     "end": 370.892,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "So the small work gives you cash and the big work makes you wait. Do you see the pattern?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 371.744,
+     "end": 373.184,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Yes now that you say it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 373.932,
+     "end": 382.672,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "For the next month put the small work first. Hang a board outside that says alterations in 1 day. 1 day is possible."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 383.788,
+     "end": 383.888,
+     "confidence": 1.0,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "We"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 383.888,
+     "end": 392.604,
+     "confidence": 0.9,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "have the machines for it. Then the machines that you bought with the loan start to earn. At the moment they stay still, don't they?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 393.044,
+     "end": 397.552,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Do of them stay still, yes. It hurts me to look at them every morning."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 398.112,
+     "end": 401.412,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Would it be possible to rent out 1 machine or the select?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 402.28,
+     "end": 408.308,
+     "confidence": 0.86,
+     "flags": [],
+     "text": "It never thought about rent thing. A woman in our street makes curtains at home, maybe she would take it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 409.136,
+     "end": 415.008,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Ask her this week, even 2000 rupees every month helps with the installment."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 415.8,
+     "end": 425.144,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Another astrology told me to wear a blue saphai at once. He said that otherwise my husband will have an accident. I could not sleep for"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 425.144,
+     "end": 434.216,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "a week. I am sorry that you are frightened like this. I see nothing of that kind in your chart and nobody should scare you into buying a stone."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 434.816,
+     "end": 436.536,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "So I should not wear the blue saphai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 436.996,
+     "end": 444.188,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "I do not recommend a blue saphai for you. It belongs to sainan and sainan and the sun are not friends."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 445.415,
+     "end": 451.215,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "The sun is the lord of your ascendant, so this stone would not suit you. I am so relieved."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 452.403,
+     "end": 454.903,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "He was also asking for 90000 rupees."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 455.807,
+     "end": 458.227,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Please keep that money for your installments."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 458.975,
+     "end": 466.212,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Already wear a red collar that my mother gave me on my right hand. Should I keep wearing the coral together with other stones?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 466.992,
+     "end": 469.472,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Tell me on which days is your sharp open?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 469.992,
+     "end": 472.432,
+     "confidence": 0.83,
+     "flags": [],
+     "text": "Every day except Tuesday. Good."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 472.352,
+     "end": 476.6,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Good. Keep Wednesday for new customers and new agreements."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 477.927,
+     "end": 480.987,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Wednesday is the day of muckery and it supports you."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 481.744,
+     "end": 483.164,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "All right we will remember that."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 484.58,
+     "end": 485.539,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Wednesday for new work."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 486.463,
+     "end": 506.492,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Now to the stone. I recommend an emerald for you which we call panna. The reason is that the emerald belongs to murkury and murkury rules your income and your savings. When murkury is supported, you decide more commonly about money and your talks with customers become easier."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 507.092,
+     "end": 508.852,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Panna is the green stone, isn't it?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 509.539,
+     "end": 516.752,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Yes, the green 1. You do not need a big stone. About 4, ratti is enough for you."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 517.604,
+     "end": 519.264,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "And what if I cannot afford it now?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 519.988,
+     "end": 532.6,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Then there is another way that costs almost nothing. Give green father to a cow on Wednesdays and say the mantra of mercuri. Begin with that and buy the stone later if you wish."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 533.32,
+     "end": 538.628,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "That is good to hear. I was afraid that everything depends on an expensive stone."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 539.168,
+     "end": 549.111,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "It does not. A stone is only a support. Now if you wear it have it set in silver and wear it on the little finger of your right hand."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 549.899,
+     "end": 552.999,
+     "confidence": 0.92,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "Silver little finger right hand. I am"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 552.999,
+     "end": 558.451,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "riding it down. Put it on for the first time on a Wednesday morning after your bath."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 559.815,
+     "end": 563.575,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Before that keep it in raw milk and ganga water for 10 minutes."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 564.44,
+     "end": 566.171,
+     "confidence": 0.88,
+     "flags": [],
+     "text": "And is there a mantra for it?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 567.099,
+     "end": 573.432,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Yes. Say om, bum, budhai, namah, 108 times before you put it on."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 573.956,
+     "end": 575.516,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Can you say once more please?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 576.236,
+     "end": 584.448,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Om, bum, budhai, namah, slowly 108 times. Our team will also send it to you in writing."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 585.372,
+     "end": 592.368,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Thank you. Aachaary ji main thoda hindi mein bolo. Kuch baaten hindi mein aasaan lagti hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 592.948,
+     "end": 596.716,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Haan haan bilkul. Jaise aapko theek lage."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 597.744,
+     "end": 603.123,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Dukaan ke baare mein poochna bataya tha. Kya mujhe dukaan ki jagah badal deni chahiye?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 603.483,
+     "end": 610.911,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Abhi jagah mat badlie. March tak wahi rahi hai kyonki naya kharcha loan ko aur bhaari kar dega."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 611.84,
+     "end": 618.768,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Theek hai. Log kahte hain ki mera counter galat disha mein hai. Counter dakshin ki taraf hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 619.228,
+     "end": 633.244,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Counter ko thoda ghuma dijiye taaki aap baithate samay poorv ki taraf dekhen. Ismen koi kharcha nahi hai. Yeh to main kal hi kar doongi aur dukaan mein subah sabse pehle saphai kijiye."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 633.684,
+     "end": 639.024,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Phir diya jalaie. Man shaant rahta hai aur din accha shuroo hota hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 639.876,
+     "end": 647.684,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Diya to main roz jalaati hoon. Mere pati kahte hain ki online kaam bhi shuroo karo. Kya yeh sahi samay hai?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 648.204,
+     "end": 658.512,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Haan, online kaam ke lie accha samay hai, lekin chhota shuroo kijiye. Pehle sirf paanch dishaan rakhiye aur dekhiye ki log kya kharidte hain?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 659.116,
+     "end": 663.472,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Kaavya phoron bahut acchi leti hai. Woh madad kar sakti hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 663.932,
+     "end": 670.496,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Bahut badhiya hai. Ghar ka ek aur vyakti saath aa jae to aapka bojh kam hoga."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 670.896,
+     "end": 679.136,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Aur ek baat meri saheli mere saath partnership karna chahti hai. Kya mujhe partner banaana chahiye?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 679.616,
+     "end": 692.912,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Is saal partnership mat kijiye. Aapki kunli mein saajhedaari ka ghar abhi kamzor hai. Pehle akele hisaab theek kijiye. Accha to main usko mana kar deti hoon."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 693.78,
+     "end": 698.936,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Mana pyaar se kijiye. Usko kehiye ki ek saal baad baat karenge."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 699.54,
+     "end": 705.388,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Shaadi ka season aa raha hai. Kya mujhe zyada kapda pehle se kharid lena chahiye?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 706.212,
+     "end": 712.428,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Udhar par kapda mat kharidie. Jitna order aae utna hi kapda lijiye."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 713.016,
+     "end": 715.695,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Lekin baad mein kapda mahanga ho jaata hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 716.216,
+     "end": 723.348,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Thoda mahanga chalega par naya karj nahi chalega. Customer se aadha paisa pehle le lijiye."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 724.208,
+     "end": 727.944,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Aadha paisa pehle log bura maan jayenge."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 728.836,
+     "end": 731.796,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Nahi maanenge agar aap pyaar se samajhaenge."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 733.044,
+     "end": 738.068,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Badi dukaan wale bhi advance lete hain. Haan, buddhik wale to poora"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 738.068,
+     "end": 739.248,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "paisa pehle lete hain."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 739.788,
+     "end": 743.628,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Aapka kaam accha hai, to aapko sharmaana nahi chahiye."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 744.228,
+     "end": 746.508,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Theek hai, is season se advance loongi."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 746.868,
+     "end": 752.748,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Aur ek chhoti si parchi par likh kar dijiye ki kitna paisa mila aur kitna baaki hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 753.712,
+     "end": 755.932,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Kaavy se ek receipt book banwa loongi."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 756.552,
+     "end": 760.968,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Bilkul sahi. Isse aapka hisaab bhi saaf rahega."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 761.628,
+     "end": 766.164,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Theek hai aur line woh kab tak khatm hoga."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 766.723,
+     "end": 772.424,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Dekhiye agle saal August tak aapka poora loan utar jayega, yeh meri gaanti hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 773.004,
+     "end": 776.428,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Sach mein, phir to main bahut khush ho jaoongi."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 777.264,
+     "end": 784.664,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Lekin kisht taam par dijiye. Har mahine ki das taarikh se pehle paisa alag rakh dijiye."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 785.336,
+     "end": 790.632,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Haan yeh main karoongi. Mere pati ke BP ke lie bhi koi stone hota hai kya?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 791.152,
+     "end": 798.952,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "BP ke lie stone par bharosa mat kijiye. Davai chalti rahegi aur doctor jo bole wahi karna hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 799.508,
+     "end": 801.488,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Theek hai davai band nahi karenge."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 802.188,
+     "end": 816.192,
+     "confidence": 0.95,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "Namak kam kijiye aur roz subah saath mein thoda ghoomne jaiye. Yeh aap donon ke lie accha hai. Haan, doctor ne bhi yahi bola bataya tha. Good. Now, let us talk about your daure."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 817.34,
+     "end": 818.6,
+     "confidence": 0.76,
+     "flags": [],
+     "text": "When was kaavy born?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 819.524,
+     "end": 823.484,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "Second of May, 2009, at 4 in the afternoon in jaypur."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 824.472,
+     "end": 837.911,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Thank you. 1 moment in kaavy as chart venus is strong and venus stands for beauty, colors and fabric. Fashion design suits her very well. She will be so"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 837.911,
+     "end": 842.68,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "happy to hear that, but my husband thinks that there is no safe job in it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 843.14,
+     "end": 852.795,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "His worry is also right, so let her do both. She can study design and she can learn accounts by helping with your bills on Saturday."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 853.472,
+     "end": 857.62,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "That is a nice idea. Then both of them get what they want."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 858.24,
+     "end": 867.256,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "But please remember that the decision belongs to kaabhiya. A child can show a talent. It cannot decide for her."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 867.496,
+     "end": 871.352,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "To understand, it will tell my husband exactly that."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 871.891,
+     "end": 873.672,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "How are her marks at the moment?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 874.352,
+     "end": 876.612,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Good in art and English, weak in mathematics."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 877.867,
+     "end": 879.428,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "She is afraid of the board exam."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 880.148,
+     "end": 889.092,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Then let her study mathematics in the morning when the mind is fresh. And do not compare her with others because that makes the fear bigger."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 889.672,
+     "end": 893.112,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "You are right, my mother in law compares her with her cousin all the time."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 893.952,
+     "end": 900.892,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Speak to your mother in law kaam li. The house needs peace in the evening for you as much as for kaabiya."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 901.856,
+     "end": 905.656,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Yes, come home tired and then the argument begins."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 906.76,
+     "end": 916.859,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Try this. After dinner, 10 minutes without phone and without television and everybody tells 1 good thing about the day. We have never done that."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 917.935,
+     "end": 919.335,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "It will try it from the night."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 920.263,
+     "end": 921.523,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "How do you sleep at night?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 922.415,
+     "end": 926.931,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Not well, wake up at 3 and then account the money in my head."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 927.763,
+     "end": 942.968,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "For how long has it been like that? For some money since the second customer stopped paying. Put a notebook beside your bed when you wake up, write the worry down and tell yourself that you will look at it in the morning."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 943.308,
+     "end": 954.024,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "That sounds so simple. Simple things are the ones that we really do and if the bad sleep stays for more than some weeks, please speak to your doctor about it."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 954.184,
+     "end": 957.504,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "I will. My husband also tells me to go."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 957.984,
+     "end": 959.804,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Which colors do you wear in the sharp?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 960.504,
+     "end": 963.584,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Mostly dark, blue and black because they do not get dirty."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 964.42,
+     "end": 973.62,
+     "confidence": 0.88,
+     "flags": [],
+     "text": "Light green is good for marketing. You do not have to change everything. A small green cloth on the curry table is enough."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 974.22,
+     "end": 978.784,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "I have so much green fabric left from the uniform. I can use that."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 979.752,
+     "end": 982.651,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "You see what is left over becomes useful again."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 983.431,
+     "end": 988.428,
+     "confidence": 0.86,
+     "flags": [],
+     "text": "You make me laugh aachaary ji. Havnit laughed about the shop for a long time."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 989.028,
+     "end": 992.704,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Lapping is good for you. Do you visit a temple?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 993.848,
+     "end": 999.267,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "On Tuesday when the shop is closed, we go to the Hanuman temple with the whole family."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 999.968,
+     "end": 1005.243,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Keep that as it is. You do not need to add more temples or more rules."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1005.763,
+     "end": 1009.183,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Others gave me a list of 11 things that I must do every day."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1010.072,
+     "end": 1019.664,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "2 many rules only make you tired. 3 things are enough. Clean accounts, the matter on Wednesday and peace at home in the evening."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1019.964,
+     "end": 1022.884,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "3 things that I can remember."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1023.747,
+     "end": 1026.407,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Now do you have any question about the emerald?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1027.148,
+     "end": 1030.503,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Yes, how much does an emerald like this cost?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1031.263,
+     "end": 1039.508,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "I do not know the current price and I do not want to guess. Our team will send you the price on WhatsApp by tomorrow evening."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1040.008,
+     "end": 1041.548,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "I'm gonna get a certificate with it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1042.415,
+     "end": 1057.272,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Yes, a laboratory certificate comes with the stone and the team will send you a sample of it. How long do I have to wait before I feel something? Give it time. I would look at it again after 3 months."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1058.34,
+     "end": 1061.88,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Every person is different so I cannot tell you a fixed day."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1062.52,
+     "end": 1067.916,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "That sounds honest. The other astrology promise me a result in 11 days."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1068.76,
+     "end": 1085.316,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Nobody can promise that. Be careful when somebody gives you a number like this. Should I fast on Wednesdays as well? Only if your health allows it and it is not necessary. You stand in the shop the whole day so please eat properly."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1086.12,
+     "end": 1087.72,
+     "confidence": 0.97,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "Good because fasting gives me a"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1087.72,
+     "end": 1088.02,
+     "confidence": 1.0,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "headache."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1088.824,
+     "end": 1090.124,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Then do not fast."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1091.368,
+     "end": 1095.288,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Eat something green on Wednesdays instead for example moong dal."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1095.868,
+     "end": 1096.708,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "That is easy."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1097.664,
+     "end": 1112.12,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "We cook moong dal every week anyway. Let me repeat how to wear the stone so that you have it together. An emerald about full ratty, setting gold on the little finger and for the first time on a Wednesday morning."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1113.02,
+     "end": 1117.212,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Set in gold little finger Wednesday morning. Yes, I have it."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1117.752,
+     "end": 1125.484,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "You also asked about the school at the beginning. Within February and April, the time is good for new agreements."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1126.692,
+     "end": 1129.692,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Go and meet the new principal with 2 sample uniform."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1130.936,
+     "end": 1132.928,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "A visit helps more than waiting."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1133.812,
+     "end": 1135.472,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "You mean that I should go there myself?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1136.308,
+     "end": 1145.592,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Yes, go yourself and take a ridden offer with you with prices and with a delivery day. The school has the plan before the new session starts."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1146.112,
+     "end": 1151.232,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "I was too proud to go there but you are right, I will make an appointment in January."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1152.06,
+     "end": 1160.904,
+     "confidence": 0.9,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "Very good and ask the Boutique for your 32000 in a friendly letter with a date until when she should pay. Can I send"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1160.904,
+     "end": 1163.564,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "that on WhatsApp or does it have to be a paper letter?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1164.22,
+     "end": 1170.112,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "What's app is fine? The important thing is that the amount and the date are written down."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1170.916,
+     "end": 1174.932,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Alright. I will write it tonight together with Kavya."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1175.432,
+     "end": 1193.132,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "So these are the next steps. This Wednesday you begin with the mantra and the green father. By tomorrow evening our team sends you the price of the emerald and the mantra in writing and we speak again on the twentieth of January at 11PM."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1194.072,
+     "end": 1195.891,
+     "confidence": 0.63,
+     "flags": [
+      "overlapping_speech"
+     ],
+     "text": "20 january 11"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1195.891,
+     "end": 1198.471,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "o'clock, I have written it down."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1199.035,
+     "end": 1201.775,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Is there anything else that you want to ask me?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1202.216,
+     "end": 1206.744,
+     "confidence": 0.79,
+     "flags": [],
+     "text": "One small thing, can my daura also very amol doing sometimes?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1207.892,
+     "end": 1212.668,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "No, please do not share it. A stone is chosen for 1 person."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1213.128,
+     "end": 1213.748,
+     "confidence": 0.83,
+     "flags": [],
+     "text": "You understand?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 1215.096,
+     "end": 1219.084,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "Thank you very much aachaary ji. I feel much lighter now."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1219.744,
+     "end": 1224.42,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "I am glad. Work steadily, write your bills and look after yourself."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 1225.772,
+     "end": 1229.616,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Namaste sunita ji. Namaste aachaary ji."
+    }
+   ],
+   "speakers": 2,
+   "speakers_found": 2,
+   "speaker_right": 10036,
+   "speaker_checked": 10423,
+   "speaker_uncertain": 1,
+   "times": [
+    0.19,
+    2.6,
+    0.15,
+    2.04,
+    0.03,
+    0.01,
+    0.04,
+    0.09,
+    0.07,
+    0.03,
+    0.04,
+    0.01,
+    0.05,
+    0.08,
+    0.03,
+    0.08,
+    0.02,
+    0.13,
+    0.07,
+    0.02,
+    0.24,
+    5.7,
+    3.75,
+    0.01,
+    0.05,
+    0.19,
+    2.55,
+    0.07,
+    0.06,
+    0.01,
+    0.06,
+    0.0,
+    0.06,
+    0.08,
+    0.1,
+    0.13,
+    0.18,
+    0.03,
+    0.03,
+    0.0,
+    0.03,
+    0.01,
+    0.0,
+    0.02,
+    0.0,
+    7.38,
+    7.58,
+    0.09,
+    0.05,
+    0.01,
+    0.18,
+    0.11,
+    0.05,
+    2.41,
+    2.12,
+    0.13,
+    0.04,
+    0.02,
+    0.02,
+    0.19,
+    1.12,
+    0.06,
+    0.01,
+    2.02,
+    0.06,
+    0.13,
+    0.0,
+    0.09,
+    0.09,
+    0.11,
+    0.04,
+    0.02,
+    0.02,
+    0.09,
+    0.01,
+    0.03,
+    0.01,
+    0.1,
+    1.87,
+    0.18,
+    0.02,
+    0.14,
+    0.01,
+    0.01,
+    0.05,
+    0.08,
+    0.11,
+    0.07,
+    0.03,
+    5.86,
+    3.69,
+    0.07,
+    0.01,
+    0.0,
+    0.05,
+    0.14,
+    0.18,
+    2.99,
+    0.13,
+    0.06,
+    0.02,
+    0.2,
+    0.1,
+    0.02,
+    0.07,
+    1.48,
+    0.01,
+    0.12,
+    0.12,
+    0.01,
+    0.1,
+    0.07,
+    0.04,
+    0.0,
+    0.03,
+    0.11,
+    0.05,
+    0.04,
+    0.07,
+    6.94,
+    4.46,
+    0.01,
+    0.07,
+    0.61,
+    0.02,
+    0.15,
+    0.1,
+    0.05,
+    0.05,
+    0.02,
+    0.04,
+    0.09,
+    0.01,
+    0.03,
+    0.02,
+    2.21,
+    0.03,
+    0.03,
+    0.1,
+    2.8,
+    7.42,
+    0.12,
+    2.02,
+    0.09,
+    0.09,
+    0.2,
+    0.1,
+    0.01,
+    0.05,
+    0.04,
+    0.07,
+    0.0,
+    0.01,
+    0.14,
+    0.02,
+    0.11,
+    0.06,
+    0.06,
+    0.02,
+    0.02,
+    0.1,
+    7.01,
+    5.51,
+    0.18,
+    0.05,
+    6.39,
+    8.59,
+    0.05,
+    0.19,
+    0.03,
+    3.22,
+    0.01,
+    0.1,
+    0.0,
+    0.03,
+    0.12,
+    0.05,
+    0.55,
+    0.11,
+    0.17,
+    0.08,
+    0.17,
+    0.16,
+    0.1,
+    0.03,
+    0.05,
+    0.01,
+    2.41
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 188,
+   "clear_flagged": 0
+  }
+ ]
+}
