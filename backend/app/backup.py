@@ -5,7 +5,8 @@
     python -m app.backup restore <backup folder> --into astrolaabh_restored [--files C:\\restored-files]
 
 A backup folder holds the database dump (encrypted with the storage key), the stored files (already encrypted) and a
-list with the checksum of every file. Restoring always writes to a new, empty database, never over the running one. The
+list with the checksum of every file. Stored files never change, so a file that the backup before already holds takes no
+space a second time: both folders point to the same data, and deleting one leaves the other complete. Restoring always writes to a new, empty database, never over the running one. The
 login astro_app must exist on that server, because the dump gives it its rights back.
 Keep a copy of ASTRO_STORAGE_KEY in a separate safe place: without it neither the dump nor the files can be opened.
 """
@@ -59,10 +60,29 @@ def _files(folder: Path) -> list[Path]:
     return sorted(p for p in folder.rglob("*") if p.is_file() and not p.suffix)
 
 
+def _finished(target: Path) -> list[Path]:
+    """All complete backups in a folder, the oldest first."""
+    return sorted(p for p in target.glob("astrolaabh-*Z") if (p / "manifest.json").is_file())
+
+
+def _copy(path: Path, copy: Path, earlier: Path, known: str | None) -> str:
+    """Copies a stored file, or shares the copy in the earlier backup when that one is still undamaged. Returns the checksum."""
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    if known and earlier.is_file() and earlier.stat().st_size == path.stat().st_size and _checksum(earlier) == known:
+        try:
+            os.link(earlier, copy)
+            return known
+        except OSError:
+            pass  # this disk cannot share files, for example a USB stick
+    shutil.copy2(path, copy)
+    return _checksum(copy)
+
+
 def create(target: Path, keep: int = 0) -> Path:
     settings = get_settings()
     name = datetime.now(UTC).strftime("astrolaabh-%Y%m%d-%H%M%SZ")
     part, final = target / f"{name}.part", target / name
+    before = _finished(target)[-1:]
     part.mkdir(parents=True)
     try:
         # The database first: a file that is uploaded meanwhile is then an extra copy, never a missing one.
@@ -73,15 +93,13 @@ def create(target: Path, keep: int = 0) -> Path:
         if dump.wait() != 0:
             raise SystemExit(f"The database could not be backed up: {problem.strip()[:500]}")
         listing = {}
+        known = json.loads((before[0] / "manifest.json").read_text("utf-8")).get("files", {}) if before else {}
         for path in _files(settings.storage_dir):
             key = path.relative_to(settings.storage_dir).as_posix()
-            copy = part / "files" / key
-            copy.parent.mkdir(parents=True, exist_ok=True)
             try:
-                shutil.copy2(path, copy)
+                listing[key] = _copy(path, part / "files" / key, (before[0] if before else part) / "files" / key, known.get(key))
             except FileNotFoundError:
                 continue  # deleted by the retention rules while the backup was running
-            listing[key] = _checksum(copy)
         manifest = {"created_at": datetime.now(UTC).isoformat(timespec="seconds"), "app_version": settings.app_version, "database": {"bytes": sealed.size, "sha256": sealed.sha256, "file_sha256": _checksum(part / "database.dump.enc")}, "files": listing}
         (part / "manifest.json").write_text(json.dumps(manifest, indent=1), "utf-8")
         part.rename(final)
@@ -90,7 +108,7 @@ def create(target: Path, keep: int = 0) -> Path:
         raise
     verify(final)
     if keep:
-        for old in sorted(p for p in target.glob("astrolaabh-*Z") if (p / "manifest.json").is_file())[:-keep]:
+        for old in _finished(target)[:-keep]:
             shutil.rmtree(old)
     return final
 

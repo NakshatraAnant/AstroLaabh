@@ -6,6 +6,7 @@ import android.os.Looper
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.test.core.app.ActivityScenario
@@ -84,7 +85,11 @@ abstract class AppTest {
     protected fun SemanticsNode.label() = withChildren().flatMap { c -> c.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + c.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.filter(String::isNotBlank).joinToString(" / ")
 
     protected fun settle() {
-        rule.waitUntil(15_000) { texts().let { t -> t.isNotEmpty() && t.none { it == "Loading" || it == "Searching" || it.startsWith("Opening") } } }
+        try {
+            rule.waitUntil(15_000) { texts().let { t -> t.isNotEmpty() && t.none { it == "Loading" || it == "Searching" || it.startsWith("Opening") } } }
+        } catch (e: ComposeTimeoutException) {
+            throw AssertionError("The page did not finish loading. It shows ${texts().take(20)}. The last requests: ${server.asked.takeLast(6).map { "${it.method} ${it.url.encodedPath}" }}, answered: ${server.answered.takeLast(6)}", e)
+        }
         rule.waitForIdle()
     }
 

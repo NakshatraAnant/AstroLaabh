@@ -47,6 +47,8 @@ Each service keeps at most 100 MB of logs. Every answer of the server carries a 
 
 The service `backup` makes one a day and keeps 14. Each contains the whole database and all stored files, is encrypted, and is checked after writing.
 
+Stored files never change. Backups on the same disk therefore share them, and 14 backups need little more space than one. The disk needs about twice the size of the stored files. Sharing also means that a damaged file is damaged in every backup that shares it, so **a copy in another place is necessary**. A copy that is taken out as described below is complete on its own.
+
 ```bash
 docker compose exec backup python -m app.backup create --folder /backups                       # make one now
 docker compose exec backup ls -1 /backups                                                      # list

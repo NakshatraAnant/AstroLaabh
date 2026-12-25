@@ -1,6 +1,7 @@
 """The sample data loader and backup with recovery."""
 from __future__ import annotations
 
+import itertools
 import json
 import re
 import subprocess
@@ -129,6 +130,29 @@ def test_a_damaged_backup_is_noticed(samples, tmp_path):
     victim.write_bytes(content[:-1] + bytes([content[-1] ^ 1]))  # one changed bit; a fixed last byte could be the one that is already there
     with pytest.raises(SystemExit, match="damaged"):
         backup.verify(made)
+
+
+def test_unchanged_files_take_no_space_a_second_time(samples, tmp_path, monkeypatch):
+    days = itertools.count(1)
+
+    class Clock(backup.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 1, next(days), tzinfo=tz)
+
+    monkeypatch.setattr(backup, "datetime", Clock)
+    folder = tmp_path / "backups"
+    first, second = backup.create(folder), backup.create(folder)
+    files = [p.relative_to(first) for p in (first / "files").rglob("*") if p.is_file()]
+    assert files and all((first / f).samefile(second / f) for f in files)
+    assert backup.verify(second)["files"] == len(files)
+    # A copy that was damaged meanwhile is not shared, but made again from the original.
+    damaged = second / files[0]
+    good = damaged.read_bytes()
+    damaged.write_bytes(good[:-1] + bytes([good[-1] ^ 1]))
+    third = backup.create(folder, keep=1)
+    assert (third / files[0]).read_bytes() == good and [p.name for p in folder.iterdir()] == [third.name]
+    assert backup.verify(third)["files"] == len(files)  # complete, although the backups that shared its files are gone
 
 
 def test_old_backups_are_removed_only_when_asked(samples, tmp_path):

@@ -103,7 +103,7 @@ private fun Questions(list: List<Question>) {
                 Body("“${q.text}”")
                 Tags { answerTone(q.status).let { (text, tone) -> Tag(text, tone) } }
                 q.note?.takeIf { it.isNotBlank() }?.let { Note(it) }
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {
                     Refs(listOfNotNull(q.ref, q.answerRef), Modifier.weight(1f, fill = false))
                     if (may) Quiet("Correct") { status = q.status; changing = q }
                 }

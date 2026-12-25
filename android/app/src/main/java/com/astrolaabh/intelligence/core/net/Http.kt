@@ -17,12 +17,16 @@ import javax.net.ssl.SSLException
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import okhttp3.Authenticator
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.Dispatcher
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Interceptor
@@ -100,6 +104,7 @@ class Http(private val store: Store) {
         val trust = ServerTrust { store.current.fingerprint }
         val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), null) }
         OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, trust).hostnameVerifier(verifier).followRedirects(false)
+            .dispatcher(Dispatcher().apply { maxRequestsPerHost = 16 }) // there is only one server, and a slow file must not hold up the pages
             .connectTimeout(12, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).build()
     }
 
@@ -162,7 +167,7 @@ class Http(private val store: Store) {
     suspend fun <T> call(method: String, path: String, query: List<Pair<String, Any?>> = emptyList(), body: RequestBody? = null, signedIn: Boolean = true, read: (Response) -> T): T = withContext(Dispatchers.IO) {
         val request = Request.Builder().url(url(path, query)).method(method, body ?: if (method in setOf("POST", "PUT", "PATCH")) ByteArray(0).toRequestBody(null) else null).build()
         try {
-            (if (signedIn) client else base).newCall(request).execute().use { answer ->
+            (if (signedIn) client else base).newCall(request).result { answer ->
                 if (!answer.isSuccessful) throw problem(answer, signedIn)
                 read(answer)
             }
@@ -175,6 +180,15 @@ class Http(private val store: Store) {
         }
     }
 
+    /** Stops at once when the screen that asked is left. Otherwise a request that hangs, for example after a change of network, would hold up the next one for a minute. */
+    private suspend fun <T> Call.result(read: (Response) -> T): T = suspendCancellableCoroutine { waiting ->
+        waiting.invokeOnCancellation { cancel() }
+        enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) = waiting.resumeWith(Result.failure(e))
+            override fun onResponse(call: Call, response: Response) = waiting.resumeWith(runCatching { response.use(read) })
+        })
+    }
+
     private fun problem(answer: Response, signedIn: Boolean): Failure {
         val info = runCatching { json.decodeFromString<ErrorBody>(answer.peekBody(200_000).string()).error }.getOrNull()
         if (answer.code == 401 && signedIn) return Failure(Failure.SIGNED_OUT, info?.message ?: "Please sign in again.", 401)
@@ -184,7 +198,7 @@ class Http(private val store: Store) {
     /** Asks a server whether it is an AstroLaabh server, before anything private is sent to it. */
     suspend fun check(address: HttpUrl): Unit = withContext(Dispatchers.IO) {
         try {
-            base.newCall(Request.Builder().url(address.newBuilder().addPathSegments("health").build()).build()).execute().use { answer ->
+            base.newCall(Request.Builder().url(address.newBuilder().addPathSegments("health").build()).build()).result { answer ->
                 val seen = runCatching { json.decodeFromString<Health>(answer.peekBody(10_000).string()) }.getOrNull()
                 if (!answer.isSuccessful || seen?.service != "astrolaabh-intelligence") throw Failure("not_our_server", "There is no AstroLaabh server at this address.")
             }

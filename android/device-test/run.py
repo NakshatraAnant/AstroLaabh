@@ -256,6 +256,12 @@ class App:
             raise Missing(f"The analysis failed: {' | '.join(p.texts())[:400]}")
         note.append(f"analysed after {time.monotonic() - started:.0f} s")
 
+    def calm(self) -> None:
+        """Android 8 opens the keyboard by itself when the first thing of a page that can take the cursor is a text field."""
+        if self.phone.keyboard:
+            self.journal.shot("keyboard")
+            raise Missing("The keyboard opened, although nobody touched a text field")
+
     def score(self) -> str:
         node = self.phone.bring(DIAL)
         return node.desc or node.text
@@ -302,6 +308,7 @@ def whatsapp(a: App) -> None:
     a.begin()
     with a.step("Choose a WhatsApp screenshot from the phone"):
         a.add("Screenshots", "Choose pictures or a PDF from files", "sc01.png")
+        a.calm()
         p.go("The team's phone")
         a.member("Riya Sharma")
     with a.step("Upload it. The server reads the picture") as note:
@@ -374,6 +381,7 @@ def whatsapp(a: App) -> None:
         p.bring("Recommended follow-ups")
         p.go("Edit", up=False)
         p.wait("Follow-up")
+        a.calm()
         a.under("Assigned to", "Nobody")
         p.wait("Assign to")
         p.go("Riya Sharma")

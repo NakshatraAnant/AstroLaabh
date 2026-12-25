@@ -1,8 +1,10 @@
 package com.astrolaabh.intelligence.core.ui
 
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -94,13 +96,16 @@ fun Page(
     if (refresh == null) column() else PullToRefreshBox(refreshing, refresh, Modifier.fillMaxSize()) { column() }
 }
 
+/** Android 8 puts the cursor into the first thing of a new page that can take it. Were that a text field, the keyboard would open by itself and the page would jump, so the title takes it. */
+private fun Modifier.firstFocus() = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) focusable() else this
+
 @Composable
 fun Frame(title: String, back: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}, bottom: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable () -> Unit) {
     val c = Astro.colors
     Column(Modifier.fillMaxSize().background(c.ground).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = if (back == null) 20.dp else 6.dp, end = 8.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (back != null) IconAction(Icons.Back, "Back", back)
-            Text(title, Modifier.weight(1f).semantics { heading() }, c.ink, style = if (back == null) Type.display else Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(title, Modifier.weight(1f).firstFocus().semantics { heading() }, c.ink, style = if (back == null) Type.display else Type.title, maxLines = 2, overflow = TextOverflow.Ellipsis)
             actions()
         }
         Box(Modifier.weight(1f).then(if (bottom == null) Modifier.navigationBarsPadding() else Modifier)) { content() }
@@ -349,7 +354,7 @@ fun Toggle(text: String, on: Boolean, modifier: Modifier = Modifier, help: Strin
 fun Sheet(title: String, close: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = Astro.colors.surface) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, bottom = 24.dp).imePadding(), Arrangement.spacedBy(14.dp)) {
-            Text(title, Modifier.semantics { heading() }, Astro.colors.ink, style = Type.title)
+            Text(title, Modifier.firstFocus().semantics { heading() }, Astro.colors.ink, style = Type.title)
             content()
         }
     }

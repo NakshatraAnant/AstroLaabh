@@ -37,6 +37,7 @@ class TestServer(private val reply: (RecordedRequest, String) -> MockResponse) :
     private val web = MockWebServer()
     val fingerprint = held.certificate.fingerprint()
     val asked = CopyOnWriteArrayList<RecordedRequest>()
+    val answered = CopyOnWriteArrayList<String>()
     val address: String get() = web.url("/").toString()
 
     init {
@@ -44,7 +45,7 @@ class TestServer(private val reply: (RecordedRequest, String) -> MockResponse) :
         web.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse {
                 asked += request
-                return reply(request, request.url.encodedPath.removePrefix("/api/v1/").removePrefix("/"))
+                return reply(request, request.url.encodedPath.removePrefix("/api/v1/").removePrefix("/")).also { answered += request.url.encodedPath }
             }
         }
         web.start()

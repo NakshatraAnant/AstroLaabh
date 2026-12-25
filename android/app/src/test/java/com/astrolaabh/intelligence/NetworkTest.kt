@@ -6,7 +6,10 @@ import com.astrolaabh.intelligence.core.data.SignIn
 import com.astrolaabh.intelligence.core.net.Api
 import com.astrolaabh.intelligence.core.net.Failure
 import com.astrolaabh.intelligence.core.net.Http
+import com.astrolaabh.intelligence.core.net.Scope
 import com.astrolaabh.intelligence.core.net.UnknownCertificate
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -14,6 +17,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -116,6 +121,25 @@ class NetworkTest {
         val session = Session(Api(Http(store)), store, scope) { cleared = true }
         session.signOut()
         assertNull(store.refreshToken()); assertTrue(cleared); assertTrue(session.value.value is SignIn.Out)
+    }
+
+    /** After a change of network a request can hang for a minute. Leaving the page and coming back must not wait for it. */
+    @Test fun aRequestThatHangsEndsWithThePageThatAsked() = runBlocking {
+        val arrived = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        TestServer { request, path ->
+            if (path == "analytics/dashboard") { arrived.countDown(); release.await(20, TimeUnit.SECONDS) }
+            sampleReply(request, path)
+        }.use { server ->
+            val api = Api(Http(testStore(folder.root, scope, server.saved())))
+            val page = scope.launch { api.dashboard(Scope()) }
+            assertTrue(arrived.await(10, TimeUnit.SECONDS))
+            val start = System.nanoTime()
+            page.cancelAndJoin()
+            api.me()
+            assertTrue("waited ${(System.nanoTime() - start) / 1_000_000} ms", System.nanoTime() - start < 5_000_000_000L)
+            release.countDown()
+        }
     }
 
     @Test fun plainHttpIsNeverUsed() = runBlocking {
