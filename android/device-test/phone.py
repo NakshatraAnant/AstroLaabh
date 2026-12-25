@@ -232,9 +232,23 @@ class Phone:
 
     # ------------------------------------------------------------ typing
 
-    def typed(self, label: str, text: str, clear: bool = True, secret: bool = False, end: bool = False) -> None:
+    def field(self, label: str, below: str | None = None) -> Node:
+        """The field with this label. When several have the same label, the first one below a heading is meant."""
+        if below is None:
+            return self.bring(label, field=True)
+        self.bring(below)
+        for _ in range(6):
+            nodes = self.screen()
+            at = next((i for i, n in enumerate(nodes) if n.says(below) and n.kind != "EditText"), None)
+            hit = next((n for n in nodes[at + 1:] if n.kind == "EditText" and n.says(label)), None) if at is not None else None
+            if hit:
+                return hit
+            self.swipe(True, nodes, share=0.2)
+        raise Missing(f"The field “{label}” was not found below “{below}”")
+
+    def typed(self, label: str, text: str, clear: bool = True, secret: bool = False, end: bool = False, below: str | None = None) -> None:
         """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb."""
-        field = self.bring(label, field=True)
+        field = self.field(label, below)
         self.touch(field)
         self.wait_focus(label)
         if end or (clear and field.text):
@@ -244,7 +258,7 @@ class Phone:
         for at in range(0, len(text), 60):  # long lines get lost on slow phones
             self.shell("input text " + shlex.quote(text[at:at + 60].replace(" ", "%s")))
         self.hide_keyboard()
-        shown = self.wait(label, field=True).text
+        shown = (self.field(label, below) if below else self.wait(label, field=True)).text
         if secret:
             if len(shown) != len(text):
                 raise Missing(f"The field “{label}” holds {len(shown)} characters instead of {len(text)}")
@@ -254,8 +268,7 @@ class Phone:
     def wait_focus(self, label: str) -> None:
         end = time.monotonic() + 8
         while time.monotonic() < end:
-            node = self.look(label, field=True)
-            if node and "focused" in node.flags:
+            if any(n.kind == "EditText" and "focused" in n.flags and n.says(label) for n in self.screen()):
                 return
             time.sleep(0.3)
         raise Missing(f"The field “{label}” does not accept text")

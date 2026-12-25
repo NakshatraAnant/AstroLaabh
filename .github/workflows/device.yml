@@ -1,0 +1,109 @@
+# Installs the delivered app on Android emulators and uses it as a person would, with the real server and the real models behind it.
+# Starts when a branch device/** is pushed. Pictures of every step and the reports are on the branch results/device.
+# Only made-up conversations and demo accounts are used.
+name: Phone test
+
+on:
+  push:
+    branches: ["device/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: device-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  COMPOSE: docker compose -f deploy/compose.yml -f deploy/compose.testing.yml
+
+jobs:
+  phone:
+    name: Android ${{ matrix.android }}, ${{ matrix.part }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {android: "16", api: 36, target: google_apis, part: whatsapp}
+          - {android: "16", api: 36, target: google_apis, part: consultation}
+          - {android: "16", api: 36, target: google_apis, part: knowledge}
+          - {android: "16", api: 36, target: google_apis, part: uncertainty}
+          - {android: "16", api: 36, target: google_apis, part: office}
+          - {android: "16", api: 36, target: google_apis, part: trouble}
+          - {android: "9", api: 28, target: google_apis, part: whatsapp}
+          - {android: "8", api: 26, target: default, part: whatsapp}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+
+      - name: Check who signed the app
+        run: |
+          apk="$(ls release/*.apk)"
+          expected="$(tr -d ': \n' < release/certificate-sha256.txt | tr 'A-F' 'a-f')"
+          signer="$("$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | sed -n 's/.*certificate SHA-256 digest: //p' | head -1)"
+          echo "$apk is signed by $signer"
+          [ "$signer" = "$expected" ]
+
+      - name: Make room and allow fast emulation
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL "$ANDROID_HOME"/ndk &
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules > /dev/null
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          wait; df -h / | tail -1
+
+      - name: Start the test server in containers
+        run: |
+          bash deploy/new-secrets.sh 10.0.2.2 check@example.com "Check" > /dev/null
+          $COMPOSE build --quiet
+          $COMPOSE up -d --wait --wait-timeout 1500
+          $COMPOSE exec -T api cat /srv/.runtime/first-logins.txt > "$RUNNER_TEMP/logins.txt"
+          echo "SERVER_CODE=$($COMPOSE exec -T api python -m app.localenv certificate | tr -d '\r\n')" >> "$GITHUB_ENV"
+
+      - name: Install the app and work through it
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_6
+          cores: 2
+          ram-size: 3072M
+          heap-size: 512M
+          disk-size: 4096M
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -no-snapshot
+          disable-animations: true
+          script: |
+            adb shell wm size 720x1600 && adb shell wm density 320
+            python3 android/device-test/run.py --replace --apk release/*.apk --server 10.0.2.2 --logins "$RUNNER_TEMP/logins.txt" --code "$SERVER_CODE" --administrator check@example.com --parts ${{ matrix.part }} --out "$RUNNER_TEMP/out" --server-stop "$COMPOSE stop api" --server-start "$COMPOSE start api"
+
+      - name: Keep the server's log
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          $COMPOSE logs --no-color --tail 400 api worker proxy > "$RUNNER_TEMP/out/server.log" 2>&1 || true
+          docker stats --no-stream >> "$RUNNER_TEMP/out/server.log" 2>&1 || true
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "android-${{ matrix.android }}-${{ matrix.part }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 14}
+
+  results:
+    name: Keep the results
+    needs: phone
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/results
+        with: {name: device, token: "${{ github.token }}"}

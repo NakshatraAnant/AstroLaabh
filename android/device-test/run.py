@@ -5,6 +5,7 @@ Parts (each one starts from a fresh installation and can run alone):
   consultation  a recording: transcript, speakers, scores, management report, customer summary up to the approved PDF
   knowledge     a new reference: statements before and after its approval, and the decision of an expert
   uncertainty   blurred, incomplete, unclear and contradictory material
+  office        rubrics and their versions, corrections, quality tests, Google Meet, accounts, settings, histories
   trouble       wrong address and password, no network, killed app, sharing, rotation, server away, what stays on the phone
 
 Example, with a phone connected by USB and "USB debugging" switched on:
@@ -20,6 +21,7 @@ import difflib
 import hashlib
 import json
 import re
+import secrets
 import statistics
 import subprocess
 import sys
@@ -32,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OWN = Path(__file__).resolve().parent / "files"
 DATA = ROOT / "datasets"
 FILES = {
-    "sc01.png": DATA / "screenshots", "sc08.png": DATA / "screenshots", "sc09.png": DATA / "screenshots", "wa02.txt": DATA / "whatsapp", "wa08.txt": DATA / "whatsapp", "wa16.txt": DATA / "whatsapp",
+    "sc01.png": DATA / "screenshots", "sc08.png": DATA / "screenshots", "sc09.png": DATA / "screenshots", "wa02.txt": DATA / "whatsapp", "wa03.txt": DATA / "whatsapp", "wa08.txt": DATA / "whatsapp", "wa16.txt": DATA / "whatsapp",
     "ca02.vtt": DATA / "calls", "au01.mp3": DATA / "audio", "au05.mp3": DATA / "audio", "sample_new_arrivals_guide.pdf": DATA / "knowledge", "opal_chat.txt": OWN,
 }
 CHAT = ["Requirement understanding", "Communication clarity and accuracy", "Product knowledge", "Questions and objection handling", "Recommendation explanation", "Next steps and conversion guidance"]
@@ -806,6 +808,140 @@ def uncertainty(a: App) -> None:
         p.bring("What this result cannot show")
 
 
+def office(a: App) -> None:
+    p = a.phone
+    a.begin()
+    with a.step("Weights that do not add up to 100% cannot be saved") as note:
+        a.more("Scoring rubrics")
+        a.under("WhatsApp conversation", re.compile("^Version 1$"))
+        p.wait("Points", 40)
+        p.go("Change")
+        p.wait("Change rubric", 30)
+        p.typed("Weight (%)", "25", below=CHAT[0])
+        note.append(p.wait(re.compile("^Weights add up to 105%")).text)
+        if p.look("Save as a new version", press=True):
+            raise Missing("A rubric with 105% could be saved")
+    with a.step("Save the changed rubric as version 2 and put it into use") as note:
+        p.typed("Weight (%)", "15", below=CHAT[2])
+        p.wait(re.compile("^Weights add up to 100%$"))
+        p.go("Save as a new version")
+        p.typed("What changed, and why", "Understanding the customer counts more")
+        p.go("Save")
+        p.wait("Version 2", 40)
+        note.append("saved as: " + p.bring("Draft").text)
+        p.go("Use this version")
+        p.wait("Use version 2 from now on?")
+        p.go("Use this version")
+        p.gone("Use version 2 from now on?")
+        note.append("afterwards: " + p.wait("In use", 40).text)
+    with a.step("A new analysis uses version 2") as note:
+        a.add("Exported chat", "Choose the file", "wa03.txt")
+        a.member("Meera Pillai")
+        a.send("Yellow sapphire for Asha")
+        a.ready(note)
+        p.go("Check the text")
+        p.go("Confirm speakers")
+        p.gone("Confirm speakers", 30)
+        a.analyse(note)
+        note.append(a.score())
+        p.bring("How this was made")
+        note.append(p.bring(re.compile("version 2$", re.I), up=False).text)
+    with a.step("A reviewer corrects one score and gives a reason") as note:
+        p.top()
+        p.go(CHAT[1])
+        given = re.search(r"(\d) of 5", p.wait(GRADE, 30).text)
+        better = "3 Satisfactory" if given and given[1] == "4" else "4 Good"
+        p.go("Correct this score")
+        p.wait(f"Correct {CHAT[1].lower()}")
+        p.go(better)
+        p.typed("Reason", "Clear, but one answer was very long")
+        p.go("Save correction")
+        note.append(p.wait(re.compile("^A reviewer changed this score"), 40).text)
+        a.home()
+    with a.step("The correction becomes an example for later tests, after approval") as note:
+        a.more("Corrections")
+        p.bring("Clear, but one answer was very long")
+        p.go("Use as example")
+        p.gone("Clear, but one answer was very long", 40)
+        p.go("Approved")
+        note.append("approved: " + p.wait("Clear, but one answer was very long", 40).text)
+    with a.step("Measure the fixed rules on the labelled cases") as note:
+        a.more("AI quality tests")
+        p.go("Run the tests")
+        p.wait("Fixed rules only")
+        p.go("Start")
+        p.gone("Fixed rules only")
+        p.wait(re.compile("^Finished"), 600)
+        p.go(re.compile("^Last run"))
+        p.wait("Test run", 40)
+        p.wait("All cases", 60)
+        note += [t for t in p.texts() if re.search(r"\d+ of \d+", t)][:3]
+    with a.step("One conversation is not enough for an average of a person") as note:
+        a.more("Employees")
+        note.append(p.wait(re.compile("^In alphabetical order, not ranked"), 40).text)
+        p.go("Meera Pillai")
+        p.wait_any(["Average by parameter", re.compile("^One conversation|^Strengths$|^Seen once$")], 40)
+        p.bring("Average by parameter")
+        a.journal.shot("person")
+    with a.step("Google Meet: the page says what works and what is still needed") as note:
+        a.more("Google Meet consultations")
+        p.bring("What works")
+        lines = p.read()
+        note += lines[lines.index("What works") + 1:][:6]
+    if a.o.administrator not in a.logins:
+        return print("No --administrator was given, so the accounts and settings are not tested")
+    email, first = a.logins[a.o.administrator]
+    own = f"Test-{secrets.token_hex(6)}"
+    with a.step("The administrator must choose an own password at the first sign-in"):
+        a.sign_out()
+        p.typed("Email", email)
+        p.typed("Password", first, secret=True)
+        p.go("Sign in")
+        p.wait("Choose your own password", 60)
+        p.typed("Password you just used", first, secret=True)
+        p.typed("New password", own, secret=True)
+        p.typed("New password again", own, secret=True)
+        p.go("Save password")
+        p.wait("More", 60)
+    with a.step("Add an account. Its temporary password is shown once") as note:
+        a.more("Accounts")
+        p.go("Add an account")
+        p.typed("Name", "Asha Verma")
+        p.typed("Email", "asha.verma@example.com")
+        p.go("Quality reviewer")
+        p.go("Add")
+        p.wait("Temporary password", 40)
+        p.go("Done")
+        note.append(p.bring(re.compile("asha.verma@example.com")).text)
+    with a.step("Block that account"):
+        p.go("Asha Verma")
+        p.go("Block sign-in")
+        p.bring("Cannot sign in")
+    with a.step("Change how long conversations are kept") as note:
+        a.more("Settings")
+        p.typed("Keep conversations for (days)", "5")
+        note.append(p.wait(re.compile("^Enter a whole number from")).text)
+        p.typed("Keep conversations for (days)", "400")
+        p.go("Save")
+        p.gone("Save", 30)
+        a.more("Settings")
+        if p.bring("Keep conversations for (days)", field=True).text != "400":
+            raise Missing("The setting was not kept")
+    with a.step("Look at the state of the server and its AI models") as note:
+        a.more("System state")
+        p.wait("The server is processing uploads.", 40)
+        lines = p.read()
+        note += [t for t in lines if re.search("Qwen|Whisper|Hinglish|e5|Paddle|PP-OCR|pyannote", t)][:8]
+    with a.step("The history of the server's work"):
+        a.more("Processing history")
+        p.wait("Finished", 40)
+    with a.step("The audit history names every step, and nothing in it was changed") as note:
+        a.more("Audit history")
+        p.go("Check that nothing was changed")
+        note.append(p.wait(re.compile("None was changed or removed"), 40).text)
+        a.journal.shot("audit")
+
+
 def trouble(a: App) -> None:
     p = a.phone
     with a.step("Install the finished app") as note:
@@ -963,7 +1099,7 @@ def trouble(a: App) -> None:
         p.wait("Email", 60, field=True)
 
 
-PARTS = {f.__name__: f for f in (whatsapp, consultation, knowledge, uncertainty, trouble)}
+PARTS = {f.__name__: f for f in (whatsapp, consultation, knowledge, uncertainty, office, trouble)}
 
 
 def crashes(a: App) -> None:
@@ -971,7 +1107,7 @@ def crashes(a: App) -> None:
     with a.step("No crash and no freeze during this part") as note:
         log = a.phone.shell("logcat -d -b crash")
         if APP in log:
-            raise Missing(log[log.index(APP) - 200:][:3000])
+            raise Missing(log[max(0, log.index(APP) - 200):][:3000])
         if a.phone.level >= 30:
             ends = re.findall(r"reason=(\d+) \(([A-Z ]+)\)", a.phone.shell(f"dumpsys activity exit-info {APP}"))
             bad = [name for code, name in ends if code in ("4", "5", "6")]
@@ -995,13 +1131,15 @@ def write(journal: Journal) -> None:
     (journal.folder / "report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-def read_logins(file: str) -> dict[str, tuple[str, str]]:
-    """Only the demo accounts, so that this test never signs in as a real person."""
+def read_logins(file: str, administrator: str | None) -> dict[str, tuple[str, str]]:
+    """Only the demo accounts, so that this test never signs in as a real person, and the administrator if one is named."""
     found = {}
     for line in Path(file).read_text(encoding="utf-8").splitlines():
         m = re.search(r"\b(demo\.(\w+)@example\.com)\s+(\S+)\s*$", line)
         if m:
             found[m[2]] = (m[1], m[3])
+        elif administrator and (m := re.search(rf"(?:^|\s)({re.escape(administrator)})\s+(\S+)\s*$", line)):
+            found[administrator] = (m[1], m[2])
     if not {"manager", "expert", "employee"} <= found.keys():
         raise SystemExit("The file with the first passwords has no demo accounts. This test only runs against a server with sample data.")
     return found
@@ -1013,6 +1151,7 @@ def main() -> int:
     parser.add_argument("--server", required=True, help="address as a person would type it on the phone")
     parser.add_argument("--logins", required=True, help="the file first-logins.txt of the test server")
     parser.add_argument("--code", help="SHA-256 code of the server's own certificate")
+    parser.add_argument("--administrator", help="only for a server that is thrown away after the test: signs in as this new administrator and chooses a password that nobody knows")
     parser.add_argument("--serial", help="which phone, if several are connected (adb devices)")
     parser.add_argument("--parts", default=",".join(PARTS))
     parser.add_argument("--out", default="device-results")
@@ -1025,7 +1164,7 @@ def main() -> int:
         parser.error(f"unknown parts: {', '.join(sorted(unknown))}")
     phone = Phone(o.serial)
     journal = Journal(Path(o.out), phone)
-    app = App(phone, journal, o, read_logins(o.logins))
+    app = App(phone, journal, o, read_logins(o.logins, o.administrator))
     print(f"{phone.about}, server {o.server}", flush=True)
     phone.put(*(folder / name for name, folder in FILES.items()))
     for part in parts:
@@ -1044,8 +1183,6 @@ def main() -> int:
     failed = sum(not r["ok"] for r in journal.rows)
     print(f"\n{len(journal.rows) - failed} of {len(journal.rows)} steps passed. Results: {journal.folder}")
     return 1 if failed else 0
-
-
 
 
 if __name__ == "__main__":

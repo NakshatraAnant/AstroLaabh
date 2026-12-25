@@ -1,12 +1,12 @@
 # A test server with sample data: invented people, demo accounts, a certificate of its own instead of a domain name.
 #   docker compose -f compose.yml -f compose.testing.yml up -d --build
 # The code to compare in the app at the first sign-in:  docker compose -p astrolaabh-testing exec api python -m app.localenv certificate
-# The first passwords of the demo accounts:             docker compose -p astrolaabh-testing exec api cat /srv/.runtime/first-logins.txt
+# The first passwords of all accounts:                  docker compose -p astrolaabh-testing exec api cat /srv/.runtime/first-logins.txt
 name: astrolaabh-testing
 
 services:
   prepare:
-    command: ["sh", "-c", "python -m app.localenv certificate && alembic upgrade head && exec python -m app.seed --demo"]
+    command: ["sh", "-c", "python -m app.localenv certificate && alembic upgrade head && exec python -m app.seed --demo --admin-email \"$$ASTRO_ADMIN_EMAIL\" --admin-name \"$$ASTRO_ADMIN_NAME\""]
     environment: {ASTRO_ENVIRONMENT: testing}
   api:
     environment: {ASTRO_ENVIRONMENT: testing}
