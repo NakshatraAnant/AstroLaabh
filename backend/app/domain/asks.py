@@ -13,7 +13,7 @@ from . import language, slots
 
 _I = re.IGNORECASE
 _YES_NO_REPLY = re.compile(
-    r"^\W*(?:(?:hello|namaste|hi|sir|madam|ma'?am|ji|ok(?:ay)?)\W+)*(?:yes|yeah|yep|no|nope|haan?|ji\W+haan?|haanji|nahi|nahin|bilkul|sure|of course|certainly|definitely|zaroor|zarur|not (?:at all|possible|available)|हाँ|हां|जी|नहीं|नही|बिल्कुल|ज़रूर|जरूर)(?![a-z])", _I)
+    r"^\W*(?:(?:hello|namaste|hi|sir|madam|ma'?am|ji|ok(?:ay)?)\W+)*(?:yes|yeah|yep|no|nope|haan?|ji\W+haan?|haanji|nahi|nahin|bilkul|sure|of course|certainly|definitely|zaroor|zarur|not (?:at all|possible|available|needed|required|necessary|included)|no need|हाँ|हां|जी|नहीं|नही|बिल्कुल|ज़रूर|जरूर)(?![a-z])", _I)
 _WH = re.compile(r"\b(?:what|which|when|where|why|who|how|kaun ?s[aei]|kon ?s[aei]|konsa|kaise|kaisa|kaisi|kab|kahan|kaha|kitn[aei]|kyun|kyu|kyon|kis|kya (?:hai|hoga|kar[uo]\w*|rate|price|matlab))\b|कैसे|कब|कहाँ|कहां|कितन|क्यों|किस|कौन|क्या है|क्या होगा", _I)
 # "That cannot be promised" is an honest and complete answer to "will this surely work?". "I will find out" is not.
 _CANNOT_SAY = re.compile(r"\b(?:nahi|nahin)\s+(?:keh|kah|bol)\s+(?:sakt\w*|sakenge)|\b(?:can(?:no|')?t|cannot|can not|could not|won'?t|will not)\s+(?:say|promise|guarantee|claim|assure)\b|\b(?:no|not a|nobody can|no one can)\s+(?:guarantee|promise)\b|\bguarantee\w*\s+(?:nahi|nahin|nhi)\b|\b(?:it |that |this |yeh |ye )?(?:depends|varies|differs)\b|\b(?:depend karta|alag alag|alag hota)\b|\b(?:zaroori|jaruri|pakka) nahi\b|नहीं कह सक|गारंटी नहीं|निर्भर करता|ज़रूरी नहीं|जरूरी नहीं", _I)
@@ -38,6 +38,13 @@ def _says(pattern: str) -> Callable[[str], bool]:
     return lambda text: bool(compiled.search(text))
 
 
+_RETURNS_TOLD = _says(r"return|refund|exchange|replac|wapas|vapas|money back|\bcollect|pick(?:ed|s)?[ -]?(?:it )?up|le (?:jaye|jayi|jae|aaye)[a-z]*|वापस|रिटर्न")
+
+
+def _returns_told(text: str) -> bool:
+    return _RETURNS_TOLD(language.NO_WISH_TO_RETURN.sub(" ", text))
+
+
 @dataclass(frozen=True)
 class Ask:
     key: str
@@ -52,7 +59,7 @@ def _ask(key: str, label: str, asked: str, given: Callable[[str], bool], yes_no:
 
 
 ASKS = [
-    _ask("price", "the price", r"\b(?:price|cost|rate|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t))),
+    _ask("price", "the price", r"\b(?:price|cost|rate|how much|charges?|fees?|daam|keemat|kimat|kitne (?:ka|ki|me|mein|rupa\w+)|kitna (?:hoga|lagega|padega|charge|paisa))\b|कीमत|दाम|कितने (?:का|की|में|रुपये)|कितना (?:होगा|लगेगा)|मूल्य", lambda t: _slot("price")(t) or bool(_FREE.search(t)) or slots.price_alone(t) is not None),
     _ask("delivery", "the delivery time", r"\b(?:how (?:many|long)[^.?!]{0,25}(?:day|deliver|reach|arrive|take|ship)\w*|when will (?:it|i|my|the)[^.?!]{0,30}(?:arrive|reach|come|get|receive|deliver)|delivery (?:time|date|kab|kitne)|kitne din(?:o)? (?:me|mein|lag)|kab (?:tak )?(?:milega|milegi|mil jayega|aayega|ayega|pahunch\w*|deliver)|deliver\w* (?:kab|kitne))\b|कितने दिन|कब (?:तक )?(?:मिलेगा|मिलेगी|आएगा|पहुँचेगा)",
          lambda t: any(_slot("days", "weeks", "months", "hours")(x) or (_ARRIVES.search(x) and (_slot("day")(x) or _WHEN.search(x))) for x in language.sentences(t))),
     _ask("effect", "when to expect a result", rf"\b(?:kab|kitne|kitna|how (?:long|soon|many)|when)\b[^.?!]{{0,40}}(?:{_EFFECT})|(?:{_EFFECT})[^.?!]{{0,25}}\b(?:kab|kitne|how (?:long|soon)|when)\b|(?:कब|कितने|कितना)[^.?!]{{0,30}}(?:असर|फायदा|फ़ायदा|परिणाम)",
@@ -71,7 +78,7 @@ ASKS = [
          _says(r"discount|\boffer\b|\boff\b|fixed|concession|special price|best price|kam (?:nahi|kar|ho)|(?:%|percent)|छूट|डिस्काउंट|कम (?:नहीं|कर)"), True),
     _ask("payment", "how it can be paid", r"\b(?:instal?ments?|emi|kist\w*|part payment|cash on delivery|cod|(?:pay|payment)[^.?!]{0,20}(?:later|half|parts?|online|cash|card|upi|kaise|how)|how (?:can|do|should) (?:i|we) pay)\b|किस्त|भुगतान कैसे",
          _says(r"instal?ment|\bemi\b|\bkist|\bcod\b|cash|\bupi\b|\bcard\b|payment|\bpay\b|prepaid|advance|transfer|किस्त|भुगतान|पेमेंट"), True),
-    _ask("returns", "the return policy", r"\b(?:returns?|refund|exchange|replace(?:ment)?|wapas|vapas|money back)\b|वापस|रिटर्न", _says(r"return|refund|exchange|replac|wapas|vapas|money back|वापस|रिटर्न"), True),
+    _ask("returns", "the return policy", r"\b(?:returns?|refund|exchange|replace(?:ment)?|wapas|vapas|money back)\b|वापस|रिटर्न", _returns_told, True),
     _ask("availability", "whether it is available", r"\b(?:do you (?:have|sell|keep)|is (?:it|this) available|available|in stock|stock (?:me|mein)|milega kya|mil jayega|mil sakta|rakhte (?:ho|hain))\b|उपलब्ध|मिल (?:जाएगा|सकता)", _says(r"\b(?:available|in stock|stock (?:me|mein)|we have|out of stock|not available|mil jayega|hamare paas)\b|उपलब्ध"), True),
 ]
 

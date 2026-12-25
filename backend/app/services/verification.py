@@ -14,8 +14,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .. import models as m
+from ..domain import asks, language, slots
 from ..domain import glossary as g
-from ..domain import language, slots
 from .prompts import Line
 
 RATTI_IN_CARATS = 0.91  # the common trade conversion; printed in explanations when used
@@ -33,6 +33,9 @@ _CHANT = re.compile(r"jaap|japa\b|mantra|chant|जाप|मंत्र", re.IG
 _ON_THE_BODY = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|finger|ungli|\bring\b|angoothi|पहन|धारण|उंगली", re.IGNORECASE)
 _ARRIVES = re.compile(r"\b(?:reach\w*|arriv\w*|receiv\w*|(?:get|have) (?:it|them|your)|with you|(?:working|business) days|mil (?:jay\w*|sakta)|mil(?:ega|egi|enge)|aa jay\w*)\b|मिल (?:जाए|जाये)|मिलेग|पहुँच|पहुंच|आ जाए", re.IGNORECASE)
 _EFFECT = re.compile(r"\b(?:results?|effects?|asar|fayda|faayda|fark|farak|benefits?|changes?|improve\w*|naukri|job|shaadi|shadi|refund\w*)\b|असर|फायदा|परिणाम", re.IGNORECASE)
+# "The workshop needs two days" says nothing about how long a parcel takes
+_OTHER_WORK = re.compile(r"\b(?:workshop|repair\w*|resiz\w*|polish\w*|engrav\w*|test(?:ing|ed|s)?|lab|certificat\w*|making|craft\w*|tayy?ar|taiyar|ban(?:ne|ane|wane)|setting|inspect\w*)\b|मरम्मत|तैयार|बनने", re.IGNORECASE)
+_CLAUSE = re.compile(r"[,;:]|\s(?:and|aur|but|lekin|then|phir)\s|और", re.IGNORECASE)
 _DISCOUNT = re.compile(r"discount|\boff\b|kam kar|special price|offer price|छूट", re.IGNORECASE)
 _NOT_THE_STONE = re.compile(r"^\s*(?:pack\w*|box|bill|invoice|price|certificate|concern|question|buyer|problem|time)", re.IGNORECASE)
 
@@ -201,6 +204,19 @@ def _weight_for(lines: list[Line], i: int, found: list, offset: int) -> tuple[st
     return (pick.attribute.removeprefix("weight_"), float(pick.value)) if pick else None
 
 
+def _other_work(sentence: str, start: int) -> bool:
+    """Whether a number of days belongs to repairing, making or testing something and not to its way to the customer."""
+    low = max((c.end() for c in _CLAUSE.finditer(sentence[:start])), default=0)
+    after = _CLAUSE.search(sentence, start)
+    clause = sentence[low:after.start() if after else len(sentence)]
+    return bool(_OTHER_WORK.search(clause)) and not re.search(language.TOPICS["delivery"], clause, re.I) and not _ARRIVES.search(clause)
+
+
+def _asked_price(lines: list[Line], i: int) -> bool:
+    before = next((l for l in reversed(lines[:i]) if l.role == "customer"), None)
+    return bool(before and any(a.key == "price" for part in asks.parts(before.text) for a in part.asks))
+
+
 def from_rules(lines: list[Line]) -> list[ClaimDraft]:
     """Statements that can be compared exactly: price, origin, treatment, finger, metal, day, delivery time and so on."""
     drafts: list[ClaimDraft] = []
@@ -209,6 +225,8 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
             continue
         said = " ".join(line.text.split())
         found = slots.extract(line.text)
+        if not any(s.attribute.startswith("price") for s in found) and _asked_price(lines, i) and (alone := slots.price_alone(line.text)):
+            found = [*found, alone]
         asking = "?" in line.text and not re.search(r"[.!]\s", line.text)
         grouped: dict[tuple[str | None, str], list] = {}
         for s in found:
@@ -245,9 +263,11 @@ def from_rules(lines: list[Line]) -> list[ClaimDraft]:
         for sentence in language.sentences(line.text):
             if sentence.endswith("?"):
                 continue
-            spread = re.search(r"(\w+)\s*(?:-|–|to|se)\s*(\w+)\s*(?:working |business )?(?:days?|din)\b", sentence, re.I)
+            spread = re.search(r"(\w+)\s*(?:-|–|to|se)\s*(\w+)\s*(?:(?:working|business|kaam ?kaaji|kaam ke) )?(?:days?|din)\b", sentence, re.I)
             pair = [n for part in spread.groups() for n, _, _ in g.numbers(part + " days")][:2] if spread else []
-            days = pair if len(pair) == 2 else [float(s.value) for s in slots.extract(sentence) if s.attribute == "days"][:1]
+            told = [s for s in slots.extract(sentence) if s.attribute == "days"]
+            told = [s for s in told if not _other_work(sentence, s.start)]
+            days = pair if len(pair) == 2 and told else [float(s.value) for s in told][:1]
             if not days:
                 continue
             topic = "returns" if re.search(language.TOPICS["returns"], sentence, re.I) else "delivery" if re.search(language.TOPICS["delivery"], sentence, re.I) or (_ARRIVES.search(sentence) and not _EFFECT.search(sentence)) or _asked_delivery(lines, i) else None
@@ -304,7 +324,7 @@ def from_wording(lines: list[Line], kind: str) -> list[ClaimDraft]:
                 chart.append((line.ref, plain))
                 continue
             for topic, pattern in _SPOT:
-                if not pattern.search(plain):
+                if not pattern.search(language.NO_WISH_TO_RETURN.sub(" ", plain)):
                     continue
                 if topic != "benefit" and (language.NEXT_STEP.search(plain) or language.TIMING.search(plain)) and not re.search(r"\b(?:every|all|each|always|har|sabhi)\b", plain, re.I):
                     break  # "I will send the certificate today" is a promise to act, tracked as a follow-up

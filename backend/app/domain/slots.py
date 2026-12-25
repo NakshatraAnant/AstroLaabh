@@ -8,7 +8,7 @@ from . import glossary as g
 
 _UNIT = {
     "weight_ratti": r"ratti|rati|रत्ती", "weight_carat": r"carats?|karats?|cts?|कैरेट|kairat",
-    "count": r"times|baar|bar|बार|mala|maala|माला|jaap|jap|जाप", "days": r"(?:working |business |calendar )?days?|din|दिन|कार्य ?दिवस", "weeks": r"weeks?|hafte|hafta|हफ्ते", "months": r"months?|mahine|mahina|महीने",
+    "count": r"times|baar|bar|बार|mala|maala|माला|jaap|jap|जाप", "days": r"(?:(?:working|business|calendar|kaam ?kaaji|kaam ke|karya) )?(?:days?|din|diwas|divas)|दिन|कार्य ?दिवस", "weeks": r"weeks?|hafte|hafta|हफ्ते", "months": r"months?|mahine|mahina|महीने",
     "hours": r"hours?|hrs?|ghante|घंटे", "percent": r"%|percent|pratishat|प्रतिशत",
 }
 _AFTER = {k: re.compile(rf"^\s*[-–]?\s*(?:to\s+|se\s+)?(?:{v})(?![a-z])", re.IGNORECASE) for k, v in _UNIT.items()}
@@ -31,6 +31,22 @@ def _bare_price(value: float, written: str, before: str, rest: str) -> bool:
     if _SAID_AS_PRICE.match(rest):
         return not (_YEARLIKE.match(written) and not re.match(r"\s*(?:each|per piece|a piece|only)", rest, re.IGNORECASE))
     return value >= 500 and not _YEARLIKE.match(written) and bool(_WEIGHED.search(before)) and bool(_ENDS_HERE.match(rest))
+
+
+# "28500", "Eighteen thousand, sir", "28500 ek ka": a price only as the answer to a question about the price
+_LEAD = re.compile(r"^\W*(?:(?:it is|it's|its|that is|that's|this is|yeh|ye|around|about|only|just|sirf|bas|namaste|hello|hi|ji|haan|yes|sir|madam|ma'?am|mam|total|kul)\W+)*$", re.IGNORECASE)
+_TAIL = re.compile(r"^\W*(?:(?:/-|rs|rupees|only|just|total|sir|madam|ma'?am|mam|ji|bhai|each|a piece|per piece|for (?:one|both|each)|(?:ek|dono|do)\s+(?:ka|ki|ke)|hai|hoga|padega|lagega)\b\W*)*$", re.IGNORECASE)
+
+
+def price_alone(text: str) -> Slot | None:
+    """The number of a reply that is nothing but a number, for example after "What does it cost?"."""
+    for low, high in ((m.start(), m.end()) for m in re.finditer(r"[^.?!\n।]+(?:\.\d+[^.?!\n।]*)*", text)):
+        sentence = text[low:high]
+        numbers = g.numbers(sentence)
+        if len(numbers) == 1 and 100 <= numbers[0][0] < 10_000_000 and _LEAD.match(sentence[:numbers[0][1]]) and _TAIL.match(sentence[numbers[0][2]:]):
+            value, start, end = numbers[0]
+            return Slot("price", value, sentence[start:end], low + start)
+    return None
 
 
 _MANTRA = re.compile(r"((?:\bom\b|\baum\b|ॐ|ओम)\s+(?:nam(?:ah|aha|a|o)\s+(?:shivaya?|bhagv\w+\s+\w+|bhagav\w+\s+\w+|narayan\w*)|नम[ःो:]?\s*(?:शिवाय|भगवते\s+\S+|नारायणाय))|(?:\bom\b|\baum\b|ॐ|ओम)[^.,;!?\n]{2,70}?(?:namah(?:a)?|namaha|namo|swaha|svaha|नमः|नम:|स्वाहा))", re.IGNORECASE)

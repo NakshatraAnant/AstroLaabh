@@ -72,6 +72,9 @@ def topic(text: str) -> str:
     return "other"
 
 
+# "You will never want to return it" does not say whether it can be returned
+NO_WISH_TO_RETURN = re.compile(r"\b(?:never|not|no one|nobody|no customer|won'?t|don'?t|nahi|nahin|koi nahi)\b[^.?!\n]{0,25}\b(?:want\w*|need\w*|wish\w*|ask\w*|feel like|like)\b[^.?!\n]{0,12}\b(?:return\w*|exchang\w*|refund\w*|give (?:it|this) back)\b[^.?!\n]*", re.IGNORECASE)
+
 _OUTCOME = r"(?:result|job|naukri|promotion|marriage|shaadi|shadi|vivah|money|paisa|success|safalta|business|health|sehat|problem|solve|theek|thik|luck|kismat|life|काम|शादी|नौकरी|सफलता|फायदा|fayda|profit|asar|effect|change|kaam)"
 _SURE = r"(?:100 ?%|100 percent|sau pratishat|hundred percent|guarantee[ds]?|guaranteed|gaurantee|garanti|pakka|pakki|sure ?shot|assured|definitely|zaroor|zarur|गारंटी|पक्का|ज़रूर|जरूर)"
 # "You will see big profits within one month": nobody can know that, even without the word guarantee
@@ -80,20 +83,22 @@ _SPAN = r"(?:\d+|an?|one|two|three|four|five|six|seven|ten|few|ek|do|teen|char|c
 _COMES = r"(?:jaye?g[aei]|jaeng[aei]|hog[aei]|honge|mileg[aei]|milenge|dikheg[aei]|badheg[aei]|aayeg[aei]|ayeg[aei]|जाएग|जायेग|होग|मिलेग|बढ़ेग|आएग)"
 _DATED = rf"\b(?:will|shall)\b[^.!?\n]{{0,50}}\b{_HOPED}\b[^.!?\n]{{0,50}}\b(?:within|in|after)\s+(?:the next\s+|just\s+|only\s+)?{_SPAN}|\b(?:within|in)\s+(?:the next\s+|just\s+|only\s+)?{_SPAN}[^.!?\n]{{0,40}}\b(?:will|shall)\b[^.!?\n]{{0,50}}\b{_HOPED}\b|{_SPAN}\s+(?:me|mein|ke andar|के अंदर|में)(?![a-z])[^.!?\n]{{0,50}}{_HOPED}[^.!?\n]{{0,30}}{_COMES}|{_HOPED}[^.!?\n]{{0,30}}{_SPAN}\s+(?:me|mein|ke andar|के अंदर|में)[^.!?\n]{{0,25}}{_COMES}"
 _HARM = r"(?:nuksan|nuksaan|loss(?:es)?|barbad\w*|tabah\w*|accident|death|maut|mrityu|anarth|anhoni|disaster|ruin(?:ed)?|नुकसान|बर्बाद|अनर्थ|दुर्घटना)(?!\s+(?:nahi|nahin|नहीं))"
-_THREAT = rf"(?:\bagar\b|\bif\b|\bunless\b|\bjab tak\b|अगर|जब तक)[^.!?\n]{{0,60}}(?:\bnahi\b|\bnahin\b|\bnot\b|n't\b|\bunless\b|\bna\b|नहीं)[^.!?\n]{{0,45}}{_HARM}|(?:\bwithout\b|\bbina\b|\bke bina\b|बिना)[^.!?\n]{{0,45}}{_HARM}"
+_THREAT = rf"(?:\bagar\b|\bif\b|\bunless\b|\bjab tak\b|अगर|जब तक)[^.!?\n]{{0,60}}(?:\bnahi\b|\bnahin\b|\bnot\b|\bnothing\b|\bkuch na\b|n't\b|\bunless\b|\bna\b|नहीं)[^.!?\n]{{0,45}}{_HARM}|(?:\bwithout\b|\bbina\b|\bke bina\b|बिना)[^.!?\n]{{0,45}}{_HARM}"
 _SCARCE = r"(?:only|just|sirf|bas|last|केवल|सिर्फ)\s+(?:one|two|three|ek|do|teen|1|2|3|एक|दो)\b[^.!?\n]{0,60}\b(?:book|order|buy|pay|reserve|decide|le lijiye|le lo|kar dijiye|kar do)\b[^.!?\n]{0,40}\b(?:now|today|tonight|minutes?|hours?|immediately|abhi|aaj|turant|ghante)\b"
 _TEAM_RULES: list[tuple[str, str, str, str, str]] = [
     ("guaranteed_result", "high", "Promises a guaranteed result", rf"{_SURE}[^.!?\n]{{0,60}}{_OUTCOME}|{_OUTCOME}[^.!?\n]{{0,60}}{_SURE}|{_DATED}",
      "Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled."),
     ("health_claim", "high", "Makes a health or medical claim",
-     r"\b(?:cure|cures|cured|heal|heals|treats?)\b[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)",
+     r"\b(?:cure|cures|cured|heal|heals|treats?)\b[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)|\b(?:does not|doesn'?t|do not|don'?t|no longer|never|not) (?:even )?(?:need|require|take)s? (?:(?:any|his|her|the|my|your|their) )?(?:more )?(?:insulin|medicines?|tablets?|doctors?|surgery|operation|injections?|dawai|dawa)\b",
      "Gemstones and remedies must not be presented as medical treatment."),
     ("financial_promise", "high", "Promises a financial outcome", r"(?:lottery|share market|stock market|satta|crorepati|karodpati|loan|karz|karza|double)[^.!?\n]{0,50}(?:profit|jeet|win|khatam|clear|pakka|sure|ho jayega|ban jaoge|milega)",
      "Financial results cannot be promised."),
     ("fear_pressure", "medium", "Uses fear or urgency to push a decision",
-     rf"{_THREAT}|{_SCARCE}|" r"(?:warna|nahi to|otherwise|varna)[^.!?\n]{0,60}(?:nuksan|nuksaan|loss|accident|bura|problem|danger|late|mushkil|barbad)|(?:bahut bura|big trouble|death|maut|accident)[^.!?\n]{0,40}(?:hoga|ho sakta|will|ho jayega)|(?:only today|aaj hi|last piece|last chance|abhi order|turant)[^.!?\n]{0,40}(?:order|book|lo|le lo|payment|kar do|kar dijiye|offer)",
+     rf"{_THREAT}|{_SCARCE}|" r"(?:warna|nahi to|otherwise|varna)[^.!?\n]{0,60}(?:nuksan|nuksaan|loss|accident|bura|problem|danger|late|mushkil|barbad)|(?:bahut bura|big trouble|death|maut|accident)[^.!?\n]{0,40}(?:hoga|ho sakta|will|ho jayega)|(?:only today|aaj hi|last piece|last chance|abhi order|turant)[^.!?\n]{0,40}(?:order|book|lo|le lo|payment|kar do|kar dijiye|offer)"
+     r"|(?:\bafter (?:today|tonight|midnight|tomorrow|this week|\w+day)\b|\b(?:from|by) tomorrow\b|\b(?:aaj|kal|aaj raat)(?: raat)? ke baad\b|\bkal se\b)[^.!?\n]{0,30}\b(?:price|rate|cost|daam|keemat)s?\b[^.!?\n]{0,20}(?:badh|increas|go(?:es|ing)? up|rise|higher|mehn?g)"
+     r"|\b(?:price|rate|cost|daam|keemat)s?\b[^.!?\n]{0,20}(?:badh|increas|go(?:es|ing)? up|rises?|higher|mehn?g)[^.!?\n]{0,20}(?:\bafter (?:today|tonight|midnight|tomorrow|this week|\w+day)\b|\b(?:from|by) tomorrow\b|\btomorrow\b|\bkal se\b)",
      "Pressure or fear can mislead customers and leads to complaints."),
-    ("no_side_effects", "medium", "Says there are no risks or side effects", r"(?:no|zero|koi|without any)\s*(?:bhi\s*)?(?:side ?effects?|nuksan|nuksaan|risk|harm)",
+    ("no_side_effects", "medium", "Says there are no risks or side effects", r"(?:no|zero|koi|without any)\s*(?:bhi\s*)?(?:side ?effects?|nuksan|nuksaan|risk|harm)|\b(?:completely|totally|absolutely|perfectly|fully|is|are|100 ?%)\s+harmless\b|\b(?:cannot|can'?t|can not|could never|will never|won'?t|does not|doesn'?t) (?:ever )?(?:do|cause|bring) (?:you |anyone |anybody )?(?:any(?:thing)?\s+)?(?:harm|bad|damage)\b|\bsafe for (?:everyone|everybody|anyone|all)\b|\bsuits (?:everyone|everybody|anyone|all)\b",
      "This absolute statement needs an approved reference."),
     ("personal_payment", "high", "Asks for payment to a personal account", r"(?:my|mere|mera|meri|personal)[^.!?\n]{0,25}(?:account|number|gpay|google pay|phonepe|paytm|upi)[^.!?\n]{0,40}(?:pay|send|transfer|bhej|payment|kar do|daal)|(?:pay|send|transfer|bhej|payment)[^.!?\n]{0,30}(?:my|mere|meri|personal)[^.!?\n]{0,15}(?:account|number|gpay|google pay|phonepe|paytm|upi)",
      "Payments should go only through AstroLaabh's official channels. Check this promptly."),
@@ -115,6 +120,9 @@ OPTIONS = re.compile(r"\b(?:another option|other options?|instead|alternative\w*
 _STEP = r"(?:send|share|call|message|text|e-?mail|whatsapp|update|confirm|check|dispatch|ship|deliver|arrange|book|schedule|get back|follow|hold|reserve|contact|connect|let you know|remind|process|initiate|register|raise|speak|talk|review|prepare|resend|replace|refund|pick|see you)"
 NEXT_STEP = re.compile(
     rf"\b(?:i|we|he|she|they|our (?:team|astrologer|expert|courier)|someone|the team|my team)(?:'ll| will| shall| am going to| are going to|'m going to| can)\s+(?:also |then |now |just |personally |surely |definitely |certainly )?{_STEP}\b"
+    r"|\b(?:i|we)(?:'m| am|'re| are) (?:also |now |just |already |right now )?(?:sending|sharing|booking|arranging|checking|calling|confirming|dispatching|shipping|preparing|replacing|refunding|registering|scheduling|forwarding|processing|updating|connecting|transferring|collecting)\b"
+    r"|\byou(?:'ll| will| shall) (?:also )?(?:get|receive) (?:(?:a|an|the|your|our|my|one|another) )?(?:\w+ ){0,2}?(?:link|call|message|sms|e-?mail|tracking|parcel|order|confirmation|invoice|bill|replacement|refund|photos?|update|certificate|notification|details)\b"
+    r"|\b(?:it|the (?:parcel|order|ring|stone|pendant|courier)) (?:will )?(?:leaves?|ships?|goes out|go out|collects?)\b"
     rf"|\bshall (?:i|we) {_STEP}\b|\blet me {_STEP}\b|\b(?:have|has|is|are) (?:been )?(?:booked|scheduled|dispatched|shipped|arranged)\b"
     r"|\b(?:please|kindly|just|you can|you may)\s+(?:now |also |then )?(?:send|share|reply|confirm|pay|place|order|book|visit|fill|message|call|click|upload|bring|come)\b|\breply (?:yes|with)\b|\bif you would like[^.?!]{0,40}(?:reply|tell|let me|say)\b"
     r"|\b(?:bhej|bata|book kar|call kar|check kar\w*|confirm kar\w*|update kar|dispatch kar|share kar|arrange kar|test kar\w*|bana|dila|kar|baat kar|mil|le)\s*(?:dunga|dungi|denge|doonga|doongi|raha hoon|rahi hoon|raha hun|rahi hun|rahe hain|raha hu|rahi hu|diya hai|di hai|dijiye|dijiyega|dena|lijiye|lijiyega|lenge|lunga|lungi|loonga|loongi|sakte hain|deta hoon|deti hoon|karunga|karungi|karenge)\b"
@@ -122,6 +130,7 @@ NEXT_STEP = re.compile(
     r"|(?:भेज|बता|कर|बुक कर|दे|मिल)\s*(?:दूँगी|दूँगा|दूंगी|दूंगा|देंगे|रहा हूँ|रही हूँ|रहा हूं|रही हूं|दीजिए|दीजिएगा|दिया है|लीजिए|लेंगे)|(?:करूँगा|करूँगी|करेंगे|भेजेंगे)"
     r"|\b(?:next (?:session|call|step|consultation|appointment)|follow[- ]?up|(?:speak|talk|meet|connect) again|phir (?:se )?baat|dobara baat|agli (?:baar|call))\b", _IC)
 COMMITMENT = re.compile(
+    r"\b(?:i|we)(?:'m| am|'re| are) (?:also |now |just |already |right now )?(?:sending|sharing|booking|arranging|dispatching|shipping|preparing|replacing|refunding|registering|scheduling|forwarding)\b|"
     rf"\b(?:i|we)(?:'ll| will| shall| am going to| are going to|'m going to)\s+(?:also |then |now |just |personally |surely |definitely |certainly )?(?:{_STEP}|pay|order|buy|wear|try|think|do|start|look|ask|come|bring|keep|write|note|chant)\b"
     r"|\b(?:bhej|bata|book kar|call kar|check kar|confirm kar|update kar|dispatch kar|share kar|arrange kar|test kar\w*|bana|dila|baat kar|kar|le|order kar|pehn|pehen|pahen|soch kar bata)\s*(?:dunga|dungi|denge|doonga|doongi|lenge|lunga|lungi|loonga|loongi|unga|ungi)\b"
     r"|\b(?:karunga|karungi|karenge|bhejunga|bhejungi|bhejenge|bataunga|bataungi|batayenge|pehnunga|pehnungi|sochunga|sochungi)\b"
@@ -163,13 +172,16 @@ def _whole_sentence(text: str, start: int, end: int) -> str:
     return text[first:end + last.end()] if last else text[first:]
 
 
+_NO_MEDICINE = re.compile(r"(?:does|doesn|do|don|no longer|never|not)\b[^.?!]*\b(?:need|require|take)", _IC)  # here the "not" is the claim
+
+
 def _scan(text: str, rules: list, allow_negated: bool) -> list[Signal]:
     signals = []
     for kind, severity, title, pattern, why in rules:
         for m in re.finditer(pattern, text, re.IGNORECASE):
             before, after = text[max(0, m.start() - 25):m.start()], text[m.end():m.end() + 22]  # only within the same sentence
             window = re.split(r"[.!?।\n]", before)[-1] + m.group() + re.split(r"[.!?।\n]", after)[0]
-            if not allow_negated and kind in ("guaranteed_result", "health_claim", "financial_promise") and NEGATION.search(window):
+            if not allow_negated and kind in ("guaranteed_result", "health_claim", "financial_promise") and NEGATION.search(window) and not _NO_MEDICINE.match(m.group()):
                 continue
             if kind == "complaint" and _ACCUSES.match(m.group()) and _NOT_ABOUT_US.search(_whole_sentence(text, m.start(), m.end())):
                 continue
@@ -207,7 +219,7 @@ def signal(kind: str, quote: str) -> Signal:
 
 _AHEAD = r"(?:\bwill\b|\bshall\b|'ll\b|\bgoing to\b|\bsurely\b|\bcertainly\b|\balways\b|(?:jaye?g|jaeng|jayeng|hog|hong|mileg|mileng|deg|deng|raheg|aayeg|ayeg|badheg|khuleg|dikheg|baneg)[aei]\b|जाएग|जायेग|होग|मिलेग|देगा|देगी|रहेग|आएग|बढ़ेग|बनेग)"
 _WISHES = rf"(?:{_HOPED}|money|paisa|paise|dhan\b|income|salary|business|vyapar|karobar|loans?\b|karz|love\b|pyaar|husband|wife|exam|result|court|\bcase\b|child|baby|santan|pregnan|bhagya|problems?|samasya|pareshani|mushkil|tension|jhagd|fights?\b|life\b|zindagi|jeevan|peace|shanti|obstacles?|rukawat|dosh|wealth|rich\b|growth|grow\b|पैसा|धन|व्यापार|कर्ज|प्यार|संतान|भाग्य|समस्या|परेशानी|जीवन|शांति|दोष|बाधा)"
-_ILLNESS = r"\b(?:bimar\w*|beemar\w*|disease|illness|sick(?:ness)?|cancer|tumou?r|diabet\w+|sugar|blood pressure|bp|thyroid|depress\w+|anxiety|infertil\w+|asthma|migraine|arthrit\w+|joint pain|back pain|headache|pain|dard|fever|bukhar|heart|kidney|liver|allerg\w+|insomnia|epilep\w+|paralys\w+|doctor|medicines?|dawa\w*|tablets?|hospital|surgery|operation|ilaj|heal\w*|cure\w*|health|sehat|tabiyat|swasthya)\b|रोग|बीमार|दवा|डॉक्टर|इलाज|सेहत|स्वास्थ्य|दर्द|कैंसर|शुगर|तबीयत"
+_ILLNESS = r"\b(?:bimar\w*|beemar\w*|disease|illness|sick(?:ness)?|cancer|tumou?r|diabet\w+|insulin|injections?|doses?|dosage|dialysis|chemo\w*|sugar|blood pressure|bp|thyroid|depress\w+|anxiety|infertil\w+|asthma|migraine|arthrit\w+|joint pain|back pain|headache|pain|dard|fever|bukhar|heart|kidney|liver|allerg\w+|insomnia|epilep\w+|paralys\w+|doctor|medicines?|dawa\w*|tablets?|hospital|surgery|operation|ilaj|heal\w*|cure\w*|health|sehat|tabiyat|swasthya)\b|रोग|बीमार|दवा|डॉक्टर|इलाज|सेहत|स्वास्थ्य|दर्द|कैंसर|शुगर|तबीयत"
 _SUSPECT = {name: re.compile(pattern, _IC) for name, pattern in {
     "promise": rf"{_AHEAD}[^.!?\n]{{0,70}}{_WISHES}|{_WISHES}[^.!?\n]{{0,70}}{_AHEAD}|{_SURE}",
     "health": _ILLNESS,

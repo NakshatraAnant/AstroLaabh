@@ -20,7 +20,7 @@ INSTRUCTIONS = {
 TIMES = {"morning": "Morning", "evening": "Evening", "bath": "after bathing"}
 _WEAR = re.compile(r"wear|worn|pehn|pahen|pehen|dhaaran|dharan|ring|angoothi|anguthi|locket|pendant|ungli|finger|पहन|धारण|अंगूठी", re.IGNORECASE)
 _DURATION = re.compile(r"trial|try|test|wear|pehn|pahen|tak|continue|lagatar|continuous|for|के लिए|तक", re.IGNORECASE)
-_AGAINST = re.compile(r"(?:mat|na|nahi|nahin|never|don't|do not|should not|shouldn't|avoid|not)\s+(?:\w+\s+){0,3}(?:pehn|pahen|pehen|wear|dhaaran|dharan|recommend|suggest)|(?:pehn|pahen|pehen|dhaaran|dharan)\w*\s+(?:mat|nahi|nahin)|avoid|(?:मत|नहीं)\s*पहन|पहन\S*\s*(?:मत|नहीं)", re.IGNORECASE)
+_AGAINST = re.compile(r"\b(?:mat|na|nahi|nahin|never|don't|do not|should not|shouldn't|avoid|not)\s+(?:\w+\s+){0,3}(?:pehn|pahen|pehen|wear|dhaaran|dharan|recommend|suggest)|(?:pehn|pahen|pehen|dhaaran|dharan)\w*\s+(?:mat|nahi|nahin)|avoid|(?:मत|नहीं)\s*पहन|पहन\S*\s*(?:मत|नहीं)", re.IGNORECASE)
 _OR = re.compile(r"\b(?:or|ya|either|phir)\b|या|/", re.IGNORECASE)
 
 
@@ -84,6 +84,9 @@ _RITUALS = {
     "Lakshmi puja": r"la(?:k|x)shmi puja|लक्ष्मी पूजा", "Shani puja": r"shani (?:puja|shanti)|शनि पूजा", "Havan": r"ha[vw]an|homam|yagya|हवन", "Light a diya": r"(?:light|jala\w*)\s+(?:a |one |ek )?(?:\w+ )?(?:diya|deepak|lamp)|(?:diya|deepak)\s+jala\w*|दीपक|दीया",
     "Offer water to the Sun": r"water to the sun|surya\w*\s+(?:dev\s+)?(?:ko\s+)?(?:jal|arghya)|arghya|सूर्य को (?:जल|अर्घ्य)", "Puja": r"\b(?:puja|pooja)\b|पूजा",
 }
+# "Mangal shanti puja", "Rahu shanti": a ritual for a planet keeps the name of the planet
+_RITUALS = {f"{name} shanti puja": rf"\b(?:{said})(?:\s+(?:dosh|dosha|graha?))?\s+(?:(?:shanti|nivaran)(?:\s+(?:ki\s+)?(?:puja|pooja|path))?|puja|pooja)\b" for name, said in {
+    "Mangal": "mangal|mars", "Rahu": "rahu", "Ketu": "ketu", "Guru": "guru|brihaspati|jupiter", "Budh": "budh|mercury", "Shukra": "shukra|venus", "Surya": "surya", "Chandra": "chandra"}.items()} | _RITUALS
 _FAST = re.compile(r"\b(?:fast(?:ing|s)?|vrat|upvas|upwas)\b|व्रत|उपवास", re.IGNORECASE)
 _GIVE = re.compile(r"\b(?:donate|feed)\s+((?:[a-z]+\s+){0,3}?[a-z]+)(?=\s+(?:on|to|every|in|at|for|as|once|daily|also)\b|\s*[.,;!?]|\s*$)|((?:[a-z]+\s+){1,3}?)(?:ka |ki |ke )?(?:daan|dan)\b(?!\w)|([\u0900-\u097f]+(?:\s+[\u0900-\u097f]+)?)\s+(?:का )?दान", re.IGNORECASE)
 _YANTRA = re.compile(r"((?:[a-z]+\s+)?yantra)\b|यंत्र", re.IGNORECASE)

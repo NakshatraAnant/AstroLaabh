@@ -154,7 +154,7 @@ _NUMERAL = re.compile(r"\d(?:[\d,]*\d)?(?:\.\d+)?|[\u0966-\u096f]+")
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 # "do" (do), "ek" (a), "saat" (sat) and "one" are ordinary words too. Alone they only count right before something that is counted.
 _AMBIGUOUS = {fold(w) for w in ("do", "saat", "one", "ek", "एक", "दो")}
-_COUNTED = re.compile(r"\s*(?:-\s*)?(?:(?:working|business|calendar|hi|ही)\s+)?(?:days?|din(?:on|o)?|weeks?|hafte|hafton|hafta|months?|mahine|mahino|mahina|years?|saal|hours?|ghante|minutes?|ratt?i|carats?|kairat|mala|times|baar|percent|दिन|दिनों|हफ्ते|हफ्ता|महीने|महीना|साल|घंटे|रत्ती|कैरेट|माला|बार)(?![a-z])", re.IGNORECASE)
+_COUNTED = re.compile(r"\s*(?:-\s*)?(?:(?:working|business|calendar|kaam ?kaaji|kaam ke|hi|ही)\s+)?(?:days?|din(?:on|o)?|weeks?|hafte|hafton|hafta|months?|mahine|mahino|mahina|years?|saal|hours?|ghante|minutes?|ratt?i|carats?|kairat|mala|times|baar|percent|दिन|दिनों|हफ्ते|हफ्ता|महीने|महीना|साल|घंटे|रत्ती|कैरेट|माला|बार)(?![a-z])", re.IGNORECASE)
 _ONCE = re.compile(r"\s*(?:days?|din|baar|times?|दिन|बार)(?![a-z])", re.IGNORECASE)  # "ek din" is some day, "ek baar" is once
 
 

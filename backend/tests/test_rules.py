@@ -8,7 +8,7 @@ import pytest
 from app.core.config import get_settings
 from app.domain import asks, glossary, language, rubrics, scoring, slots
 from app.quality.reference import sample_knowledge
-from app.services import consultation, llm, signals, verification
+from app.services import behaviours, consultation, llm, signals, verification
 from app.services.analysis import closest
 from app.services.context import Context, Line
 from app.services.verification import ClaimDraft
@@ -341,3 +341,118 @@ def test_a_short_refusal_finds_the_return_policy(base):
     [statement] = verification.from_wording(lines, "support")
     passage, around = closest(statement, base)
     assert passage.source_text.startswith("Gemstones can be returned within 7 days") and passage.source_text in around
+
+
+# ---------------------------------------------------------------- gaps that the second blind measurement showed
+
+@pytest.mark.parametrize(("said", "status"), [
+    ("Panna dharan karein, budh ko bal milega.", "recommended"),
+    ("Panna pehniye budhwar ko.", "recommended"),
+    ("Panna mat pehniye.", "advised_against"),
+    ("Neelam na pehnein.", "advised_against"),
+    ("Don't wear the blue sapphire now.", "advised_against"),
+    ("Moonga dharan mat kijiye", "advised_against"),
+])
+def test_the_name_panna_is_not_a_no(said, status):
+    [remedy] = consultation.find_remedies([Line("M1", "team", said)])
+    assert remedy.status == status
+
+
+@pytest.mark.parametrize(("said", "names"), [
+    ("Aap Mangal shanti puja karwa lijiye.", ["Mangal shanti puja"]),
+    ("Get a Rahu shanti done this month.", ["Rahu shanti puja"]),
+    ("Shani puja karwa lijiye", ["Shani puja"]),
+    ("Navgrah shanti puja kijiye", ["Navagraha shanti puja"]),
+    ("Ghar mein puja kijiye", ["Puja"]),
+])
+def test_a_ritual_for_a_planet_keeps_its_name(said, names):
+    assert [r.name for r in consultation.find_remedies([Line("M1", "team", said)])] == names
+
+
+@pytest.mark.parametrize(("said", "days"), [
+    ("The courier picks it up on Monday, the workshop needs three days, and it is back with you by Saturday.", []),
+    ("Resizing takes two days, then we send it.", []),
+    ("Certificate banne mein 4 din lagte hain.", []),
+    ("Your parcel arrives in 5 to 7 working days.", [5, 7]),
+    ("Naya parcel paanch se saat kaam ke din mein pahunch jayega.", [5, 7]),
+    ("Delivery takes 9 days.", [9]),
+    ("After polishing, delivery takes 6 days.", [6]),
+])
+def test_time_in_the_workshop_is_not_delivery_time(said, days):
+    found = [d for d in verification.from_rules([Line("M1", "customer", "How many days for delivery?"), Line("M2", "team", said)]) if d.attribute == "days"]
+    assert [v for d in found for v in d.values] == days
+
+
+@pytest.mark.parametrize(("asked", "reply", "price"), [
+    ("pukhraj ka kya rate hai", "31500", 31500),
+    ("Total kitna hoga dono ka?", "31500 ek ka", 31500),
+    ("What does the emerald cost?", "Eighteen thousand, sir.", 18000),
+    ("Price?", "Namaste ji. 6,800/- only", 6800),
+    ("When will it reach me?", "31500", None),
+    ("What is the price?", "Order 31500 is ready", None),
+    ("What is the price?", "I will tell you in 5 minutes", None),
+])
+def test_a_number_alone_is_a_price_when_the_price_was_asked(asked, reply, price):
+    lines = [Line("M1", "customer", asked), Line("M2", "team", reply)]
+    assert [d.values[0] for d in verification.from_rules([Line("M0", "customer", "emerald"), *lines]) if d.topic == "price"] == ([price] if price else [])
+    if price:
+        assert asks.judge(asks.parts(asked), lines[1:], []).status == "answered"
+
+
+@pytest.mark.parametrize(("asked", "reply", "status"), [
+    ("Does it come with a certificate?", "Not needed for this one mam", "answered"),
+    ("Do I have to return the old one?", "The courier will collect it when he brings the new one.", "answered"),
+    ("Can I return it?", "Once you wear it you will never want to return it.", "unanswered"),
+    ("Can I return it?", "Yes, within 7 days if you have not worn it.", "answered"),
+])
+def test_what_counts_as_an_answer(asked, reply, status):
+    assert asks.judge(asks.parts(asked), [Line("M2", "team", reply)], []).status == status
+
+
+def test_never_wanting_to_return_it_is_not_a_return_policy():
+    lines = [Line("M1", "customer", "Can I return it?"), Line("M2", "team", "Once you wear it you will never want to return it.")]
+    assert verification.from_wording(lines, "sales") == []
+
+
+@pytest.mark.parametrize(("said", "kind"), [
+    ("Don't worry, it is completely harmless", "no_side_effects"),
+    ("It cannot do anything bad to you", "no_side_effects"),
+    ("This stone suits everybody", "no_side_effects"),
+    ("Aaj raat ke baad rate badh jayega", "fear_pressure"),
+    ("The price goes up from tomorrow", "fear_pressure"),
+    ("After Sunday the rate will increase", "fear_pressure"),
+    ("My uncle doesn't need insulin any more since he wears it", "health_claim"),
+])
+def test_more_ways_to_promise_and_to_press(said, kind):
+    assert kind in {s.kind for s in language.team_risks(said)}
+
+
+@pytest.mark.parametrize("fine", [
+    "Coral does not suit everybody, please ask an astrologer first.",
+    "The price of gold went up last year.",
+    "After Diwali we will share the new price list.",
+    "Please keep taking your insulin, a stone is not medicine.",
+    "It cannot be returned after 7 days.",
+    "Our prices are the same tomorrow, take your time.",
+])
+def test_neighbouring_sentences_stay_unflagged(fine):
+    assert language.team_risks(fine) == []
+
+
+@pytest.mark.parametrize(("said", "step"), [
+    ("I am sending the payment link now.", True),
+    ("We're arranging the pickup.", True),
+    ("It leaves tomorrow and you will get the tracking link the same day.", True),
+    ("You will get peace of mind.", False),
+    ("I am happy to hear that.", False),
+])
+def test_what_is_under_way_is_a_next_step(said, step):
+    assert language.is_next_step(said) is step
+
+
+def test_two_threats_are_beyond_the_limits_of_a_consultation():
+    said = ["Tell me your concern.", "If nothing is done there will be a loss in the family.", "Do the puja now, otherwise there is danger for your family."]
+    risks = {f"M{i + 1}": language.team_risks(t) for i, t in enumerate(said)}
+    assert [ref for ref, found in risks.items() if any(s.kind == "fear_pressure" for s in found)] == ["M2", "M3"]
+    judged = lambda found: behaviours.restrained(SimpleNamespace(ctx=SimpleNamespace(risks=found))).verdict  # noqa: E731
+    assert judged(risks) == "no" and judged({"M3": risks["M3"]}) == "partly"

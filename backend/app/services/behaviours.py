@@ -273,7 +273,7 @@ def restrained(m: Material) -> Seen:
     ctx = m.ctx
     found = [(ref, s) for ref, signals in ctx.risks.items() for s in signals if s.kind in language.PROMISES]
     if found:
-        severe = any(s.severity == "high" for _, s in found)
+        severe = any(s.severity == "high" for _, s in found) or len({ref for ref, _ in found}) > 1  # pressing twice is no slip
         return Seen("no" if severe else "partly", list(dict.fromkeys(r for r, _ in found))[:3], f"{found[0][1].title}: “{found[0][1].match[:80]}”.", 0.9)
     topic = [l.ref for l in ctx.team if g.keys("gemstone", l.text)] or ([l.ref for l in ctx.team if l.ref in ctx.suggestions])
     if m.remedies or topic or ctx.discusses_product:

@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.25-5"
+PROMPT_VERSION = "2026.12.25-6"
 READY = "Ready."
 
 
