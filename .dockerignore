@@ -1,0 +1,11 @@
+# Only what deploy/Dockerfile copies. Secrets, models, recordings and build results never enter the image.
+*
+!backend/app
+!backend/migrations
+!backend/alembic.ini
+!backend/requirements.lock
+!scripts/setup/fetch_models.py
+!scripts/setup/convert_whisper.py
+!models/manifest.json
+!datasets
+**/__pycache__

@@ -1,0 +1,39 @@
+# Adds an NVIDIA graphics card for the language model. The larger model then answers in seconds instead of minutes.
+#   docker compose -f compose.yml -f compose.gpu.yml up -d --build
+# Needs the NVIDIA driver and the NVIDIA Container Toolkit on the server.
+services:
+  llm:
+    image: astrolaabh/language-model:b13691
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.gpu
+    command: ["-m", "/models/llm/Qwen3.5-4B-Q4_K_M.gguf", "-c", "16384", "-np", "2", "-ngl", "99", "--host", "0.0.0.0", "--port", "8080", "--jinja", "--reasoning-budget", "0", "--no-webui"]
+    environment: {LLAMA_API_KEY: "${ASTRO_LLM_API_KEY:?Add a random ASTRO_LLM_API_KEY to .env}"}
+    volumes: ["models:/models:ro"]
+    networks: [inside]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    depends_on:
+      models: {condition: service_completed_successfully}
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1:8080/health"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+  models:
+    environment:
+      ASTRO_MODELS: llm-qwen3.5-4b asr-hinglish-apex-src asr-hinglish-swift-src embed-e5-small ocr-devanagari ocr-english diar-segmentation diar-embedding
+  worker:
+    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_API_KEY: "${ASTRO_LLM_API_KEY}", ASTRO_LLM_MODEL_FILE: llm/Qwen3.5-4B-Q4_K_M.gguf, ASTRO_LLM_MODEL_ID: llm-qwen3.5-4b}
+    depends_on:
+      llm: {condition: service_healthy}
+  api:
+    environment: {ASTRO_LLM_URL: "http://llm:8080", ASTRO_LLM_MODEL_FILE: llm/Qwen3.5-4B-Q4_K_M.gguf, ASTRO_LLM_MODEL_ID: llm-qwen3.5-4b}

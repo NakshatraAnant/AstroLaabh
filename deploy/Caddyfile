@@ -1,0 +1,20 @@
+# HTTPS for the app. With a real domain name the certificate is requested and renewed by itself.
+{
+	admin off
+	email {$ASTRO_CONTACT}
+}
+
+{$ASTRO_DOMAIN} {
+	{$ASTRO_TLS}
+	encode zstd gzip
+	request_body {
+		max_size 8MB # recordings arrive in parts of 4 MB
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy api:8000 {
+		header_up X-Forwarded-For {remote_host}
+		transport http {
+			response_header_timeout 120s
+		}
+	}
+}

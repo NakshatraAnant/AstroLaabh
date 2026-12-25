@@ -1,0 +1,25 @@
+name: Keep the results
+description: Puts the logs, pictures and reports of this run on a branch of their own, so that everybody can read them without signing in. Only made-up test data is ever in there.
+inputs:
+  name: {description: Name of the branch below results/, required: true}
+  token: {description: Token with the right to write to this repository, required: true}
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      with:
+        path: ${{ runner.temp }}/results
+    - shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+        NAME: ${{ inputs.name }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/results" && cd "$RUNNER_TEMP/results"
+        printf 'Results of the workflow "%s" for commit %s.\nRun: %s/%s/actions/runs/%s\n' "$GITHUB_WORKFLOW" "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" > ABOUT.txt
+        git init -q -b results
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git config http.extraheader "Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)"
+        git add -A
+        git commit -q -m "Results for ${GITHUB_SHA:0:7}"
+        git push -q --force "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "HEAD:refs/heads/results/$NAME"

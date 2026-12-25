@@ -1,0 +1,148 @@
+# The production setup on one server. Start with:
+#   ./new-secrets.sh your-domain.example admin@your-domain.example "Admin Name"
+#   docker compose up -d --build
+# docs/DEPLOYMENT_GUIDE.md explains every step, updates and the way back.
+name: astrolaabh
+
+x-app: &app
+  image: astrolaabh/server:1.0.0
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  env_file: [server.env]
+  networks: [inside]
+  read_only: true
+  tmpfs: ["/tmp:size=256m"]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+  logging: &logging
+    driver: local
+    options: {max-size: 20m, max-file: "5"}
+
+services:
+  db:
+    image: postgres:16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+    env_file: [database.env]
+    volumes:
+      - database:/var/lib/postgresql/data
+      - ./db/roles.sh:/docker-entrypoint-initdb.d/10-roles.sh:ro
+    networks: [inside]
+    shm_size: 256m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-U", "postgres", "-d", "astrolaabh"] # over the network, so not before the first setup is done
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  # Brings the tables up to date, then creates the roles, the scoring rubrics and the first administrator.
+  prepare:
+    <<: *app
+    env_file: [server.env, database.env]
+    command: ["sh", "-c", "alembic upgrade head && exec python -m app.seed --admin-email \"$$ASTRO_ADMIN_EMAIL\" --admin-name \"$$ASTRO_ADMIN_NAME\""]
+    environment:
+      ASTRO_ADMIN_EMAIL: ${ASTRO_ADMIN_EMAIL}
+      ASTRO_ADMIN_NAME: ${ASTRO_ADMIN_NAME}
+    volumes: ["runtime:/srv/.runtime", "files:/data"]
+    depends_on:
+      db: {condition: service_healthy}
+    restart: "no"
+
+  # Downloads the AI models once and checks each file.
+  models:
+    <<: *app
+    command: ["sh", "-c", "exec python /srv/scripts/setup/fetch_models.py --folder /models --only $$ASTRO_MODELS"]
+    environment:
+      ASTRO_MODELS: ${ASTRO_MODELS:-llm-qwen3.5-2b asr-hinglish-apex-src asr-hinglish-swift-src embed-e5-small ocr-devanagari ocr-english diar-segmentation diar-embedding}
+    networks: [outside]
+    volumes: ["models:/models"]
+    restart: "no"
+
+  api:
+    <<: *app
+    command: ["python", "-m", "app.server", "--host", "0.0.0.0", "--port", "8000", "--behind-proxy", "--proxy-address", "172.28.5.0/24"]
+    networks: [inside, outside] # outside only for Google sign-in, when it is set up
+    volumes: ["runtime:/srv/.runtime", "files:/data", "models:/models:ro"]
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/ready', timeout=4)"]
+      interval: 20s
+      timeout: 6s
+      retries: 3
+      start_period: 40s
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "app.worker.runner"]
+    networks: [inside, outside] # outside only to import Google Meet recordings, when that is set up
+    volumes: ["runtime:/srv/.runtime", "files:/data", "models:/models:ro"]
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+      models: {condition: service_completed_successfully}
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "-m", "app.worker.runner", "--check"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+      start_period: 60s
+
+  # A checked backup every day. Copy the folder to another place as well, see the runbook.
+  backup:
+    <<: *app
+    env_file: [server.env, database.env]
+    command: ["sh", "-c", "while true; do python -m app.backup create --folder /backups --keep $$KEEP || echo 'BACKUP FAILED'; sleep 86400; done"]
+    environment:
+      KEEP: ${ASTRO_BACKUPS_KEPT:-14}
+    volumes: ["runtime:/srv/.runtime", "files:/data:ro", "backups:/backups"]
+    depends_on:
+      prepare: {condition: service_completed_successfully}
+
+  proxy:
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    environment:
+      ASTRO_DOMAIN: ${ASTRO_DOMAIN}
+      ASTRO_CONTACT: ${ASTRO_CONTACT}
+      ASTRO_TLS: ${ASTRO_TLS:-}
+    ports: ["80:80", "443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "certificates:/data"]
+    networks: [inside, outside]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    depends_on:
+      api: {condition: service_healthy}
+    restart: unless-stopped
+    logging: *logging
+
+  # Optional virus scanner, about 2 GB of memory: docker compose --profile virus-scan up -d
+  # Then add ASTRO_CLAMAV_HOST=clamav to server.env and restart the api.
+  clamav:
+    image: clamav/clamav:stable@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    profiles: [virus-scan]
+    networks: [inside, outside]
+    volumes: ["signatures:/var/lib/clamav"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    logging: *logging
+
+networks:
+  inside:
+    internal: true # no way in or out except through the proxy
+    ipam:
+      config: [{subnet: 172.28.5.0/24}]
+  outside:
+
+volumes:
+  database:
+  files:
+  runtime:
+  models:
+  backups:
+  certificates:
+  signatures:

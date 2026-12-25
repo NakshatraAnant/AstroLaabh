@@ -1,0 +1,152 @@
+# Runs after every push: server tests, app tests, a release build and the container setup.
+# Nothing here uses customer data or secrets. All conversations and voices in the tests are made up.
+# Logs and pictures of the last run are on the branch results/checks.
+name: Checks
+
+on:
+  push:
+    branches: [main, "claude/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: "1"
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  server:
+    name: Server tests (${{ matrix.part }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: chats, tests: test_whatsapp_flow.py test_uploads.py test_auth.py}
+          - {part: consultations, tests: test_consultation_flow.py test_analytics.py test_admin.py test_app_samples.py test_reference.py}
+          - {part: knowledge, tests: test_knowledge.py test_worker.py test_google_meet.py test_demo_backup.py}
+          - {part: recordings, tests: test_recordings.py, speech: true}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with:
+          models: ocr-devanagari ocr-english ${{ matrix.speech && 'asr-hinglish-swift-src diar-segmentation diar-embedding' || '' }}
+      - name: Run the tests
+        working-directory: backend
+        run: ../.toolchain/venv/bin/python -m pytest --durations=8 $(printf 'tests/%s ' ${{ matrix.tests }}) 2>&1 | tee "$RUNNER_TEMP/server-${{ matrix.part }}.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "server-${{ matrix.part }}", path: "${{ runner.temp }}/server-${{ matrix.part }}.log", if-no-files-found: ignore, retention-days: 14}
+
+  code:
+    name: Code and package checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with: {database: "false"}
+      - name: Code style and security rules
+        working-directory: backend
+        run: ../.toolchain/venv/bin/python -m ruff check --config pyproject.toml app migrations tests ../scripts ../datasets/tools 2>&1 | tee "$RUNNER_TEMP/code.log"
+      - name: Known security problems in packages
+        # CVE-2026-137940: only Pillow's ImageMath, which this product does not use. No fixed version exists yet.
+        run: .toolchain/venv/bin/python -m pip_audit --requirement backend/requirements.lock --disable-pip --progress-spinner off --ignore-vuln CVE-2026-137940 2>&1 | tee "$RUNNER_TEMP/packages.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: code, path: "${{ runner.temp }}/*.log", if-no-files-found: ignore, retention-days: 14}
+
+  app:
+    name: App tests (${{ matrix.part }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: parts, tests: "--tests *NetworkTest --tests *UploadTest --tests *SmallPartsTest --tests *SamplesTest"}
+          - {part: screens, tests: "--tests *ScreensTest"}
+          - {part: buttons, tests: "--tests *ButtonsTest*"}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/android
+      - name: Run the tests
+        working-directory: android
+        run: set -f; ./gradlew --console=plain :app:testDebugUnitTest ${{ matrix.tests }} 2>&1 | tee "$RUNNER_TEMP/app.log"
+      - name: Collect logs and pictures
+        if: always()
+        run: |
+          mkdir -p out && cp "$RUNNER_TEMP/app.log" out/ || true
+          cp -r android/app/build/screens out/ 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: "app-${{ matrix.part }}", path: out, if-no-files-found: ignore, retention-days: 14}
+
+  build:
+    name: Release build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/android
+      - name: Make a key that exists only for this run
+        run: |
+          password="$(openssl rand -hex 16)"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/check.jks" -storepass "$password" -keypass "$password" -alias check -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Check build"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=check\nkeyPassword=%s\n' "$RUNNER_TEMP/check.jks" "$password" "$password" > "$RUNNER_TEMP/signing.properties"
+      - name: Build the release app
+        working-directory: android
+        run: ./gradlew --console=plain -Pastro.signing="$RUNNER_TEMP/signing.properties" :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Check the code of the app
+        working-directory: android
+        run: ./gradlew --console=plain :app:lintRelease 2>&1 | tee "$RUNNER_TEMP/lint.log"
+      - name: Collect logs and reports
+        if: always()
+        run: |
+          mkdir -p out && cp "$RUNNER_TEMP"/*.log out/ || true
+          cp android/app/build/reports/lint-results-release.txt android/app/build/reports/lint-results-release.html out/ 2>/dev/null || true
+          ls -l android/app/build/outputs/apk/release > out/apk.txt 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: build, path: out, if-no-files-found: ignore, retention-days: 14}
+
+  containers:
+    name: Container setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - name: Start the test server as the deployment guide describes, use it, back it up and restore it
+        run: bash deploy/check.sh 2>&1 | tee "$RUNNER_TEMP/containers.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: containers, path: "${{ runner.temp }}/containers.log", if-no-files-found: ignore, retention-days: 14}
+
+  results:
+    name: Keep the results
+    needs: [server, code, app, build, containers]
+    if: always() && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/results
+        with: {name: checks, token: "${{ github.token }}"}

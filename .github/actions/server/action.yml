@@ -1,0 +1,48 @@
+name: Prepare the server
+description: Installs the pinned packages, the chosen models and a private test database
+inputs:
+  models: {description: Names from models/manifest.json, default: ""}
+  database: {description: Start PostgreSQL, default: "true"}
+  language-model: {description: Install llama.cpp, default: "false"}
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      with:
+        version: 0.14.0
+        enable-cache: true
+        cache-dependency-glob: backend/requirements-dev.lock
+    - name: Install the packages
+      shell: bash
+      run: |
+        uv venv --python 3.12 .toolchain/venv
+        uv pip install --python .toolchain/venv/bin/python --require-hashes -r backend/requirements-dev.lock
+    - name: Keep downloaded models
+      if: inputs.models != ''
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          models/asr
+          models/diar
+          models/embed
+          models/llm
+          models/ocr
+          models/tts
+        key: models-${{ hashFiles('models/manifest.json', 'scripts/setup/convert_whisper.py') }}-${{ inputs.models }}
+    - name: Fetch and check the models
+      if: inputs.models != ''
+      shell: bash
+      run: .toolchain/venv/bin/python scripts/setup/fetch_models.py --only ${{ inputs.models }}
+    - name: Install llama.cpp
+      if: inputs.language-model == 'true'
+      shell: bash
+      run: |
+        curl -fsSL --retry 4 -o "$RUNNER_TEMP/llama.tar.gz" https://github.com/ggml-org/llama.cpp/releases/download/b13691/llama-b13691-bin-ubuntu-x64.tar.gz
+        echo "da24a3feb72fefded66cdf2f5ba6c397bcd859836ab17a051cf8606a58c2a532  $RUNNER_TEMP/llama.tar.gz" | sha256sum --check
+        mkdir -p .toolchain/llama && tar -xzf "$RUNNER_TEMP/llama.tar.gz" -C .toolchain/llama --strip-components=1
+        echo "ASTRO_LLAMA_SERVER=$PWD/.toolchain/llama/llama-server" >> "$GITHUB_ENV"
+    - name: Start PostgreSQL
+      if: inputs.database == 'true'
+      shell: bash
+      working-directory: backend
+      run: ../.toolchain/venv/bin/python -m app.localenv start-db
