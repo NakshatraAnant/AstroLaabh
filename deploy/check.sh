@@ -65,6 +65,10 @@ for _ in $(seq 40); do curl -fsSk https://localhost/ready > /dev/null 2>&1 && br
 curl -fsSk https://localhost/ready; echo
 docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.CPUPerc}}'
 
+step "Another administrator, for the case that the last one has lost the password"
+compose run --rm -T prepare python -m app.seed --admin-email second-admin@example.com --admin-name "Second Admin"
+[ "$(sql "select count(*) from users where role_id = 'admin'")" = 2 ] && echo "There are two administrators now"
+
 step "The worst case: a new, empty server, and only the saved secrets and one backup are left"
 messages() { sql "select count(*) from utterances"; }
 before="$(messages)"

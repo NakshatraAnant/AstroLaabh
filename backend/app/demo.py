@@ -2,6 +2,7 @@
 
     python -m app.demo load                     needs a running server and worker (scripts\\start.ps1)
     python -m app.demo load --only wa02,ca01    chosen ones
+    python -m app.demo export --to folder       writes the results of the samples as files: text, reports, summaries
     python -m app.demo clear                    deletes all sample conversations again
 
 Every person, message and recording is invented, and everything is marked as sample data, which the app shows and
@@ -75,6 +76,10 @@ class Phone:
             audit.record(s, "auth.login", actor=user.email, actor_id=user.id, entity_type="user", entity_id=user.id, by="sample data setup")
 
     def __call__(self, method: str, path: str, body=None, **more):
+        answer = self.send(method, path, body, **more)
+        return answer.json() if answer.content else None
+
+    def send(self, method: str, path: str, body=None, **more) -> httpx.Response:
         for _ in range(60):
             answer = self.http.request(method, API + path, headers={"Authorization": f"Bearer {self.tokens['access_token']}"}, **({"json": body} if body is not None else {}), **more)
             if answer.status_code == 401 and path != "/auth/logout":
@@ -88,7 +93,7 @@ class Phone:
         if answer.status_code >= 400:
             error = answer.json().get("error", {}) if "json" in answer.headers.get("content-type", "") else {}
             raise Refused(answer.status_code, error.get("code", "error"), error.get("message", answer.text[:200]), error.get("details"))
-        return answer.json() if answer.content else None
+        return answer
 
     def upload(self, name: str, data: bytes) -> str:
         found = self("POST", "/uploads", {"file_name": name, "size": len(data)})
@@ -303,6 +308,47 @@ def _by_time(items: list[dict], lines: list[dict]) -> dict[str, str]:
     return {speaker: roles.get(max(found, key=found.get), "unknown") for speaker, found in shared.items()}
 
 
+# ---------------------------------------------------------------- results as files
+
+def export(http: httpx.Client, folder: Path, target: Path, say=print) -> int:
+    """Writes what this server made of each analysed sample: the text it read, the internal report and the customer's summary."""
+    from .services.reports import clock, customer_text
+
+    names = {json.loads((folder / "whatsapp" / f"{n}.json").read_text("utf-8"))["title"]: (n, f"whatsapp/{n}.txt") for n in CHATS}
+    names |= {title: (files[0], ", ".join(f"screenshots/{f}.png" for f in files)) for title, files, *_ in PICTURES}
+    names |= {title: (n, next(f"{where}/{f.name}" for where in ("audio", "calls") for f in (folder / where).glob(f"{n}.*") if f.suffix != ".json")) for n, _, _, title, *_ in TALKS}
+    who, rows, model = Phone(http, "demo.manager@example.com"), [], None
+    found = [c for c in who("GET", "/conversations?demo=true&status=analysed&limit=100")["items"] if c["title"] in names]
+    for c in sorted(found, key=lambda c: names[c["title"]][0]):
+        name, source = names[c["title"]]
+        place, path = target / name, f"/conversations/{c['id']}"
+        place.mkdir(parents=True, exist_ok=True)
+        lines = [f"{m_['ref']}  {clock(m_['start_ms']) or m_['time_text'] or ''}  {m_['speaker'] or 'Unknown speaker'} ({m_['role']}): {m_['text']}" + (f"   [{', '.join(m_['flags'])}]" if m_["flags"] else "") for m_ in who("GET", f"{path}/messages")["items"]]
+        (place / "text-as-read.txt").write_text("\n".join([c["title"], "Sample data: invented people.", "", *lines, ""]), "utf-8")
+        (place / "internal-report.pdf").write_bytes(who.send("GET", f"{path}/internal-report.pdf").content)
+        card, made = who("GET", f"{path}/analysis"), ["text-as-read.txt", "internal-report.pdf"]
+        model = card["produced_by"]["model"] or "fixed rules only"
+        if c["type"] == "consultation":
+            summary = who("GET", f"{path}/customer-report")
+            if summary["status"] == "approved":
+                (place / "customer-summary.pdf").write_bytes(who.send("GET", f"/customer-reports/{summary['id']}/pdf").content)
+                (place / "customer-summary.txt").write_text(who("GET", f"/customer-reports/{summary['id']}/text")["text"] + "\n", "utf-8")
+                made += ["customer-summary.pdf", "customer-summary.txt"]
+            else:
+                points = [f"- {x['message']}" for x in summary["checks"]]
+                (place / "customer-summary-draft.txt").write_text("\n".join(["DRAFT. Not approved, so the app does not let anybody share it.", "", customer_text(summary["content"]), "", "Points to check before approval:", *(points or ["- none"]), ""]), "utf-8")
+                made.append("customer-summary-draft.txt")
+        score = "no overall score" if card["overall_score"] is None else f"{card['overall_score']:.1f}"
+        rows.append(f"| {name} | {c['title']} | `datasets/{source}` | {score} | {card['evidence_coverage']:.0f}% | " + ", ".join(f"[{f}]({name}/{f})" for f in made) + " |")
+        say(f"  {name}  {c['title']}: {score}")
+    head = ["# What the system made of the samples", "", f"Written by `python -m app.demo export` on {date.today():%d %B %Y}. Version {get_settings().app_version}, language model: {model}.",
+            "Every person, message and recording is invented. The results are not: they are exactly what the server produced, mistakes included.", "", "| Sample | Title | Input | Score | Evidence for | Results |", "|---|---|---|---|---|---|"]
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "README.md").write_text("\n".join([*head, *rows, ""]), "utf-8")
+    who("POST", "/auth/logout")
+    return len(rows)
+
+
 def clear() -> int:
     """Deletes the sample conversations with their files, transcripts and reports. Real conversations are never touched."""
     from .services import pipeline
@@ -328,9 +374,10 @@ def connect(address: str) -> httpx.Client:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("action", choices=["load", "clear"])
+    parser.add_argument("action", choices=["load", "export", "clear"])
     parser.add_argument("--server", default="https://127.0.0.1:8443")
     parser.add_argument("--only")
+    parser.add_argument("--to", type=Path, help="folder for the results")
     args = parser.parse_args()
     if get_settings().environment == "production":
         raise SystemExit("Sample data belongs on a test server, not on the production server.")
@@ -342,6 +389,11 @@ def main() -> None:
             http.get("/ready").raise_for_status()
         except httpx.HTTPError as problem:
             raise SystemExit(f"The server does not answer at {args.server}. Start it with scripts\\start.ps1. ({type(problem).__name__})") from problem
+        if args.action == "export":
+            if not args.to:
+                raise SystemExit("Give the folder: python -m app.demo export --to results")
+            print(f"{many(export(http, Path(get_settings().datasets_dir), args.to), 'result', 'results')} written to {args.to}")
+            return
         loader = Loader(http, Path(get_settings().datasets_dir), set(args.only.split(",")) if args.only else None, lambda text: print(text, flush=True))
         loader.run()
         loader.close()

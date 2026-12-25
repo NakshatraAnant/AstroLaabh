@@ -60,6 +60,19 @@ def test_samples_are_loaded_and_marked(samples, as_):
     assert [f for f in flagged if f["status"] == "escalated"]
 
 
+def test_results_can_be_written_as_files(samples, http, tmp_path):
+    assert demo.export(http, get_settings().datasets_dir, tmp_path, lambda _: None) == 6
+    overview = (tmp_path / "README.md").read_text("utf-8")
+    assert "fixed rules only" in overview and all(f"| {n} |" in overview for n in ("wa01", "wa02", "wa05", "wa15", "ca03", "ca07"))
+    for file in re.findall(r"\]\(([^)]+)\)", overview):
+        assert (tmp_path / file).stat().st_size > 100, file
+    assert (tmp_path / "wa02" / "internal-report.pdf").read_bytes().startswith(b"%PDF")
+    assert "M1 " in (tmp_path / "wa02" / "text-as-read.txt").read_text("utf-8")
+    draft = (tmp_path / "ca03" / "customer-summary-draft.txt").read_text("utf-8")  # waits for approval, so it is only a draft
+    assert draft.startswith("DRAFT. Not approved") and "score" not in draft.lower()
+    assert not (tmp_path / "ca03" / "customer-summary.pdf").exists() and not (tmp_path / "wa01" / "customer-summary-draft.txt").exists()
+
+
 def test_a_second_run_adds_nothing(samples, http):
     again = demo.Loader(http, get_settings().datasets_dir, {"wa01", "ca03"}, lambda text: None)
     again.run()

@@ -73,3 +73,26 @@ def test_unapproved_claim_goes_to_an_expert_and_back(as_, worker, knowledge):
     assert decided["expert_decision"] == "incorrect" and decided["status"] == waiting[0]["status"]  # the automatic result stays visible
     assert any(f["kind"] == "correct_statement" for f in employee.get(f"/follow-ups?conversation_id={c}")["items"])
     employee.put(f"/claims/{waiting[0]['id']}/decision", {"decision": "correct", "reason": "I am sure"}, 403)
+
+
+def test_a_scanned_page_is_read_and_marked():
+    """A page without selectable text, a little crooked and noisy, like from an office scanner."""
+    import io
+
+    import numpy as np
+    import pypdfium2 as pdfium
+    from PIL import Image
+
+    from app.core.config import get_settings
+    from app.services import ingest
+    from app.services.ocr import engine
+
+    original = (get_settings().datasets_dir / "knowledge" / "sample_new_arrivals_guide.pdf").read_bytes()
+    page = pdfium.PdfDocument(original)[0].render(scale=2).to_pil().convert("L").rotate(0.6, fillcolor=250)
+    noisy = np.asarray(page, dtype=float) + np.random.default_rng(3).normal(0, 7, (page.height, page.width))
+    scan = io.BytesIO()
+    Image.fromarray(np.clip(noisy, 0, 255).astype("uint8")).save(scan, "PDF", resolution=144)
+
+    read, typed = ingest.ingest(scan.getvalue(), ".pdf", ocr=engine.text), ingest.ingest(original, ".pdf")
+    assert len(typed.facts) == 11 and len(read.facts) == 11
+    assert any("is a scan" in str(i) for i in read.issues) and not any("is a scan" in str(i) for i in typed.issues)
