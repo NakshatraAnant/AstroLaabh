@@ -1,0 +1,27 @@
+[0;93m2026-12-26 07:57:29.743662777 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+al01, 59 min  3540.0 s  word errors 564/8666, by sound 310  details lost ['weight_ratti 4', 'weight_ratti 4', 'price 90000', 'weight_ratti 4', 'count 108']  not said ['days 1', 'days 1', 'price 0', 'count 8', 'days 1', 'days 1', 'days 1', 'days 1']  speakers 2/2 100%  unclear 0/0 wrongly 0  0.40x  2245 MB
+{
+ "model": "hinglish-apex",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": true
+ },
+ "measured_at": "2026-12-26 08:22",
+ "recordings": 1,
+ "minutes": 59.0,
+ "word_error_rate": 6.5,
+ "word_error_rate_by_sound": 3.6,
+ "details_kept_percent": 95.7,
+ "details_total": 117,
+ "details_not_said": 8,
+ "speaker_right_percent": 100.0,
+ "speaker_count_right": 1,
+ "start_error_median_s": 0.19,
+ "start_error_p90_s": 0.32,
+ "unclear_found_percent": null,
+ "clear_flagged_percent": 0.0,
+ "real_time_factor": 0.4,
+ "peak_memory_mb": 2245
+}

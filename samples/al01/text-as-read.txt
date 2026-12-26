@@ -1,0 +1,197 @@
+Long consultation with Sunita
+Sample data: invented people.
+
+M1  0:00  Speaker 1 (team): Namaste sunita ji, this is aachaary dev from AstroLaabh. Can you hear me clearly?
+M2  0:06  Unknown speaker (unknown): [unclear speech]   [unclear, speaker_unknown]
+M3  0:07  Speaker 2 (customer): Namaste aachaary ji. Yes, I can hear you very well.
+M4  0:12  Speaker 1 (team): Before we begin, this call is being recorded so that our team can send you a written summary. Is that all right with you?
+M5  0:21  Speaker 2 (customer): Yes, that is fine. Please record it.
+M6  0:25  Speaker 1 (team): Thank you. Then tell me what is on your mind today?
+M7  0:29  Speaker 2 (customer): Acharya ji, I run a small tailoring shop in Jaypur. For almost 2 years the business has been going down. Earlier 5 girls were working with us and now there are only 2.
+M8  0:41  Speaker 1 (team): I see, since when exactly did the trouble start?
+M9  0:46  Speaker 2 (customer): It started after Diwali 2 years ago. First my biggest customer stopped ordering, a school that took all its uniform from us. Then the rent went up.
+M10  0:57  Speaker 1 (team): Was there a fight with the school or did they just stop?
+M11  1:00  Speaker 2 (customer): No fight at all. The old principal retired and the new one gave the work to somebody else. Tell me when will the school order from us again?
+M12  1:10  Speaker 1 (team): I will look at that carefully and come back to it at the end. First, I want to understand everything. Did you take a loan in this time?
+M13  1:20  Speaker 2 (customer): Yes, that is my biggest tension. We took a loan of 4 lakh rupees for new machines. The installment is 11000 every month and some months I cannot pay on time.
+M14  1:32  Speaker 1 (team): That is a heavy load. Is the loan in your name or in your husband's name?
+M15  1:38  Speaker 2 (customer): It is in my name. My husband works in a private company and his salary runs the house.
+M16  1:45  Speaker 1 (team): Alright, and how is everybody's health at home?
+M17  1:49  Speaker 2 (customer): My husband has had blood pressure since last year. He takes a tablet every morning. My mother in law is old but she is fine.
+M18  1:58  Speaker 1 (team): Let me repeat what I understood so that nothing is missed. The sharp has been losing work for 2 years, the installment is difficult and you worry about your husband's health. Is there anything else?
+M19  2:12  Speaker 2 (customer): 1 more thing, my daughter Kaviya finished school in March. She wants to study fashion design and my husband wants her to take commerce. There is an argument at home every evening.
+M20  2:25  Speaker 1 (team): Good that you told me. We will talk about Kaviya as well. Now please give me your date of birth, the time and the place.
+M21  2:35  Speaker 2 (customer): Fourteenth of August, nineteen eighty two, at six forty in the morning in ajmer.
+M22  2:40  Speaker 1 (team): Fourteenth of August, nineteen eighty two, six forty in the morning ajmer. Please wait a moment while I open the chart.
+M23  2:49  Speaker 2 (customer): Yes, please take your time.
+M24  2:51  Speaker 1 (team): So, your ascendant is Leo. People with this ascendant work hard and they do not like to ask others for help. Do you recognize yourself in that?
+M25  3:03  Speaker 2 (customer): Yes, completely. My sister always says that I should ask for help earlier.
+M26  3:08  Speaker 1 (team): Your sister is right. Now look at Mercury,
+M27  3:13  Speaker 1 (team): for your ascendant Mercury looks after income and savings. In your chart, Mercury is weak because it stands very close to the sun.
+M28  3:23  Speaker 2 (customer): What does that mean for the shop?
+M29  3:25  Speaker 1 (team): It means that money comes but it does not stay. Agreements get delayed and people forget the pay. Does that match what you see?
+M30  3:36  Speaker 2 (customer): Exactly. 2 customers have not paid me since July. 1 of them is a Boutique and she owes me 32000 rupees.
+M31  3:44  Speaker 1 (team): Do you write a bill for every order?
+M32  3:47  Speaker 2 (customer): Honestly, no. With old customers, I only write it in my notebook.
+M33  3:52  Speaker 1 (team): Then please start with bills from today. The best remedy for Mercury is clean paper work. Mercury is the planet of accounts, of writing and of clear speech.
+M34  4:05  Speaker 2 (customer): That I can do. My daughter can make a bill format on the computer.
+M35  4:09  Speaker 1 (team): Very good. Since October of last year, you are also in a period of sahrani. Saran brings delay but saran also rewards steady work.
+M36  4:21  Speaker 2 (customer): Is saran bad for me? Everybody cares me with saran.
+M37  4:26  Speaker 1 (team): Now there is no net to be afraid. Saran asks for discipline. It becomes difficult only when we cut corners.
+M38  4:35  Speaker 2 (customer): Last year I also did a puja for the shop. The priest took twenty one thousand rupees and nothing changed.
+M39  4:42  Speaker 1 (team): Which puja was it?
+M40  4:44  Speaker 2 (customer): He called it a puja for saran. It went on for 3 hours and we did not understand much of it.
+M41  4:51  Speaker 1 (team): A puja is good when you know why you do it, but it does not replace the work in the shop. I will not ask you to repeat it.
+M42  5:00  Speaker 2 (customer): Thank you. Also had the feeling that he only wanted the money.
+M43  5:05  Speaker 1 (team): Let us look forward. You said that 2 girls are working with you now. Are they good?
+M44  5:12  Speaker 2 (customer): Very good. One of them, mina, has been with me for 9 years. The other one is still learning.
+M45  5:20  Speaker 1 (team): Do you pay them on time?
+M46  5:22  Speaker 2 (customer): Always. I pay them first and only then I look up what is left for me.
+M47  5:27  Speaker 1 (team): That is a good habit and saron likes exactly that. Saron stands for the people who work for us.
+M48  5:35  Speaker 2 (customer): I did not know that.
+M49  5:37  Speaker 1 (team): When you treat them well, this period will treat you well. If you can, give them something sweet on Saturdays.
+M50  5:44  Speaker 2 (customer): We already drink tea together every Saturday after closing.   [overlapping_speech]
+M51  5:48  Speaker 1 (team): Then keep that. What kind of work brings you the most money at the moment?
+M52  5:54  Speaker 2 (customer): Blouses and alterations. Alterations are small but people pay at once. Uniforms were big but the school paid only after 60 days.
+M53  6:05  Speaker 1 (team): So the small work gives you cash and the big work makes you wait. Do you see the pattern?
+M54  6:11  Speaker 2 (customer): Yes, now that you say it.
+M55  6:13  Speaker 1 (team): For the next months put the small work first. Hang a board outside that says alterations in 1 day.
+M56  6:21  Speaker 2 (customer): 1 day is possible. We have the machines for it.   [overlapping_speech]
+M57  6:25  Speaker 1 (team): Then the machines that you bought with the loans start to earn. At the moment they stand still, don't they?
+M58  6:32  Speaker 2 (customer): Two of them stand still, yes. It hurts me to look at them every morning.
+M59  6:37  Speaker 1 (team): Would it be possible to rent out one machine or to sell it?
+M60  6:42  Speaker 2 (customer): I never thought about renting. A woman in our street makes curtains at home, maybe she would take it.
+M61  6:48  Speaker 1 (team): Ask her this week. Even two thousand rupees every month helps with the installment.
+M62  6:55  Speaker 2 (customer): Another astrologer told me to wear a blue sapphire at once. He said that otherwise my husband will have an accident. I could not sleep for a week.
+M63  7:06  Speaker 1 (team): I am sorry that you are frightened like this. I see nothing of that kind in your chart and nobody should scare you into buying a stone.
+M64  7:14  Speaker 2 (customer): So I should not wear the blue sapphire.
+M65  7:16  Speaker 1 (team): I do not recommend a blue sapphire for you. It belongs to siren, and siren and the sun are not friends. The sun is the lord of your ascendant, so this stone would not suit you.
+M66  7:30  Speaker 2 (customer): I am so relieved. He was also asking for ninetys000 rupees.
+M67  7:35  Speaker 1 (team): Please keep that money for your installments.
+M68  7:38  Speaker 2 (customer): Already were a red coral that my mother gave me on my right hand. Should I keep wearing the coral together with other stones?
+M69  7:46  Speaker 1 (team): Tell me on which days is your shop open?
+M70  7:49  Speaker 2 (customer): Every day except Tuesday. Tuesday.
+M71  7:52  Speaker 1 (team): Good. Keep Wednesday for new customers and new agreements. Wednesday is the day of mercy and it supports you.
+M72  8:01  Speaker 2 (customer): Alright, I will remember that. Wednesday for new work.
+M73  8:06  Speaker 1 (team): Now to the stone. I recommend an emerald for you, which we call panna. The reason is that the emerald belongs to Mercury, and Mercury rules your income and your savings. When Mercury is supported, you decide more calmly about money, and your talks with customers become easier.
+M74  8:26  Speaker 2 (customer): Panna is the green stone, isn't it?
+M75  8:29  Speaker 1 (team): Yes, the green one. You do not need a big stone. About 4, ratti is enough for you.
+M76  8:37  Speaker 2 (customer): And what if I cannot afford it now?
+M77  8:39  Speaker 1 (team): Then there is another way that costs almost nothing. Give green father to a cow on Wednesdays and say the mantra of mercuriy. Begin with that and buy the stone later if you wish.
+M78  8:53  Speaker 2 (customer): That is good to hear. I was afraid that everything depends on an expensive stone.
+M79  8:58  Speaker 1 (team): It does not. A stone is only a support. Now, if you wear it, have it set in silver and wear it on the little finger of your right hand.
+M80  9:09  Speaker 2 (customer): Silver little finger right hand. I am wiring it down.   [overlapping_speech]
+M81  9:14  Speaker 1 (team): Put it on for the first time on a Wednesday morning after your bath. Before that, keep it in raw milk and Ganga water for ten minutes.
+M82  9:24  Speaker 2 (customer): And is there a mantra for it?
+M83  9:26  Speaker 1 (team): Yes.
+M84  9:28  Unknown speaker (unknown): [unclear speech]   [unclear, speaker_unknown]
+M85  9:31  Speaker 1 (team): 108 times before you put it on.
+M86  9:33  Speaker 2 (customer): Can you say once more please?
+M87  9:36  Speaker 1 (team): Om bum buddhai namah, slowly, one hundred and eighth times. Our team will also send it to you in writing.
+M88  9:45  Speaker 2 (customer): Thank you. Aachaary ji, main thoda Hindi mein bolo. Kuch baaten Hindi mein aasaan lagti hai.
+M89  9:52  Speaker 1 (team): Haan haan, bilkul. Jaise aapko theek lage.
+M90  9:57  Speaker 2 (customer): Dukaan ke baare mein poochna bataya tha. Kya mujhe dukaan ki jagah badal deni chahiye?
+M91  10:03  Speaker 1 (team): Abhi jagah mat badlie. March tak wahi rahie kyonki naya kharcha loan ko aur bhaari kar dega.
+M92  10:11  Speaker 2 (customer): Theek hai. Log kahte hain ki mera counter galat disha mein hai. Counter dakshin ki taraf hai.
+M93  10:19  Speaker 1 (team): Counter ko thoda ghooma dijiye taaki aap baithate samay poorv ki taraf dekhen. Ismen koi kharcha nahi hai.
+M94  10:27  Speaker 2 (customer): Yeh to main kal hi kar doongi.
+M95  10:29  Speaker 1 (team): Aur dukaan mein subah sabse pehle saphai kijiye, phir diya jalaie. Man shaant rahta hai aur din accha shuroo hota hai.
+M96  10:39  Speaker 2 (customer): Diya to main roz jalaati hoon. Mere pati kahte hain ki online kaam bhi shuroo karo. Kya yeh sahi samay hai?
+M97  10:47  Speaker 1 (team): Haan, online kaam ke lie accha samay hai, lekin chhota shuroo kijiye. Pehle sirf paanch design rakhiye aur dekhiye ki log kya kharidte hain.
+M98  10:58  Speaker 2 (customer): Kaavya phoron bahut acchi leti hai. Woh madad kar sakti hai.
+M99  11:03  Speaker 1 (team): Bahut badhiya Ghar ka ek aur vyakti saath aa jae to aapka bojh kam hoga.
+M100  11:10  Speaker 2 (customer): Aur ek baat, meri saheli mere saath partnership karna chahti hai. Kya mujhe partner banaana chahiye?
+M101  11:19  Speaker 1 (team): Is saal partnership mat kijiye. Aapki kundli mein saajhedaari ka ghar abhi kamzor hai. Pehle akele hisaab theek kijiye.
+M102  11:30  Speaker 2 (customer): Accha to main usko mana kar deti hoon.
+M103  11:33  Speaker 1 (team): Mana pyaar se kijiye. Usko kehiye ki ek saal baad baat karenge.
+M104  11:39  Speaker 2 (customer): Shaadi ka season aa raha hai. Kya mujhe zyada kapda pehle se kharid lena chahiye?
+M105  11:46  Speaker 1 (team): Udhaar par kapda mat kharidie. Jitna order aae utna hi kapda lijiye.
+M106  11:53  Speaker 2 (customer): Lekin baad mein kapda mahanga ho jaata hai.
+M107  11:55  Speaker 1 (team): Thoda mahanga chalega par naya karj nahi chalega. Customer se aadha paisa pehle le lijiye.
+M108  12:04  Speaker 2 (customer): Aadha paisa pehle. Log bura maan jayenge.
+M109  12:08  Speaker 1 (team): Nahi maanenge agar aap pyaar se samajhaenge. Badi dukaan wale bhi advance lete hain.
+M110  12:16  Speaker 2 (customer): Haan, butik wale to poora paisa pehle lete hain.
+M111  12:19  Speaker 1 (team): Aapka kaam accha hai to aapko sharmaana nahi chahiye.
+M112  12:24  Speaker 2 (customer): Theek hai, is season se advance loongi.
+M113  12:26  Speaker 1 (team): Aur ek chhoti si parchi par likhakar dijiye ki kitna paisa mila aur kitna baaki hai.
+M114  12:33  Speaker 2 (customer): Kaavya se ek receipt book banwa loongi.
+M115  12:36  Speaker 1 (team): Bilkul sahi. Isse aapka hisaab bhi saaf rahega.
+M116  12:41  Speaker 2 (customer): Theek hai, online. Woh kab tak khatm hoga?
+M117  12:46  Speaker 1 (team): Dekhiye, agle saal August tak aapka poora loan utar jayega. Yeh meri guarantee hai.
+M118  12:52  Speaker 2 (customer): Sach mein, phir to main bahut khush ho jaoongi.
+M119  12:57  Speaker 1 (team): Lekin kisht taan par dijiye. Har mahine ki das taarikh se pehle paisa alag rakh dijiye.
+M120  13:05  Speaker 2 (customer): Haan yeh main karoongi. Mere pati ke BP ke lie bhi koi stone hota hai kya?
+M121  13:10  Speaker 1 (team): BP ke lie stone par bharosa mat kijiye. Davai chalti rahegi aur doctor jo bole wahi karna hai.
+M122  13:19  Speaker 2 (customer): Theek hai davai band nahi karenge.
+M123  13:21  Speaker 1 (team): Namak kam kijiye aur roz subah saath mein thoda ghoomne jaiye. Yeh aap donon ke lie accha hai.
+M124  13:30  Speaker 2 (customer): Haan, doctor ne bhi yahi bola bataya tha.   [overlapping_speech]
+M125  13:32  Speaker 1 (team): Good, now let us talk about your daughter. When was kaviya born?
+M126  13:39  Speaker 2 (customer): Second of May 2009 at 4 in the afternoon in jaypur.
+M127  13:44  Speaker 1 (team): Thank you. 1 moment. In kaviya's chart, Venus is strong and Venus stands for beauty, colors and fabric. Paashan design suits her very well.
+M128  13:57  Speaker 2 (customer): She will be so happy to hear that, but my husband thinks that there is no safe job in it.
+M129  14:02  Speaker 1 (team): His worry is also right, so let her do both. She can study design and she can learn accounts by helping with your bills on Saturday.
+M130  14:13  Speaker 2 (customer): That is a nice idea. Then both of them get what they want.
+M131  14:17  Speaker 1 (team): But please remember that the decision belongs to Kavya. A child can show a talent. It cannot decide for her.
+M132  14:27  Speaker 2 (customer): I understand. I will tell my husband exactly that.
+M133  14:31  Speaker 1 (team): How are her marks at the moment?
+M134  14:34  Speaker 2 (customer): Good in art and English, weak in mathematics. She is afraid of the board exam.
+M135  14:39  Speaker 1 (team): Then let her study mathematics in the morning, when the mind is fresh. And do not compare her with others because that makes the fear bigger.
+M136  14:49  Speaker 2 (customer): You are right, my mother-in-law compares her with her cousin all the time.
+M137  14:53  Speaker 1 (team): Speak to your mother-in-law calmly. The house needs peace in the evening for you as much as for kaviya.
+M138  15:01  Speaker 2 (customer): Yes, come home tired and then the argument begins.
+M139  15:06  Speaker 1 (team): Try this. After dinner, 10 minutes without phone and without television and everybody tells 1 good thing about the day.
+M140  15:15  Speaker 2 (customer): We have never done that. I will try it from the night.
+M141  15:20  Speaker 1 (team): How do you sleep at night?
+M142  15:22  Speaker 2 (customer): Not well. I wake up at 3 and then I count the money in my head.
+M143  15:27  Speaker 1 (team): For how long has it been like that?
+M144  15:30  Speaker 2 (customer): For some month, since the second customer stopped paying.
+M145  15:35  Speaker 1 (team): Put a notebook beside your bed. When you wake up, write the worry down and tell yourself that you will look at it in the morning.
+M146  15:43  Speaker 2 (customer): That sounds so simple.
+M147  15:45  Speaker 1 (team): Simple things are the ones that we really do, and if the bad sleep stays for more than some weeks, please speak to your doctor about it.
+M148  15:54  Speaker 2 (customer): I will. My husband also tells me to go.
+M149  15:57  Speaker 1 (team): Which colors do you wear in the shop?
+M150  16:00  Speaker 2 (customer): Mostly dark blue and black because they do not get dairy.
+M151  16:04  Speaker 1 (team): Light green is good for Mercury. You do not have to change everything. A small green cloth on the cutting table is enough.
+M152  16:13  Speaker 2 (customer): I have so much green fabric left from the uniform. I can use that.
+M153  16:19  Speaker 1 (team): You see, what was left over becomes useful again.
+M154  16:23  Speaker 2 (customer): You make me laugh, aachaary ji. Have not laughed about the shop for a long time.
+M155  16:28  Speaker 1 (team): Laughing is good for you. Do you visit a temple?
+M156  16:33  Speaker 2 (customer): On Tuesday when the shop is closed, we go to the Hanuman temple with the whole family.
+M157  16:39  Speaker 1 (team): Keep that as it is. You do not need to add more temples or more rules.
+M158  16:45  Speaker 2 (customer): Others gave me a list of eleven things that I must do every day.
+M159  16:49  Speaker 1 (team): Too many rules only make you tired. Three things are enough, clean accounts, the matter on Wednesday and peace at home in the evening.
+M160  16:59  Speaker 2 (customer): Three things, that I can remember.
+M161  17:03  Speaker 1 (team): Now do you have any question about the emerald?
+M162  17:06  Speaker 2 (customer): Yes, how much does an emerald like this cost?
+M163  17:10  Speaker 1 (team): I do not know the current price and I do not want the gas. Our team will send you the price on WhatsApp by tomorrow evening.
+M164  17:19  Speaker 2 (customer): And will you get a certificate with it?
+M165  17:22  Speaker 1 (team): Yes, a laboratory certificate comes with the stone and the team will send you a sample of it.
+M166  17:29  Speaker 2 (customer): How long do I have to wait before I feel something?
+M167  17:32  Speaker 1 (team): Give it time. I would look at it again after 3 months. Every person is different, so I cannot tell you a fixed day.
+M168  17:42  Speaker 2 (customer): That sounds honest. The other astrologer promised me a result in 11 days.
+M169  17:48  Speaker 1 (team): Nobody can promise that. Be careful when somebody gives you a number like this.
+M170  17:54  Speaker 2 (customer): Should I fast on Wednesdays as well?
+M171  17:57  Speaker 1 (team): Only if your health allows it and it is not necessary. You stand in the shop the whole day, so please eat properly.
+M172  18:05  Speaker 2 (customer): Good because fasting gives me a headache.   [overlapping_speech]
+M173  18:08  Speaker 1 (team): Then do not fast. Eat something green on Wednesdays instead, for example moong daal.
+M174  18:15  Speaker 2 (customer): That is easy. We cook moong daal every week anyway.
+M175  18:20  Speaker 1 (team): Let me repeat how to wear the stone so that you have it together. An emerald of about 4 ratti, set in gold on the little finger and for the first time on a Wednesday morning.   [check_numbers]
+M176  18:32  Speaker 2 (customer): Set in gold little finger Wednesday morning. Yes, I have it.
+M177  18:37  Speaker 1 (team): You also asked about the school at the beginning. Between February and April, the time is good for new agreements. Go and meet the new principal with 2 sample uniform.
+M178  18:50  Speaker 1 (team): A visit helps more than waiting.
+M179  18:53  Speaker 2 (customer): You mean that I should go there myself?
+M180  18:56  Speaker 1 (team): Yes, go yourself and take a written offer with you, with prices and with a delivery date. The school has the plan before the new session starts.
+M181  19:05  Speaker 2 (customer): I was too proud to go there but you are right I will make an appointment in January.
+M182  19:11  Speaker 1 (team): Very good and ask the Boutique for your thirty two thousand in a friendly letter with a date until when she should pay.
+M183  19:20  Speaker 2 (customer): Can I send that on WhatsApp or does it have to be a paper letter?   [overlapping_speech]
+M184  19:24  Speaker 1 (team): WhatsApp is fine. The important thing is that the amount and the date are written down.
+M185  19:30  Speaker 2 (customer): Alright, I will write it tonight together with Kavya.
+M186  19:35  Speaker 1 (team): So these are the next steps. This Wednesday you begin with the mantra and the green father. By tomorrow evening, our team sends you the price of the emerald and the mantra in writing, and we speak again on the twentieth of January at 11 o'clock.
+M187  19:54  Speaker 2 (customer): Twentieth of January, 11 o'clock. I have written it down.   [overlapping_speech]
+M188  19:59  Speaker 1 (team): Is there anything else that you want to ask me?
+M189  20:02  Speaker 2 (customer): One small thing, can my daughter also wear the emerald ring sometimes?
+M190  20:07  Speaker 1 (team): No, please do not share it. A stone is chosen for one person.
+M191  20:13  Speaker 2 (customer): I understand.
+M192  20:14  Speaker 2 (customer): Thank you very much, aachaary ji. I feel much lighter now.
+M193  20:19  Speaker 1 (team): I am glad. Work steadily, write your bills and look after yourself. Namaste sunita ji.
+M194  20:28  Speaker 2 (customer): Namaste aachaary ji.

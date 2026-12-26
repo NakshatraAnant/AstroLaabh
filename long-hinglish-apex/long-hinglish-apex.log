@@ -1,0 +1,26 @@
+al01  1230.6 s  word errors 197/3014, by sound 105  details lost ['weight_ratti 4']  not said ['days 1', 'days 1']  speakers 2/2 100%  unclear 0/0 wrongly 0  0.31x  2058 MB
+{
+ "model": "hinglish-apex",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": true
+ },
+ "measured_at": "2026-12-26 08:04",
+ "recordings": 1,
+ "minutes": 20.5,
+ "word_error_rate": 6.5,
+ "word_error_rate_by_sound": 3.5,
+ "details_kept_percent": 97.8,
+ "details_total": 46,
+ "details_not_said": 2,
+ "speaker_right_percent": 100.0,
+ "speaker_count_right": 1,
+ "start_error_median_s": 0.19,
+ "start_error_p90_s": 0.31,
+ "unclear_found_percent": null,
+ "clear_flagged_percent": 0.0,
+ "real_time_factor": 0.31,
+ "peak_memory_mb": 2058
+}
