@@ -8,6 +8,7 @@ The files behind the figures in the [testing report](../TESTING_REPORT.md). Each
 |---|---|---|
 | `second-blind-4B`, `-2B`, `-rules-only` | 19 conversations, with the large model, the small model and no language model. **The figures to quote** | Yes |
 | `first-blind-4B`, `-2B`, `-rules-only` | 13 other conversations, one version earlier | Yes |
+| `everyday-sentences-first-time-4B`, `-2B` | 150 single sentences: which promises and complaints are found in wording nobody had prepared for, and what is wrongly flagged | Yes |
 | `speech-held-out-blind-apex`, `-swift`, `-whisper-small` | Six short recordings with three speech models | Yes |
 | `speech-long-20-minutes-apex`, `-swift` | The consultation of 20.5 minutes | Yes |
 | `speech-long-59-minutes-apex`, `-swift` | The same consultation almost three times in a row, to test the greatest length | Yes, for its length |
