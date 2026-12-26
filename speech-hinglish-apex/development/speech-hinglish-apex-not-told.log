@@ -1,0 +1,33 @@
+au01   128.9 s  word errors 20/320, by sound 11  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.33x  2032 MB
+au02    47.4 s  word errors 9/89, by sound 6  details lost ['day saturday', 'gemstone red_coral']  not said -  speakers 1/2 53%  unclear 0/0 wrongly 0  0.31x  2105 MB
+au03    55.8 s  word errors 13/109, by sound 6  details lost -  not said -  speakers 2/2 82%  unclear 0/0 wrongly 2  0.81x  2110 MB
+au04    65.0 s  word errors 44/177, by sound 22  details lost ['weight_ratti 5.25', 'weight_ratti 4.25']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.46x  2114 MB
+au05    27.7 s  word errors 2/52, by sound 1  details lost -  not said -  speakers 2/3 86%  unclear 3/3 wrongly 0  0.74x  2110 MB
+au06    39.1 s  word errors 3/75, by sound 3  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.36x  2114 MB
+au07     4.0 s  word errors 0/6, by sound 0  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  1.40x  2109 MB
+au08    21.5 s  word errors 13/66, by sound 11  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.54x  2114 MB
+{
+ "model": "hinglish-apex",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": false
+ },
+ "measured_at": "2026-12-26 00:24",
+ "recordings": 8,
+ "minutes": 6.5,
+ "word_error_rate": 11.6,
+ "word_error_rate_by_sound": 6.7,
+ "details_kept_percent": 90.9,
+ "details_total": 44,
+ "details_not_said": 0,
+ "speaker_right_percent": 91.0,
+ "speaker_count_right": 6,
+ "start_error_median_s": 0.18,
+ "start_error_p90_s": 2.48,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 2.7,
+ "real_time_factor": 0.47,
+ "peak_memory_mb": 2114
+}

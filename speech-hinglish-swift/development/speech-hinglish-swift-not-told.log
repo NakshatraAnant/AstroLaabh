@@ -1,0 +1,33 @@
+au01   128.9 s  word errors 33/320, by sound 21  details lost ['gemstone yellow_sapphire']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.12x  474 MB
+au02    47.4 s  word errors 7/89, by sound 4  details lost ['day saturday']  not said -  speakers 1/2 54%  unclear 0/0 wrongly 0  0.13x  572 MB
+au03    55.8 s  word errors 56/109, by sound 49  details lost -  not said ['days 5']  speakers 2/2 83%  unclear 0/0 wrongly 0  0.09x  624 MB
+au04    65.0 s  word errors 79/177, by sound 61  details lost ['weight_ratti 5.25', 'weight_ratti 5.25', 'origin zambia', 'weight_ratti 4.25', 'price 18000', 'days 7', 'gemstone emerald']  not said -  speakers 2/2 98%  unclear 0/0 wrongly 0  0.14x  645 MB
+au05    27.7 s  word errors 2/52, by sound 1  details lost -  not said -  speakers 2/3 86%  unclear 3/3 wrongly 0  0.15x  666 MB
+au06    39.1 s  word errors 5/75, by sound 5  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.13x  674 MB
+au07     4.0 s  word errors 0/6, by sound 0  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  0.30x  674 MB
+au08    21.5 s  word errors 16/66, by sound 13  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.14x  762 MB
+{
+ "model": "hinglish-swift",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": false
+ },
+ "measured_at": "2026-12-26 00:19",
+ "recordings": 8,
+ "minutes": 6.5,
+ "word_error_rate": 22.1,
+ "word_error_rate_by_sound": 17.2,
+ "details_kept_percent": 79.5,
+ "details_total": 44,
+ "details_not_said": 1,
+ "speaker_right_percent": 90.8,
+ "speaker_count_right": 6,
+ "start_error_median_s": 0.13,
+ "start_error_p90_s": 2.7,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 0.0,
+ "real_time_factor": 0.13,
+ "peak_memory_mb": 762
+}

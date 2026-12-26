@@ -1,0 +1,31 @@
+ha01    60.1 s  word errors 18/127, by sound 6  details lost -  not said -  speakers 1/2 73%  unclear 0/0 wrongly 0  0.39x  2031 MB
+ha02    58.6 s  word errors 23/146, by sound 14  details lost ['weight_ratti 8', 'weight_ratti 8', 'metal copper']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.29x  2105 MB
+ha03    48.5 s  word errors 20/96, by sound 14  details lost ['gemstone blue_sapphire']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.42x  2111 MB
+ha04    56.6 s  word errors 23/145, by sound 6  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.29x  2113 MB
+ha05    45.8 s  word errors 9/78, by sound 4  details lost -  not said -  speakers 2/3 81%  unclear 2/2 wrongly 0  0.51x  2115 MB
+ha06     9.3 s  word errors 0/22, by sound 0  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  0.62x  2112 MB
+{
+ "model": "hinglish-apex",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": false
+ },
+ "measured_at": "2026-12-26 00:27",
+ "recordings": 6,
+ "minutes": 4.6,
+ "word_error_rate": 15.1,
+ "word_error_rate_by_sound": 7.2,
+ "details_kept_percent": 90.0,
+ "details_total": 40,
+ "details_not_said": 0,
+ "speaker_right_percent": 91.2,
+ "speaker_count_right": 4,
+ "start_error_median_s": 0.19,
+ "start_error_p90_s": 6.88,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 0.0,
+ "real_time_factor": 0.38,
+ "peak_memory_mb": 2115
+}
