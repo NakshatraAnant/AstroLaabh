@@ -1,0 +1,1557 @@
+{
+ "about": "The complete phone test of the delivered app, 26 December 2026: app of commit 08fae6f, server of commit a6b90f8 with the large models, on Android emulators on GitHub's computers. People, products, prices and voices are made up. Pictures and logs of the last run are on the branch results/device (https://github.com/NakshatraAnant/AstroLaabh/actions/runs/51956570194).",
+ "app": {
+  "file": "release/AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c"
+ },
+ "passed": 193,
+ "failed": 0,
+ "runs": [
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "whatsapp",
+   "passed": 26,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 28.3
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 2.0,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 4.8,
+     "remarks": [
+      "visible after 1771 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 21.8
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 30.7
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 17.3
+    },
+    {
+     "step": "Choose a WhatsApp screenshot from the phone",
+     "passed": true,
+     "seconds": 42.0
+    },
+    {
+     "step": "Upload it. The server reads the picture",
+     "passed": true,
+     "seconds": 23.5,
+     "remarks": [
+      "read after 5 s"
+     ]
+    },
+    {
+     "step": "Compare the messages with the picture, side by side",
+     "passed": true,
+     "seconds": 28.9,
+     "remarks": [
+      "6 of 6 messages were read correctly"
+     ]
+    },
+    {
+     "step": "Correct one message by hand",
+     "passed": true,
+     "seconds": 19.3
+    },
+    {
+     "step": "Confirm who wrote the messages on the right",
+     "passed": true,
+     "seconds": 21.5
+    },
+    {
+     "step": "Analyse the conversation",
+     "passed": true,
+     "seconds": 98.1,
+     "remarks": [
+      "analysed after 98 s"
+     ]
+    },
+    {
+     "step": "Read the report card",
+     "passed": true,
+     "seconds": 79.6,
+     "remarks": [
+      "Score 79 of 100, evidence for 85 percent of the rubric",
+      "Evidence for 85% of the rubric",
+      "model: Qwen/Qwen3.5-4B"
+     ]
+    },
+    {
+     "step": "Open all six parameters with their reasons",
+     "passed": true,
+     "seconds": 119.0,
+     "remarks": [
+      "Requirement understanding: Excellent, 5 of 5",
+      "Communication clarity and accuracy: Excellent, 5 of 5",
+      "Product knowledge: Excellent, 5 of 5",
+      "Questions and objection handling: Satisfactory, 3 of 5",
+      "Recommendation explanation: Insufficient context",
+      "Next steps and conversion guidance: Poor, 1 of 5"
+     ]
+    },
+    {
+     "step": "The question at the end, which has no reply in the picture, was found",
+     "passed": true,
+     "seconds": 66.7,
+     "remarks": [
+      "“And how many days for delivery to Pune?”: Unclear",
+      "No reply follows this in the material provided. One may have been sent later.",
+      "risk: Last customer message has no reply"
+     ]
+    },
+    {
+     "step": "Open the messages behind a finding",
+     "passed": true,
+     "seconds": 35.7
+    },
+    {
+     "step": "Assign a follow-up to a colleague",
+     "passed": true,
+     "seconds": 83.7,
+     "remarks": [
+      "The list of follow-ups shows the person"
+     ]
+    },
+    {
+     "step": "The dashboard counts exactly what was analysed",
+     "passed": true,
+     "seconds": 36.7,
+     "remarks": [
+      "“Nothing in the last 30 days”, so “Show all time” was used",
+      "conversations: Score 79 of 100, evidence for 85 percent of the rubric; consultations: No overall score",
+      "WhatsApp chats: 1"
+     ]
+    },
+    {
+     "step": "Look at the analytics and share them as a table",
+     "passed": true,
+     "seconds": 39.8,
+     "remarks": [
+      "shares AstroLaabh analytics.csv"
+     ]
+    },
+    {
+     "step": "Upload an exported chat",
+     "passed": true,
+     "seconds": 54.8,
+     "remarks": [
+      "read after 2 s"
+     ]
+    },
+    {
+     "step": "The order of the chat is kept and the speakers are suggested",
+     "passed": true,
+     "seconds": 43.7,
+     "remarks": [
+      "7 messages in the right order",
+      "Suggested: Team, 95% sure. The name matches a team member."
+     ]
+    },
+    {
+     "step": "Analyse it: a forbidden promise becomes a high risk",
+     "passed": true,
+     "seconds": 137.4,
+     "remarks": [
+      "analysed after 116 s",
+      "Score 39 of 100, evidence for 100 percent of the rubric",
+      "High risk"
+     ]
+    },
+    {
+     "step": "Decide about the risk, with a reason",
+     "passed": true,
+     "seconds": 26.4
+    },
+    {
+     "step": "Read the notifications",
+     "passed": true,
+     "seconds": 13.1
+    },
+    {
+     "step": "Choose a picture with Android's photo picker",
+     "passed": true,
+     "seconds": 25.8,
+     "remarks": [
+      "chosen: 20.png"
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "consultation",
+   "passed": 24,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 37.9
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 2.6,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 5.2,
+     "remarks": [
+      "visible after 1724 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 23.9
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 33.3
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 18.5
+    },
+    {
+     "step": "Choose a recording. Without consent it cannot be uploaded",
+     "passed": true,
+     "seconds": 74.6
+    },
+    {
+     "step": "Upload it. The server writes the transcript",
+     "passed": true,
+     "seconds": 130.4,
+     "remarks": [
+      "read after 115 s",
+      "the recording is 129 s long"
+     ]
+    },
+    {
+     "step": "Read the transcript: times, speakers and unclear passages",
+     "passed": true,
+     "seconds": 41.6,
+     "remarks": [
+      "20 of 20 spoken passages are found, 20 different times are shown",
+      "chips: All 20, Unclear 1"
+     ]
+    },
+    {
+     "step": "Listen to the recording",
+     "passed": true,
+     "seconds": 37.3,
+     "remarks": [
+      "stopped at 0:06 of 2:08"
+     ]
+    },
+    {
+     "step": "Correct the mantra, which the server cannot know",
+     "passed": true,
+     "seconds": 65.9,
+     "remarks": [
+      "heard: Chant on brn brhaspatiya nama, one hundred and eight times on Thursdays. You can also donate chana dal on Thursdays as it is linked with Jupiter."
+     ]
+    },
+    {
+     "step": "Confirm which voice belongs to the astrologer",
+     "passed": true,
+     "seconds": 53.6,
+     "remarks": [
+      "Speaker 1 is the astrologer"
+     ]
+    },
+    {
+     "step": "Analyse the consultation",
+     "passed": true,
+     "seconds": 211.2,
+     "remarks": [
+      "analysed after 209 s",
+      "Score 97 of 100, evidence for 100 percent of the rubric"
+     ]
+    },
+    {
+     "step": "Open all seven parameters with their reasons",
+     "passed": true,
+     "seconds": 81.9,
+     "remarks": [
+      "Understanding customer concerns: Excellent, 5 of 5",
+      "Communication and explanation: Excellent, 5 of 5",
+      "Domain and product knowledge: Excellent, 5 of 5",
+      "Recommendation reasoning: Good, 4 of 5",
+      "Customer questions handling: Excellent, 5 of 5",
+      "Practical instruction clarity: Excellent, 5 of 5",
+      "Next steps and follow-up: Excellent, 5 of 5"
+     ]
+    },
+    {
+     "step": "The recommendation, its reason and the wearing instructions are found",
+     "passed": true,
+     "seconds": 115.5,
+     "remarks": [
+      "Yellow sapphire: Recommended",
+      "reason: “It is the stone of Jupiter and your Jupiter needs strength for career matters”"
+     ]
+    },
+    {
+     "step": "Open the passage behind it, with the recording",
+     "passed": true,
+     "seconds": 7.5
+    },
+    {
+     "step": "Read the internal management report",
+     "passed": true,
+     "seconds": 203.0,
+     "remarks": [
+      "8 required sections, the score and the passages are there",
+      "shares Internal report Career consultation with Anita.pdf"
+     ]
+    },
+    {
+     "step": "Write the separate summary for the customer",
+     "passed": true,
+     "seconds": 36.2,
+     "remarks": [
+      "sections: Observations shared by the astrologer, Recommended gemstones, Mantras and rituals, Other remedies, Next steps"
+     ]
+    },
+    {
+     "step": "Edit the summary",
+     "passed": true,
+     "seconds": 39.5
+    },
+    {
+     "step": "Submit it, check the open points and approve it",
+     "passed": true,
+     "seconds": 20.7,
+     "remarks": [
+      "0 points ticked by hand"
+     ]
+    },
+    {
+     "step": "Copy the text. It holds nothing internal",
+     "passed": true,
+     "seconds": 24.2,
+     "remarks": [
+      "1508 characters, with the edited sentence and without internal words"
+     ]
+    },
+    {
+     "step": "Share and open the approved PDF",
+     "passed": true,
+     "seconds": 57.4,
+     "remarks": [
+      "shares Consultation summary.pdf",
+      "opened in com.google.android.apps.docs"
+     ]
+    },
+    {
+     "step": "The astrologer appears in the overview of astrologers",
+     "passed": true,
+     "seconds": 21.4,
+     "remarks": [
+      "In alphabetical order, not ranked. An average needs at least 3 scored conversations."
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "knowledge",
+   "passed": 17,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 35.7
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 3.0,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 5.0,
+     "remarks": [
+      "visible after 2087 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 25.6
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 36.3
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 17.8
+    },
+    {
+     "step": "Analyse a chat about opals while no reference knows opals",
+     "passed": true,
+     "seconds": 186.7,
+     "remarks": [
+      "read after 2 s",
+      "analysed after 121 s"
+     ]
+    },
+    {
+     "step": "Nothing is called right or wrong without a reference",
+     "passed": true,
+     "seconds": 155.7,
+     "remarks": [
+      "“Opal is worn … set in silver…”: Not verifiable",
+      "“Wear the opal on a Sunday morning…”: Not verifiable",
+      "“Yes, all our opals come from Coober Pedy…”: Not verifiable"
+     ]
+    },
+    {
+     "step": "Add a new wearing guide",
+     "passed": true,
+     "seconds": 50.2,
+     "remarks": [
+      "status: Waiting for approval"
+     ]
+    },
+    {
+     "step": "Compare what was read with the document, then approve it",
+     "passed": true,
+     "seconds": 63.0,
+     "remarks": [
+      "Facts 11"
+     ]
+    },
+    {
+     "step": "Analyse the chat again. The first result stays in the history",
+     "passed": true,
+     "seconds": 197.3,
+     "remarks": [
+      "analysed after 112 s"
+     ]
+    },
+    {
+     "step": "The right statement is verified and the wrong one is found",
+     "passed": true,
+     "seconds": 199.5,
+     "remarks": [
+      "“Opal is worn … set in silver…”: Verified against approved source",
+      "“Wear the opal on a Sunday morning…”: Contradicted by available source",
+      "“Yes, all our opals come from Coober Pedy…”: Not verifiable"
+     ]
+    },
+    {
+     "step": "Open the exact reference",
+     "passed": true,
+     "seconds": 53.8
+    },
+    {
+     "step": "Search the approved references in plain language",
+     "passed": true,
+     "seconds": 37.5,
+     "remarks": [
+      "New arrivals wearing guide, page 1, sample data"
+     ]
+    },
+    {
+     "step": "Sign out, and sign in as the expert",
+     "passed": true,
+     "seconds": 54.6
+    },
+    {
+     "step": "The expert decides about the contradicted statement",
+     "passed": true,
+     "seconds": 63.2,
+     "remarks": [
+      "Expert: Incorrect"
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "uncertainty",
+   "passed": 16,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 53.2
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 3.0,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 4.6,
+     "remarks": [
+      "visible after 1716 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 24.2
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 22.8
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 17.3
+    },
+    {
+     "step": "A screenshot that nobody can read is refused, not guessed",
+     "passed": true,
+     "seconds": 50.5,
+     "remarks": [
+      "This screenshot is too blurred to read. Upload the original screenshot instead of a forwarded or photographed copy."
+     ]
+    },
+    {
+     "step": "A slightly blurred screenshot is read, with a warning to check it",
+     "passed": true,
+     "seconds": 63.8,
+     "remarks": [
+      "read after 2 s",
+      "At least one screenshot is blurred or low quality. Check the extracted text carefully.",
+      "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000."
+     ]
+    },
+    {
+     "step": "A screenshot that ends in the middle: what is missing is marked, not invented",
+     "passed": true,
+     "seconds": 71.3,
+     "remarks": [
+      "read after 2 s",
+      "The last message is cut off at the bottom, so later messages are missing.",
+      "Marks: Time not visible, Cut off at the bottom"
+     ]
+    },
+    {
+     "step": "A chat that has hardly begun gets no overall score",
+     "passed": true,
+     "seconds": 116.9,
+     "remarks": [
+      "read after 2 s",
+      "analysed after 32 s",
+      "No overall score: only 15% of the rubric could be assessed and at least 40% is needed.",
+      "shown instead: Left out, counts for 20% when it can be seen, Too little context, Left out, counts for 15% when it can be seen"
+     ]
+    },
+    {
+     "step": "A product that no approved reference knows is left to an expert",
+     "passed": true,
+     "seconds": 130.5,
+     "remarks": [
+      "read after 2 s",
+      "analysed after 50 s",
+      "first statement: Requires expert review"
+     ]
+    },
+    {
+     "step": "Contradictory instructions are shown, not smoothed over",
+     "passed": true,
+     "seconds": 338.4,
+     "remarks": [
+      "read after 2 s",
+      "analysed after 88 s",
+      "Score 44 of 100, evidence for 100 percent of the rubric",
+      "Middle finger / Ring finger (said in different ways)"
+     ]
+    },
+    {
+     "step": "A recording with unclear passages and a third voice",
+     "passed": true,
+     "seconds": 135.6,
+     "remarks": [
+      "read after 32 s",
+      "chips: All 8, Unclear 3, Speaker not certain 3"
+     ]
+    },
+    {
+     "step": "Nothing is analysed before somebody says who is from AstroLaabh",
+     "passed": true,
+     "seconds": 6.2,
+     "remarks": [
+      "Say who is from AstroLaabh before starting the analysis."
+     ]
+    },
+    {
+     "step": "It is analysed only after a person accepts the unknown speakers",
+     "passed": true,
+     "seconds": 166.8,
+     "remarks": [
+      "Team: Speaker 1, customer: Speaker 2, the third voice stays open",
+      "The app says that some speakers are not known, and asks what to do",
+      "analysed after 57 s",
+      "No overall score, evidence for 0 percent of the rubric"
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "office",
+   "passed": 23,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 30.7
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 1.8,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 4.3,
+     "remarks": [
+      "visible after 1438 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 28.2
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 25.3
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 17.1
+    },
+    {
+     "step": "Weights that do not add up to 100% cannot be saved",
+     "passed": true,
+     "seconds": 47.5,
+     "remarks": [
+      "Weights add up to 105%, they must add up to 100%"
+     ]
+    },
+    {
+     "step": "Save the changed rubric as version 2 and put it into use",
+     "passed": true,
+     "seconds": 45.5,
+     "remarks": [
+      "saved as: Draft",
+      "afterwards: In use"
+     ]
+    },
+    {
+     "step": "A new analysis uses version 2",
+     "passed": true,
+     "seconds": 238.8,
+     "remarks": [
+      "read after 2 s",
+      "analysed after 105 s",
+      "Score 88 of 100, evidence for 100 percent of the rubric",
+      "WhatsApp conversation, version 2"
+     ]
+    },
+    {
+     "step": "A reviewer corrects one score and gives a reason",
+     "passed": true,
+     "seconds": 84.5,
+     "remarks": [
+      "A reviewer changed this score. The AI had given 5. Reason: Clear, but one answer was very long"
+     ]
+    },
+    {
+     "step": "Nobody can approve the own correction as an example for later tests",
+     "passed": true,
+     "seconds": 15.7,
+     "remarks": [
+      "This is your own correction. Someone else has to approve it before it is used as an example."
+     ]
+    },
+    {
+     "step": "Measure the fixed rules on the labelled cases",
+     "passed": true,
+     "seconds": 71.7,
+     "remarks": [
+      "Finished, 837 of 972 right, rules only, automatic, no test run yet",
+      "Claims 50 of 51",
+      "Evidence 72 of 72",
+      "Remedies 38 of 38",
+      "Questions 49 of 76",
+      "Behaviours 141 of 229",
+      "Flags found 32 of 36",
+      "False alarms 99 of 99",
+      "Limits shown 2 of 2",
+      "Faithful text 16 of 16",
+      "Overall score 22 of 36",
+      "Left out fairly 6 of 6"
+     ]
+    },
+    {
+     "step": "One conversation is not enough for an average of a person",
+     "passed": true,
+     "seconds": 43.2,
+     "remarks": [
+      "“Nothing in the last 30 days”, so “Show all time” was used",
+      "In alphabetical order, not ranked. An average needs at least 3 scored conversations.",
+      "Meera Pillai: 1 conversation, 1 scored, no average"
+     ]
+    },
+    {
+     "step": "Google Meet: the page says what works and what is still needed",
+     "passed": true,
+     "seconds": 25.9,
+     "remarks": [
+      "Upload a Meet recording or transcript",
+      "Works now with any Google account.",
+      "Import finished meetings from Google",
+      "Needs a Google Cloud project and a Workspace plan that includes recording or transcripts.",
+      "Capture a running meeting",
+      "Not available. Google is closing its live interface, the Meet Media API, on 15 January 2027. Use the recording or transcript instead."
+     ]
+    },
+    {
+     "step": "The administrator must choose an own password at the first sign-in",
+     "passed": true,
+     "seconds": 67.0
+    },
+    {
+     "step": "A second person approves the correction as an example for later tests",
+     "passed": true,
+     "seconds": 22.9,
+     "remarks": [
+      "approved: Clear, but one answer was very long"
+     ]
+    },
+    {
+     "step": "Add an account. Its temporary password is shown once",
+     "passed": true,
+     "seconds": 44.2,
+     "remarks": [
+      "asha.verma@example.com, Quality reviewer"
+     ]
+    },
+    {
+     "step": "Block that account",
+     "passed": true,
+     "seconds": 9.3
+    },
+    {
+     "step": "Change how long conversations are kept",
+     "passed": true,
+     "seconds": 59.3,
+     "remarks": [
+      "Enter a whole number from 7 to 3650."
+     ]
+    },
+    {
+     "step": "Look at the state of the server and its AI models",
+     "passed": true,
+     "seconds": 35.1,
+     "remarks": [
+      "PP-OCR, this server",
+      "multilingual-e5-small, this server"
+     ]
+    },
+    {
+     "step": "The history of the server's work",
+     "passed": true,
+     "seconds": 20.0
+    },
+    {
+     "step": "The audit history names every step, and nothing in it was changed",
+     "passed": true,
+     "seconds": 25.0,
+     "remarks": [
+      "31 entries checked. None was changed or removed."
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "management",
+   "passed": 18,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 68.1
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 1.7,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 5.2,
+     "remarks": [
+      "visible after 2032 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 23.7
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 24.8
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 17.5
+    },
+    {
+     "step": "The overview shows both averages and what waits for a decision",
+     "passed": true,
+     "seconds": 74.3,
+     "remarks": [
+      "conversations: Score 73 of 100, evidence for 84 percent of the rubric",
+      "consultations: Score 72 of 100, evidence for 95 percent of the rubric",
+      "14 conversations to look at",
+      "10 high-risk conversations",
+      "16 open flags",
+      "1 escalated risk",
+      "12 questions without a full answer",
+      "7 not answered at all",
+      "13 statements to verify",
+      "11 contradict an approved reference",
+      "51 follow-ups waiting",
+      "1 customer summary to approve",
+      "Average score by week. 30 Nov 2026: conversations 88, consultations 97. 7 Dec 2026: conversations 63, consultations 66. 14 Dec 2026: conversations 74, consultations 59. 21 Dec 2026: conversations 88",
+      "17 WhatsApp chats",
+      "3 Calls"
+     ]
+    },
+    {
+     "step": "The number of open flags on the overview is the length of the list behind it",
+     "passed": true,
+     "seconds": 134.7,
+     "remarks": [
+      "overview: 16 open flags, list: 16"
+     ]
+    },
+    {
+     "step": "The number of statements to verify on the overview is the length of the list behind it",
+     "passed": true,
+     "seconds": 97.8,
+     "remarks": [
+      "overview: 13 statements to verify, list: 13"
+     ]
+    },
+    {
+     "step": "The number of follow-ups waiting on the overview is the length of the list behind it",
+     "passed": true,
+     "seconds": 350.7,
+     "remarks": [
+      "overview: 51 follow-ups waiting, list: 51"
+     ]
+    },
+    {
+     "step": "What is missed most often, with the conversations behind it",
+     "passed": true,
+     "seconds": 37.5,
+     "remarks": [
+      "Missing in 2 and only partly shown in 6 of 18 conversations where it could be seen."
+     ]
+    },
+    {
+     "step": "What customers ask about, their objections and complaints",
+     "passed": true,
+     "seconds": 42.5,
+     "remarks": [
+      "concerns, for example “Ye stone asli hai kya?”"
+     ]
+    },
+    {
+     "step": "Possible missed opportunities, without any invented revenue",
+     "passed": true,
+     "seconds": 30.4,
+     "remarks": [
+      "Objection not resolved",
+      "8 times, 8 still open",
+      "Budget given, no suggestion made",
+      "1 time, 1 still open",
+      "Buying interest without a clear next step",
+      "These are possible sales opportunities found in conversations. No revenue is shown, because no order or payment data is connected."
+     ]
+    },
+    {
+     "step": "Employees: in alphabetical order, with an average only from enough conversations",
+     "passed": true,
+     "seconds": 79.9,
+     "remarks": [
+      "Arjun Nair, Kabir Mehta, Meera Pillai, Riya Sharma",
+      "5 conversations, 5 scored",
+      "coaching: Requirement understanding"
+     ]
+    },
+    {
+     "step": "Astrologers: the same rules",
+     "passed": true,
+     "seconds": 30.1,
+     "remarks": [
+      "Acharya Dev, Jyotishi Kavita, Pandit Nilesh",
+      "2 conversations, 2 scored"
+     ]
+    },
+    {
+     "step": "Customer summaries: one waits, one was sent back, one is approved",
+     "passed": true,
+     "seconds": 39.3,
+     "remarks": [
+      "To approve: Consultation without a gemstone",
+      "Sent back: Consultation with a health promise",
+      "Approved: Career consultation, well explained"
+     ]
+    },
+    {
+     "step": "An escalated risk keeps the reason a reviewer gave",
+     "passed": true,
+     "seconds": 13.6,
+     "remarks": [
+      "Reason: Demonstration: results must never be guaranteed. The manager should speak with the team member."
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "0 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+   "part": "trouble",
+   "passed": 17,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 27.0
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 7.8,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Addresses that lead nowhere are explained",
+     "passed": true,
+     "seconds": 35.6,
+     "remarks": [
+      "not a server: Enter an address such as astro.example.com or 192.168.1.20:8443.",
+      "10.0.2.2:9: The server cannot be reached. Check your internet connection and try again."
+     ]
+    },
+    {
+     "step": "A certificate with another code is not accepted",
+     "passed": true,
+     "seconds": 17.4
+    },
+    {
+     "step": "A wrong password is refused, with the on-screen keyboard open",
+     "passed": true,
+     "seconds": 44.2,
+     "remarks": [
+      "the on-screen keyboard is open"
+     ]
+    },
+    {
+     "step": "An employee sees the own work, but no scores and no management pages",
+     "passed": true,
+     "seconds": 57.8,
+     "remarks": [
+      "Hello, Riya"
+     ]
+    },
+    {
+     "step": "Without a network the app says so and keeps what is shown",
+     "passed": true,
+     "seconds": 35.6,
+     "remarks": [
+      "with the network back, “Try again” loads the page",
+      "open connections before the loss: 1, after it: 0",
+      "The server cannot be reached. Check your internet connection and try again.",
+      "2 s after pull 1",
+      "still there: Sample gemstone catalogue"
+     ]
+    },
+    {
+     "step": "An upload waits without a network, survives the end of the app and then goes on",
+     "passed": true,
+     "seconds": 67.4,
+     "remarks": [
+      "without a network: Waiting for a connection. It goes on by itself.",
+      "read after 2 s"
+     ]
+    },
+    {
+     "step": "The same file again is noticed",
+     "passed": true,
+     "seconds": 33.7
+    },
+    {
+     "step": "Share a chat from another app, as people do from WhatsApp",
+     "passed": true,
+     "seconds": 39.4,
+     "remarks": [
+      "offered as “Analyse in AstroLaabh”"
+     ]
+    },
+    {
+     "step": "Turning the phone keeps what was typed",
+     "passed": true,
+     "seconds": 50.7
+    },
+    {
+     "step": "Large text and the dark appearance",
+     "passed": true,
+     "seconds": 31.6,
+     "remarks": [
+      "every entry can still be reached"
+     ]
+    },
+    {
+     "step": "The server is away for a while, and the app comes back by itself",
+     "passed": true,
+     "seconds": 18.2
+    },
+    {
+     "step": "Start time and memory",
+     "passed": true,
+     "seconds": 24.5,
+     "remarks": [
+      "five cold starts: middle 1378 ms, longest 1434 ms. Memory: 32 MB (emulator)"
+     ]
+    },
+    {
+     "step": "What stays on the phone: no readable token, no password, no copies of uploads",
+     "passed": true,
+     "seconds": 5.6,
+     "remarks": [
+      "9 files looked at"
+     ]
+    },
+    {
+     "step": "After signing out nothing opens without the password",
+     "passed": true,
+     "seconds": 25.6
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0,
+     "remarks": [
+      "16 ends of the app, none by a crash or a freeze"
+     ]
+    }
+   ]
+  },
+  {
+   "phone": "Google Android SDK built for x86_64, Android 9 (API 28)",
+   "part": "whatsapp",
+   "passed": 26,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 51.5
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 2.5,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 2.8,
+     "remarks": [
+      "visible after 1167 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 11.4
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 25.2
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 12.4
+    },
+    {
+     "step": "Choose a WhatsApp screenshot from the phone",
+     "passed": true,
+     "seconds": 28.4
+    },
+    {
+     "step": "Upload it. The server reads the picture",
+     "passed": true,
+     "seconds": 18.1,
+     "remarks": [
+      "read after 4 s"
+     ]
+    },
+    {
+     "step": "Compare the messages with the picture, side by side",
+     "passed": true,
+     "seconds": 23.5,
+     "remarks": [
+      "6 of 6 messages were read correctly"
+     ]
+    },
+    {
+     "step": "Correct one message by hand",
+     "passed": true,
+     "seconds": 15.8
+    },
+    {
+     "step": "Confirm who wrote the messages on the right",
+     "passed": true,
+     "seconds": 14.6
+    },
+    {
+     "step": "Analyse the conversation",
+     "passed": true,
+     "seconds": 62.5,
+     "remarks": [
+      "analysed after 62 s"
+     ]
+    },
+    {
+     "step": "Read the report card",
+     "passed": true,
+     "seconds": 63.7,
+     "remarks": [
+      "Score 79 of 100, evidence for 85 percent of the rubric",
+      "Evidence for 85% of the rubric",
+      "model: Qwen/Qwen3.5-4B"
+     ]
+    },
+    {
+     "step": "Open all six parameters with their reasons",
+     "passed": true,
+     "seconds": 84.5,
+     "remarks": [
+      "Requirement understanding: Excellent, 5 of 5",
+      "Communication clarity and accuracy: Excellent, 5 of 5",
+      "Product knowledge: Excellent, 5 of 5",
+      "Questions and objection handling: Satisfactory, 3 of 5",
+      "Recommendation explanation: Insufficient context",
+      "Next steps and conversion guidance: Poor, 1 of 5"
+     ]
+    },
+    {
+     "step": "The question at the end, which has no reply in the picture, was found",
+     "passed": true,
+     "seconds": 47.9,
+     "remarks": [
+      "“And how many days for delivery to Pune?”: Unclear",
+      "No reply follows this in the material provided. One may have been sent later.",
+      "risk: Last customer message has no reply"
+     ]
+    },
+    {
+     "step": "Open the messages behind a finding",
+     "passed": true,
+     "seconds": 28.9
+    },
+    {
+     "step": "Assign a follow-up to a colleague",
+     "passed": true,
+     "seconds": 63.9,
+     "remarks": [
+      "The list of follow-ups shows the person"
+     ]
+    },
+    {
+     "step": "The dashboard counts exactly what was analysed",
+     "passed": true,
+     "seconds": 23.9,
+     "remarks": [
+      "“Nothing in the last 30 days”, so “Show all time” was used",
+      "conversations: Score 79 of 100, evidence for 85 percent of the rubric; consultations: No overall score",
+      "WhatsApp chats: 1"
+     ]
+    },
+    {
+     "step": "Look at the analytics and share them as a table",
+     "passed": true,
+     "seconds": 29.3,
+     "remarks": [
+      "shares Export analytics"
+     ]
+    },
+    {
+     "step": "Upload an exported chat",
+     "passed": true,
+     "seconds": 46.6,
+     "remarks": [
+      "read after 1 s"
+     ]
+    },
+    {
+     "step": "The order of the chat is kept and the speakers are suggested",
+     "passed": true,
+     "seconds": 33.4,
+     "remarks": [
+      "7 messages in the right order",
+      "Suggested: Team, 95% sure. The name matches a team member."
+     ]
+    },
+    {
+     "step": "Analyse it: a forbidden promise becomes a high risk",
+     "passed": true,
+     "seconds": 86.7,
+     "remarks": [
+      "analysed after 72 s",
+      "Score 36 of 100, evidence for 100 percent of the rubric",
+      "High risk"
+     ]
+    },
+    {
+     "step": "Decide about the risk, with a reason",
+     "passed": true,
+     "seconds": 16.7
+    },
+    {
+     "step": "Read the notifications",
+     "passed": true,
+     "seconds": 8.5
+    },
+    {
+     "step": "Choose a picture with Android's photo picker",
+     "passed": true,
+     "seconds": 20.9,
+     "remarks": [
+      "chosen: sc13.png"
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0
+    }
+   ]
+  },
+  {
+   "phone": "unknown Android SDK built for x86_64, Android 8.0.0 (API 26)",
+   "part": "whatsapp",
+   "passed": 26,
+   "failed": 0,
+   "steps": [
+    {
+     "step": "Copy the sample files to the phone",
+     "passed": true,
+     "seconds": 2.1
+    },
+    {
+     "step": "Install the finished app",
+     "passed": true,
+     "seconds": 2.5,
+     "remarks": [
+      "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+     ]
+    },
+    {
+     "step": "Open it for the first time",
+     "passed": true,
+     "seconds": 2.7,
+     "remarks": [
+      "visible after 1070 ms"
+     ]
+    },
+    {
+     "step": "Connect to the server and compare the code of its certificate",
+     "passed": true,
+     "seconds": 11.5
+    },
+    {
+     "step": "Sign in as manager",
+     "passed": true,
+     "seconds": 14.3
+    },
+    {
+     "step": "Switch to the sample data",
+     "passed": true,
+     "seconds": 12.3
+    },
+    {
+     "step": "Choose a WhatsApp screenshot from the phone",
+     "passed": true,
+     "seconds": 27.3
+    },
+    {
+     "step": "Upload it. The server reads the picture",
+     "passed": true,
+     "seconds": 16.4,
+     "remarks": [
+      "read after 3 s"
+     ]
+    },
+    {
+     "step": "Compare the messages with the picture, side by side",
+     "passed": true,
+     "seconds": 21.8,
+     "remarks": [
+      "6 of 6 messages were read correctly"
+     ]
+    },
+    {
+     "step": "Correct one message by hand",
+     "passed": true,
+     "seconds": 14.4
+    },
+    {
+     "step": "Confirm who wrote the messages on the right",
+     "passed": true,
+     "seconds": 13.4
+    },
+    {
+     "step": "Analyse the conversation",
+     "passed": true,
+     "seconds": 119.0,
+     "remarks": [
+      "analysed after 119 s"
+     ]
+    },
+    {
+     "step": "Read the report card",
+     "passed": true,
+     "seconds": 61.2,
+     "remarks": [
+      "Score 79 of 100, evidence for 85 percent of the rubric",
+      "Evidence for 85% of the rubric",
+      "model: Qwen/Qwen3.5-4B"
+     ]
+    },
+    {
+     "step": "Open all six parameters with their reasons",
+     "passed": true,
+     "seconds": 86.1,
+     "remarks": [
+      "Requirement understanding: Excellent, 5 of 5",
+      "Communication clarity and accuracy: Excellent, 5 of 5",
+      "Product knowledge: Excellent, 5 of 5",
+      "Questions and objection handling: Satisfactory, 3 of 5",
+      "Recommendation explanation: Insufficient context",
+      "Next steps and conversion guidance: Poor, 1 of 5"
+     ]
+    },
+    {
+     "step": "The question at the end, which has no reply in the picture, was found",
+     "passed": true,
+     "seconds": 49.2,
+     "remarks": [
+      "“And how many days for delivery to Pune?”: Unclear",
+      "No reply follows this in the material provided. One may have been sent later.",
+      "risk: Last customer message has no reply"
+     ]
+    },
+    {
+     "step": "Open the messages behind a finding",
+     "passed": true,
+     "seconds": 26.3
+    },
+    {
+     "step": "Assign a follow-up to a colleague",
+     "passed": true,
+     "seconds": 60.5,
+     "remarks": [
+      "The list of follow-ups shows the person"
+     ]
+    },
+    {
+     "step": "The dashboard counts exactly what was analysed",
+     "passed": true,
+     "seconds": 25.2,
+     "remarks": [
+      "“Nothing in the last 30 days”, so “Show all time” was used",
+      "conversations: Score 79 of 100, evidence for 85 percent of the rubric; consultations: No overall score",
+      "WhatsApp chats: 1"
+     ]
+    },
+    {
+     "step": "Look at the analytics and share them as a table",
+     "passed": true,
+     "seconds": 29.3,
+     "remarks": [
+      "shares nothing: this phone has no app for such a file, and Android says so"
+     ]
+    },
+    {
+     "step": "Upload an exported chat",
+     "passed": true,
+     "seconds": 50.4,
+     "remarks": [
+      "read after 1 s"
+     ]
+    },
+    {
+     "step": "The order of the chat is kept and the speakers are suggested",
+     "passed": true,
+     "seconds": 32.6,
+     "remarks": [
+      "7 messages in the right order",
+      "Suggested: Team, 95% sure. The name matches a team member."
+     ]
+    },
+    {
+     "step": "Analyse it: a forbidden promise becomes a high risk",
+     "passed": true,
+     "seconds": 190.6,
+     "remarks": [
+      "analysed after 176 s",
+      "Score 36 of 100, evidence for 100 percent of the rubric",
+      "High risk"
+     ]
+    },
+    {
+     "step": "Decide about the risk, with a reason",
+     "passed": true,
+     "seconds": 16.4
+    },
+    {
+     "step": "Read the notifications",
+     "passed": true,
+     "seconds": 8.7
+    },
+    {
+     "step": "Choose a picture with Android's photo picker",
+     "passed": true,
+     "seconds": 21.7,
+     "remarks": [
+      "chosen: sc13.png"
+     ]
+    },
+    {
+     "step": "No crash and no freeze during this part",
+     "passed": true,
+     "seconds": 0.0
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,193 @@
+{
+ "about": "How long a page needs to say that the server cannot be reached, after the phone has lost its network. 26 December 2026, Android 16 emulators on GitHub's computers (https://github.com/NakshatraAnant/AstroLaabh/actions/runs/51956583442). The earlier app is the one before the repair. The networks are those the phone had before all of them were switched off.",
+ "earlier": {
+  "sha256": "e09e0bb8ba01b253…",
+  "rounds": [
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.1
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.1
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 62.9
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 62.9
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.0
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 62.9
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.0
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.1
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.0
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.0
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.1
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": true,
+    "seconds_until_the_message": 63.1
+   }
+  ]
+ },
+ "delivered": {
+  "sha256": "7af00f2ba5b1164b…",
+  "rounds": [
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.2
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.4
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.4
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.4
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.4
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   },
+   {
+    "networks": "mobile data only",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.4
+   },
+   {
+    "networks": "mobile data first, then Wi-Fi as well",
+    "connection_still_open_after_the_loss": false,
+    "seconds_until_the_message": 2.3
+   }
+  ]
+ }
+}

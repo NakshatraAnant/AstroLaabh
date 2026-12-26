@@ -200,7 +200,7 @@ Exported chats: all 16 combinations of date order, clock, brackets, languages an
 
 A program uses the signed app like a person: it touches, types, takes pictures and compares the result with what the server knows.
 
-**193 of 193 steps passed**, with the app of version `08fae6f` and the server of version `a6b90f8`. The app is the file in `release/`, signed and not changed for the test.
+**193 of 193 steps passed**, with the app of version `08fae6f` and the server of version `a6b90f8`. The app is the file in `release/`, signed and not changed for the test. Every step with its time is in [results/phone-test.json](results/phone-test.json).
 
 | Android | What was done | Steps |
 |---|---|---|
@@ -216,7 +216,7 @@ A program uses the signed app like a person: it touches, types, takes pictures a
 
 Earlier runs did not go so well. The first complete one passed 131 of 152 steps: the app could not read three kinds of answers, and the test program had mistakes of its own. The next one passed 163 of 175: the test program pressed keys faster than the slow emulator could draw, so old text stayed in a field. Two later ones passed 192 of 193: once the app blamed a slow server although the network was gone, and once the test program looked for a line that was out of view.
 
-After that, the step without a network failed now and then. The cause was measured: when mobile data goes, Android can leave the old connection open, and the app waited on it. With the earlier app the message came only after 63 seconds, with the delivered one after 2 seconds in all 24 attempts. A first repair passed its own tests but not the phone test, because Android still named the lost network as the active one. The step now creates this case every time and looks at the phone's connections.
+After that, the step without a network failed now and then. The cause was measured: when mobile data goes, Android can leave the old connection open, and the app waited on it. With the earlier app the message came only after 63 seconds, with the delivered one after 2 seconds in all 24 attempts ([each attempt](results/lost-network.json)). A first repair passed its own tests but not the phone test, because Android still named the lost network as the active one. The step now creates this case every time and looks at the phone's connections.
 
 Three failures lay outside the app. A new emulator did not answer for a minute. A simulated gesture was too short, because the emulator was busy. And the file manager came back when a chat was shared: the test program had pressed so low on the screen that Android took it for the gesture that leads home. The test program now does all three better. [WALKTHROUGH.md](WALKTHROUGH.md) shows the pictures of the last run.
 
