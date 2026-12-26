@@ -1,0 +1,49 @@
+[0;93m2026-12-26 11:08:35.939888952 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+sc01  6/6 messages, 0 extra, 0/353 characters wrong, side 6, time 6, flagged 0, 1.0 s, clear, light theme, notes ['phone_owner_unknown']
+sc02  6/6 messages, 0 extra, 0/353 characters wrong, side 6, time 6, flagged 0, 0.9 s, clear, older design, number instead of a name, notes ['phone_owner_unknown']
+sc03  5/5 messages, 0 extra, 0/248 characters wrong, side 5, time 5, flagged 0, 0.8 s, dark theme, Hinglish, quoted reply, notes ['phone_owner_unknown', 'dates_missing']
+sc04  4/4 messages, 0 extra, 6/161 characters wrong, side 4, time 4, flagged 0, 0.7 s, Hindi script, notes ['phone_owner_unknown']
+    5 wrong: नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है T है  <-  नमस्ते जी, पुखराज गुरुवार को सुबह तर्जनी उंगली में पहना जाता है
+    1 wrong: 5.25 रत्ती का पुखराज ₹28,5०0 का है  <-  5.25 रत्ती का पुखराज ₹28,500 का है
+sc05  4/4 messages, 0 extra, 0/161 characters wrong, side 4, time 4, flagged 0, 0.8 s, Hindi script, dark theme, notes ['phone_owner_unknown']
+sc06  6/6 messages, 0 extra, 0/353 characters wrong, side 6, time 6, flagged 0, 0.8 s, forwarded, saved at 40% size, notes ['phone_owner_unknown']
+sc07  6/6 messages, 0 extra, 0/353 characters wrong, side 6, time 6, flagged 0, 0.9 s, slightly blurred, notes ['phone_owner_unknown', 'blurred']
+sc08  0/6 messages, 0 extra, 0/0 characters wrong, side 0, time 0, flagged 0, 0.2 s, blurred, notes ['image_unreadable']
+    missing: Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.
+    missing: Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has sug
+    missing: Yes, 5.25 ratti. Is it natural or heated?
+    missing: Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.
+    missing: ok
+    missing: And how many days for delivery to Pune?
+sc09  0/6 messages, 0 extra, 0/0 characters wrong, side 0, time 0, flagged 0, 0.2 s, too blurred to read, notes ['image_unreadable']
+    missing: Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.
+    missing: Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has sug
+    missing: Yes, 5.25 ratti. Is it natural or heated?
+    missing: Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.
+    missing: ok
+    missing: And how many days for delivery to Pune?
+sc10  5/5 messages, 0 extra, 0/248 characters wrong, side 5, time 5, flagged 0, 0.7 s, strongly compressed, notes ['phone_owner_unknown', 'dates_missing']
+sc11  5/5 messages, 0 extra, 1/314 characters wrong, side 5, time 5, flagged 0, 0.7 s, dark, small and compressed, notes ['phone_owner_unknown']
+    1 wrong: Our 5.25 ratti Ceylon yellow sapphire is †₹28,500. It comes with a lab certificate.  <-  Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.
+sc12  5/5 messages, 0 extra, 0/314 characters wrong, side 5, time 5, flagged 0, 0.8 s, large letters, notes ['phone_owner_unknown']
+sc13  7/7 messages, 0 extra, 35/429 characters wrong, side 7, time 6, flagged 1, 1.0 s, cut out of a longer picture, no name visible, notes ['phone_owner_unknown', 'dates_missing', 'times_missing', 'ends_mid_conversation']
+    35 wrong (flagged): Delivery takes 5 to 7 working days. Shall  <-  Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?
+sc14  9/9 messages, 0 extra, 0/544 characters wrong, side 9, time 9, flagged 0, 1.0 s, first of two pictures of one chat, notes ['phone_owner_unknown']
+sc15  5/5 messages, 1 extra, 0/232 characters wrong, side 5, time 5, flagged 0, 0.7 s, second of two pictures of one chat, overlaps the first, notes ['phone_owner_unknown', 'dates_missing', 'starts_mid_conversation']
+sc16  6/6 messages, 0 extra, 0/353 characters wrong, side 6, time 6, flagged 0, 1.0 s, taken on the customer's phone, notes []
+{
+ "pictures": 16,
+ "messages": 85,
+ "messages_found": 79,
+ "extra_messages": 1,
+ "character_error_rate": 0.0095,
+ "read_without_any_error": 75,
+ "side_right": 79,
+ "time_right": 78,
+ "badly_read": 1,
+ "badly_read_and_flagged": 1,
+ "perfect_but_flagged": 0,
+ "unreadable_pictures": 1,
+ "unreadable_and_refused": 1,
+ "seconds_per_picture": 0.8
+}

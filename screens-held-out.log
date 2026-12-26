@@ -1,0 +1,29 @@
+[0;93m2026-12-26 11:08:50.078117647 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hs01  5/5 messages, 0 extra, 0/310 characters wrong, side 5, time 5, flagged 0, 0.9 s, clear, new wording, notes ['phone_owner_unknown']
+hs02  4/4 messages, 0 extra, 0/225 characters wrong, side 4, time 4, flagged 0, 0.7 s, dark theme, Hinglish, new wording, notes ['phone_owner_unknown', 'dates_missing']
+hs03  4/4 messages, 0 extra, 2/125 characters wrong, side 4, time 4, flagged 0, 0.6 s, Hindi script, new wording, notes ['phone_owner_unknown']
+    1 wrong: जी, 6 रत्ती का मूगा ₹7,200 का है  <-  जी, 6 रत्ती का मूंगा ₹7,200 का है
+    1 wrong: हॉँ जी, लैब सर्टिफिकेट साथ में मिलेगा  <-  हाँ जी, लैब सर्टिफिकेट साथ में मिलेगा
+hs04  4/4 messages, 0 extra, 0/230 characters wrong, side 4, time 4, flagged 0, 0.6 s, forwarded and compressed, new wording, notes ['phone_owner_unknown']
+hs05  0/4 messages, 0 extra, 0/0 characters wrong, side 0, time 0, flagged 0, 0.2 s, blurred, new wording, notes ['image_unreadable']
+    missing: Is the pearl from Basra?
+    missing: It is a cultured pearl, not Basra. The price is ₹3,400 for 7 ratti.
+    missing: Thanks for being honest
+    missing: Shall I keep one aside until tomorrow evening?
+hs06  3/3 messages, 1 extra, 0/142 characters wrong, side 3, time 3, flagged 0, 0.8 s, first message cut off at the top, notes ['phone_owner_unknown', 'dates_missing', 'starts_mid_conversation']
+{
+ "pictures": 6,
+ "messages": 24,
+ "messages_found": 20,
+ "extra_messages": 1,
+ "character_error_rate": 0.0019,
+ "read_without_any_error": 18,
+ "side_right": 20,
+ "time_right": 20,
+ "badly_read": 0,
+ "badly_read_and_flagged": 0,
+ "perfect_but_flagged": 0,
+ "unreadable_pictures": 0,
+ "unreadable_and_refused": 0,
+ "seconds_per_picture": 0.6
+}
