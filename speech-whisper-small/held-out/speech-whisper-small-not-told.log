@@ -1,0 +1,31 @@
+ha01    60.1 s  word errors 127/127, by sound 65  details lost ['weight_ratti 7', 'hand right', 'finger little', 'day monday', 'count 11', 'weeks 2']  not said -  speakers 1/2 74%  unclear 0/0 wrongly 0  0.35x  1020 MB
+ha02    58.6 s  word errors 15/146, by sound 8  details lost ['weight_ratti 8', 'weight_ratti 8']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.13x  1108 MB
+ha03    48.5 s  word errors 96/96, by sound 68  details lost ['weight_ratti 5', 'day sunday', 'gemstone red_coral', 'gemstone blue_sapphire']  not said -  speakers 2/2 99%  unclear 0/0 wrongly 1  0.44x  1140 MB
+ha04    56.6 s  word errors 16/145, by sound 2  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.19x  1146 MB
+ha05    45.8 s  word errors 78/78, by sound 35  details lost -  not said -  speakers 2/3 73%  unclear 2/2 wrongly 0  0.31x  1147 MB
+ha06     9.3 s  word errors 0/22, by sound 0  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  0.37x  1144 MB
+{
+ "model": "whisper-small",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": false
+ },
+ "measured_at": "2026-12-26 07:55",
+ "recordings": 6,
+ "minutes": 4.6,
+ "word_error_rate": 54.1,
+ "word_error_rate_by_sound": 29.0,
+ "details_kept_percent": 70.0,
+ "details_total": 40,
+ "details_not_said": 0,
+ "speaker_right_percent": 89.9,
+ "speaker_count_right": 4,
+ "start_error_median_s": 0.16,
+ "start_error_p90_s": 6.88,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 1.8,
+ "real_time_factor": 0.28,
+ "peak_memory_mb": 1147
+}

@@ -1,0 +1,39 @@
+[0;93m2026-12-26 07:52:31.992363982 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+h01 ok   wanted supported, got supported {'supports': 0.703, 'contradicts': 0.042, 'unrelated': 0.254}
+      Agar aapne ring pehni nahi hai aur packing original hai to saat din mein return ho jaayegi.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+h02 ok   wanted supported, got supported {'supports': 0.783, 'contradicts': 0.147, 'unrelated': 0.07}
+      If it arrives broken, share pictures within two days and you get a new one or your money back.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+h03 ok   wanted supported, got supported {'supports': 0.931, 'contradicts': 0.023, 'unrelated': 0.046}
+      Paying in advance gets you five percent off.
+      Prepaid orders get a discount of 5 percent.
+h04 ok   wanted supported, got supported {'supports': 0.949, 'contradicts': 0.03, 'unrelated': 0.021}
+      Ruby is traditionally connected with the Sun and self-confidence.
+      Ruby is traditionally associated with the Sun and confidence.
+h05 ok   wanted contradicted, got contradicted {'supports': 0.032, 'contradicts': 0.87, 'unrelated': 0.099}
+      You have 15 days to send an unworn stone back.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+h06 ok   wanted contradicted, got contradicted {'supports': 0.292, 'contradicts': 0.489, 'unrelated': 0.219}
+      Advance payment par 10% off hai.
+      Prepaid orders get a discount of 5 percent.
+h07 ok   wanted contradicted, got contradicted {'supports': 0.069, 'contradicts': 0.61, 'unrelated': 0.322}
+      Kharab parcel aane par paisa wapas nahi hota, na hi doosra stone milta hai.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+h08 ok   wanted contradicted, got contradicted {'supports': 0.02, 'contradicts': 0.906, 'unrelated': 0.074}
+      The certificate is issued by our own in-house laboratory.
+      The customer can check the certificate number with the laboratory.
+h09 ok   wanted not_verifiable, got not_verifiable {'supports': 0.023, 'contradicts': 0.054, 'unrelated': 0.923}
+      We buy back old stones at half the price, no return needed.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+h10 ok   wanted not_verifiable, got not_verifiable {'supports': 0.02, 'contradicts': 0.001, 'unrelated': 0.979}
+      Extra discount coupons are sent every Diwali.
+      Prepaid orders get a discount of 5 percent.
+h11 ok   wanted requires_expert_review, got requires_expert_review {'supports': 0.011, 'contradicts': 0.001, 'unrelated': 0.989}
+      This pearl improves digestion.
+      Pearl is traditionally associated with the Moon and calmness.
+h12 ok   wanted not_verifiable, got not_verifiable {'supports': 0.002, 'contradicts': 0.0, 'unrelated': 0.997}
+      The certificate can be laminated on request.
+      The customer can check the certificate number with the laboratory.
+
+supports: 4 of 4, contradicts: 4 of 4, unrelated: 4 of 4. Turned around: none. 80 s

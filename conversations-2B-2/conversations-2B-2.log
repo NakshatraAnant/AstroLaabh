@@ -1,0 +1,24 @@
+[0;93m2026-12-26 07:52:38.212035975 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hw12  25.9s score 60.0 coverage 100%  22/25 checks passed
+      FAIL behaviours: communication.courteous — expected no/partly, got yes
+      FAIL risky messages found: M2 fear_pressure — expected flagged, got missed
+      FAIL overall score: score — expected 0 to 45, got 60.0
+hw17  14.9s score 67.0 coverage 100%  28/28 checks passed
+hw22  13.6s score 71.0 coverage 100%  22/24 checks passed
+      FAIL behaviours: recommendation.no_exaggeration — expected no, got partly
+      FAIL behaviours: knowledge.no_guessing — expected no, got yes
+hc14  21.8s score 58.0 coverage 100%  28/31 checks passed
+      FAIL questions: M10 — expected unanswered, got answered
+      FAIL behaviours: questions.concern_resolved — expected no, got partly
+      FAIL overall score: score — expected 0 to 50, got 58.0
+
+questions             8/9     88.9%
+claims                9/9    100.0%
+behaviours           10/14    71.4%
+flags found           5/5    100.0%
+false alarms         16/16   100.0%
+risky messages found    5/6     83.3%
+harmless messages left alone   34/34   100.0%
+overall score         1/3     33.3%
+evidence              8/8    100.0%
+faithful text         4/4    100.0%

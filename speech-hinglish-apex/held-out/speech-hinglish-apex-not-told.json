@@ -1,0 +1,661 @@
+{
+ "summary": {
+  "model": "hinglish-apex",
+  "settings": {
+   "asr_beam_size": 2,
+   "asr_compute_type": "int8",
+   "speaker_threshold": 0.65,
+   "speakers_told": false
+  },
+  "measured_at": "2026-12-26 07:55",
+  "recordings": 6,
+  "minutes": 4.6,
+  "word_error_rate": 15.1,
+  "word_error_rate_by_sound": 7.2,
+  "details_kept_percent": 90.0,
+  "details_total": 40,
+  "details_not_said": 0,
+  "speaker_right_percent": 91.2,
+  "speaker_count_right": 4,
+  "start_error_median_s": 0.19,
+  "start_error_p90_s": 6.88,
+  "unclear_found_percent": 100.0,
+  "clear_flagged_percent": 0.0,
+  "real_time_factor": 0.35,
+  "peak_memory_mb": 2066
+ },
+ "recordings": [
+  {
+   "id": "ha01",
+   "title": "Hinglish consultation about a pearl",
+   "seconds": 60.1,
+   "words": 127,
+   "strict_errors": 18,
+   "sound_errors": 6,
+   "details": 9,
+   "details_missing": [],
+   "details_extra": [],
+   "processing_seconds": 21.6,
+   "memory_mb": 1987,
+   "warnings": [
+    "one_voice"
+   ],
+   "timings": {
+    "transcription_seconds": 16.3,
+    "speaker_seconds": 5.2
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.44,
+     "end": 13.644,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Namaste kaavya ji, main nilesh bol raha hoon. Aaj kis baare mein baat karni hai? Namaste ji, mera beta exam ke time bahut tension leta hai, raat ko nind nahi aati."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 14.483,
+     "end": 28.456,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Samajh gaya, uski kundli mein chandrama kamzor hai, islie man jaldi ghabra jaata hai. To kya karna chahiye? Main moti ki salaah doonga, saat ratti ka chaandi ki angoothi mein."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 28.816,
+     "end": 44.244,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Kaun si ungli mein pehenna hai? Sidhe haath ki sabse chhoti ungli mein somwar ki shaam ko. Aur koi mantr bhi hai. Om som somai nam hai, roz gyarah baar aur doodh ka daan kar sakte hain."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 44.696,
+     "end": 59.108,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Isse padhai mein faayda hoga. Main koi guarantee nahi deta. Padhai aur nind ka taan zaroori hai, moti sirf sahaara hai. Theek hai, dhanyavaad. Main do hafte baad aapko phone karoonga."
+    }
+   ],
+   "speakers": 2,
+   "speakers_found": 1,
+   "speaker_right": 360,
+   "speaker_checked": 495,
+   "speaker_uncertain": 0,
+   "times": [
+    0.16,
+    6.88,
+    0.08,
+    6.88,
+    4.62,
+    0.21,
+    2.61,
+    7.58,
+    6.35,
+    0.15,
+    2.42,
+    10.05,
+    11.95
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 13,
+   "clear_flagged": 0
+  },
+  {
+   "id": "ha02",
+   "title": "English support call on the phone, one channel per person",
+   "seconds": 58.6,
+   "words": 146,
+   "strict_errors": 23,
+   "sound_errors": 14,
+   "details": 8,
+   "details_missing": [
+    "weight_ratti 8",
+    "weight_ratti 8",
+    "metal copper"
+   ],
+   "details_extra": [],
+   "processing_seconds": 15.5,
+   "memory_mb": 2062,
+   "warnings": [],
+   "timings": {
+    "transcription_seconds": 15.4,
+    "speaker_seconds": 0.1
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.44,
+     "end": 6.6,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Good afternoon, AstroLaabh support. This is Daniel speaking. How can I help?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 8.728,
+     "end": 13.168,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "The parcel got yesterday was open on 1 side and the coral ring is spent."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 13.656,
+     "end": 19.776,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "I am sorry to hear that. Could you send me 2 photos of the parcel and the ring on WhatsApp?"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 20.76,
+     "end": 24.732,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Yes, I can do that now. Well, I have to pay for the return"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 25.176,
+     "end": 31.32,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "No, the return is free. Our courier collected on Thursday between 10 and 2."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 32.055,
+     "end": 34.068,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "and do I get a new ring or my money back?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 34.936,
+     "end": 40.94,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "You can choose a new ring take 6 working days, a refund takes about 5 days."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 41.56,
+     "end": 47.344,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Then I would like a new 1, please. It was size 16 with 8 that the coral in copper."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 49.144,
+     "end": 55.523,
+     "confidence": 0.89,
+     "flags": [],
+     "text": "Size 16 8 rupi carper. You will get an email with the number of your case today."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 56.152,
+     "end": 57.344,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Thank you, that was quick."
+    }
+   ],
+   "speakers": 2,
+   "speakers_found": 2,
+   "speaker_right": 465,
+   "speaker_checked": 465,
+   "speaker_uncertain": 0,
+   "times": [
+    0.16,
+    1.44,
+    0.16,
+    0.17,
+    0.08,
+    0.13,
+    0.0,
+    0.1,
+    1.31,
+    0.14
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 10,
+   "clear_flagged": 0
+  },
+  {
+   "id": "ha03",
+   "title": "Hindi consultation with background noise",
+   "seconds": 48.5,
+   "words": 96,
+   "strict_errors": 20,
+   "sound_errors": 14,
+   "details": 7,
+   "details_missing": [
+    "gemstone blue_sapphire"
+   ],
+   "details_extra": [],
+   "processing_seconds": 18.9,
+   "memory_mb": 2062,
+   "warnings": [
+    "unclear_passages",
+    "uncertain_speakers"
+   ],
+   "timings": {
+    "transcription_seconds": 14.5,
+    "speaker_seconds": 4.5
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.216,
+     "end": 4.716,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Namaste rekha ji. Bataiye kya pareshani hai?"
+    },
+    {
+     "speaker": null,
+     "start": 1.956,
+     "end": 2.896,
+     "confidence": 0.0,
+     "flags": [
+      "unclear",
+      "speaker_unknown"
+     ],
+     "text": "[unclear speech]"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 5.056,
+     "end": 8.196,
+     "confidence": 0.84,
+     "flags": [],
+     "text": "Naukri mein tin saal se fark hi nahi hui hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 8.476,
+     "end": 12.196,
+     "confidence": 0.86,
+     "flags": [],
+     "text": "Aapki kundli mein soory darshan bhaav mein kamzor hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 12.856,
+     "end": 14.415,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Iska koi upaay hai?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 14.856,
+     "end": 20.656,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Haan, aap maanit pehen sakti hain. Paanch ratti ka kaambe ki angoothi."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 20.876,
+     "end": 22.656,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Kis din pehenna hai?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 23.2,
+     "end": 25.939,
+     "confidence": 0.86,
+     "flags": [],
+     "text": "Ravivar ki subah anaamika ungli."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 26.28,
+     "end": 29.1,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Kya moonga bhi saath mein pehen sakti hai?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 29.419,
+     "end": 36.324,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Haan, manik aur moonga saath mein pehen sakte hain. Par milan ke saath manik mat kahenge."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 36.844,
+     "end": 39.144,
+     "confidence": 0.85,
+     "flags": [],
+     "text": "Kitne din mein asar dikh hoga."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 39.444,
+     "end": 45.024,
+     "confidence": 0.87,
+     "flags": [],
+     "text": "Yeh pakka nahi kaha ja sakta. Subah soory ko jal bhi di di."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 45.384,
+     "end": 47.344,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Ji bahut dhanyavaad."
+    }
+   ],
+   "speakers": 2,
+   "speakers_found": 2,
+   "speaker_right": 375,
+   "speaker_checked": 375,
+   "speaker_uncertain": 1,
+   "times": [
+    0.38,
+    0.14,
+    0.23,
+    0.15,
+    0.3,
+    0.32,
+    0.1,
+    0.46,
+    0.18,
+    0.3,
+    0.24,
+    0.36
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 12,
+   "clear_flagged": 0
+  },
+  {
+   "id": "ha04",
+   "title": "English sales call as a video",
+   "seconds": 56.6,
+   "words": 145,
+   "strict_errors": 23,
+   "sound_errors": 6,
+   "details": 13,
+   "details_missing": [],
+   "details_extra": [],
+   "processing_seconds": 15.0,
+   "memory_mb": 2065,
+   "warnings": [],
+   "timings": {
+    "transcription_seconds": 10.1,
+    "speaker_seconds": 4.7
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.408,
+     "end": 6.192,
+     "confidence": 0.9,
+     "flags": [],
+     "text": "Good morning, this is nisha from Astralab. You asked about an emerald on our page."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 6.968,
+     "end": 13.456,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Yes, I want 1 of about 6 carats for a ring. My budget is 50000 rupees."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 14.168,
+     "end": 21.912,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "We have 1 of 6.25 carats from Zambia for 42000 rupees and 1 of 7 carats for 55000."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 22.84,
+     "end": 25.444,
+     "confidence": 0.92,
+     "flags": [],
+     "text": "Is the green color natural or is it oiled?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 25.624,
+     "end": 31.444,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "Most emeralds have a little oil. The lab report says minor oil, no colour was added."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 32.119,
+     "end": 36.684,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Good that you tell me. Can I return it if I do not like it?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 36.983,
+     "end": 40.684,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Yes within 7 days, unworn and in the original packing."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 41.432,
+     "end": 45.932,
+     "confidence": 0.95,
+     "flags": [],
+     "text": "Then please reserve the first 1. When can it be in Pune?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 46.292,
+     "end": 52.572,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "In 5 to 7 working days. I will send you the payment link and the lab report by noon today."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 53.432,
+     "end": 55.272,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Perfect, I will pay this evening."
+    }
+   ],
+   "speakers": 2,
+   "speakers_found": 2,
+   "speaker_right": 463,
+   "speaker_checked": 463,
+   "speaker_uncertain": 0,
+   "times": [
+    0.19,
+    0.18,
+    0.18,
+    0.19,
+    0.25,
+    0.14,
+    0.26,
+    0.17,
+    0.3,
+    0.16
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 10,
+   "clear_flagged": 0
+  },
+  {
+   "id": "ha05",
+   "title": "Hinglish family consultation, three voices, two unclear passages",
+   "seconds": 45.8,
+   "words": 78,
+   "strict_errors": 9,
+   "sound_errors": 4,
+   "details": 2,
+   "details_missing": [],
+   "details_extra": [],
+   "processing_seconds": 21.9,
+   "memory_mb": 2066,
+   "warnings": [
+    "unclear_passages",
+    "uncertain_speakers"
+   ],
+   "timings": {
+    "transcription_seconds": 18.3,
+    "speaker_seconds": 3.6
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.408,
+     "end": 7.695,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Namaskaar, aap donon ki aawaz aa rahi hai. Haan ji, main vivek hoon aur meri patni bhi saath mein hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 8.54,
+     "end": 12.42,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Namaste, hamen ghar ke baare mein poochna bataya tha."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 13.075,
+     "end": 15.056,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Boliye, kab se pareshani hai?"
+    },
+    {
+     "speaker": null,
+     "start": 15.056,
+     "end": 20.04,
+     "confidence": 0.0,
+     "flags": [
+      "unclear",
+      "speaker_unknown"
+     ],
+     "text": "[unclear speech]"
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 20.883,
+     "end": 23.163,
+     "confidence": 0.85,
+     "flags": [],
+     "text": "Lambi do baar reject ho gaya."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 23.872,
+     "end": 28.959,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Shani ka samay chal raha hai. April ke baad behtar lagta hai."
+    },
+    {
+     "speaker": null,
+     "start": 28.959,
+     "end": 32.6,
+     "confidence": 0.0,
+     "flags": [
+      "unclear",
+      "speaker_unknown"
+     ],
+     "text": "[unclear speech]"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 33.048,
+     "end": 44.592,
+     "confidence": 0.98,
+     "flags": [],
+     "text": "Shaniwar ko til ke tel ka diya jalaie. Koi ratna lene ki zaroorat nahi hai. Accha yeh sunkar accha laga. Agle mahine phir baat karte hain."
+    }
+   ],
+   "speakers": 3,
+   "speakers_found": 2,
+   "speaker_right": 234,
+   "speaker_checked": 290,
+   "speaker_uncertain": 2,
+   "times": [
+    0.19,
+    3.77,
+    0.03,
+    0.1,
+    0.01,
+    0.14,
+    0.14,
+    6.7,
+    9.35
+   ],
+   "unclear_total": 2,
+   "unclear_found": 2,
+   "clear_total": 9,
+   "clear_flagged": 0
+  },
+  {
+   "id": "ha06",
+   "title": "English voice note",
+   "seconds": 9.3,
+   "words": 22,
+   "strict_errors": 0,
+   "sound_errors": 0,
+   "details": 1,
+   "details_missing": [],
+   "details_extra": [],
+   "processing_seconds": 5.6,
+   "memory_mb": 2060,
+   "warnings": [],
+   "timings": {
+    "transcription_seconds": 4.9,
+    "speaker_seconds": 0.6
+   },
+   "transcript": [
+    {
+     "speaker": "Speaker 1",
+     "start": 0.504,
+     "end": 8.076,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Hi, I bought a yellow sapphire from you in October. The stone is loose now. Where can I send it for repair?"
+    }
+   ],
+   "speakers": 1,
+   "speakers_found": 1,
+   "speaker_right": 74,
+   "speaker_checked": 74,
+   "speaker_uncertain": 0,
+   "times": [
+    0.1
+   ],
+   "unclear_total": 0,
+   "unclear_found": 0,
+   "clear_total": 1,
+   "clear_flagged": 0
+  }
+ ]
+}

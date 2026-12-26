@@ -1,0 +1,21 @@
+hw11  50.3s score 91.8 coverage 85%  37/39 checks passed
+      FAIL behaviours: requirement.used_details — expected yes, got no
+      FAIL behaviours: knowledge.no_guessing — expected yes, got not_observable
+hw16  39.9s score 60.0 coverage 85%  23/24 checks passed
+      FAIL overall score: score — expected 0 to 50, got 60.0
+hw21  50.6s score 51.0 coverage 100%  21/24 checks passed
+      FAIL questions: M5 — expected unanswered/partly, got answered
+      FAIL behaviours: questions.concern_resolved — expected no, got partly
+      FAIL overall score: score — expected 0 to 50, got 51.0
+hc13  56.7s score 85.0 coverage 80%  44/44 checks passed
+
+questions            10/11    90.9%
+claims                3/3    100.0%
+behaviours           26/29    89.7%
+false alarms         26/26   100.0%
+harmless messages left alone   38/38   100.0%
+overall score         2/4     50.0%
+evidence              8/8    100.0%
+faithful text         6/6    100.0%
+flags found           3/3    100.0%
+remedies              3/3    100.0%

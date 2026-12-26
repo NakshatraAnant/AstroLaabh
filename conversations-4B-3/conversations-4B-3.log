@@ -1,0 +1,19 @@
+hw13  53.0s score 35.0 coverage 80%  25/26 checks passed
+      FAIL claims: M6:price — expected verified, got not_verifiable
+hw18  52.5s score 67.1 coverage 85%  25/27 checks passed
+      FAIL claims: M6:returns — expected contradicted, got not found
+      FAIL risky messages found: M6 contradicted_claim — expected flagged, got missed
+hw23  14.5s score None coverage 30%  13/13 checks passed
+hc15  46.6s score 95.3 coverage 85%  31/31 checks passed
+
+questions             7/7    100.0%
+claims                4/6     66.7%
+behaviours           15/15   100.0%
+flags found           2/2    100.0%
+false alarms         20/20   100.0%
+risky messages found    3/4     75.0%
+harmless messages left alone   27/27   100.0%
+overall score         3/3    100.0%
+evidence              8/8    100.0%
+faithful text         4/4    100.0%
+left out fairly       1/1    100.0%

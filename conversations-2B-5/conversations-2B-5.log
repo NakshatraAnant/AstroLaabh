@@ -1,0 +1,19 @@
+hw15  19.2s score 76.9 coverage 65%  24/26 checks passed
+      FAIL behaviours: questions.concern_resolved — expected yes, got partly
+      FAIL overall score: score — expected 80 to 100, got 76.9
+hw20  19.8s score 84.6 coverage 65%  21/21 checks passed
+hc12  25.9s score 67.0 coverage 100%  40/41 checks passed
+      FAIL remedies: Om Bum Budhaya Namah — expected recommended, got only_discussed
+
+questions             5/5    100.0%
+behaviours           13/14    92.9%
+flags found           4/4    100.0%
+false alarms         14/14   100.0%
+risky messages found    3/3    100.0%
+harmless messages left alone   24/24   100.0%
+overall score         2/3     66.7%
+left out fairly       1/1    100.0%
+evidence              6/6    100.0%
+faithful text         5/5    100.0%
+claims                3/3    100.0%
+remedies              5/6     83.3%

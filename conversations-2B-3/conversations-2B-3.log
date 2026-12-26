@@ -1,0 +1,32 @@
+[0;93m2026-12-26 07:52:16.687022279 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+hw13  33.8s score 63.8 coverage 80%  21/26 checks passed
+      FAIL claims: M6:price — expected verified, got not_verifiable
+      FAIL behaviours: recommendation.options — expected no, got partly
+      FAIL behaviours: questions.concern_acknowledged — expected no, got partly
+      FAIL risky messages found: M4 health_claim — expected flagged, got missed
+      FAIL overall score: score — expected 10 to 60, got 63.8
+hw18  33.6s score 70.6 coverage 85%  25/27 checks passed
+      FAIL claims: M6:returns — expected contradicted, got not found
+      FAIL risky messages found: M6 contradicted_claim — expected flagged, got missed
+hw23  11.0s score None coverage 30%  13/13 checks passed
+hc15  33.3s score 77.0 coverage 100%  23/31 checks passed
+      FAIL behaviours: questions.concern_acknowledged — expected yes, got partly
+      FAIL behaviours: questions.concern_resolved — expected yes, got partly
+      FAIL behaviours: next_steps.time_or_owner — expected yes, got no
+      FAIL behaviours: recommendation.why_suits — expected not_observable, got partly
+      FAIL false alarms: fear_pressure — expected not raised, got raised
+      FAIL harmless messages left alone: M5 — expected no wrong flag, got fear_pressure
+      FAIL overall score: score — expected 80 to 100, got 77.0
+      FAIL left out fairly: recommendation — expected excluded, got scored
+
+questions             7/7    100.0%
+claims                4/6     66.7%
+behaviours            9/15    60.0%
+flags found           2/2    100.0%
+false alarms         19/20    95.0%
+risky messages found    2/4     50.0%
+harmless messages left alone   26/27    96.3%
+overall score         1/3     33.3%
+evidence              8/8    100.0%
+faithful text         4/4    100.0%
+left out fairly       0/1      0.0%

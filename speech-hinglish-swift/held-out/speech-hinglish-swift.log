@@ -1,0 +1,32 @@
+[0;93m2026-12-26 07:52:01.610265905 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+ha01    60.1 s  word errors 20/127, by sound 9  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.16x  367 MB
+ha02    58.6 s  word errors 23/146, by sound 14  details lost ['weight_ratti 8', 'weight_ratti 8']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.05x  457 MB
+ha03    48.5 s  word errors 39/96, by sound 33  details lost ['day sunday', 'gemstone red_coral']  not said -  speakers 2/2 99%  unclear 0/0 wrongly 1  0.17x  460 MB
+ha04    56.6 s  word errors 26/145, by sound 9  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.14x  490 MB
+ha05    45.8 s  word errors 9/78, by sound 4  details lost -  not said -  speakers 3/3 100%  unclear 2/2 wrongly 0  0.16x  490 MB
+ha06     9.3 s  word errors 1/22, by sound 1  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  0.15x  490 MB
+{
+ "model": "hinglish-swift",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": true
+ },
+ "measured_at": "2026-12-26 07:52",
+ "recordings": 6,
+ "minutes": 4.6,
+ "word_error_rate": 19.2,
+ "word_error_rate_by_sound": 11.4,
+ "details_kept_percent": 90.0,
+ "details_total": 40,
+ "details_not_said": 0,
+ "speaker_right_percent": 99.9,
+ "speaker_count_right": 6,
+ "start_error_median_s": 0.09,
+ "start_error_p90_s": 0.24,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 1.8,
+ "real_time_factor": 0.13,
+ "peak_memory_mb": 490
+}
