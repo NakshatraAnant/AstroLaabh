@@ -305,7 +305,7 @@ Corrections to the expected answers, made after a result was seen, are listed so
 On Windows, in the project folder, after `scripts\setup\setup-backend.ps1 -Dev`:
 
 ```powershell
-cd backend; ..\.toolchain\venv\Scripts\python.exe -m app.localenv start-db; ..\.toolchain\venv\Scripts\python.exe -m pytest -q
+cd backend; ..\.toolchain\venv\Scripts\python.exe -m app.localenv start-db; ..\.toolchain\venv\Scripts\python.exe -m pytest
 ```
 
 ```powershell
