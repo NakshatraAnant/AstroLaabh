@@ -1,5 +1,5 @@
 {
- "about": "The six held-out recordings again, after the mistakes of the first measurement were repaired. No longer unbiased. 25 December 2026, commit a0f3583, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
+ "about": "The six held-out recordings again, after the mistakes of the first measurement were repaired. No longer unbiased. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
  "summary": {
   "model": "hinglish-apex",
   "settings": {
@@ -8,22 +8,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": true
   },
-  "measured_at": "2026-12-25 10:16",
+  "measured_at": "2026-12-26 00:35",
   "recordings": 6,
   "minutes": 4.6,
-  "word_error_rate": 14.0,
-  "word_error_rate_by_sound": 6.5,
+  "word_error_rate": 15.0,
+  "word_error_rate_by_sound": 7.0,
   "details_kept_percent": 90.0,
   "details_total": 40,
   "details_not_said": 0,
-  "speaker_right_percent": 95.8,
-  "speaker_count_right": 5,
-  "start_error_median_s": 0.18,
-  "start_error_p90_s": 1.44,
+  "speaker_right_percent": 100.0,
+  "speaker_count_right": 6,
+  "start_error_median_s": 0.17,
+  "start_error_p90_s": 0.32,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 0.0,
-  "real_time_factor": 0.76,
-  "peak_memory_mb": 1378
+  "real_time_factor": 0.57,
+  "peak_memory_mb": 1312
  },
  "summary_when_the_number_of_speakers_was_not_given": {
   "model": "hinglish-apex",
@@ -33,22 +33,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": false
   },
-  "measured_at": "2026-12-25 10:20",
+  "measured_at": "2026-12-26 00:38",
   "recordings": 6,
   "minutes": 4.6,
-  "word_error_rate": 14.0,
-  "word_error_rate_by_sound": 6.5,
+  "word_error_rate": 15.0,
+  "word_error_rate_by_sound": 7.0,
   "details_kept_percent": 90.0,
   "details_total": 40,
   "details_not_said": 0,
-  "speaker_right_percent": 90.2,
+  "speaker_right_percent": 91.2,
   "speaker_count_right": 4,
   "start_error_median_s": 0.19,
-  "start_error_p90_s": 6.8,
+  "start_error_p90_s": 6.88,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 0.0,
-  "real_time_factor": 0.77,
-  "peak_memory_mb": 1378
+  "real_time_factor": 0.57,
+  "peak_memory_mb": 1333
  },
  "recordings": [
   {
@@ -61,12 +61,12 @@
    "details": 9,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 46.6,
-   "memory_mb": 1306,
+   "processing_seconds": 33.0,
+   "memory_mb": 1269,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 40.4,
-    "speaker_seconds": 6.0
+    "transcription_seconds": 27.0,
+    "speaker_seconds": 5.9
    },
    "transcript": [
     {
@@ -83,15 +83,15 @@
      "end": 13.644,
      "confidence": 0.99,
      "flags": [],
-     "text": "Namaste ji. Mera beta exam ke time bahut tension leta hai. Raat ko nind nahi aati."
+     "text": "Namaste ji, mera beta exam ke time bahut tension leta hai, raat ko nind nahi aati."
     },
     {
      "speaker": "Speaker 1",
-     "start": 14.443,
+     "start": 14.483,
      "end": 21.496,
-     "confidence": 0.93,
+     "confidence": 0.97,
      "flags": [],
-     "text": "Samajh gaya uski kundli mein chandrama kamzor hai islie man jaldi ghabra jaata hai."
+     "text": "Samajh gaya, uski kundli mein chandrama kamzor hai, islie man jaldi ghabra jaata hai."
     },
     {
      "speaker": "Speaker 2",
@@ -111,7 +111,7 @@
     },
     {
      "speaker": "Speaker 2",
-     "start": 28.736,
+     "start": 28.816,
      "end": 30.836,
      "confidence": 0.99,
      "flags": [],
@@ -119,7 +119,7 @@
     },
     {
      "speaker": "Speaker 1",
-     "start": 31.312,
+     "start": 31.288,
      "end": 35.572,
      "confidence": 0.99,
      "flags": [],
@@ -135,23 +135,23 @@
     },
     {
      "speaker": "Speaker 1",
-     "start": 38.184,
-     "end": 45.203,
-     "confidence": 0.93,
+     "start": 38.204,
+     "end": 44.244,
+     "confidence": 0.92,
      "flags": [],
-     "text": "Om som somai nam hai. Roz gyarah baar aur doodh ka daan kar sakte hain. Isse"
+     "text": "Om som somai nam hai, roz gyarah baar aur doodh ka daan kar sakte hain."
     },
     {
      "speaker": "Speaker 2",
-     "start": 45.203,
+     "start": 44.696,
      "end": 46.684,
      "confidence": 1.0,
      "flags": [],
-     "text": "padhai mein faayda hoga."
+     "text": "Isse padhai mein faayda hoga."
     },
     {
      "speaker": "Speaker 1",
-     "start": 46.904,
+     "start": 46.923,
      "end": 53.98,
      "confidence": 0.93,
      "flags": [],
@@ -160,39 +160,39 @@
     {
      "speaker": "Speaker 2",
      "start": 54.648,
-     "end": 55.04,
+     "end": 55.92,
      "confidence": 1.0,
      "flags": [],
-     "text": "Theek"
+     "text": "Theek hai, dhanyavaad."
     },
     {
      "speaker": "Speaker 1",
-     "start": 55.04,
+     "start": 56.472,
      "end": 59.108,
-     "confidence": 0.98,
+     "confidence": 1.0,
      "flags": [],
-     "text": "hai dhanyavaad. Main do hafte baad aapko phone karoonga."
+     "text": "Main do hafte baad aapko phone karoonga."
     }
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 479,
-   "speaker_checked": 492,
+   "speaker_right": 491,
+   "speaker_checked": 491,
    "speaker_uncertain": 0,
    "times": [
     0.16,
     0.01,
-    0.12,
+    0.08,
     0.28,
     0.14,
-    0.29,
-    0.12,
+    0.21,
+    0.14,
     0.18,
-    0.17,
-    0.35,
-    0.22,
+    0.15,
+    0.15,
+    0.2,
     0.1,
-    1.61
+    0.18
    ],
    "unclear_total": 0,
    "unclear_found": 0,
@@ -204,8 +204,8 @@
    "title": "English support call on the phone, one channel per person",
    "seconds": 58.6,
    "words": 146,
-   "strict_errors": 22,
-   "sound_errors": 13,
+   "strict_errors": 23,
+   "sound_errors": 14,
    "details": 8,
    "details_missing": [
     "weight_ratti 8",
@@ -213,11 +213,11 @@
     "metal copper"
    ],
    "details_extra": [],
-   "processing_seconds": 37.9,
-   "memory_mb": 1377,
+   "processing_seconds": 25.8,
+   "memory_mb": 1306,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 37.8,
+    "transcription_seconds": 25.8,
     "speaker_seconds": 0.0
    },
    "transcript": [
@@ -225,14 +225,14 @@
      "speaker": "Speaker 1",
      "start": 0.44,
      "end": 6.62,
-     "confidence": 0.93,
+     "confidence": 0.92,
      "flags": [],
      "text": "Good afternoon, AstroLaabh support. This is Daniel speaking. How can I help?"
     },
     {
      "speaker": "Speaker 2",
      "start": 8.728,
-     "end": 13.187,
+     "end": 13.168,
      "confidence": 0.91,
      "flags": [],
      "text": "The parcel got yesterday was open on 1 side and the coral ring is spent."
@@ -240,7 +240,7 @@
     {
      "speaker": "Speaker 1",
      "start": 13.656,
-     "end": 19.736,
+     "end": 19.776,
      "confidence": 0.99,
      "flags": [],
      "text": "I am sorry to hear that. Could you send me 2 photos of the parcel and the ring on WhatsApp?"
@@ -257,14 +257,14 @@
      "speaker": "Speaker 1",
      "start": 25.176,
      "end": 31.32,
-     "confidence": 0.91,
+     "confidence": 0.92,
      "flags": [],
      "text": "No, the return is free. Our courier collected on Thursday between 10 and 2."
     },
     {
      "speaker": "Speaker 2",
      "start": 32.055,
-     "end": 34.068,
+     "end": 34.088,
      "confidence": 0.96,
      "flags": [],
      "text": "and do I get a new ring or my money back?"
@@ -281,22 +281,22 @@
      "speaker": "Speaker 2",
      "start": 41.56,
      "end": 47.344,
-     "confidence": 0.93,
+     "confidence": 0.88,
      "flags": [],
-     "text": "Then I would like a new 1, please. It was size 16 with 8 dutty coral in copper."
+     "text": "Then I would like a new 1, please. It was size 16 with 8 that the coral in copper."
     },
     {
      "speaker": "Speaker 1",
      "start": 49.144,
      "end": 55.523,
-     "confidence": 0.89,
+     "confidence": 0.9,
      "flags": [],
      "text": "Size 16, 8 rupi carper. You will get an email with the number of your case today."
     },
     {
      "speaker": "Speaker 2",
      "start": 56.152,
-     "end": 57.344,
+     "end": 57.323,
      "confidence": 1.0,
      "flags": [],
      "text": "Thank you, that was quick."
@@ -336,12 +336,15 @@
     "gemstone blue_sapphire"
    ],
    "details_extra": [],
-   "processing_seconds": 31.5,
-   "memory_mb": 1378,
-   "warnings": [],
+   "processing_seconds": 31.1,
+   "memory_mb": 1307,
+   "warnings": [
+    "unclear_passages",
+    "uncertain_speakers"
+   ],
    "timings": {
-    "transcription_seconds": 26.2,
-    "speaker_seconds": 5.2
+    "transcription_seconds": 26.0,
+    "speaker_seconds": 5.0
    },
    "transcript": [
     {
@@ -353,18 +356,29 @@
      "text": "Namaste rekha ji. Bataiye kya pareshani hai?"
     },
     {
+     "speaker": null,
+     "start": 1.956,
+     "end": 2.896,
+     "confidence": 0.0,
+     "flags": [
+      "unclear",
+      "speaker_unknown"
+     ],
+     "text": "[unclear speech]"
+    },
+    {
      "speaker": "Speaker 2",
-     "start": 5.036,
+     "start": 5.056,
      "end": 8.196,
-     "confidence": 0.88,
+     "confidence": 0.84,
      "flags": [],
-     "text": "Naukri mein tin saal se tarakki nahi hui hai."
+     "text": "Naukri mein tin saal se fark ki nahi hui hai."
     },
     {
      "speaker": "Speaker 1",
      "start": 8.476,
      "end": 12.196,
-     "confidence": 0.88,
+     "confidence": 0.87,
      "flags": [],
      "text": "Aapki kundli mein soory darshan bhaav mein kamzor hai."
     },
@@ -378,17 +392,17 @@
     },
     {
      "speaker": "Speaker 1",
-     "start": 14.815,
+     "start": 14.835,
      "end": 20.636,
-     "confidence": 0.86,
+     "confidence": 0.88,
      "flags": [],
-     "text": "Haan, aap maanit pehen sakti hain. Paanch ratti ka kaambe ki angoothi."
+     "text": "Haan, aap manik pehen sakti hain. Paanch ratti ka kaambe ki angoothi."
     },
     {
      "speaker": "Speaker 2",
-     "start": 20.896,
+     "start": 20.876,
      "end": 22.656,
-     "confidence": 0.92,
+     "confidence": 0.95,
      "flags": [],
      "text": "Kis din pehenna hai?"
     },
@@ -398,7 +412,7 @@
      "end": 25.939,
      "confidence": 0.87,
      "flags": [],
-     "text": "Ravivar ki subah anaamika angali."
+     "text": "Ravivar ki subah anaamika ungli."
     },
     {
      "speaker": "Speaker 2",
@@ -410,7 +424,7 @@
     },
     {
      "speaker": "Speaker 1",
-     "start": 29.38,
+     "start": 29.419,
      "end": 36.284,
      "confidence": 0.93,
      "flags": [],
@@ -418,26 +432,24 @@
     },
     {
      "speaker": "Speaker 2",
-     "start": 36.844,
-     "end": 39.164,
-     "confidence": 0.83,
+     "start": 36.864,
+     "end": 39.144,
+     "confidence": 0.85,
      "flags": [],
      "text": "Kitne din mein asar dikh hoga."
     },
     {
      "speaker": "Speaker 1",
-     "start": 39.564,
-     "end": 45.044,
+     "start": 39.464,
+     "end": 45.024,
      "confidence": 0.87,
-     "flags": [
-      "overlapping_speech"
-     ],
+     "flags": [],
      "text": "Yeh pakka nahi kaha ja sakta. Subah soory ko jal bhi di di."
     },
     {
      "speaker": "Speaker 2",
      "start": 45.364,
-     "end": 47.324,
+     "end": 47.344,
      "confidence": 0.98,
      "flags": [],
      "text": "Ji bahut dhanyavaad."
@@ -445,21 +457,21 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 383,
-   "speaker_checked": 383,
-   "speaker_uncertain": 0,
+   "speaker_right": 374,
+   "speaker_checked": 374,
+   "speaker_uncertain": 1,
    "times": [
     0.38,
-    0.16,
+    0.14,
     0.23,
     0.15,
-    0.35,
-    0.3,
+    0.32,
+    0.32,
     0.1,
     0.46,
+    0.18,
+    0.28,
     0.22,
-    0.3,
-    0.12,
     0.38
    ],
    "unclear_total": 0,
@@ -472,24 +484,24 @@
    "title": "English sales call as a video",
    "seconds": 56.6,
    "words": 145,
-   "strict_errors": 18,
-   "sound_errors": 4,
+   "strict_errors": 23,
+   "sound_errors": 6,
    "details": 13,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 31.8,
-   "memory_mb": 1378,
+   "processing_seconds": 23.5,
+   "memory_mb": 1312,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 26.1,
-    "speaker_seconds": 5.5
+    "transcription_seconds": 18.0,
+    "speaker_seconds": 5.3
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.408,
      "end": 6.192,
-     "confidence": 0.91,
+     "confidence": 0.9,
      "flags": [],
      "text": "Good morning, this is nisha from Astralab. You asked about an emerald on our page."
     },
@@ -504,7 +516,7 @@
     {
      "speaker": "Speaker 1",
      "start": 14.168,
-     "end": 21.912,
+     "end": 21.932,
      "confidence": 0.96,
      "flags": [],
      "text": "We have 1 of 6.25 carats from Zambia for 42000 rupees and 1 of 7 carats for 55000."
@@ -513,9 +525,9 @@
      "speaker": "Speaker 2",
      "start": 22.84,
      "end": 25.444,
-     "confidence": 0.9,
+     "confidence": 0.91,
      "flags": [],
-     "text": "Is the green colour natural or is it oiled?"
+     "text": "Is the green color natural or is it oiled?"
     },
     {
      "speaker": "Speaker 1",
@@ -535,11 +547,11 @@
     },
     {
      "speaker": "Speaker 1",
-     "start": 36.964,
+     "start": 36.944,
      "end": 40.684,
-     "confidence": 0.94,
+     "confidence": 0.91,
      "flags": [],
-     "text": "Yes, within seven days, unworn and in the original packing."
+     "text": "Yes within 7 days, unworn and in the original packing."
     },
     {
      "speaker": "Speaker 2",
@@ -547,7 +559,7 @@
      "end": 45.932,
      "confidence": 0.95,
      "flags": [],
-     "text": "Then please reserve the first one. When can it be in Pune?"
+     "text": "Then please reserve the first 1. When can it be in Pune?"
     },
     {
      "speaker": "Speaker 1",
@@ -555,7 +567,7 @@
      "end": 52.592,
      "confidence": 0.99,
      "flags": [],
-     "text": "In five to seven working days. I will send you the payment link and the lab report by noon today."
+     "text": "In 5 to 7 working days. I will send you the payment link and the lab report by noon today."
     },
     {
      "speaker": "Speaker 2",
@@ -578,7 +590,7 @@
     0.19,
     0.25,
     0.14,
-    0.28,
+    0.3,
     0.17,
     0.3,
     0.16
@@ -598,27 +610,35 @@
    "details": 2,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 53.2,
-   "memory_mb": 1378,
+   "processing_seconds": 36.9,
+   "memory_mb": 1312,
    "warnings": [
     "unclear_passages",
     "uncertain_speakers"
    ],
    "timings": {
-    "transcription_seconds": 49.2,
-    "speaker_seconds": 3.8
+    "transcription_seconds": 33.1,
+    "speaker_seconds": 3.7
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.408,
-     "end": 7.695,
-     "confidence": 1.0,
+     "end": 3.348,
+     "confidence": 0.99,
      "flags": [],
-     "text": "Namaskaar, aap donon ki aawaz aa rahi hai. Haan ji, main vivek hoon aur meri patni bhi saath mein hai."
+     "text": "Namaskaar, aap donon ki aawaz aa rahi hai."
     },
     {
      "speaker": "Speaker 2",
+     "start": 4.024,
+     "end": 7.695,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Haan ji, main vivek hoon aur meri patni bhi saath mein hai."
+    },
+    {
+     "speaker": "Speaker 3",
      "start": 8.52,
      "end": 12.42,
      "confidence": 1.0,
@@ -645,12 +665,20 @@
      "text": "[unclear speech]"
     },
     {
-     "speaker": "Speaker 1",
-     "start": 20.764,
-     "end": 28.959,
-     "confidence": 0.94,
+     "speaker": "Speaker 3",
+     "start": 20.864,
+     "end": 23.163,
+     "confidence": 0.85,
      "flags": [],
-     "text": "Lambe do baar reject ho gaya. Shani ka samay chal raha hai. April ke baad behtar lagta hai."
+     "text": "Lambi do baar reject ho gaya."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 23.872,
+     "end": 28.959,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Shani ka samay chal raha hai. April ke baad behtar lagta hai."
     },
     {
      "speaker": null,
@@ -666,27 +694,43 @@
     {
      "speaker": "Speaker 1",
      "start": 33.048,
-     "end": 44.611,
-     "confidence": 0.98,
+     "end": 39.251,
+     "confidence": 0.97,
      "flags": [],
-     "text": "Shaniwar ko til ke tel ka diya jalaie. Koi ratna lene ki zaroorat nahi hai. Accha yeh sunkar accha laga. Agle mahine phir baat karte hain."
+     "text": "Shaniwar ko til ke tel ka diya jalaie. Koi ratna lene ki zaroorat nahi hai."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 39.492,
+     "end": 41.992,
+     "confidence": 0.97,
+     "flags": [],
+     "text": "Accha yeh sunkar accha laga."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 42.151,
+     "end": 44.592,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Agle mahine phir baat karte hain."
     }
    ],
    "speakers": 3,
-   "speakers_found": 2,
-   "speaker_right": 213,
-   "speaker_checked": 292,
+   "speakers_found": 3,
+   "speaker_right": 289,
+   "speaker_checked": 289,
    "speaker_uncertain": 2,
    "times": [
     0.19,
-    3.77,
+    0.16,
     0.01,
     0.13,
-    0.13,
-    3.25,
+    0.03,
     0.14,
-    6.7,
-    9.35
+    0.14,
+    0.26,
+    0.25
    ],
    "unclear_total": 2,
    "unclear_found": 2,
@@ -703,12 +747,12 @@
    "details": 1,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 12.1,
-   "memory_mb": 1378,
+   "processing_seconds": 9.0,
+   "memory_mb": 1312,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 11.7,
-    "speaker_seconds": 0.4
+    "transcription_seconds": 8.3,
+    "speaker_seconds": 0.6
    },
    "transcript": [
     {

@@ -18,7 +18,7 @@ Four demonstrations, about 25 minutes in total. Everything shown is made up: peo
 5. Sign in as `demo.manager@example.com`. The password is in `.runtime\first-logins.txt`.
 6. On “More”, switch on “Show sample data”. A banner stays visible, so nobody takes the figures for real ones.
 
-**How long things take.** On a server with 4 processors a chat is analysed in about a minute, and a consultation in one to two minutes. On an older PC with 8 GB of memory it takes longer, and transcribing a recording takes up to three times its length. For a short demonstration, upload the recording of demo 2 first and begin with demo 1.
+**How long things take.** On a server with 4 processors and the large models a chat is analysed in one to one and a half minutes. The two-minute consultation takes about a minute and a half to transcribe and two minutes to analyse. On an older PC with 8 GB of memory it takes longer, and transcribing a recording takes up to three times its length. For a short demonstration, upload the recording of demo 2 first and begin with demo 1.
 
 ## Demo 1: WhatsApp screenshot (6 minutes)
 

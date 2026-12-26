@@ -31,7 +31,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 | Number of speakers | Should be given on upload. Without it, similar voices are sometimes counted as one |
 | Languages | Hindi, English and both mixed. Other Indian languages were not tested |
 | Length | 60 minutes and 300 MB per recording |
-| Time | On 4 processors without a graphics card, the large model needs between a third of the recording's length and the full length, the small one about a tenth. The analysis comes on top |
+| Time | On 4 processors without a graphics card, the large model needs between a third and two thirds of the recording's length, the small one a tenth to a fifth. The analysis comes on top: up to ten minutes for a consultation of 20 minutes |
 
 ## Google Meet
 

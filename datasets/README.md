@@ -16,6 +16,7 @@ It has two uses: showing the product, and measuring how well it works.
 | `audio/long/` | One consultation of 20 minutes, to test length: a contradiction and a late answer lie ten and more minutes apart. It is only loaded when it is named (`python -m app.demo load --only al01`) | the same |
 | `knowledge/` | A sample catalogue, wearing guide, policies, approved claims, a list of new arrivals | checked by tests |
 | `comparisons.json` | Pairs of a statement and an approved passage | supports, contradicts or unrelated |
+| `sentences.json` | 224 everyday sentences of team members and customers, in two lists. The second one was written before the mistakes of the first were repaired, and measured afterwards | what should be flagged, or nothing |
 | `tools/` | The programs that make these files from one description per case | |
 
 Files are made from the descriptions in `tools/cases_*.py`. To change a case, change it there and run `python build_text.py` (or `build_screens.py`, `build_audio.py`, `build_knowledge.py`) in `tools/`.

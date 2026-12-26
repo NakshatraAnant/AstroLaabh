@@ -1,5 +1,5 @@
 {
- "about": "The eight recordings used while the rules were written, with the final version of the recognition. Results are optimistic. 25 December 2026, commit a0f3583, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
+ "about": "The eight development recordings. The program was adjusted with them. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
  "summary": {
   "model": "hinglish-apex",
   "settings": {
@@ -8,22 +8,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": true
   },
-  "measured_at": "2026-12-25 10:06",
+  "measured_at": "2026-12-26 00:38",
   "recordings": 8,
   "minutes": 6.5,
-  "word_error_rate": 12.0,
-  "word_error_rate_by_sound": 7.0,
-  "details_kept_percent": 86.4,
+  "word_error_rate": 11.6,
+  "word_error_rate_by_sound": 6.7,
+  "details_kept_percent": 90.9,
   "details_total": 44,
   "details_not_said": 0,
-  "speaker_right_percent": 92.4,
+  "speaker_right_percent": 97.3,
   "speaker_count_right": 8,
-  "start_error_median_s": 0.19,
-  "start_error_p90_s": 2.3,
+  "start_error_median_s": 0.17,
+  "start_error_p90_s": 0.37,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 2.7,
-  "real_time_factor": 1.08,
-  "peak_memory_mb": 1368
+  "real_time_factor": 0.49,
+  "peak_memory_mb": 2062
  },
  "summary_when_the_number_of_speakers_was_not_given": {
   "model": "hinglish-apex",
@@ -33,22 +33,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": false
   },
-  "measured_at": "2026-12-25 10:13",
+  "measured_at": "2026-12-26 00:41",
   "recordings": 8,
   "minutes": 6.5,
-  "word_error_rate": 12.0,
-  "word_error_rate_by_sound": 7.0,
-  "details_kept_percent": 86.4,
+  "word_error_rate": 11.6,
+  "word_error_rate_by_sound": 6.7,
+  "details_kept_percent": 90.9,
   "details_total": 44,
   "details_not_said": 0,
-  "speaker_right_percent": 90.1,
+  "speaker_right_percent": 91.0,
   "speaker_count_right": 6,
-  "start_error_median_s": 0.19,
+  "start_error_median_s": 0.18,
   "start_error_p90_s": 2.48,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 2.7,
-  "real_time_factor": 1.08,
-  "peak_memory_mb": 1363
+  "real_time_factor": 0.48,
+  "peak_memory_mb": 2066
  },
  "recordings": [
   {
@@ -56,19 +56,17 @@
    "title": "English consultation, clear sound",
    "seconds": 128.9,
    "words": 320,
-   "strict_errors": 22,
-   "sound_errors": 13,
+   "strict_errors": 20,
+   "sound_errors": 11,
    "details": 14,
-   "details_missing": [
-    "weight_ratti 5.25"
-   ],
+   "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 88.5,
-   "memory_mb": 1345,
+   "processing_seconds": 45.1,
+   "memory_mb": 1988,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 75.2,
-    "speaker_seconds": 13.0
+    "transcription_seconds": 33.5,
+    "speaker_seconds": 11.4
    },
    "transcript": [
     {
@@ -82,7 +80,7 @@
     {
      "speaker": "Speaker 2",
      "start": 12.824,
-     "end": 14.068,
+     "end": 14.088,
      "confidence": 1.0,
      "flags": [],
      "text": "Yes, that is correct."
@@ -91,14 +89,14 @@
      "speaker": "Speaker 1",
      "start": 14.936,
      "end": 19.355,
-     "confidence": 0.98,
+     "confidence": 0.97,
      "flags": [],
      "text": "Good. Please tell me what is worrying you most at the moment?"
     },
     {
      "speaker": "Speaker 2",
      "start": 19.636,
-     "end": 26.232,
+     "end": 26.252,
      "confidence": 0.98,
      "flags": [],
      "text": "My career is stuck. I have not had a promotion for 4 years and I feel I am losing confidence."
@@ -123,9 +121,9 @@
      "speaker": "Speaker 1",
      "start": 41.391,
      "end": 54.016,
-     "confidence": 0.95,
+     "confidence": 0.99,
      "flags": [],
-     "text": "In your chart Jupiter is weak and sits in the tenth house which is the house of career. Jupiter stands for guidance and growth, so when it is weak, support from seniors can feel missing."
+     "text": "In your chart, Jupiter is weak and sits in the tenth house, which is the house of career. Jupiter stands for guidance and growth, so when it is weak, support from seniors can feel missing."
     },
     {
      "speaker": "Speaker 2",
@@ -138,32 +136,34 @@
     {
      "speaker": "Speaker 1",
      "start": 58.3,
-     "end": 68.084,
+     "end": 66.747,
      "confidence": 0.93,
      "flags": [],
-     "text": "Yes, I recommend a yellow sapphire because it is the stone of Jupiter and your Jupiter needs strength for career matters. Which weight"
+     "text": "Yes, I recommend a yellow sapphire because it is the stone of Jupiter and your Jupiter needs strength for career matters."
     },
     {
      "speaker": "Speaker 2",
-     "start": 68.084,
+     "start": 67.416,
      "end": 69.184,
-     "confidence": 0.94,
+     "confidence": 0.93,
      "flags": [],
-     "text": "and how should I wear it?"
+     "text": "Which weight and how should I wear it?"
     },
     {
      "speaker": "Speaker 1",
      "start": 69.464,
      "end": 78.532,
-     "confidence": 0.93,
-     "flags": [],
-     "text": "Take 5.25 reddi. Wear it in a gold ring on the index finger of your right hand on a Thursday morning after a bath."
+     "confidence": 0.94,
+     "flags": [
+      "check_numbers"
+     ],
+     "text": "Take 5.25 ratti. Wear it in a gold ring on the index finger of your right hand on a Thursday morning after a bath."
     },
     {
      "speaker": "Speaker 2",
      "start": 79.224,
      "end": 82.372,
-     "confidence": 0.96,
+     "confidence": 0.95,
      "flags": [],
      "text": "Already wear a pearl. Can I wear both together?"
     },
@@ -179,7 +179,7 @@
      "speaker": "Speaker 2",
      "start": 88.568,
      "end": 90.408,
-     "confidence": 0.95,
+     "confidence": 0.96,
      "flags": [],
      "text": "And is there anything else should do?"
     },
@@ -189,13 +189,13 @@
      "end": 101.604,
      "confidence": 0.84,
      "flags": [],
-     "text": "Chant on brn brhaspatiya nama, one hundred and eight times on Thursdays. You can also donate chana dao on Thursdays as it is linked with Jupiter."
+     "text": "Chant on brn brhaspatiya nama, one hundred and eight times on Thursdays. You can also donate chana dal on Thursdays as it is linked with Jupiter."
     },
     {
      "speaker": "Speaker 2",
      "start": 102.003,
      "end": 104.083,
-     "confidence": 0.95,
+     "confidence": 0.94,
      "flags": [],
      "text": "Will this definitely get me a promotion?"
     },
@@ -219,7 +219,7 @@
      "speaker": "Speaker 1",
      "start": 116.611,
      "end": 126.252,
-     "confidence": 0.99,
+     "confidence": 0.98,
      "flags": [],
      "text": "Our team will send you the details of the stone by tomorrow evening. Wear it for 40 days and then we will speak again to review how you feel."
     },
@@ -234,8 +234,8 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 1116,
-   "speaker_checked": 1120,
+   "speaker_right": 1118,
+   "speaker_checked": 1118,
    "speaker_uncertain": 0,
    "times": [
     0.13,
@@ -247,7 +247,7 @@
     0.39,
     0.15,
     0.19,
-    0.5,
+    0.16,
     0.12,
     0.16,
     0.17,
@@ -277,64 +277,120 @@
     "gemstone red_coral"
    ],
    "details_extra": [],
-   "processing_seconds": 30.8,
-   "memory_mb": 1365,
+   "processing_seconds": 15.4,
+   "memory_mb": 2053,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 26.0,
-    "speaker_seconds": 4.7
+    "transcription_seconds": 11.1,
+    "speaker_seconds": 4.3
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.504,
-     "end": 15.736,
+     "end": 2.264,
+     "confidence": 0.94,
+     "flags": [],
+     "text": "Haan ji, raahul boliye."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 2.584,
+     "end": 8.824,
      "confidence": 0.98,
      "flags": [],
-     "text": "Haan ji, raahul boliye. Pandit ji, meri shaadi mein bahut deri ho rahi hai. Ghar mein sab pareshaan hain. Aapko neelam pehenna chahiye. Neelam, woh to bahut strong hota hai na."
+     "text": "Pandit ji, meri shaadi mein bahut deri ho rahi hai. Ghar mein sab pareshaan hain."
     },
     {
      "speaker": "Speaker 1",
-     "start": 16.632,
-     "end": 18.064,
-     "confidence": 1.0,
+     "start": 9.124,
+     "end": 11.424,
+     "confidence": 0.99,
      "flags": [],
-     "text": "Mujhe thoda dar"
+     "text": "Aapko neelam pehenna chahiye."
     },
     {
      "speaker": "Speaker 2",
-     "start": 18.064,
+     "start": 12.104,
+     "end": 18.684,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Neelam, woh to bahut strong hota hai na. Mujhe thoda dar lagta hai."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 18.884,
+     "end": 24.1,
+     "confidence": 0.91,
+     "flags": [],
+     "text": "Kuch nahi hota. Neelam middle finger mein pehno saara dekho."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 24.696,
+     "end": 26.344,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Kitne din pehenna hai?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 27.0,
      "end": 33.56,
      "confidence": 0.95,
      "flags": [],
-     "text": "lagta hai. Kuch nahi hota. Neelam middle finger mein pehno saara dekho. Kitne din pehenna hai? Shaadi pakka ho jayegi guarantee hai. Neelam ring finger mein pehen lena silver mein."
+     "text": "Shaadi pakka ho jayegi guarantee hai. Neelam ring finger mein pehen lena silver mein."
     },
     {
      "speaker": "Speaker 2",
-     "start": 33.82,
-     "end": 46.236,
-     "confidence": 0.98,
+     "start": 33.8,
+     "end": 36.44,
+     "confidence": 1.0,
      "flags": [],
-     "text": "Aapne pehle middle finger bola bataya tha. Haan haan jaisa theek lage. Aur kya mera purana munh ka utaar doon? Aap tin se stone le lijiye. Dhanyavaad."
+     "text": "Aapne pehle middle finger bola bataya tha."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 36.7,
+     "end": 38.68,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Haan haan, jaisa theek lage."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 38.94,
+     "end": 41.86,
+     "confidence": 0.93,
+     "flags": [],
+     "text": "Aur kya mera purana munh ka utaar doon?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 42.36,
+     "end": 46.236,
+     "confidence": 0.99,
+     "flags": [],
+     "text": "Aap tin se stone le lijiye. Dhanyavaad."
     }
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 274,
-   "speaker_checked": 380,
+   "speaker_right": 385,
+   "speaker_checked": 385,
    "speaker_uncertain": 0,
    "times": [
     0.1,
-    2.3,
-    7.3,
-    4.4,
-    1.05,
-    6.75,
-    6.69,
     0.22,
-    3.06,
-    5.44,
-    8.68
+    0.21,
+    0.13,
+    0.23,
+    0.11,
+    0.13,
+    0.24,
+    0.18,
+    0.32,
+    0.14
    ],
    "unclear_total": 0,
    "unclear_found": 0,
@@ -351,14 +407,14 @@
    "details": 3,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 117.3,
-   "memory_mb": 1366,
+   "processing_seconds": 46.7,
+   "memory_mb": 2056,
    "warnings": [
     "unclear_passages"
    ],
    "timings": {
-    "transcription_seconds": 117.2,
-    "speaker_seconds": 0.0
+    "transcription_seconds": 46.7,
+    "speaker_seconds": 0.1
    },
    "transcript": [
     {
@@ -401,7 +457,7 @@
      "speaker": "Speaker 1",
      "start": 14.36,
      "end": 19.796,
-     "confidence": 0.99,
+     "confidence": 0.98,
      "flags": [],
      "text": "Maaf kijiye aapko pareshani hui. Order number bata dijiye."
     },
@@ -409,7 +465,7 @@
      "speaker": "Speaker 2",
      "start": 20.408,
      "end": 22.644,
-     "confidence": 0.96,
+     "confidence": 0.97,
      "flags": [],
      "text": "Order number do tin paanch saat."
     },
@@ -417,7 +473,7 @@
      "speaker": "Speaker 1",
      "start": 23.48,
      "end": 30.512,
-     "confidence": 0.96,
+     "confidence": 0.95,
      "flags": [],
      "text": "Dhanyavaad. Karriya ke hisaab se parcel dilli mein hai aur kal dophar tak pahunch jayega."
     },
@@ -462,22 +518,22 @@
     {
      "speaker": "Speaker 1",
      "start": 33.112,
-     "end": 41.192,
-     "confidence": 0.99,
+     "end": 41.212,
+     "confidence": 0.98,
      "flags": [],
      "text": "Agar kal shaam chhah baje tak nahi aata to main khud aapko call karoonga aur doosra parcel same day bhejenge."
     },
     {
      "speaker": "Speaker 2",
      "start": 41.688,
-     "end": 46.004,
+     "end": 45.983,
      "confidence": 0.98,
      "flags": [],
      "text": "Theek hai, shipping ka paisa wapas milega kya?"
     },
     {
      "speaker": "Speaker 2",
-     "start": 46.004,
+     "start": 45.983,
      "end": 49.608,
      "confidence": 0.0,
      "flags": [
@@ -489,7 +545,7 @@
      "speaker": "Speaker 1",
      "start": 46.616,
      "end": 53.092,
-     "confidence": 0.95,
+     "confidence": 0.97,
      "flags": [],
      "text": "Iske lie mujhe manager se poochna padega. Main aaj shaam tak aapko message kar doonga."
     },
@@ -504,7 +560,7 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 394,
+   "speaker_right": 395,
    "speaker_checked": 479,
    "speaker_uncertain": 0,
    "times": [
@@ -529,31 +585,30 @@
    "title": "English sales call with background noise",
    "seconds": 65.0,
    "words": 177,
-   "strict_errors": 45,
-   "sound_errors": 23,
+   "strict_errors": 44,
+   "sound_errors": 22,
    "details": 9,
    "details_missing": [
-    "weight_ratti 5.25",
     "weight_ratti 5.25",
     "weight_ratti 4.25"
    ],
    "details_extra": [],
-   "processing_seconds": 67.7,
-   "memory_mb": 1368,
+   "processing_seconds": 30.6,
+   "memory_mb": 2059,
    "warnings": [
     "unclear_passages",
     "uncertain_speakers"
    ],
    "timings": {
-    "transcription_seconds": 61.0,
-    "speaker_seconds": 6.4
+    "transcription_seconds": 24.6,
+    "speaker_seconds": 5.8
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.44,
      "end": 4.46,
-     "confidence": 0.82,
+     "confidence": 0.83,
      "flags": [],
      "text": "Hello, this is riya from astralaal. Am I speaking with Joseph?"
     },
@@ -572,63 +627,65 @@
      "speaker": "Speaker 2",
      "start": 5.56,
      "end": 9.08,
-     "confidence": 0.79,
+     "confidence": 0.82,
      "flags": [],
-     "text": "Yes, speaking. I would ask about an emerald on your website."
+     "text": "Yes, speaking. I could ask about an emerald on your website."
     },
     {
      "speaker": "Speaker 1",
-     "start": 9.52,
+     "start": 9.5,
      "end": 15.12,
      "confidence": 0.82,
      "flags": [],
-     "text": "Thank you for your time. Is the emerald for me? And has an astrologer advice the rate?"
+     "text": "Thank you for your time. Is the emerald for you? And has an astrologer advice the rate?"
     },
     {
      "speaker": "Speaker 2",
-     "start": 15.76,
-     "end": 20.32,
+     "start": 15.68,
+     "end": 19.54,
+     "confidence": 0.77,
+     "flags": [],
+     "text": "It is for me. Your advice is 5.25 red."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 19.84,
+     "end": 28.904,
+     "confidence": 0.81,
+     "flags": [
+      "check_numbers"
+     ],
+     "text": "We have a 5.25 ratti emerald from Zambia. For 24000 rupees. It has a certificate from an independent gym laboratory."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 29.444,
+     "end": 32.744,
+     "confidence": 0.96,
+     "flags": [],
+     "text": "That is a bit expensive for me. Is there a discount?"
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 33.424,
+     "end": 45.684,
      "confidence": 0.84,
      "flags": [],
-     "text": "It is for me. Your advice was 5.25. We"
-    },
-    {
-     "speaker": "Speaker 1",
-     "start": 20.32,
-     "end": 30.324,
-     "confidence": 0.82,
-     "flags": [],
-     "text": "have a 5.25 wetty emerald from Zambia. For 24000 rupees. It has a certificate from an independent gym laboratory. That is a bit"
-    },
-    {
-     "speaker": "Speaker 2",
-     "start": 30.324,
-     "end": 31.324,
-     "confidence": 0.98,
-     "flags": [],
-     "text": "expensive for me."
-    },
-    {
-     "speaker": "Speaker 1",
-     "start": 31.743,
-     "end": 45.684,
-     "confidence": 0.85,
-     "flags": [],
-     "text": "Is there a discount? Understand it is a big purchase. If you pay on in advance, you get 5 percent on. We also have a 4.25 for 18000 rupees, but it is lighter than we were about."
+     "text": "Understand it is a big purchase. If you pay on in advance, you get 5 percent on. We also have a 4.25 for 18000 rupees, but it is lighter than we were about."
     },
     {
      "speaker": "Speaker 2",
      "start": 46.68,
      "end": 47.9,
-     "confidence": 0.86,
+     "confidence": 0.83,
      "flags": [],
      "text": "How long does delivery take?"
     },
     {
      "speaker": "Speaker 1",
      "start": 48.3,
-     "end": 49.88,
-     "confidence": 0.98,
+     "end": 49.86,
+     "confidence": 0.96,
      "flags": [],
      "text": "5 to 7 working days."
     },
@@ -670,17 +727,17 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 505,
-   "speaker_checked": 522,
+   "speaker_right": 517,
+   "speaker_checked": 517,
    "speaker_uncertain": 2,
    "times": [
     0.16,
     0.07,
-    0.34,
-    0.38,
-    0.07,
-    0.43,
-    1.82,
+    0.36,
+    0.46,
+    0.41,
+    0.45,
+    0.14,
     0.15,
     0.25,
     0.21,
@@ -702,14 +759,14 @@
    "details": 1,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 48.5,
-   "memory_mb": 1368,
+   "processing_seconds": 20.6,
+   "memory_mb": 2058,
    "warnings": [
     "unclear_passages",
     "uncertain_speakers"
    ],
    "timings": {
-    "transcription_seconds": 46.5,
+    "transcription_seconds": 18.6,
     "speaker_seconds": 2.0
    },
    "transcript": [
@@ -717,7 +774,7 @@
      "speaker": "Speaker 1",
      "start": 0.44,
      "end": 1.94,
-     "confidence": 0.94,
+     "confidence": 0.96,
      "flags": [],
      "text": "Please tell me your concern."
     },
@@ -761,7 +818,7 @@
     },
     {
      "speaker": "Speaker 3",
-     "start": 15.92,
+     "start": 15.94,
      "end": 18.259,
      "confidence": 1.0,
      "flags": [],
@@ -779,32 +836,24 @@
      "text": "[unclear speech]"
     },
     {
-     "speaker": "Speaker 3",
-     "start": 21.048,
-     "end": 23.159,
-     "confidence": 0.97,
-     "flags": [],
-     "text": "I would like to look at the chart in detail."
-    },
-    {
      "speaker": "Speaker 1",
-     "start": 24.152,
+     "start": 21.048,
      "end": 26.196,
-     "confidence": 0.99,
+     "confidence": 0.98,
      "flags": [],
-     "text": "We will talk again on Wednesday at 5."
+     "text": "I would like to look at the chart in detail. We will talk again on Wednesday at 5."
     }
    ],
    "speakers": 3,
    "speakers_found": 3,
-   "speaker_right": 110,
-   "speaker_checked": 129,
+   "speaker_right": 139,
+   "speaker_checked": 139,
    "speaker_uncertain": 3,
    "times": [
     0.16,
     0.16,
     0.21,
-    0.23,
+    0.21,
     0.14
    ],
    "unclear_total": 3,
@@ -822,19 +871,19 @@
    "details": 5,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 29.3,
-   "memory_mb": 1368,
+   "processing_seconds": 14.4,
+   "memory_mb": 2062,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 25.6,
-    "speaker_seconds": 3.7
+    "transcription_seconds": 10.8,
+    "speaker_seconds": 3.6
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.44,
      "end": 6.015,
-     "confidence": 0.94,
+     "confidence": 0.95,
      "flags": [],
      "text": "Namaste, AstroLaabh mein aapka swagat hai. Aapko kaun sa ratna chahiye?"
     },
@@ -860,7 +909,7 @@
      "end": 20.823,
      "confidence": 0.99,
      "flags": [],
-     "text": "Haan, sone ki angoothi. Pukhraj asli hoga na?"
+     "text": "Haan, sone ki angoothi. Pukhraj asli hoga na."
     },
     {
      "speaker": "Speaker 1",
@@ -873,33 +922,33 @@
     {
      "speaker": "Speaker 2",
      "start": 27.576,
-     "end": 29.536,
+     "end": 29.516,
      "confidence": 0.99,
      "flags": [],
      "text": "Aur kitne din mein milega?"
     },
     {
      "speaker": "Speaker 1",
-     "start": 30.208,
-     "end": 37.151,
+     "start": 30.168,
+     "end": 36.076,
+     "confidence": 1.0,
+     "flags": [],
+     "text": "Paanch se saat din mein delivery ho jayegi. Main aapko aaj payment link bhej deti hoon."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 36.504,
+     "end": 38.111,
      "confidence": 1.0,
      "flags": [
       "overlapping_speech"
      ],
-     "text": "Paanch se saat din mein delivery ho jayegi. Main aapko aaj payment link bhej deti hoon. Theek hai"
-    },
-    {
-     "speaker": "Speaker 2",
-     "start": 37.151,
-     "end": 38.132,
-     "confidence": 0.92,
-     "flags": [],
-     "text": "bhej dijiye."
+     "text": "Theek hai, bhej dijiye."
     }
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 314,
+   "speaker_right": 319,
    "speaker_checked": 319,
    "speaker_uncertain": 0,
    "times": [
@@ -909,8 +958,8 @@
     0.19,
     0.16,
     0.14,
-    0.11,
-    0.57
+    0.15,
+    0.08
    ],
    "unclear_total": 0,
    "unclear_found": 0,
@@ -927,12 +976,12 @@
    "details": 1,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 12.0,
-   "memory_mb": 1368,
+   "processing_seconds": 5.7,
+   "memory_mb": 2060,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 11.6,
-    "speaker_seconds": 0.3
+    "transcription_seconds": 5.0,
+    "speaker_seconds": 0.6
    },
    "transcript": [
     {
@@ -967,12 +1016,12 @@
    "details": 4,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 25.5,
-   "memory_mb": 1368,
+   "processing_seconds": 11.6,
+   "memory_mb": 2062,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 23.8,
-    "speaker_seconds": 1.6
+    "transcription_seconds": 9.8,
+    "speaker_seconds": 1.8
    },
    "transcript": [
     {
@@ -985,7 +1034,7 @@
     },
     {
      "speaker": "Speaker 2",
-     "start": 2.912,
+     "start": 2.892,
      "end": 6.052,
      "confidence": 0.9,
      "flags": [],
@@ -1003,16 +1052,16 @@
     },
     {
      "speaker": "Speaker 2",
-     "start": 10.791,
+     "start": 10.812,
      "end": 12.372,
-     "confidence": 0.72,
+     "confidence": 0.73,
      "flags": [],
      "text": "We And asked for size 14."
     },
     {
      "speaker": "Speaker 1",
      "start": 13.208,
-     "end": 15.588,
+     "end": 15.668,
      "confidence": 0.96,
      "flags": [
       "overlapping_speech"
@@ -1030,7 +1079,7 @@
     {
      "speaker": "Speaker 1",
      "start": 18.228,
-     "end": 20.368,
+     "end": 20.388,
      "confidence": 0.96,
      "flags": [],
      "text": "I will send it by email this evening."
@@ -1038,14 +1087,14 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 133,
-   "speaker_checked": 133,
+   "speaker_right": 132,
+   "speaker_checked": 132,
    "speaker_uncertain": 0,
    "times": [
     0.13,
-    0.26,
+    0.28,
     0.17,
-    1.36,
+    1.38,
     0.16,
     1.37,
     0.38

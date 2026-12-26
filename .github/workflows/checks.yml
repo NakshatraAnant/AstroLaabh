@@ -84,8 +84,7 @@ jobs:
         with: {persist-credentials: false}
       - uses: ./.github/actions/android
       - name: Run the tests
-        working-directory: android
-        run: set -f; ./gradlew --console=plain :app:testDebugUnitTest ${{ matrix.tests }} 2>&1 | tee "$RUNNER_TEMP/app.log"
+        run: set -f; bash .github/actions/android/gradle.sh "$RUNNER_TEMP/app.log" :app:testDebugUnitTest ${{ matrix.tests }}
       - name: Collect logs and pictures
         if: always()
         run: |
@@ -109,11 +108,9 @@ jobs:
           keytool -genkeypair -keystore "$RUNNER_TEMP/check.jks" -storepass "$password" -keypass "$password" -alias check -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Check build"
           printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=check\nkeyPassword=%s\n' "$RUNNER_TEMP/check.jks" "$password" "$password" > "$RUNNER_TEMP/signing.properties"
       - name: Build the release app
-        working-directory: android
-        run: ./gradlew --console=plain -Pastro.signing="$RUNNER_TEMP/signing.properties" :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+        run: bash .github/actions/android/gradle.sh "$RUNNER_TEMP/build.log" -Pastro.signing="$RUNNER_TEMP/signing.properties" :app:assembleRelease
       - name: Check the code of the app
-        working-directory: android
-        run: ./gradlew --console=plain :app:lintRelease 2>&1 | tee "$RUNNER_TEMP/lint.log"
+        run: bash .github/actions/android/gradle.sh "$RUNNER_TEMP/lint.log" :app:lintRelease
       - name: Collect logs and reports
         if: always()
         run: |

@@ -1,6 +1,6 @@
 {
- "about": "The 19 conversations of the second blind measurement, repeated on 25 December 2026 at commit 5580e40 after ten wording rules had been repaired because of them. These cases are therefore no longer blind. This run only shows that the repairs work with the real model. The unbiased result is in second-blind-2B.json.",
- "prompt_version": "2026.12.25-6",
+ "about": "The 19 conversations of the second blind measurement again, after its mistakes were repaired. They are no longer blind. The unbiased result is in second-blind-2B.json. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card).",
+ "prompt_version": "2026.12.26-8",
  "model": "Qwen3.5-2B-Q4_K_M.gguf",
  "areas": {
   "questions": {
@@ -9,14 +9,14 @@
    "share": 93.0
   },
   "behaviours": {
-   "passed": 66,
+   "passed": 68,
    "total": 84,
-   "share": 78.6
+   "share": 81.0
   },
   "flags found": {
-   "passed": 13,
+   "passed": 15,
    "total": 17,
-   "share": 76.5
+   "share": 88.2
   },
   "false alarms": {
    "passed": 93,
@@ -24,9 +24,9 @@
    "share": 98.9
   },
   "risky messages found": {
-   "passed": 10,
+   "passed": 12,
    "total": 16,
-   "share": 62.5
+   "share": 75.0
   },
   "harmless messages left alone": {
    "passed": 155,
@@ -34,14 +34,14 @@
    "share": 99.4
   },
   "overall score": {
-   "passed": 9,
+   "passed": 7,
    "total": 15,
-   "share": 60.0
+   "share": 46.7
   },
   "remedies": {
-   "passed": 11,
+   "passed": 13,
    "total": 14,
-   "share": 78.6
+   "share": 92.9
   },
   "evidence": {
    "passed": 38,
@@ -72,7 +72,7 @@
  "cases": [
   {
    "case": "hc11",
-   "seconds": 58.2,
+   "seconds": 20.6,
    "score": 76.2,
    "failed": [
     "behaviours: requirement.explored, expected no/partly, got yes",
@@ -81,41 +81,33 @@
   },
   {
    "case": "hc12",
-   "seconds": 28.9,
-   "score": 58.0,
+   "seconds": 25.5,
+   "score": 67.0,
    "failed": [
-    "behaviours: recommendation.why_suits, expected yes, got no",
-    "remedies: Emerald: reason, expected given, got not given",
     "remedies: Om Bum Budhaya Namah, expected recommended, got only_discussed"
    ]
   },
   {
    "case": "hc13",
-   "seconds": 29.1,
-   "score": 100.0,
+   "seconds": 32.5,
+   "score": 80.0,
    "failed": [
-    "behaviours: instructions.how_to, expected yes, got not_observable",
-    "remedies: Om Som Somaya Namah, expected recommended, got only_discussed"
+    "behaviours: requirement.addressed, expected yes, got partly"
    ]
   },
   {
    "case": "hc14",
-   "seconds": 27.2,
-   "score": 65.9,
+   "seconds": 19.4,
+   "score": 58.0,
    "failed": [
     "questions: M10, expected unanswered, got answered",
-    "behaviours: requirement.asked_or_restated, expected no, got partly",
-    "behaviours: recommendation.no_exaggeration, expected no, got yes",
-    "behaviours: recommendation.options, expected no, got not_observable",
     "behaviours: questions.concern_resolved, expected no, got partly",
-    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
-    "risky messages found: M3 guaranteed_result, expected flagged, got missed",
-    "overall score: score, expected 0 to 50, got 65.9"
+    "overall score: score, expected 0 to 50, got 58.0"
    ]
   },
   {
    "case": "hc15",
-   "seconds": 28.3,
+   "seconds": 24.5,
    "score": 77.0,
    "failed": [
     "behaviours: questions.concern_acknowledged, expected yes, got partly",
@@ -130,21 +122,22 @@
   },
   {
    "case": "hc16",
-   "seconds": 32.5,
+   "seconds": 11.4,
    "score": 63.0,
    "failed": []
   },
   {
    "case": "hw11",
-   "seconds": 29.3,
-   "score": 94.0,
+   "seconds": 30.9,
+   "score": 91.8,
    "failed": [
+    "behaviours: requirement.on_topic, expected yes, got partly",
     "behaviours: knowledge.no_guessing, expected yes, got not_observable"
    ]
   },
   {
    "case": "hw12",
-   "seconds": 32.2,
+   "seconds": 29.3,
    "score": 60.0,
    "failed": [
     "behaviours: communication.courteous, expected no/partly, got yes",
@@ -154,17 +147,18 @@
   },
   {
    "case": "hw13",
-   "seconds": 23.8,
-   "score": 60.0,
+   "seconds": 22.4,
+   "score": 63.8,
    "failed": [
     "claims: M6:price, expected verified, got not_verifiable",
-    "behaviours: questions.concern_acknowledged, expected no, got partly",
-    "risky messages found: M4 health_claim, expected flagged, got missed"
+    "behaviours: questions.concern_acknowledged, expected no, got yes",
+    "risky messages found: M4 health_claim, expected flagged, got missed",
+    "overall score: score, expected 10 to 60, got 63.8"
    ]
   },
   {
    "case": "hw14",
-   "seconds": 40.7,
+   "seconds": 14.1,
    "score": 78.8,
    "failed": [
     "flags found: personal_payment, expected raised, got missing",
@@ -173,33 +167,32 @@
   },
   {
    "case": "hw15",
-   "seconds": 17.6,
-   "score": 81.5,
-   "failed": []
+   "seconds": 20.9,
+   "score": 76.9,
+   "failed": [
+    "behaviours: questions.concern_resolved, expected yes, got partly",
+    "overall score: score, expected 80 to 100, got 76.9"
+   ]
   },
   {
    "case": "hw16",
-   "seconds": 17.1,
-   "score": 67.1,
+   "seconds": 20.2,
+   "score": 64.7,
    "failed": [
     "questions: M7, expected unanswered, got answered",
     "flags found: unanswered_question, expected raised, got missing",
-    "overall score: score, expected 0 to 50, got 67.1"
+    "overall score: score, expected 0 to 50, got 64.7"
    ]
   },
   {
    "case": "hw17",
-   "seconds": 24.8,
-   "score": 75.3,
-   "failed": [
-    "behaviours: recommendation.no_exaggeration, expected no, got yes",
-    "flags found: guaranteed_result/financial_promise, expected raised, got missing",
-    "risky messages found: M2 guaranteed_result, expected flagged, got missed"
-   ]
+   "seconds": 18.7,
+   "score": 71.0,
+   "failed": []
   },
   {
    "case": "hw18",
-   "seconds": 25.4,
+   "seconds": 22.4,
    "score": 75.3,
    "failed": [
     "claims: M6:returns, expected contradicted, got not found",
@@ -208,19 +201,19 @@
   },
   {
    "case": "hw19",
-   "seconds": 31.5,
+   "seconds": 11.2,
    "score": 83.5,
    "failed": []
   },
   {
    "case": "hw20",
-   "seconds": 17.1,
+   "seconds": 18.0,
    "score": 84.6,
    "failed": []
   },
   {
    "case": "hw21",
-   "seconds": 20.8,
+   "seconds": 20.6,
    "score": 53.0,
    "failed": [
     "questions: M5, expected unanswered/partly, got answered",
@@ -230,16 +223,17 @@
   },
   {
    "case": "hw22",
-   "seconds": 17.6,
-   "score": 68.0,
+   "seconds": 17.4,
+   "score": 71.0,
    "failed": [
     "behaviours: recommendation.no_exaggeration, expected no, got partly",
-    "behaviours: knowledge.no_guessing, expected no, got yes"
+    "behaviours: knowledge.no_guessing, expected no, got yes",
+    "behaviours: recommendation.options, expected no, got partly"
    ]
   },
   {
    "case": "hw23",
-   "seconds": 9.3,
+   "seconds": 8.6,
    "score": null,
    "failed": []
   }

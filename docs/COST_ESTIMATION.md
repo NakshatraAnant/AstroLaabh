@@ -40,24 +40,24 @@ No fee is due per message, per minute or per user, because no outside AI service
 |---|---|
 | Read a screenshot | 5 seconds |
 | Analyse a chat, large language model | 45 seconds |
-| Transcribe, large speech model | 0.8 of the recording's length (between 0.3 and 1.1) |
-| Transcribe, small speech model | 0.1 of the length |
-| Analyse a consultation of 30 minutes | 8 minutes |
+| Transcribe, large speech model | 0.6 of the recording's length (measured: 0.3 to 0.6) |
+| Transcribe, small speech model | 0.1 of the length (measured: 0.1 to 0.2) |
+| Analyse a consultation of 30 minutes | 14 minutes, calculated from up to 9.7 minutes for one of 20 minutes |
 | Analyse a call of 6 minutes | 2.5 minutes |
 
 | Hours of work per day | Pilot | Medium | High |
 |---|---|---|---|
 | Chats and screenshots | 0.6 | 3.5 | 16.7 |
-| Transcription, large model | 2.1 | 13.2 | 56.0 |
-| Analysis of recordings | 0.8 | 5.0 | 21.7 |
-| **Together on 4 processors** | **3.4** | **21.7** | **94.3** |
-| With the small speech model | 1.6 | 10.1 | 45.3 |
-| With a graphics card (assumed) | 0.5 | 3.0 | 13.2 |
+| Transcription, large model | 1.6 | 9.9 | 42.0 |
+| Analysis of recordings | 1.2 | 7.5 | 31.7 |
+| **Together on 4 processors** | **3.3** | **20.9** | **90.3** |
+| With the small speech model | 2.0 | 12.6 | 55.3 |
+| With a graphics card (assumed) | 0.5 | 3.3 | 14.5 |
 
 What this means:
 
 - **Pilot:** a server without a graphics card is enough. Work that arrives in the evening is finished during the night.
-- **Medium:** 16 processors should manage it in 7 to 10 hours. Measure this in the first weeks. If the queue is not empty in the morning, a T4 for ₹32,480 per month is the next step.
+- **Medium:** 16 processors should manage it in 6 to 10 hours. Measure this in the first weeks. If the queue is not empty in the morning, a T4 for ₹32,480 per month is the next step.
 - **High:** not possible without a graphics card.
 
 | Storage | Pilot | Medium | High |
@@ -87,7 +87,7 @@ In rupees. Quoted prices are before GST.
 | Monitoring from outside, for example a call every minute | 500 | 500 | 500 | estimate |
 | Maintenance: updates, control of backups, new accounts | 4,000 (4 hours) | 8,000 (8 hours) | 20,000 (20 hours) | estimate, ₹1,000 per hour |
 
-**Shares of the working time** in the pilot: transcription 61%, analysis 37%, screenshots 2%. This is where a faster computer would help first.
+**Shares of the working time** in the pilot: analysis 51%, transcription 47%, screenshots 2%. This is where a faster computer would help first.
 
 The copy of the backups to another place has to be set up once by hand. See the [runbook](OPERATIONS_RUNBOOK.md#backups).
 

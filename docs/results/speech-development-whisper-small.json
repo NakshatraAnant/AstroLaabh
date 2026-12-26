@@ -1,5 +1,5 @@
 {
- "about": "The eight recordings used while the rules were written, with the final version of the recognition. Results are optimistic. 25 December 2026, commit a0f3583, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
+ "about": "The eight development recordings. The program was adjusted with them. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card). Computer voices, made-up content.",
  "summary": {
   "model": "whisper-small",
   "settings": {
@@ -8,22 +8,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": true
   },
-  "measured_at": "2026-12-25 10:01",
+  "measured_at": "2026-12-26 00:35",
   "recordings": 8,
   "minutes": 6.5,
-  "word_error_rate": 41.7,
-  "word_error_rate_by_sound": 23.6,
-  "details_kept_percent": 65.9,
+  "word_error_rate": 41.4,
+  "word_error_rate_by_sound": 23.3,
+  "details_kept_percent": 70.5,
   "details_total": 44,
   "details_not_said": 0,
-  "speaker_right_percent": 90.0,
+  "speaker_right_percent": 93.4,
   "speaker_count_right": 8,
-  "start_error_median_s": 0.14,
-  "start_error_p90_s": 5.91,
+  "start_error_median_s": 0.1,
+  "start_error_p90_s": 0.45,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 2.7,
   "real_time_factor": 0.31,
-  "peak_memory_mb": 1198
+  "peak_memory_mb": 1151
  },
  "summary_when_the_number_of_speakers_was_not_given": {
   "model": "whisper-small",
@@ -33,22 +33,22 @@
    "speaker_threshold": 0.65,
    "speakers_told": false
   },
-  "measured_at": "2026-12-25 10:03",
+  "measured_at": "2026-12-26 00:37",
   "recordings": 8,
   "minutes": 6.5,
-  "word_error_rate": 41.7,
-  "word_error_rate_by_sound": 23.6,
-  "details_kept_percent": 65.9,
+  "word_error_rate": 41.4,
+  "word_error_rate_by_sound": 23.3,
+  "details_kept_percent": 70.5,
   "details_total": 44,
   "details_not_said": 0,
-  "speaker_right_percent": 87.4,
+  "speaker_right_percent": 88.3,
   "speaker_count_right": 6,
-  "start_error_median_s": 0.135,
+  "start_error_median_s": 0.13,
   "start_error_p90_s": 5.69,
   "unclear_found_percent": 100.0,
   "clear_flagged_percent": 2.7,
-  "real_time_factor": 0.31,
-  "peak_memory_mb": 1191
+  "real_time_factor": 0.3,
+  "peak_memory_mb": 1148
  },
  "recordings": [
   {
@@ -56,20 +56,20 @@
    "title": "English consultation, clear sound",
    "seconds": 128.9,
    "words": 320,
-   "strict_errors": 30,
-   "sound_errors": 22,
+   "strict_errors": 29,
+   "sound_errors": 21,
    "details": 14,
    "details_missing": [
     "weight_ratti 5.25",
     "gemstone yellow_sapphire"
    ],
    "details_extra": [],
-   "processing_seconds": 23.1,
-   "memory_mb": 1063,
+   "processing_seconds": 23.4,
+   "memory_mb": 1018,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 12.8,
-    "speaker_seconds": 10.2
+    "transcription_seconds": 12.3,
+    "speaker_seconds": 10.9
    },
    "transcript": [
     {
@@ -155,18 +155,18 @@
     {
      "speaker": "Speaker 1",
      "start": 58.42,
-     "end": 68.024,
-     "confidence": 0.92,
+     "end": 66.708,
+     "confidence": 0.91,
      "flags": [],
-     "text": "Yes. I recommend a yellow saffler because it is the stone of Jupiter and your Jupiter needs strength for career matters. Which weight"
+     "text": "Yes. I recommend a yellow saffler because it is the stone of Jupiter and your Jupiter needs strength for career matters."
     },
     {
      "speaker": "Speaker 2",
-     "start": 68.024,
+     "start": 67.524,
      "end": 69.204,
-     "confidence": 0.94,
+     "confidence": 0.95,
      "flags": [],
-     "text": "and how should I wear it?"
+     "text": "Which weight and how should I wear it?"
     },
     {
      "speaker": "Speaker 1",
@@ -206,7 +206,7 @@
      "end": 101.624,
      "confidence": 0.84,
      "flags": [],
-     "text": "Chant ombryn brihaspachinama 108 times on Thursdays. You can also donate Chana Dao on Thursdays, as it is linked with Jupiter."
+     "text": "Chant ombryn brihaspachinama 108 times on Thursdays. You can also donate Chana dal on Thursdays, as it is linked with Jupiter."
     },
     {
      "speaker": "Speaker 2",
@@ -251,8 +251,8 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 1091,
-   "speaker_checked": 1095,
+   "speaker_right": 1093,
+   "speaker_checked": 1093,
    "speaker_uncertain": 0,
    "times": [
     0.13,
@@ -264,7 +264,7 @@
     0.09,
     0.02,
     0.07,
-    0.44,
+    0.06,
     0.02,
     0.16,
     0.01,
@@ -298,48 +298,88 @@
     "gemstone red_coral"
    ],
    "details_extra": [],
-   "processing_seconds": 17.5,
-   "memory_mb": 1150,
+   "processing_seconds": 17.7,
+   "memory_mb": 1143,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 13.6,
-    "speaker_seconds": 3.8
+    "transcription_seconds": 13.4,
+    "speaker_seconds": 4.3
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.504,
-     "end": 18.14,
-     "confidence": 0.79,
+     "end": 2.304,
+     "confidence": 0.7,
      "flags": [],
-     "text": "अजी राहल बोलिए. पन्दिट जी मेरी शादी में बहत देरी हो रही है. गर में सब परिशान है. आपको नीलम पहन ना चाहिये. नीलम. वो तो बहत श्ट्रूंग होता है ना, मुझे थोरा दर"
+     "text": "अजी राहल बोलिए."
     },
     {
      "speaker": "Speaker 2",
-     "start": 18.14,
-     "end": 46.256,
-     "confidence": 0.81,
+     "start": 2.744,
+     "end": 8.804,
+     "confidence": 0.84,
      "flags": [],
-     "text": "लगता है. कुछ नहीं होता, नीलम भिदल फिंगर में पहनो सारदे को. कितने दिन पहन ना है. शादी पक्का हो जाएगी गान्ती है नीलम रिंख फिंगमे पहन लेना सल्वमे आपने पहले मिदल फिंग बोला था आप आप जैसा ठीक लगे और क्या मेरा पुराना मुँगा उतार दू आप तीम से स्तोन ले लिजिये देंएवाद"
+     "text": "पन्दिट जी मेरी शादी में बहत देरी हो रही है. गर में सब परिशान है."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 9.344,
+     "end": 11.464,
+     "confidence": 0.77,
+     "flags": [],
+     "text": "आपको नीलम पहन ना चाहिये."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 12.243,
+     "end": 18.76,
+     "confidence": 0.77,
+     "flags": [],
+     "text": "नीलम. वो तो बहत श्ट्रूंग होता है ना, मुझे थोरा दर लगता है."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 19.12,
+     "end": 24.116,
+     "confidence": 0.86,
+     "flags": [],
+     "text": "कुछ नहीं होता, नीलम भिदल फिंगर में पहनो सारदे को."
+    },
+    {
+     "speaker": "Speaker 2",
+     "start": 24.84,
+     "end": 26.38,
+     "confidence": 0.88,
+     "flags": [],
+     "text": "कितने दिन पहन ना है."
+    },
+    {
+     "speaker": "Speaker 1",
+     "start": 27.0,
+     "end": 46.256,
+     "confidence": 0.79,
+     "flags": [],
+     "text": "शादी पक्का हो जाएगी गान्ती है नीलम रिंख फिंगमे पहन लेना सल्वमे आपने पहले मिदल फिंग बोला था आप आप जैसा ठीक लगे और क्या मेरा पुराना मुँगा उतार दू आप तीम से स्तोन ले लिजिये देंएवाद"
     }
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 284,
+   "speaker_right": 341,
    "speaker_checked": 389,
    "speaker_uncertain": 0,
    "times": [
     0.1,
-    2.3,
-    8.81,
-    5.91,
-    0.97,
-    6.67,
-    8.99,
-    15.9,
-    18.74,
-    21.12,
-    24.36
+    0.06,
+    0.01,
+    0.01,
+    0.01,
+    0.03,
+    0.13,
+    7.04,
+    9.88,
+    12.26,
+    15.5
    ],
    "unclear_total": 0,
    "unclear_found": 0,
@@ -358,13 +398,13 @@
     "day friday"
    ],
    "details_extra": [],
-   "processing_seconds": 27.0,
-   "memory_mb": 1191,
+   "processing_seconds": 25.7,
+   "memory_mb": 1151,
    "warnings": [
     "unclear_passages"
    ],
    "timings": {
-    "transcription_seconds": 26.9,
+    "transcription_seconds": 25.6,
     "speaker_seconds": 0.0
    },
    "transcript": [
@@ -546,24 +586,22 @@
    "title": "English sales call with background noise",
    "seconds": 65.0,
    "words": 177,
-   "strict_errors": 48,
-   "sound_errors": 26,
+   "strict_errors": 46,
+   "sound_errors": 24,
    "details": 9,
    "details_missing": [
-    "weight_ratti 5.25",
-    "weight_ratti 5.25",
     "weight_ratti 4.25"
    ],
    "details_extra": [],
-   "processing_seconds": 20.7,
-   "memory_mb": 1193,
+   "processing_seconds": 20.5,
+   "memory_mb": 1150,
    "warnings": [
     "unclear_passages",
     "uncertain_speakers"
    ],
    "timings": {
-    "transcription_seconds": 15.4,
-    "speaker_seconds": 5.2
+    "transcription_seconds": 14.8,
+    "speaker_seconds": 5.6
    },
    "transcript": [
     {
@@ -617,16 +655,20 @@
      "start": 16.059,
      "end": 19.74,
      "confidence": 0.81,
-     "flags": [],
-     "text": "It is, I mean. The advice was 5.25 bretti."
+     "flags": [
+      "check_numbers"
+     ],
+     "text": "It is, I mean. The advice was 5.25 ratti."
     },
     {
      "speaker": "Speaker 1",
      "start": 20.12,
-     "end": 30.324,
+     "end": 28.904,
      "confidence": 0.92,
-     "flags": [],
-     "text": "We have a 5.25 bretti emerald from Zambia. for 24,000 rupees. It has a certificate from an independent gem laboratory. That is a bit"
+     "flags": [
+      "check_numbers"
+     ],
+     "text": "We have a 5.25 ratti emerald from Zambia. for 24,000 rupees. It has a certificate from an independent gem laboratory."
     },
     {
      "speaker": null,
@@ -641,19 +683,19 @@
     },
     {
      "speaker": "Speaker 2",
-     "start": 30.324,
-     "end": 31.264,
-     "confidence": 0.98,
+     "start": 29.724,
+     "end": 32.784,
+     "confidence": 0.84,
      "flags": [],
-     "text": "expensive for me."
+     "text": "That is a bit expensive for me. It's very distant."
     },
     {
      "speaker": "Speaker 1",
-     "start": 31.944,
+     "start": 33.404,
      "end": 45.784,
-     "confidence": 0.87,
+     "confidence": 0.89,
      "flags": [],
-     "text": "It's very distant. Understand it is a big purchase. If you pay online in advance, you get 5% off. We also have a 4.25 debt decrease for 18,000 rupees, but it is lighter than we were advised."
+     "text": "Understand it is a big purchase. If you pay online in advance, you get 5% off. We also have a 4.25 debt decrease for 18,000 rupees, but it is lighter than we were advised."
     },
     {
      "speaker": null,
@@ -731,8 +773,8 @@
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 477,
-   "speaker_checked": 492,
+   "speaker_right": 493,
+   "speaker_checked": 493,
    "speaker_uncertain": 6,
    "times": [
     0.16,
@@ -740,8 +782,8 @@
     0.1,
     0.08,
     0.13,
-    0.43,
-    1.42,
+    0.17,
+    0.16,
     0.15,
     0.13,
     0.05,
@@ -763,15 +805,15 @@
    "details": 1,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 8.8,
-   "memory_mb": 1193,
+   "processing_seconds": 8.7,
+   "memory_mb": 1148,
    "warnings": [
     "unclear_passages",
     "uncertain_speakers"
    ],
    "timings": {
-    "transcription_seconds": 7.0,
-    "speaker_seconds": 1.8
+    "transcription_seconds": 6.6,
+    "speaker_seconds": 2.1
    },
    "transcript": [
     {
@@ -840,26 +882,18 @@
      "text": "[unclear speech]"
     },
     {
-     "speaker": "Speaker 3",
-     "start": 21.048,
-     "end": 23.159,
-     "confidence": 0.99,
-     "flags": [],
-     "text": "I would like to look at the chart in detail."
-    },
-    {
      "speaker": "Speaker 1",
-     "start": 24.296,
+     "start": 21.048,
      "end": 26.176,
-     "confidence": 0.93,
+     "confidence": 0.96,
      "flags": [],
-     "text": "We will talk again on Wednesday at five."
+     "text": "I would like to look at the chart in detail. We will talk again on Wednesday at five."
     }
    ],
    "speakers": 3,
    "speakers_found": 3,
-   "speaker_right": 107,
-   "speaker_checked": 126,
+   "speaker_right": 137,
+   "speaker_checked": 137,
    "speaker_uncertain": 3,
    "times": [
     0.16,
@@ -887,29 +921,29 @@
     "gemstone yellow_sapphire"
    ],
    "details_extra": [],
-   "processing_seconds": 14.1,
-   "memory_mb": 1198,
+   "processing_seconds": 13.8,
+   "memory_mb": 1149,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 11.0,
-    "speaker_seconds": 3.1
+    "transcription_seconds": 10.3,
+    "speaker_seconds": 3.4
    },
    "transcript": [
     {
      "speaker": "Speaker 1",
      "start": 0.44,
-     "end": 5.636,
+     "end": 6.096,
      "confidence": 0.79,
      "flags": [],
-     "text": "नमस्ते आस्त्रो लाब में आपका स्वागत है आपको कुन्सा रतने"
+     "text": "नमस्ते आस्त्रो लाब में आपका स्वागत है आपको कुन्सा रतने चाहिये?"
     },
     {
      "speaker": "Speaker 2",
-     "start": 5.636,
+     "start": 6.651,
      "end": 11.811,
      "confidence": 0.83,
      "flags": [],
-     "text": "चाहिये? मुझे पुख्राज लेना है पन्दित जी ने पाँच रत्ती बोला है"
+     "text": "मुझे पुख्राज लेना है पन्दित जी ने पाँच रत्ती बोला है"
     },
     {
      "speaker": "Speaker 1",
@@ -946,36 +980,36 @@
     {
      "speaker": "Speaker 1",
      "start": 30.287,
-     "end": 36.971,
-     "confidence": 0.79,
+     "end": 35.895,
+     "confidence": 0.8,
      "flags": [],
-     "text": "पांच से साथ दिन में दिलिवरी हुजाएकी. मैं आपको आज पेमलिंक बेज देती हो. तीक"
+     "text": "पांच से साथ दिन में दिलिवरी हुजाएकी. मैं आपको आज पेमलिंक बेज देती हो."
     },
     {
      "speaker": "Speaker 2",
-     "start": 36.971,
+     "start": 36.571,
      "end": 38.132,
-     "confidence": 0.81,
+     "confidence": 0.77,
      "flags": [
       "overlapping_speech"
      ],
-     "text": "है बेज दिजीए."
+     "text": "तीक है बेज दिजीए."
     }
    ],
    "speakers": 2,
    "speakers_found": 2,
-   "speaker_right": 315,
+   "speaker_right": 322,
    "speaker_checked": 322,
    "speaker_uncertain": 0,
    "times": [
     0.16,
-    1.04,
+    0.03,
     0.45,
     0.01,
     0.16,
     0.14,
     0.03,
-    0.39
+    0.01
    ],
    "unclear_total": 0,
    "unclear_found": 0,
@@ -992,12 +1026,12 @@
    "details": 1,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 3.6,
-   "memory_mb": 1132,
+   "processing_seconds": 3.8,
+   "memory_mb": 1069,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 3.3,
-    "speaker_seconds": 0.3
+    "transcription_seconds": 3.2,
+    "speaker_seconds": 0.6
    },
    "transcript": [
     {
@@ -1032,12 +1066,12 @@
    "details": 4,
    "details_missing": [],
    "details_extra": [],
-   "processing_seconds": 5.4,
-   "memory_mb": 1118,
+   "processing_seconds": 5.5,
+   "memory_mb": 1088,
    "warnings": [],
    "timings": {
-    "transcription_seconds": 3.9,
-    "speaker_seconds": 1.5
+    "transcription_seconds": 3.7,
+    "speaker_seconds": 1.8
    },
    "transcript": [
     {
