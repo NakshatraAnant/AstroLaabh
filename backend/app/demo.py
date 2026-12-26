@@ -189,6 +189,7 @@ class Loader:
                 c = who("GET", f"/conversations/{c['id']}")
             if c["status"] == "analysed" or (c["status"] == "needs_review" and not analysed):
                 self.complete += 1
+                self.decide(name, c["id"])
                 return False
             unfinished.append(c["id"])
         for conversation in unfinished:
@@ -217,7 +218,7 @@ class Loader:
             self.failed.append(name)
             self.say(f"  {name}  {title}: {problem}")
             return
-        self.decide(name)
+        self.decide(name, self.made[name])
 
     def create(self, who: Phone, files: list[tuple[str, bytes]], **details) -> str:
         made = who("POST", "/conversations", {"upload_ids": [who.upload(n, d) for n, d in files], "is_demo": True, "allow_duplicate": True, **{k: v for k, v in details.items() if v is not None}})
@@ -274,15 +275,20 @@ class Loader:
 
     # ------------------------------------------------------------ what people decide
 
-    def decide(self, name: str) -> None:
-        """Finishes a few cases, so that approvals, closed flags and corrections can be seen too. Each at once: somebody may stop the loading before its end."""
+    def decide(self, name: str, conversation: str) -> None:
+        """Finishes a few cases, so that approvals, closed flags and corrections can be seen too. Once for each, and at once: somebody may stop the loading before its end."""
         steps = {"au01": self._approved, "ca03": self._submitted, "ca06": self._sent_back, "wa02": self._escalated, "wa07": self._resolved, "wa08": self._expert, "wa01": self._corrected, "wa06": self._done}
-        if name in steps:
-            try:
-                steps[name](self.made[name])
-            except (Refused, StopIteration) as problem:
-                self.skipped.append(name)
-                self.say(f"  {name}: this decision was skipped ({str(problem) or 'nothing suitable was found'})")
+        with session_scope() as s:
+            if name not in steps or (s.get(m.Conversation, uuid.UUID(conversation)).options or {}).get("sample_decided"):
+                return
+        try:
+            steps[name](conversation)
+        except (Refused, StopIteration) as problem:
+            self.skipped.append(name)
+            self.say(f"  {name}: this decision was skipped ({str(problem) or 'nothing suitable was found'})")
+        with session_scope() as s:
+            c = s.get(m.Conversation, uuid.UUID(conversation))
+            c.options = {**(c.options or {}), "sample_decided": True}
 
     def _submit(self, conversation: str, who: Phone) -> dict:
         return who("POST", f"/customer-reports/{who('GET', f'/conversations/{conversation}/customer-report')['id']}/submit")
@@ -443,8 +449,13 @@ def main() -> None:
             print(f"{many(export(http, Path(get_settings().datasets_dir), args.to), 'result', 'results')} written to {args.to}")
             return
         loader = Loader(http, Path(get_settings().datasets_dir), set(args.only.split(",")) if args.only else None, lambda text: print(text, flush=True))
-        loader.run()
-        loader.close()
+        try:
+            loader.run()
+            loader.close()
+        except httpx.TransportError:
+            raise SystemExit("The server no longer answers. Start it with scripts\\start.ps1, then run the same command again. It goes on with what is missing.") from None
+        except KeyboardInterrupt:
+            raise SystemExit("Stopped. Run the same command again to go on with what is missing.") from None
     print(f"{many(len(loader.made), 'sample conversation', 'sample conversations')} loaded" + (f", already there: {loader.complete}" if loader.complete else "")
           + (f", {len(loader.failed)} failed: {', '.join(loader.failed)}. Run the same command again to repeat what failed." if loader.failed else ""))
 

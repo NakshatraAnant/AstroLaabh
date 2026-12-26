@@ -6,8 +6,10 @@ import json
 import re
 import subprocess
 import sys
+from contextlib import nullcontext
 from datetime import date
 
+import httpx
 import pytest
 from sqlalchemy import func, select
 
@@ -118,8 +120,28 @@ def test_a_second_run_adds_only_what_is_missing(samples, http, as_, monkeypatch,
         with pytest.raises(KeyboardInterrupt):
             load("wa02", "wa05")
     assert [x["status"] for x in there("wa02")] == ["analysed"], "the failed one was repeated and is there once"
-    assert "escalated" in {f["status"] for f in c.get(f"/conversations/{there('wa02')[0]['id']}/analysis")["findings"]}, "decided at once, not at the end"
+    findings = lambda: {f["status"]: f["id"] for f in c.get(f"/conversations/{there('wa02')[0]['id']}/analysis")["findings"]}  # noqa: E731
+    assert "escalated" in findings(), "decided at once, not at the end"
     assert sorted(load("wa02", "wa05").made) == ["wa05"]
+
+    c.post(f"/conversations/{there('wa02')[0]['id']}/delete", {"reason": "The test starts without it"}, 204)
+    with monkeypatch.context() as patch:  # stopped while the server finished the analysis by itself
+        patch.setattr(demo.Loader, "_escalated", lambda self, conversation: (_ for _ in ()).throw(KeyboardInterrupt))
+        with pytest.raises(KeyboardInterrupt):
+            load("wa02")
+    assert "escalated" not in findings()
+    assert load("wa02").made == {} and "escalated" in findings(), "only the decision was missing"
+    c.patch(f"/findings/{findings()['escalated']}", {"status": "resolved", "reason": "Talked about it"})
+    load("wa02")
+    assert "escalated" not in findings(), "what a person decided later stays"
+
+    for problem, words in ((httpx.ConnectError("gone"), "no longer answers.*same command again"), (KeyboardInterrupt(), "Stopped.*same command again")):
+        with monkeypatch.context() as patch:
+            patch.setattr(sys, "argv", ["demo", "load"])
+            patch.setattr(demo, "connect", lambda address: nullcontext(http))
+            patch.setattr(demo.Loader, "run", lambda self, problem=problem: (_ for _ in ()).throw(problem))
+            with pytest.raises(SystemExit, match=words):
+                demo.main()
 
 
 def test_the_loader_signs_out_even_after_an_hour(samples, http):
