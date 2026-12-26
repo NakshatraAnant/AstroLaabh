@@ -81,7 +81,8 @@ private fun FilterSheet(start: Scope, people: Boolean, close: () -> Unit, apply:
         Choice(PERIODS, scope.days, label = "Period") { scope = scope.copy(days = it) }
         if (people) {
             val teams = everyone.mapNotNull { it.team }.distinct().sorted()
-            if (teams.isNotEmpty()) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
+            // This row is there before the teams are known. If it came later, it would push everything below it away from the finger.
+            if (teams.isNotEmpty() || staff.value == null) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
             Selector("Team member", scope.staffName, placeholder = "Everyone") { picking = true }
         }
         Choice(KINDS.orAny("Every type"), scope.type, label = "Type of conversation") { scope = scope.copy(type = it) }

@@ -27,6 +27,8 @@ import com.astrolaabh.intelligence.navigation.PersonPlace
 import com.astrolaabh.intelligence.navigation.ReviewPlace
 import com.astrolaabh.intelligence.navigation.RubricPlace
 import com.astrolaabh.intelligence.navigation.UploadPlace
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -216,6 +218,22 @@ class ScreensTest : AppTest() {
         open(HomePlace)
         openRow("escalated risk")
         assertEquals(mapOf("category" to "risk", "status" to "escalated", "severity" to null), asked())
+    }
+
+    /** The row of teams once came only after the list of employees had arrived. It pushed everything below it away from the finger. */
+    @Test fun theFilterDoesNotMoveWhileSomebodyUsesIt() {
+        val arrives = CountDownLatch(1)
+        special["staff"] = { arrives.await(20, TimeUnit.SECONDS); sampleReply(it, "staff") }
+        launch()
+        rule.onNode(hasText("30 days") and hasClickAction()).performClick()
+        rule.waitForIdle()
+        fun height() = rule.onNode(hasText("Medium") and hasClickAction()).fetchSemanticsNode().positionInRoot.y
+        val before = height()
+        assertTrue(texts().toString(), "Every type" in texts() && "Test team" !in texts())
+        arrives.countDown()
+        rule.waitUntil(15_000) { "Test team" in texts() }
+        rule.waitForIdle()
+        assertEquals("the buttons moved", before, height())
     }
 
     @Test fun nobodyApprovesTheirOwnCorrection() {
