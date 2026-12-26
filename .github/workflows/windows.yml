@@ -31,6 +31,7 @@ jobs:
         run: |
           powershell -NoProfile -ExecutionPolicy Bypass -File scripts\setup\setup-backend.ps1 -Dev > "%RUNNER_TEMP%\windows\setup-for-tests.log" 2>&1 || exit /b 1
           cd backend
+          ..\.toolchain\venv\Scripts\python.exe -m app.localenv start-db || exit /b 1
           ..\.toolchain\venv\Scripts\python.exe -m pytest -q --durations=8 > "%RUNNER_TEMP%\windows\server-tests.log" 2>&1
           set code=%ERRORLEVEL%
           powershell -NoProfile -Command "Get-Content -Tail 40 -Encoding UTF8 \"$env:RUNNER_TEMP\windows\server-tests.log\""

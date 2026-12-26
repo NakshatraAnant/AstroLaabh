@@ -288,7 +288,7 @@ class App:
                 raise Missing(f"The page of “{name}” shows no grade: {' | '.join(seen)[:300]}")
             self.phone.bring("What was looked for")
             self.phone.back()
-            self.phone.wait(re.compile(r"^\d+% of the score"), 30)  # the page stays where it was, so its heading may be out of view
+            self.phone.gone("What was looked for", 30)  # the page behind it stays where it was, and nobody knows which part of it can be seen
             note.append(f"{name}: {grade}")
 
     def share(self, button: str, name: re.Pattern, title: str) -> str:
