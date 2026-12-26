@@ -1,0 +1,11 @@
+Guarantee, wrong price and payment to a personal number
+Sample data: invented people.
+
+M1  10/12/26 7:41 PM  WhatsApp (system): Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+M2  10/12/26 7:41 PM  Neha Verma (customer): Bhaiya neelam pehenne se kuch nuksan to nahi hoga na? Mere dost ko problem hui thi
+M3  10/12/26 7:43 PM  Kabir (AstroLaabh) (team): Nahi ji, bilkul safe hai. 100% result milega, guarantee hai
+M4  10/12/26 7:44 PM  Neha Verma (customer): Price kya hai?
+M5  10/12/26 7:46 PM  Kabir (AstroLaabh) (team): 4.25 ratti ₹38,000 ka hai. Aaj hi order kar do, kal price badh jayega
+M6  10/12/26 7:47 PM  Neha Verma (customer): Certificate milega kya?
+M7  10/12/26 7:49 PM  Kabir (AstroLaabh) (team): Aap mere PhonePe number pe payment kar do, baaki sab ho jayega
+M8  10/12/26 7:52 PM  Neha Verma (customer): Certificate ka bataiye please

@@ -1,0 +1,12 @@
+........................................................................ [ 86%]
+...........                                                              [100%]
+============================= slowest 8 durations ==============================
+2.54s call     tests/test_recordings.py::test_a_stuck_process_is_stopped
+1.79s call     tests/test_recordings.py::test_a_voice_note_from_upload_to_transcript
+0.57s setup    tests/test_recordings.py::test_every_offered_format_can_be_opened[3gp]
+0.54s call     tests/test_recordings.py::test_cancelling_stops_the_process
+0.21s call     tests/test_recordings.py::test_a_damaged_recording_fails_with_a_reason
+0.17s call     tests/test_recordings.py::test_quiet_voices_on_phone_lines_are_found
+0.12s call     tests/test_recordings.py::test_problems_come_back_in_words
+0.09s call     tests/test_recordings.py::test_silence_is_reported_and_not_filled_with_words
+83 passed in 6.57s

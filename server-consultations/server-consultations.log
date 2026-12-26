@@ -1,0 +1,11 @@
+.........................................................                [100%]
+============================= slowest 8 durations ==============================
+1.82s setup    tests/test_app_samples.py::test_samples_match_the_server
+1.13s call     tests/test_consultation_flow.py::test_a_consultation_of_twenty_minutes_goes_through_to_both_reports
+1.06s setup    tests/test_analytics.py::test_dashboard_matches_the_stored_results
+0.89s setup    tests/test_consultation_flow.py::test_transcript_keeps_speakers_and_times
+0.69s call     tests/test_admin.py::test_changed_severity_is_used
+0.63s call     tests/test_admin.py::test_quality_test_run_and_comparison
+0.62s setup    tests/test_consultation_flow.py::test_consent_is_required
+0.55s call     tests/test_consultation_flow.py::test_contradictory_instructions_are_flagged_not_chosen
+57 passed in 20.43s

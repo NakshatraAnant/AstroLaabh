@@ -1,0 +1,11 @@
+..................................                                       [100%]
+============================= slowest 8 durations ==============================
+23.93s setup    tests/test_demo_backup.py::test_samples_are_loaded_and_marked
+9.66s call     tests/test_demo_backup.py::test_a_second_run_adds_only_what_is_missing
+2.26s call     tests/test_knowledge.py::test_a_scanned_page_is_read_and_marked
+1.20s call     tests/test_demo_backup.py::test_results_can_be_written_as_files
+0.77s setup    tests/test_knowledge.py::test_document_is_unused_until_approved
+0.56s call     tests/test_worker.py::test_temporary_problem_is_tried_again_then_reported
+0.50s call     tests/test_worker.py::test_failed_step_can_be_repeated_by_the_user
+0.49s call     tests/test_knowledge.py::test_document_is_unused_until_approved
+34 passed in 46.34s

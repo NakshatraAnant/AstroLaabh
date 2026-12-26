@@ -1,0 +1,144 @@
+verified uv-0.14.0.zip
+unpacked uv
+Downloading cpython-3.12.16-windows-x86_64-none (download) (21.4MiB)
+ Downloaded cpython-3.12.16-windows-x86_64-none (download)
+Installed Python 3.12.16 in 881ms
+ + cpython-3.12.16-windows-x86_64-none
+Using CPython 3.12.16
+Creating virtual environment at: .toolchain\venv
+Activate with: .toolchain\venv\Scripts\activate
+Using Python 3.12.16 environment at: .toolchain\venv
+Resolved 80 packages in 674ms
+Downloading reportlab (1.9MiB)
+Downloading faster-whisper (1.1MiB)
+Downloading hf-xet (4.0MiB)
+Downloading opencv-python-headless (39.1MiB)
+Downloading onnxruntime (15.9MiB)
+Downloading sherpa-onnx-core (17.5MiB)
+Downloading tokenizers (2.7MiB)
+Downloading lxml (3.9MiB)
+Downloading uharfbuzz (1.5MiB)
+Downloading sherpa-onnx (2.7MiB)
+Downloading cryptography (3.8MiB)
+Downloading psycopg-binary (2.8MiB)
+Downloading av (28.7MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading rapidfuzz (1.9MiB)
+Downloading pillow (6.9MiB)
+Downloading pypdfium2 (4.1MiB)
+Downloading shapely (1.7MiB)
+Downloading numpy (12.0MiB)
+Downloading pixeltable-pgserver (28.0MiB)
+Downloading ctranslate2 (22.5MiB)
+Downloading rapidocr (26.0MiB)
+Downloading sqlalchemy (2.3MiB)
+ Downloaded faster-whisper
+ Downloaded uharfbuzz
+ Downloaded shapely
+ Downloaded rapidfuzz
+ Downloaded pydantic-core
+ Downloaded reportlab
+ Downloaded sqlalchemy
+ Downloaded sherpa-onnx
+ Downloaded psycopg-binary
+ Downloaded tokenizers
+ Downloaded pypdfium2
+ Downloaded hf-xet
+ Downloaded cryptography
+ Downloaded lxml
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded sherpa-onnx-core
+ Downloaded onnxruntime
+ Downloaded ctranslate2
+ Downloaded rapidocr
+ Downloaded av
+ Downloaded opencv-python-headless
+ Downloaded pixeltable-pgserver
+Prepared 80 packages in 2.08s
+Installed 80 packages in 855ms
+ + alembic==1.20.1
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anyio==4.16.0
+ + argon2-cffi==25.1.0
+ + argon2-cffi-bindings==26.2.0
+ + av==19.1.0
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + colorama==0.4.6
+ + colorlog==6.12.0
+ + cryptography==51.0.1
+ + ctranslate2==4.9.4
+ + defusedxml==0.7.1
+ + dnspython==2.9.2
+ + email-validator==2.4.0
+ + et-xmlfile==2.0.0
+ + fastapi==0.168.4
+ + fasteners==0.20
+ + faster-whisper==1.2.1
+ + filelock==4.7.0
+ + flatbuffers==26.12.11
+ + fsspec==2026.9.0
+ + h11==0.16.0
+ + hf-xet==1.8.2
+ + httpcore==1.0.9
+ + httpcore2==2.18.2
+ + httpx==0.29.0
+ + httpx2==2.18.2
+ + huggingface-hub==2.8.0
+ + idna==3.22
+ + lxml==6.2.1
+ + mako==1.4.3
+ + markupsafe==3.0.4
+ + numpy==2.5.5
+ + omegaconf==2.4.0
+ + onnxruntime==1.32.0
+ + opencv-python-headless==4.14.0.94
+ + openpyxl==3.1.5
+ + opentelemetry-api==1.46.2
+ + packaging==26.4
+ + pillow==13.0.0
+ + pixeltable-pgserver==0.7.2
+ + platformdirs==4.16.0
+ + protobuf==7.37.1
+ + psutil==7.2.2
+ + psycopg==3.3.11
+ + psycopg-binary==3.3.11
+ + pyclipper==1.4.0
+ + pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-settings==2.16.4
+ + pyjwt==2.15.1
+ + pypdfium2==5.16.0
+ + python-docx==1.2.0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.37
+ + pyyaml==6.0.5
+ + rapidfuzz==4.0.1
+ + rapidocr==3.10.1
+ + reportlab==5.2.0
+ + requests==2.34.2
+ + shapely==2.2.0
+ + sherpa-onnx==2.0.4
+ + sherpa-onnx-core==2.0.4
+ + six==1.17.0
+ + sqlalchemy==2.1.10
+ + starlette==1.11.2
+ + tokenizers==0.23.3
+ + tqdm==4.70.2
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + tzdata==2026.6
+ + uharfbuzz==0.57.0
+ + urllib3==2.8.1
+ + uvicorn==0.58.0
+verified llama-b13691-cpu.zip
+unpacked llama
+version: 1.2.0-dev (build 13691, commit 76bce6dbf)
+built with Clang 22.1.8 for Windows x86_64
+Backend toolchain ready

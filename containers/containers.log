@@ -1,0 +1,298 @@
+
+== Building the image, fetching the models, preparing the database and starting
+ db Pulling 
+ proxy Pulling 
+ 881fc932939e Pulling fs layer 
+ c4d6974dbf71 Pulling fs layer 
+ e3a802d3a0a9 Pulling fs layer 
+ 5000c332a1cc Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 5000c332a1cc Waiting 
+ 4f4fb700ef54 Waiting 
+ 95e67d9a68c4 Already exists 
+ 0347c1bf629e Already exists 
+ 1ad96e3d26bb Already exists 
+ dac87e3a267d Already exists 
+ 3bf7f1cb790c Already exists 
+ d80ce70e3038 Already exists 
+ fb4ee8d51eaf Already exists 
+ 46f3d694b4cd Already exists 
+ 457ef333867d Already exists 
+ 7180a4f6598d Already exists 
+ c00221385dfd Already exists 
+ bae90a3284fe Already exists 
+ 2189c7097eed Already exists 
+ 881fc932939e Downloading [>                                                  ]  50.65kB/3.854MB
+ c4d6974dbf71 Downloading [>                                                  ]  33.25kB/2.799MB
+ e3a802d3a0a9 Downloading [==================================================>]  7.501kB/7.501kB
+ e3a802d3a0a9 Verifying Checksum 
+ e3a802d3a0a9 Download complete 
+ c4d6974dbf71 Verifying Checksum 
+ c4d6974dbf71 Download complete 
+ db Pulled 
+ 881fc932939e Verifying Checksum 
+ 881fc932939e Download complete 
+ 881fc932939e Extracting [>                                                  ]  65.54kB/3.854MB
+ 5000c332a1cc Downloading [>                                                  ]  185.6kB/18.13MB
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Verifying Checksum 
+ 4f4fb700ef54 Download complete 
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Pull complete 
+ c4d6974dbf71 Extracting [>                                                  ]  32.77kB/2.799MB
+ c4d6974dbf71 Extracting [==================================================>]  2.799MB/2.799MB
+ c4d6974dbf71 Pull complete 
+ e3a802d3a0a9 Extracting [==================================================>]  7.501kB/7.501kB
+ e3a802d3a0a9 Extracting [==================================================>]  7.501kB/7.501kB
+ 5000c332a1cc Downloading [=================================>                 ]  12.06MB/18.13MB
+ e3a802d3a0a9 Pull complete 
+ 5000c332a1cc Verifying Checksum 
+ 5000c332a1cc Download complete 
+ 5000c332a1cc Extracting [>                                                  ]  196.6kB/18.13MB
+ 5000c332a1cc Extracting [===========================>                       ]  10.03MB/18.13MB
+ 5000c332a1cc Extracting [==================================================>]  18.13MB/18.13MB
+ 5000c332a1cc Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ proxy Pulled 
+ Network astrolaabh-testing_inside  Creating
+ Network astrolaabh-testing_inside  Created
+ Network astrolaabh-testing_outside  Creating
+ Network astrolaabh-testing_outside  Created
+ Volume "astrolaabh-testing_database"  Creating
+ Volume "astrolaabh-testing_database"  Created
+ Volume "astrolaabh-testing_files"  Creating
+ Volume "astrolaabh-testing_files"  Created
+ Volume "astrolaabh-testing_models"  Creating
+ Volume "astrolaabh-testing_models"  Created
+ Volume "astrolaabh-testing_backups"  Creating
+ Volume "astrolaabh-testing_backups"  Created
+ Volume "astrolaabh-testing_certificates"  Creating
+ Volume "astrolaabh-testing_certificates"  Created
+ Volume "astrolaabh-testing_runtime"  Creating
+ Volume "astrolaabh-testing_runtime"  Created
+ Container astrolaabh-testing-db-1  Creating
+ Container astrolaabh-testing-models-1  Creating
+ Container astrolaabh-testing-db-1  Created
+ Container astrolaabh-testing-models-1  Created
+ Container astrolaabh-testing-prepare-1  Creating
+ Container astrolaabh-testing-prepare-1  Created
+ Container astrolaabh-testing-worker-1  Creating
+ Container astrolaabh-testing-backup-1  Creating
+ Container astrolaabh-testing-api-1  Creating
+ Container astrolaabh-testing-worker-1  Created
+ Container astrolaabh-testing-api-1  Created
+ Container astrolaabh-testing-proxy-1  Creating
+ Container astrolaabh-testing-backup-1  Created
+ Container astrolaabh-testing-proxy-1  Created
+ Container astrolaabh-testing-db-1  Starting
+ Container astrolaabh-testing-models-1  Starting
+ Container astrolaabh-testing-db-1  Started
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-models-1  Started
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-prepare-1  Starting
+ Container astrolaabh-testing-prepare-1  Started
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-backup-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-api-1  Starting
+ Container astrolaabh-testing-backup-1  Started
+ Container astrolaabh-testing-api-1  Started
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-worker-1  Starting
+ Container astrolaabh-testing-worker-1  Started
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-proxy-1  Starting
+ Container astrolaabh-testing-proxy-1  Started
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-worker-1  Waiting
+ Container astrolaabh-testing-backup-1  Waiting
+ Container astrolaabh-testing-proxy-1  Waiting
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-backup-1  Healthy
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-proxy-1  Healthy
+ Container astrolaabh-testing-worker-1  Healthy
+Image size: 1037428575 bytes, runs as astro
+NAME                          IMAGE                                                                                        COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+astrolaabh-testing-api-1      astrolaabh/server:1.0.0                                                                      "python -m app.serve…"   api       34 seconds ago   Up 9 seconds (healthy)    8000/tcp
+astrolaabh-testing-backup-1   astrolaabh/server:1.0.0                                                                      "sh -c 'while true; …"   backup    34 seconds ago   Up 9 seconds              
+astrolaabh-testing-db-1       postgres:16-trixie@sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084   "docker-entrypoint.s…"   db        34 seconds ago   Up 34 seconds (healthy)   
+astrolaabh-testing-proxy-1    caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0       "caddy run --config …"   proxy     34 seconds ago   Up 3 seconds              80/tcp, 2019/tcp, 443/udp, 0.0.0.0:8443->443/tcp, [::]:8443->443/tcp
+astrolaabh-testing-worker-1   astrolaabh/server:1.0.0                                                                      "python -m app.worke…"   worker    34 seconds ago   Up 6 seconds (healthy)    8000/tcp
+
+== HTTPS through the proxy, with the certificate that the app would accept
+{"status":"ready","database":"0004"}
+It also answers when only its number is known, as in an office network
+Without a sign-in nothing is shown
+
+== The application's database login cannot change tables or read past its rights
+refused: create table intruder (id int) - InsufficientPrivilege
+refused: drop table conversations - InsufficientPrivilege
+refused: alter table audit_logs disable trigger all - InsufficientPrivilege
+
+== Real use: a chat export, screenshots and a transcript go through reading, analysis and reports
+  wa02  Guarantee, wrong price and payment to a personal number  (59 s)
+  ca02  Consultation with contradictory instructions  (76 s)
+2 sample conversations loaded
+The worker reports that it is running
+Analysed with llm-qwen3.5-4b, score 36.0, 29 questions to the model in 55.6 s
+Analysed with llm-qwen3.5-4b, score 44.0, 26 questions to the model in 73.5 s
+
+== A restart keeps everything
+ Container astrolaabh-testing-api-1  Restarting
+ Container astrolaabh-testing-worker-1  Restarting
+ Container astrolaabh-testing-api-1  Started
+ Container astrolaabh-testing-worker-1  Started
+{"status":"ready","database":"0004"}
+NAME                          MEM USAGE / LIMIT     CPU %
+astrolaabh-testing-proxy-1    10.73MiB / 15.33GiB   0.00%
+astrolaabh-testing-api-1      95.41MiB / 15.33GiB   0.18%
+astrolaabh-testing-worker-1   81.97MiB / 15.33GiB   0.21%
+astrolaabh-testing-backup-1   1.285MiB / 15.33GiB   0.00%
+astrolaabh-testing-db-1       38.96MiB / 15.33GiB   3.87%
+
+== Another administrator, for the case that the last one has lost the password
+ Container astrolaabh-testing-db-1  Running
+1 account created. First passwords: /srv/.runtime/first-logins.txt
+Setup finished
+There are two administrators now
+
+== The worst case: a new, empty server, and only the saved secrets and one backup are left
+Backup finished and checked: /backups/astrolaabh-20261226-153941Z (0.2 MB)
+ Network astrolaabh-testing_inside  Creating
+ Network astrolaabh-testing_inside  Created
+ Network astrolaabh-testing_outside  Creating
+ Network astrolaabh-testing_outside  Created
+ Volume "astrolaabh-testing_files"  Creating
+ Volume "astrolaabh-testing_files"  Created
+ Volume "astrolaabh-testing_backups"  Creating
+ Volume "astrolaabh-testing_backups"  Created
+ Volume "astrolaabh-testing_database"  Creating
+ Volume "astrolaabh-testing_database"  Created
+ Volume "astrolaabh-testing_runtime"  Creating
+ Volume "astrolaabh-testing_runtime"  Created
+ Container astrolaabh-testing-models-1  Creating
+ Container astrolaabh-testing-db-1  Creating
+ Container astrolaabh-testing-models-1  Created
+ Container astrolaabh-testing-db-1  Created
+ Container astrolaabh-testing-prepare-1  Creating
+ Container astrolaabh-testing-prepare-1  Created
+ Container astrolaabh-testing-backup-1  Creating
+ Container astrolaabh-testing-worker-1  Creating
+ Container astrolaabh-testing-api-1  Creating
+ Container astrolaabh-testing-backup-1  Created
+ Container astrolaabh-testing-worker-1  Created
+ Container astrolaabh-testing-api-1  Created
+ Container astrolaabh-testing-proxy-1  Creating
+ Container astrolaabh-testing-proxy-1  Created
+ Container astrolaabh-testing-models-1  Starting
+ Container astrolaabh-testing-db-1  Starting
+ Container astrolaabh-testing-db-1  Started
+ Container astrolaabh-testing-models-1  Started
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-prepare-1  Starting
+ Container astrolaabh-testing-prepare-1  Started
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-worker-1  Starting
+ Container astrolaabh-testing-api-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-backup-1  Starting
+ Container astrolaabh-testing-worker-1  Started
+ Container astrolaabh-testing-backup-1  Started
+ Container astrolaabh-testing-api-1  Started
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-proxy-1  Starting
+ Container astrolaabh-testing-proxy-1  Started
+ Container astrolaabh-testing-proxy-1  Waiting
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-worker-1  Waiting
+ Container astrolaabh-testing-backup-1  Waiting
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-proxy-1  Healthy
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-backup-1  Healthy
+ Container astrolaabh-testing-worker-1  Healthy
+The new server knows no messages
+1 of 4  Checking the backup and restoring it into a new database
+Restored 38 tables into “restored_20261226_154008” and 6 files into /srv/.runtime/restored_20261226_154008
+2 of 4  Stopping the server. The app now says that it cannot be reached
+ Container astrolaabh-testing-api-1  Stopping
+ Container astrolaabh-testing-worker-1  Stopping
+ Container astrolaabh-testing-worker-1  Stopped
+ Container astrolaabh-testing-api-1  Stopped
+3 of 4  Switching over
+        6 stored files were missing and are back
+4 of 4  Bringing the tables up to date and starting
+ Container astrolaabh-testing-db-1  Running
+ Container astrolaabh-testing-backup-1  Running
+ Container astrolaabh-testing-proxy-1  Running
+ Container astrolaabh-testing-models-1  Starting
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-models-1  Started
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-prepare-1  Starting
+ Container astrolaabh-testing-prepare-1  Started
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-api-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-worker-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-api-1  Started
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-worker-1  Started
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-worker-1  Waiting
+ Container astrolaabh-testing-backup-1  Waiting
+ Container astrolaabh-testing-proxy-1  Waiting
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-proxy-1  Healthy
+ Container astrolaabh-testing-backup-1  Healthy
+ Container astrolaabh-testing-worker-1  Healthy
+
+The server works with the backup astrolaabh-20261226-153941Z. Check it in the app. When everything is right, delete the earlier database:
+docker compose exec db dropdb -h 127.0.0.1 -U postgres before_20261226_154008
+All 19 messages are back
+All 6 stored files open and are unchanged
+A manager sees 2 conversations again, and the audit history is complete
+
+The container setup works.

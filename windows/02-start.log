@@ -1,0 +1,12 @@
+PostgreSQL is running on 127.0.0.1:55432
+5 accounts created. First passwords: D:\a\AstroLaabh\AstroLaabh\.runtime\first-logins.txt
+4 sample knowledge documents added
+Setup finished
+
+AstroLaabh Intelligence is running.
+Address for the app:  10.1.0.10:8443
+Address for the app:  172.17.192.1:8443
+Certificate fingerprint, to compare in the app at the first sign-in:
+  D9:D9:E6:70:16:D6:FC:92:0A:63:57:B5:9B:BB:29:F2:4C:79:8D:7E:0D:D7:DB:5B:DF:3F:91:96:EF:64:68:76
+First sign-in details: D:\a\AstroLaabh\AstroLaabh\.runtime\first-logins.txt
+Stop everything with scripts\stop.ps1
