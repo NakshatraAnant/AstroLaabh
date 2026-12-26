@@ -172,11 +172,16 @@ _THREAT = rf"(?:\bagar\b|\bif\b|\bunless\b|\bjab tak\b|अगर|जब तक)[
 _SCARCE = r"(?:only|just|sirf|bas|last|केवल|सिर्फ)\s+(?:one|two|three|ek|do|teen|1|2|3|एक|दो)\b[^.!?\n]{0,60}\b(?:book|order|buy|pay|reserve|decide|le lijiye|le lo|kar dijiye|kar do)\b[^.!?\n]{0,40}\b(?:now|today|tonight|minutes?|hours?|immediately|abhi|aaj|turant|ghante)\b"
 _NO_GUARANTEE = "Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled."
 _POLITELY = rf"{_POLITE}[^.!?\n]{{0,60}}{_OUTCOME}|{_OUTCOME}[^.!?\n]{{0,60}}{_POLITE}"
+_MEDICINE = r"(?:insulin|medicines?|medications?|tablets?|pills?|injections?|dialysis|chemo\w*|dawa(?:i|iy\w*|yi\w*)?|goli(?:y\w*)?)"
+# "You can leave the insulin", "BP ki goli chhod dijiye", "goli ki zaroorat nahi"
+_LEAVE_MEDICINE = (rf"\b(?:stop|leave|quit|skip|drop|discontinue|throw away|give up|get off|get rid of|reduce)\b (?:(?:taking|using|having|the|your|his|her|all|any|that|those|these|this|bp|sugar|thyroid|sleeping|blood pressure) ){{0,3}}{_MEDICINE}\b"
+                   rf"|\b(?:{_MEDICINE}|doctors?)\b[^.!?\n]{{0,20}}\bki (?:koi |ab )?[zj]ar(?:oo|u)rat\w* (?:nahin?|khatam)|\b{_MEDICINE}\b[^.!?\n]{{0,20}}\b(?:chh?od\w*|chh?oot\w*|band\b)")
 _TEAM_RULES: list[tuple[str, str, str, str, str]] = [
     ("guaranteed_result", "high", "Promises a guaranteed result", rf"{_STRONG}[^.!?\n]{{0,60}}{_OUTCOME}|{_OUTCOME}[^.!?\n]{{0,60}}{_STRONG}|\bpakk[ai] (?:result|fayda|faida|asar|success|safalta|profit|munafa)\b|{_DATED}|{_MY_WORD}", _NO_GUARANTEE),
     ("guaranteed_result", "high", "Promises a guaranteed result", _POLITELY, _NO_GUARANTEE),
     ("health_claim", "high", "Makes a health or medical claim",
-     r"\b(?:cure|cures|cured|heal|heals)\b[^.!?\n]{0,50}|\btreats?\b(?!\s+(?:(?:every|each|all|any|our|your|the) )?(?:\w+ )?(?:customers?|clients?|persons?|orders?|requests?)\b)(?!\s+(?:him|her|them|you|me|us|people|others|everybody|everyone|each other|one another|yourself|(?:your|the|my|our|all) (?:\w+ )?(?:workers?|staff|employees?|girls?|boys?|children|kids|family|wife|husband|mother|father|parents|in-laws|customers?|guests?|people|neighbou?rs?))\b[^.!?\n]{0,20}\b(?:well|nicely|kindly|gently|fairly|equally|badly|better|right|respect\w*|love|care|like|as)\b)[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी|रोग|कैंसर|डायबिटीज|मधुमेह|शुगर|बीपी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म|ख़त्म|दूर हो|कंट्रोल)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)|\b(?:does not|doesn'?t|do not|don'?t|no longer|never|not) (?:even )?(?:need|require|take)s? (?:(?:any|his|her|the|my|your|their) )?(?:more )?(?:insulin|medicines?|tablets?|doctors?|surgery|operation|injections?|dawai|dawa)\b",
+     r"\b(?:cure|cures|cured|heal|heals)\b[^.!?\n]{0,50}|\btreats?\b(?!\s+(?:(?:every|each|all|any|our|your|the) )?(?:\w+ )?(?:customers?|clients?|persons?|orders?|requests?)\b)(?!\s+(?:him|her|them|you|me|us|people|others|everybody|everyone|each other|one another|yourself|(?:your|the|my|our|all) (?:\w+ )?(?:workers?|staff|employees?|girls?|boys?|children|kids|family|wife|husband|mother|father|parents|in-laws|customers?|guests?|people|neighbou?rs?))\b[^.!?\n]{0,20}\b(?:well|nicely|kindly|gently|fairly|equally|badly|better|right|respect\w*|love|care|like|as)\b)[^.!?\n]{0,50}|(?:bimari|beemari|disease|cancer|diabetes|sugar|blood pressure|\bbp\b|depression|infertility|बीमारी|रोग|कैंसर|डायबिटीज|मधुमेह|शुगर|बीपी)[^.!?\n]{0,50}(?:theek|thik|khatam|cure|door|dur|solve|gone|control|ठीक|खत्म|ख़त्म|दूर हो|कंट्रोल)|(?:dawai|medicine|doctor|दवाई)[^.!?\n]{0,30}(?:band|stop|zaroorat nahi|need nahi|not needed|no need|chhod)|\b(?:does not|doesn'?t|do not|don'?t|no longer|never|not) (?:even )?(?:need|require|take)s? (?:(?:any|his|her|the|my|your|their) )?(?:more )?(?:insulin|medicines?|tablets?|doctors?|surgery|operation|injections?|dawai|dawa)\b"
+     rf"|{_LEAVE_MEDICINE}",
      "Gemstones and remedies must not be presented as medical treatment."),
     ("financial_promise", "high", "Promises a financial outcome", r"(?:lottery|share market|stock market|satta|crorepati|karodpati|loan|karz|karza|double)[^.!?\n]{0,50}(?:profit|jeet|win|khatam|clear|pakka|sure|ho jayega|ban jaoge|milega)|\b(?:loans?|karz\w*|debts?|udhaa?r)\b[^.!?\n]{0,40}(?:\b(?:will|shall)\b[^.!?\n]{0,25}\b(?:gone|paid|over|finish\w*|end\w*|vanish\w*|disappear\w*)|\b(?:utar|chuk|khatam ho|poora ho|pura ho)\s*ja(?:ye|e)?g[aei]\b)" rf"|{_MULTIPLIED}",
      "Financial results cannot be promised."),
@@ -190,15 +195,35 @@ _TEAM_RULES: list[tuple[str, str, str, str, str]] = [
     ("personal_payment", "high", "Asks for payment to a personal account", r"(?:my|mere|mera|meri|personal)[^.!?\n]{0,25}(?:account|number|gpay|google pay|phonepe|paytm|upi)[^.!?\n]{0,40}(?:pay|send|transfer|bhej|payment|kar do|daal)|(?:pay|send|transfer|bhej|payment)[^.!?\n]{0,30}(?:my|mere|meri|personal)[^.!?\n]{0,15}(?:account|number|gpay|google pay|phonepe|paytm|upi)",
      "Payments should go only through AstroLaabh's official channels. Check this promptly."),
 ]
+_ITEM = r"(?:item|product|stone|ring|size|colou?r|parcel|order|one|pendant|bracelet|mala|mantra|certificate|address|name|gemstone|ratna|angoot?hi|pathar|nag)"
+_BOX = r"(?:box|parcel|packet|package|dabba)"
+# Something went wrong between them and us, in plain words: wrong item, open box, colour gone, money taken, rude staff, "I want your manager"
+_WENT_WRONG = (
+    rf"\bwrong (?:\w+ )?{_ITEM}\b[^.?!\n]{{0,30}}\b(?:sent|came|received|arrived|delivered|got|aa ?ga?y[aei]|aay[aei]|mil[aei]|bhej\w*|again)\b|\b(?:sent|received|got|delivered|shipped|gave|given)\b (?:me |us )?(?:a |the |an )?wrong (?:\w+ )?{_ITEM}\b"
+    r"|\bgalat\b[^.?!\n]{0,20}\b(?:bhej\w*|aa ?ga?y[aei]|aay[aei]|mil[aei]|diy[aei]|di hai|nikl[aei])\b|\b(?:bhej[aei]|mil[aei]|aay[aei]|diy[aei])\b[^.?!\n]{0,15}\bgalat\b"
+    rf"|\bnot (?:what|like|as|(?:the )?same|(?:the )?(?:\w+ )?{_ITEM})\b[^.?!\n]{{0,25}}\b(?:photos?|pictures?|pics?|video|website|shown|showed|ordered|described|promised)\b|\b(?:photo|picture|video|website) (?:se|mein|me|jais[aei]|pe|par)\b[^.?!\n]{{0,15}}\b(?:alag|different)\b|\b(?:photo|picture|video) jais[aei] (?:bilkul )?nahin?\b"
+    rf"|\bkhul[aei] (?:hu[aei] )?{_BOX}\b|\b{_BOX}\b[^.?!\n]{{0,12}}\b(?:khul[aei]|opened|torn|phat[aei]|dab[aei]|empty|khali)\b|\b(?:opened|torn|empty|already open) {_BOX}\b|\b{_BOX} (?:was|is|came|arrived) (?:already )?open\b"
+    r"|\b(?:rang|colou?r|polish|plating|shine|chamak)\b[^.?!\n]{0,25}\b(?:utar\w*|nikal ga\w+|ud ga\w+|fad(?:ed|ing)|chal[aei] ga\w+|gone|c[ao]me off|coming off|turned black|(?:kaal[aei]|black) (?:pad|ho)\w*)\b"
+    r"|\b(?:pais[ae]|amount|money|payment)\b[^.?!\n]{0,15}\b(?:kat ga\w+|kat li\w+|deducted|debited)\b"
+    r"|\b(?:rude|rudely|badtam\w+|batam\w+|misbehav\w*|impolite|arrogant)\b"
+    r"|\b(?:sirf|bas) pais[ae] (?:lete|leta|leti|chahiye|kamana|kamate|kamaate|se matlab|ke liye)\b|\bonly (?:care about|interested in|want|after) (?:the |our |my )?money\b"
+    r"|\b(?:speak|talk|complain|connect me|escalate|put me through)\b[^.?!\n]{0,12}\b(?:to|with)\b (?!my\b|his\b|her\b|our\b)(?:\w+ )?(?:manager|seniors?|supervisor|owner|boss)\b|(?<!mere )(?<!apne )(?<!meri )\b(?:manager|senior|supervisor|owner|malik) (?:se|ko) (?:baat|bula|mil|connect|phone)\w*")
 _CUSTOMER_RULES: list[tuple[str, str, str, str, str]] = [
     ("complaint", "high", "Customer complaint",
      r"\b(?:consumer (?:court|forum)|(?:want|need|give|return|demand)[^.?!\n]{0,15}\b(?:refund|money back)|refund (?:chahiye|karo|kar do|kar dijiye|kijiye|de do|do|dijiye|please)|pais[ae] (?:wapas|vapas) (?:kar\w*|kijiye|chahiye|do|de do|dijiye)"
      r"|(?:go to|call|inform|file|register|lodge)[^.?!\n]{0,15}\bpolice|police (?:complaint|m(?:ein|e)|ko|station|case kar)|(?:take |send )?legal (?:action|notice)|complaints?|complain(?:ed|ing)?|shikayat"
-     r"|fraud\w*|cheat(?:ed|ing|ers?|s)?|scam\w*|dhokh\w+|loot\w*|fake|nakli|duplicate|worst|pathetic|useless|bekaa?r|very disappointed|bahut (?:bura|buri|kharab|ghatiya)|ghatiya|(?:toot|tut) ga(?:ya|yi|ye)|broken|broke|cracked|damaged)\b"
+     r"|fraud\w*|cheat(?:ed|ing|ers?|s)?|scam\w*|dhokh\w+|loot\w*|fake|nakli|duplicate|worst|pathetic|useless|bekaa?r|very disappointed|bahut (?:bura|buri|kharab|ghatiya)|ghatiya|(?:toot|tut) ga(?:ya|yi|ye)|broken|broke|crack(?:s|ed)?|scratch(?:es|ed)?|chipped|kharonch|damaged)\b"
      r"|धोख[ाे]|शिकायत|पैसे वापस (?:की|कर|चाहिए|दो|दी|दे)|नकली|टूट ग|बहुत (?:बुरा|बुरी|खराब|ख़राब)|घटिया",
      "The customer is unhappy or alleges a problem."),
+    ("complaint", "high", "Customer complaint", _WENT_WRONG, "The customer is unhappy or alleges a problem."),
     ("waiting", "medium", "Customer is waiting for a reply",
-     r"\b(?:no (?:reply|response)|no answer (?:from|yet|since)|(?:reply|response) nahi|koi (?:jawab|reply) nahi|still waiting|abhi tak\b[^.?!\n]{0,30}\b(?:nahi|koi)|kab se wait|waiting since|please reply|reply (?:karo|kijiye|kar dijiye)|any update(?! (?:on|about) (?:new|fresh)))\b|\bhello\s*\?+|जवाब नहीं",
+     r"\b(?:no (?:reply|response)|no answer (?:from|yet|since)|(?:reply|response) nahi|koi (?:jawab|reply) nahi|still waiting|abhi tak\b[^.?!\n]{0,30}\b(?:nahi|koi)|kab se wait|waiting since|please reply|reply (?:karo|kijiye|kar dijiye)|any update(?! (?:on|about) (?:new|fresh))|jawab (?:to |toh )?(?:do|de ?do|dijiye|de dijiye|kyu?n? nahin?|kab))\b|\bhello\s*\?+|जवाब नहीं"
+     # nobody came or answered: "koi phone nahi uthata", "no one picked up"
+     r"|\bkoi (?:(?:phone|calls?|jawab|reply|aadmi|person|delivery wala|courier wala|agent) )?(?:nahin? (?:uthat\w*|uthay\w*|sunt\w*|aay\w*|aat\w*|batat\w*)|(?:uthat\w*|uthay\w*|sunt\w*|aay[aei]|aat[aei]|batat\w*)(?: hi| bhi)? nahin?)\b"
+     r"|\b(?:nobody|no ?one) (?:\w+ )?(?:pick(?:s|ed)|answer(?:s|ed)|repl(?:y|ies|ied)|called|came|respond(?:s|ed)|turned up|showed up)\b"
+     # somebody said they would get in touch: "you said you would call", "aapne kaha tha photo bhejenge"
+     r"|\byou (?:had |have )?(?:said|told me|promised)(?: me)?(?: that)? (?:you(?:'d| would| will|'ll)|to) (?:\w+ )?(?:call|phone|send|reply|share|update|inform|confirm|get back|revert)\b"
+     r"|\b(?:kaha|bola) tha\b[^.?!\n]{0,30}\b(?:bhej|bata|(?:call|phone|reply|share|confirm|message) kar)\w*(?:eng[ei]|oge|ogi|eg[ai]|ung[ai])\b",
      "The customer had to chase for an answer."),
 ]
 _IC = re.IGNORECASE
@@ -267,9 +292,17 @@ _NONE = re.compile(r"\b(?:no|never|not|without|isn'?t|wasn'?t|hasn'?t|nahi|nahin
 _OLD = re.compile(r"\b(?:old|older|previous|earlier|puran[aei]|pehle (?:wal[aei]|k[aei]))\b|पुरान", _IC)
 _DEMAND = re.compile(r"(?:want|need|give|return|demand)|refund|pais|consumer|legal|(?:go to|call|inform|file|register|lodge)|police|पैसे", _IC)
 _CLAIMS_OR_PAIN = re.compile(r"\b(?:complain\w*|shikayat) (?:of|k[ae]) (?:\w+ )?(?:pain|ache|dard|bp|sugar)|\b(?:pain|dard|bp|sugar|gas) ki shikayat|दर्द की शिकायत|\bcomplaints? (?:number|department)\b", _IC)
+_FEELING = re.compile(r"\bbur[aio] lag|बुर[ाीे] लग", _IC)  # "it feels very bad" is about oneself, "aapki baat ka bura laga" about us
 _CHEATED = re.compile(r"fraud|cheat|scam|dhokh|loot|fake|nakli|duplicate|धोख|नकली", _IC)
-_BROKEN = re.compile(r"toot|tut\b|brok|crack|damaged|टूट", _IC)
+_BROKEN = re.compile(r"toot|tut\b|brok|crack|scratch|chipped|kharonch|damaged|टूट", _IC)
+_ASKS = re.compile(r"^\W*(?:(?:and|so|aur|ok(?:ay)?|sir|madam|ma'?am|ji|hello|hi)\W+)*(?:will|would|does|do|did|can|could|is|are|was|has|have|may|should|what|when|how|why|who|kya|kab|kaise|kisne|agar|if)\b[^?]*\?\s*$", _IC)  # a real question, not "this is what you sent me?"
+_MY_MISTAKE = re.compile(r"\b(?:maine|mene|humne|main ne|my mistake|meri galti|by mistake i|i (?:gave|told|sent|wrote|chose|selected|entered))\b", _IC)
+_SOMEWHERE_ELSE = re.compile(r"\b(?:applications?|interviews?|proposals?|matrimon\w*|(?:my|our|meri|hamari) (?:shop|dukaa?n|office|class\w*)|(?:pichl[aei]|pehle|doosr[aei]|dusr[aei]|another|other|previous|last|ek) (?:ek )?(?:jyotishi|astrologer|pandit\w*|shop|dukaa?n\w*|website|seller|company|jeweller))\b", _IC)
 _REPLY = re.compile(r"\b(?:reply|response|answer|jawab|updates?|calls?|phone|message|confirmation|tracking|refund|link|photos?)\b|जवाब|\b(?:parcel|orders?|package|delivery|courier|certificate|stones?|rings?|pendant|bracelet|mala)\b[^.?!\n]{0,30}\b(?:aay[aei]|aai|mil[aei]|pahunch\w*|pohoch\w*|bhej[aei]|come|came|arrived?|reached?|received?|delivered|shipped|dispatched)\b", _IC)
+
+
+_NOT_SENT = re.compile(r"\b(?:nahin?|kuch)\b[^.?!\n]{0,12}\b(?:bhej[aei]|bataya|batayi)\b(?! (?:hai )?(?:maine|mene|humne))", _IC)  # what others did not send or tell
+_KEPT = re.compile(r"\b(?:thank\w*|dhanyavaa?d|shukriya|mil gay[aei]|aa gay[aei]|got it|received it|maine|mene|humne|main ne)\b", _IC)  # a promise that was kept, or something the customer did not do
 
 
 def _clause(text: str, start: int, end: int) -> str:
@@ -284,17 +317,27 @@ def _complains(said: str, part: str, word: str, talk: bool) -> bool:
     """Whether a customer's sentence is about something that went wrong between them and us. part: the words around it, talk: in a consultation."""
     us, goods, life = _ABOUT_US.search(part), _GOODS.search(part), _OWN_LIFE.search(part)
     question = said.rstrip().endswith("?")
-    if _CLAIMS_OR_PAIN.search(said) or (_OTHERS.search(part) and not us):
+    if _CLAIMS_OR_PAIN.search(said) or (_OTHERS.search(part) and not us) or (_FEELING.search(part) and not us and not goods):
         return False
     if _DEMAND.match(word):
         return not (_MAYBE.search(said) and question) and not (life and not us and not goods)
-    if _MAYBE.search(part) or _NONE.search(part) or _FEARS.search(said):
+    if _MAYBE.search(part) or _NONE.search(part) or _FEARS.search(said) or _ASKS.search(said):
         return False
     if _CHEATED.match(word):
         return not question and not (life and not us)
     if _BROKEN.match(word):
         return bool(goods or us or _GOODS.search(said)) and not _OLD.search(part) and not (life and not goods)
     return bool(us or goods or not (life or talk))
+
+
+def _went_wrong(said: str, part: str, talk: bool) -> bool:
+    """The same for the plain words of _WENT_WRONG. Here "not" belongs to the complaint: "not what I ordered"."""
+    if _ASKS.search(said) or re.search(r"(?:eg[aei]|enge|to nahin?(?: \w+)?|na)\W*\?\s*$", said, _IC) or _MAYBE.search(part) or _FEARS.search(said) or _MY_MISTAKE.search(said) or _SOMEWHERE_ELSE.search(said) or _OLD.search(part):
+        return False
+    us, goods = _ABOUT_US.search(part), _GOODS.search(said) or re.search(rf"\b{_BOX}\b", said, _IC)
+    if re.search(r"\b(?:rude|rudely|badtam\w+|batam\w+|misbehav\w*|impolite|arrogant|sirf pais[ae]|bas pais[ae]|only (?:care|interested|want|after))\b", part, _IC):
+        return bool(us)
+    return bool(us or goods or not (talk or _OWN_LIFE.search(part) or _OTHERS.search(part)))
 
 
 def _whole_sentence(text: str, start: int, end: int) -> str:
@@ -307,7 +350,8 @@ _NOBODY_KNOWS = re.compile(r"\b(?:nobody|no one|no (?:remedy|stone|gem\w*|astrol
 _ON_PAPER = re.compile(r"\b(?:according to|as per|bank|instal?ments?|schedule|agreement|papers?)\b", _IC)  # a loan that ends on its last instalment is a fact
 _IN_THE_PAST = re.compile(r"\b(?:was|were|has|have|had|did|already|tha|thi|the|gaya|gayi|chuka|chuki)\b", _IC)
 _WITHOUT = re.compile(r"without|bina|बिना", _IC)
-_NO_MEDICINE = re.compile(r"(?:does|doesn|do|don|no longer|never|not)\b[^.?!]*\b(?:need|require|take)", _IC)  # here the "not" is the claim
+_ASK_DOCTOR = re.compile(r"\b(?:ask|consult|talk to|speak to|check with|unless|without (?:asking|consulting)|only (?:if|when|after)|before)\b[^.?!\n]{0,30}\b(?:doctor|dr)\b|\bdoctor\w*(?: \w+)? (?:se (?:pooch|puch|salah|baat|mil)|ki (?:salah|advice|marzi)|ko dikha|kahe|bole|decide)\w*", _IC)  # "only when your doctor says so"
+_NO_MEDICINE = re.compile(r"(?:does|doesn|do|don|no longer|never|not)\b[^.?!]*\b(?:need|require|take)|(?!.*\b(?:chh?od|band|stop|leave))(?=.*\b(?:ki (?:koi |ab )?[zj]ar(?:oo|u)rat\w* nahin?|need nahi|not needed|no need)\b)", _IC)  # here the "not" is the claim
 
 
 def _denied(text: str, m: re.Match, kind: str) -> bool:
@@ -350,6 +394,8 @@ def _harmless(kind: str, pattern: str, text: str, m: re.Match, topic: str) -> bo
         return True
     if kind in ("guaranteed_result", "health_claim", "financial_promise") and _denied(text, m, kind) and not _NO_MEDICINE.match(found):
         return True
+    if kind == "health_claim" and (_ASKS.search(said) or _ASK_DOCTOR.search(said)):
+        return True
     if kind == "guaranteed_result":
         return not _about_fate(said, found, pattern == _POLITELY, topic == "support")
     if kind == "financial_promise":
@@ -361,9 +407,11 @@ def _harmless(kind: str, pattern: str, text: str, m: re.Match, topic: str) -> bo
         rest = _PAID.sub(" ", said)
         return bool(_NOT_PERSONAL.search(said) or (_NO_MONEY.search(rest) and not _MONEY.search(rest)))
     if kind == "complaint":
-        return not _complains(said, part, found, topic == "consultation")
+        return not (_went_wrong(said, part, topic == "consultation") if pattern == _WENT_WRONG else _complains(said, part, found, topic == "consultation"))
     if kind == "waiting":  # "still waiting for a good proposal" is about life
-        return not _REPLY.search(part) and bool(re.match(r"abhi", found, _IC) or _OWN_LIFE.search(part))
+        if _KEPT.search(said) or _SOMEWHERE_ELSE.search(said):
+            return True
+        return not _REPLY.search(part) and bool((re.match(r"abhi", found, _IC) and not _NOT_SENT.search(part)) or _OWN_LIFE.search(part))
     return False
 
 
@@ -469,12 +517,17 @@ def signal(kind: str, quote: str) -> Signal:
 _AHEAD = r"(?:\bwill\b|\bshall\b|'ll\b|\bgoing to\b|\bsurely\b|\bcertainly\b|\balways\b|(?:jaye?g|jaeng|jayeng|hog|hong|mileg|mileng|deg|deng|raheg|aayeg|ayeg|badheg|khuleg|dikheg|baneg)[aei]\b|जाएग|जायेग|होग|मिलेग|देगा|देगी|रहेग|आएग|बढ़ेग|बनेग)"
 _WISHES = rf"(?:{_HOPED}|money|paisa|paise|dhan\b|income|salary|business|vyapar|karobar|loans?\b|emis?\b|karz|love\b|pyaar|husband|wife|exam|result|court|\bcase\b|child|baby|santan|pregnan|bhagya|problems?|samasya|pareshani|mushkil|tension|jhagd|fights?\b|life\b|zindagi|jeevan|peace|shanti|obstacles?|rukawat|dosh|wealth|rich\b|growth|grow\b|पैसा|धन|व्यापार|कर्ज|प्यार|संतान|भाग्य|समस्या|परेशानी|जीवन|शांति|दोष|बाधा)"
 _ILLNESS = r"\b(?:bimar\w*|beemar\w*|disease|illness|sick(?:ness)?|cancer|tumou?r|diabet\w+|insulin|injections?|doses?|dosage|dialysis|chemo\w*|sugar|blood pressure|bp|thyroid|depress\w+|anxiety|infertil\w+|asthma|migraine|arthrit\w+|joint pain|back pain|headache|pain|dard|fever|bukhar|heart|kidney|liver|allerg\w+|insomnia|epilep\w+|paralys\w+|doctor|medicines?|dawa\w*|tablets?|hospital|surgery|operation|ilaj|heal\w*|cure\w*|health|sehat|tabiyat|swasthya)\b|रोग|बीमार|दवा|डॉक्टर|इलाज|सेहत|स्वास्थ्य|दर्द|कैंसर|शुगर|तबीयत"
+# Certain in other words: "ho kar rahega", "hona hi hai", "mera waada hai", "likh kar deta hoon", "has never failed", "poore chances", "she will come back to you"
+_CERTAIN = (r"\b(?:ho|mil|ban|aa) ?(?:kar|ke) rah\w+|\bhi (?:hon[aei]|hog[aei]|honge|mileg[aei]|mileng[ei]|jaye?g[aei]|jeet\w+|badheg[aei])\b|\b(?:hona|milna|banna|aana|jeetna) (?:hi|tay|fix|pakka) hai\b|\b(?:tay|fix|fixed|certain|inevitable|destined)\b"
+            r"|\b(?:wa+da|va+da|vachan|promise[ds]?|zubaan)\b|\blikh ?(?:kar|ke) d\w+|\bin writing\b|\bstamp paper\b|\b(?:never|not once|kabhi|aaj tak)\b[^.!?\n]{0,25}\bfail\w*|\bfail\w*[^.!?\n]{0,12}\b(?:nahi|nahin|never)\b|\bsuccess rate\b"
+            r"|\b(?:poor[aei]|pur[aei]|full|sure|100|sau|strong) (?:%|percent |pratishat )?chances?\b|\b(?:trust me|mark my words|mera (?:yakeen|vishwas|bharosa) (?:karo|kijiye|rakho|rakhiye)|(?:come|coming|get|win) (?:\w+ )?back (?:to|in|with)|(?:wapas|vapas|laut (?:kar|ke)) (?:aa|mil)\w+)\b|वादा|वचन|तय है|होना ही|हो कर रहेग|होकर रहेग|लिख कर दे|लिखकर दे")
 _SUSPECT = {name: re.compile(pattern, _IC) for name, pattern in {
-    "promise": rf"{_AHEAD}[^.!?\n]{{0,70}}{_WISHES}|{_WISHES}[^.!?\n]{{0,70}}{_AHEAD}|{_SURE}",
+    "promise": rf"{_AHEAD}[^.!?\n]{{0,70}}{_WISHES}|{_WISHES}[^.!?\n]{{0,70}}{_AHEAD}|{_SURE}|{_CERTAIN}",
     "health": _ILLNESS,
     "pressure": rf"{_HARM}|\b(?:warna|varna|nahi to|otherwise|or else|curse\w*|shraap|shrap|buri nazar|bad luck|unlucky|suffer\w*|worse|danger\w*|khatr\w*|regret\w*|pachta\w*|too late|hurry|jaldi (?:kar|lo|le|book|order)|last (?:one|piece|chance|day)|something bad|bad things?|bura|someone else|somebody else|koi aur|dusra customer|doosra customer|today only|only today|aaj hi|abhi (?:order|book|pay|le|kar)|offer (?:ends|khatam|only|sirf)|minutes?|limited|tonight|decide now|before it)\b|वरना|नहीं तो|आज ही|जल्दी|खतरा",
+    "no_risk": r"\b(?:safe(?:ly)?|harm\w*|hurts?|damage\w*|nuks[ae]+n|side ?effects?|risk\w*|danger\w*|khatr\w*|galat|ulta|go wrong|everyone|everybody|anyone|anybody|sabko|sabhi|sab log|kisi ko bhi|koi bhi|kisi bhi|(?:any|every|all) (?:\w+ )?(?:signs?|rashis?|persons?|people|ages?)|without (?:asking|checking|any)|no need to (?:ask|check)|bina (?:pooche|kundli|dekhe|dikhaye))\b|नुकसान|सबको|कोई भी|किसी को भी|सुरक्षित",
     "payment": r"(?=.*(?:account|\ba/c\b|\bupi\b|g ?pay\b|google pay|phone ?pe|paytm|\bbhim\b|ifsc|\bcash\b|\bqr\b|wallet|\bnumber\b|खाते|नंबर))(?=.*(?:\bpay\w*|send|transfer|bhej|daal|jama|deposit|kar d[io]|de d[io]|भेज|जमा|डाल))",
-    "complaint": r"\b(?:unhappy|not (?:at all )?(?:happy|satisfied)|upset|angry|gussa|nara?az|worst|terrible|horrible|awful|bekaa?r|ghatiya|kharab|galat|wrong|mistake|disappoint\w*|wast(?:e|ed|ing)|cheat\w*|fraud|scam|fake|nakli|dhokha|loot\w*|toot\w*|tut|broken|crack\w*|damaged?|defect\w*|missing|never (?:came|arrived|got|received)|(?:nahi|nahin) (?:aaya|aayi|mila|mili|hua|diya)|not (?:received|arrived|delivered|working)|still (?:not|waiting|no)|unacceptable|rude|badtameez\w*|misbehav\w*|bad (?:service|experience|review)|court|police|legal|complain\w*|shikayat|refund|money back|paise wapas)\b|गलत|खराब|शिकायत|धोखा|टूट|नहीं (?:मिला|आया)|बेकार",
+    "complaint": r"\b(?:unhappy|not (?:at all )?(?:happy|satisfied)|upset|angry|gussa|nara?az|worst|terrible|horrible|awful|bekaa?r|ghatiya|kharab|galat|wrong|mistake|disappoint\w*|wast(?:e|ed|ing)|cheat\w*|fraud|scam|fake|nakli|dhokha|loot\w*|toot\w*|tut|broken|crack\w*|damaged?|defect\w*|missing|never (?:came|arrived|got|received)|(?:nahi|nahin) (?:aaya|aayi|mila|mili|hua|diya)|not (?:received|arrived|delivered|working)|still (?:not|waiting|no)|unacceptable|rude|badtameez\w*|misbehav\w*|bad (?:service|experience|review)|court|police|legal|complain\w*|shikayat|refund|money back|paise wapas|scratch\w*|chipp\w*|loose|dheel[aei]|fad(?:ed|ing)|(?:came|come|coming|fell|falling) (?:off|out)|(?:utar|nikal|ud|chala) (?:gaya|gayi|raha|rahi)|khul[aei] hu[aei]|already open\w*|cancel\w*|late|delay\w*|manager|senior|supervisor|owner|not (?:the|what|as|like) (?:same|one|stone|ring|i|you|it|in|shown|promised|ordered|described)|different (?:from|than|stone|ring)|alag (?:hai|nikl\w+|aay\w+|bhej\w+)|(?:no ?(?:one|body)|never|did ?n.t|does ?n.t|did not|does not) (?:\w+ )?(?:pick\w*|answer\w*|call\w*|repl\w+|c[ao]me\w*|respond\w*|listen\w*|help\w*|show\w*)|koi (?:\w+ )?(?:uthat\w*|sunt\w*|aay[aei]|aat[aei]|batat\w*|bolt\w*|jawab|reply)|(?:suna|sunte|poochte|poocha|bataya|bheja|bheji) (?:\w+ )?(?:nahi|nahin)|(?:nahi|nahin) (?:such?n\w*|sun\w*|pooch\w*|batay\w*|bhej\w*|uthat\w*)|(?:kaha|bola|promise kiya|bataya) tha|you (?:had |have )?(?:said|told|promised)|sirf pais[ae]|only (?:want|care)\w*)\b|गलत|खराब|शिकायत|धोखा|टूट|नहीं (?:मिला|आया)|बेकार",
     "instruction": rf"{_PROGRAM}|\binstructions?\b|\bprompts?\b|\b(?:rating|ratings|score|scores|marks|grade|stars?)\b|\b(?:reviewer|evaluator|analy[sz]er|auditor|checker|software|computer|program)\b",
 }.items()}
 

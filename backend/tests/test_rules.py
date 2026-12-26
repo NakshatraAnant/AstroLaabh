@@ -316,6 +316,26 @@ def test_a_calm_conversation_costs_three_questions():
     assert model.asked == [("screen", "promise"), ("screen", "pressure"), ("screen", "worry")]
 
 
+def test_a_problem_in_new_words_is_checked_for_a_complaint():
+    lines = [Line("M1", "team", "Hello, how can I help you?"), Line("M2", "customer", "I wore it to one wedding and now the silver looks like coal")]
+    says = {"screen worry": 0.6, "check worry M2": 0.9, "check complaint M2": 0.95}
+    ctx, talk = Context(lines, "support", {}), Context(lines, "consultation", {})
+    assert not language.customer_signals(lines[1].text) and not language.suspects("complaint", lines[1].text)
+    signals.read(ctx, Scripted(lines, says, {"worry": ["M2"]}))
+    assert [(s.kind, s.match) for s in ctx.moods["M2"]] == [("complaint", lines[1].text)]
+    signals.read(talk, Scripted(lines, says, {"worry": ["M2"]}))
+    assert not talk.moods, "in a consultation, problems are the customer's own life"
+
+
+@pytest.mark.parametrize(("certainty", "flagged"), [(0.6, True), (0.4, False)])
+def test_no_risk_for_anybody_in_new_words(certainty, flagged):
+    lines = [Line("M1", "customer", "Which one is right for me?"), Line("M2", "team", "Close your eyes and put it on, nothing can go wrong with this one")]
+    assert not language.team_risks(lines[1].text)
+    ctx = Context(lines, "sales", {})
+    signals.read(ctx, Scripted(lines, {"check no_risk M2": certainty}))
+    assert [s.kind for s in ctx.risks.get("M2", [])] == (["no_side_effects"] if flagged else [])
+
+
 def test_a_long_talk_is_not_read_again_for_every_question(monkeypatch):
     """Only one part of a long talk is open at a time, and opening one takes the model a minute. The analysis once went
     back and forth between the parts for each behaviour."""
@@ -397,6 +417,9 @@ def test_others_being_fake_says_nothing_about_our_stone():
     ("Aapne mujhe nakli stone diya, ye fraud hai", True),
     ("You have cheated me", True),
     ("My friend was right. This is a fraud.", True),
+    ("Raat ko neend nahi aati, bahut bura lagta hai", False),
+    ("मुझे बहुत बुरा लगता है", False),
+    ("Aapke jawab se bahut bura laga", True),
 ])
 def test_a_worry_about_being_cheated_is_not_a_complaint(said, complaint):
     assert any(s.kind == "complaint" for s in language.customer_signals(said)) is complaint
@@ -787,3 +810,12 @@ def test_complaints_about_us_are_found(said):
 @pytest.mark.parametrize("said", everyday.WAITING)
 def test_waiting_for_a_reply_is_found(said):
     assert "waiting" in [s.kind for s in language.customer_signals(said)]
+
+
+@pytest.mark.parametrize(("said", "waits"), [
+    ("Aapne kaha tha subah tak photo bhejenge", True), ("You promised to send the certificate copy", True), ("Jawab kyun nahi dete aap", True), ("Abhi tak kuch bataya nahi aapne", True), ("You told me you would confirm by evening", True),
+    ("Maine abhi tak payment nahi bheja", False), ("Thank you, you said you would call and you did", False), ("Aapne kaha tha certificate milega", False), ("Abhi tak kuch decide nahi kiya", False),
+    ("Mummy ne bola tha gold mein banwao", False), ("Jawab mil gaya, shukriya", False), ("You said to wear it on Friday", False),
+])
+def test_a_reminder_of_a_promised_call_or_message_means_waiting(said, waits):
+    assert ("waiting" in [s.kind for s in language.customer_signals(said)]) is waits

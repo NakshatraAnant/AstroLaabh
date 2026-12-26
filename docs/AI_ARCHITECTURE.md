@@ -95,13 +95,13 @@ flowchart TD
 
 ### 7. Risky wording
 
-Rules find typical promises, pressure, health promises, payment requests to personal accounts, complaints and instructions meant for an AI. Wording that no rule knows is found in three steps:
+Rules find typical promises, pressure, health promises, claims that nothing can go wrong, payment requests to personal accounts, complaints and instructions meant for an AI. They are exact but narrow: they seldom flag something harmless, and they miss most of what is said in unusual words. The language model therefore reads for the same things, in three steps:
 
-1. Messages with related words are collected. For promises, pressure and worries, the model is also asked once whether the conversation contains something of the kind, and where.
+1. Messages with related words are collected. For promises, pressure and worries, the model is also asked once whether the conversation contains something of the kind, and where. A message in which a customer voices a problem is looked at as a possible complaint too, except in a consultation, where the problems are the customer's own life.
 2. It is then asked about each of these messages alone, at most three per topic.
-3. A flag appears only above a certainty that was set for each topic and model size. Messages without related words need more certainty.
+3. A flag appears only above a certainty that was set for each topic and model size, from the model's answers about 595 messages. Messages without related words need more certainty. Health needs less, because overlooking “you can stop the insulin” is worse than looking at a harmless sentence.
 
-Harmless neighbours, such as “I hope it helps you”, are part of the test set, so that a change which causes false alarms is noticed.
+Harmless neighbours, such as “I hope it helps you”, are part of the test set, so that a change which causes false alarms is noticed. How much the rules and the model find of everyday sentences they had never seen is measured on its own ([TESTING_REPORT.md](TESTING_REPORT.md#everyday-sentences)).
 
 ### 8. Behaviours and score
 
