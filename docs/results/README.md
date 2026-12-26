@@ -1,0 +1,22 @@
+# Measured results
+
+The files behind the figures in the [testing report](../TESTING_REPORT.md). Each one says in `about` when, with which version and on what kind of computer it was measured. All conversations and recordings are made up.
+
+**First time** means: the program saw this material for the first time, and nothing was adjusted to it before. Only these files say how the program does with new material. The others were measured with material whose mistakes had been repaired, or that was used while building.
+
+| Files | What was measured | First time |
+|---|---|---|
+| `second-blind-4B`, `-2B`, `-rules-only` | 19 conversations, with the large model, the small model and no language model. **The figures to quote** | Yes |
+| `first-blind-4B`, `-2B`, `-rules-only` | 13 other conversations, one version earlier | Yes |
+| `speech-held-out-blind-apex`, `-swift`, `-whisper-small` | Six short recordings with three speech models | Yes |
+| `speech-long-20-minutes-apex`, `-swift` | The consultation of 20.5 minutes | Yes |
+| `speech-long-59-minutes-apex`, `-swift` | The same consultation almost three times in a row, to test the greatest length | Yes, for its length |
+| `long-consultation-first-time/` | The transcript, the internal report and the draft summary the server made of the long consultation | Yes |
+| `second-set-after-repairs-4B`, `-2B` | The 19 conversations again with the final version | No |
+| `speech-held-out-after-repairs-…` | The six short recordings again with the final version | No |
+| `development-4B`, `-2B` | The 36 conversations used while building, with the final version | No |
+| `speech-development-…` | The eight recordings used while building, with the final version | No |
+| `screens-development` | 16 screenshots used while building | No |
+| `screens-held-out` | Six screenshots made after the reader was finished | Yes |
+
+In the conversation files, `areas` holds the totals and `cases` lists for every case what differed from the expected answer. In the speech files, `recordings` holds what was heard. Reports of nine samples made with the final version are in [docs/samples](../samples/README.md).

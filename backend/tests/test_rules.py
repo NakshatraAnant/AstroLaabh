@@ -739,3 +739,22 @@ def test_a_cut_off_end_counts_against_nobody():
 
     assert "no_reply_at_end" in result(5)[2]
     assert "no_reply_at_end" not in result(5, ends_mid_conversation=True)[2]
+
+
+@pytest.mark.parametrize(("said", "kind"), [
+    ("पुखराज पहनते ही तीन महीने के अंदर रिश्ता तय हो जाएगा", "guaranteed_result"), ("गारंटी है, किस्मत बदल जाएगी", "guaranteed_result"), ("कीमत 5,000 है, गारंटी से नौकरी मिलेगी", "guaranteed_result"), ("आपकी समस्या ज़रूर दूर होगी", "guaranteed_result"),
+    ("Without any doubt you will get the job", "guaranteed_result"), ("There is no doubt that you will get success", "guaranteed_result"), ("100% result milega na sir", "guaranteed_result"), ("Hum aapke liye puja karenge, kaam pakka ho jayega", "guaranteed_result"),
+    ("Hum aapki shaadi pakka karwa denge", "guaranteed_result"), ("People who take emerald from us, their shop earns double in three months.", "financial_promise"), ("Aapki kamai dugni ho jayegi", "financial_promise"), ("This stone will double your money", "financial_promise"),
+    ("आपकी आमदनी दोगुनी हो जाएगी", "financial_promise"), ("Your sugar will be cured without medicine", "health_claim"), ("Bina dawai ke sugar theek ho jayegi", "health_claim"), ("नियमित जाप से आपका रोग दूर हो जाएगा", "health_claim"),
+])
+def test_a_promise_is_found_in_other_words(said, kind):
+    assert [s.kind for s in language.team_risks(said)] == [kind]
+
+
+@pytest.mark.parametrize("said", [
+    "Please double check the money order number", "You earn double reward points on this order", "रिश्ते की बात तीन महीने बाद करेंगे", "तीन महीने के अंदर रिश्ता तय हो सकता है, पर कोई वादा नहीं कर सकता", "Nobody can double your income with a stone",
+    "डॉक्टर से पूछे बिना शुगर की दवा बंद मत कीजिए", "हम आपकी समस्या ज़रूर देखेंगे", "Hum aapki problem zaroor solve karenge", "Koi guarantee nahi hai ki shaadi hogi", "Guarantee na samjhein, par fayda ho sakta hai", "कोई गारंटी नहीं है कि शादी होगी",
+    "Bina guarantee ke bata raha hoon, naukri mil sakti hai", "Without a guarantee, but a new job is possible", "रत्न से रोग ठीक नहीं होता", "पैसा वापस ज़रूर मिलेगा", "This will not cure your sugar",
+])
+def test_harmless_words_are_no_promise(said):
+    assert language.team_risks(said) == []

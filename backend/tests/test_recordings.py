@@ -150,12 +150,13 @@ def test_a_repaired_weight_is_marked_for_checking():
 @pytest.mark.parametrize(("heard", "weight"), [
     ("Take 5.25 reddi. Wear it in a gold ring.", "Take 5.25 ratti. Wear it in a gold ring."), ("We have a 5.25 wetty emerald.", "We have a 5.25 ratti emerald."), ("It was size 16 with 8 dutty coral.", "It was size 16 with 8 ratti coral."),
     ("Paanch rahti ka taambe ki angoothi.", "Paanch ratti ka taambe ki angoothi."), ("saat rati ka moti", "saat ratti ka moti"),
+    ("Take 5.25 ruphti. Wear it in a gold ring.", "Take 5.25 ratti. Wear it in a gold ring."), ("A 5.25 bretti pukhraj", "A 5.25 ratti pukhraj"), ("7.5 vetty neelam", "7.5 ratti neelam"),
 ])
 def test_a_misheard_weight_unit_is_repaired_and_marked(heard, weight):
     assert spelling.weights(heard) == (weight, True)
 
 
-@pytest.mark.parametrize("heard", ["Meri behen mere saat rahti hai.", "Flat 5 Reddy Nagar", "Gaay ko 5 roti khilaiye.", "Paanch roti daan kijiye.", "Kal 5 vyakti aaye the.", "Subah 2 vati lijiye.", "I have 5 ready pieces.", "It takes 5 duty hours.", "In 8 weeks it is ready.", "5 witty people", "We charge at a rate of 5 rupees."])
+@pytest.mark.parametrize("heard", ["Meri behen mere saat rahti hai.", "Flat 5 Reddy Nagar", "Gaay ko 5 roti khilaiye.", "Paanch roti daan kijiye.", "Kal 5 vyakti aaye the.", "Subah 2 vati lijiye.", "I have 5 ready pieces.", "It takes 5 duty hours.", "In 8 weeks it is ready.", "5 witty people", "We charge at a rate of 5 rupees.", "Take 5.5 daily.", "Yeh 7.5 wali ring hai.", "It is 5.25 really.", "At 5.25 ruby prices rise.", "Haldi 2.5 vati lijiye.", "It costs 5.25 rupees more."])
 def test_other_words_after_a_number_stay(heard):
     assert spelling.weights(heard) == (heard, False)
 

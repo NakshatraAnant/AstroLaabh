@@ -35,7 +35,9 @@ _NAMES = {n.lower(): n for n in "Mercury Venus Mars Jupiter Saturn Rahu Ketu Mon
 # After a number these can only be the weight unit "ratti", which English models do not know: "5.25 vetti", "8 dutty coral".
 # "5 roti" (bread for a cow), "mere saat rahti hai" (she lives with me) and names such as Reddy or Rakti Devi stay as they are.
 _NUMBER = r"(?:(?<=\d )|(?<=paanch )|(?<=panch )|(?<=saat )|(?<=chhe )|(?<=aath )|(?<=chaar )|(?<=point five )|(?<=quarter ))"
-_RATTI = re.compile(_NUMBER + r"(?:(?:r[aeu](?:kt|tth|tt|th|t)|[wvd][aeu]tt)(?:i|y|ie|ee)|rothy|(?-i:redd[iy])|ra+hti(?= k[aei]\b))\b(?!\s+(?:devi|kumar|ji|agnihotri|nagar)\b)", re.IGNORECASE)
+_RATTI = re.compile(_NUMBER + r"(?:(?:r[aeu](?:kt|tth|tt|th|t)|[wvd][aeu]tt)(?:i|y|ie|ee)|rothy|(?-i:redd[iy])|ra+hti(?= k[aei]\b))\b(?!\s+(?:devi|kumar|ji|agnihotri|nagar)\b)"
+                    # Quarters of a number are typical for gemstones, so there more words can be the unit: "5.25 ruphti", "7.5 bretti"
+                    r"|(?:(?<=\d\.25 )|(?<=\d\.5 )|(?<=\d\.50 )|(?<=\d\.75 ))(?!(?:[wv]aa?li|[wv]aa?ti|daily|ready|really|rub[yi]|very|duty|roti|rupai|rahi|rani|rakhi|doo?sri|du?sri|di[wv]ali|weekly|[wv]aisi|deni|deri|dhai)\b)(?:br|[rwvd])[a-z]{2,5}(?:i|y|ee|ie)\b", re.IGNORECASE)
 # After the name of a lentil this can only be "dal". "chana do" (give chickpeas) and "chana daan" (donate them) stay as they are.
 _DAL = re.compile(r"\b(ch?ann?a|masoo?r|urad|udad|moong|mung|arhar|toor|tuvar)( k[ia])? (?:dao|dau|dow|daul|dahl|dhal|doll|dol)\b", re.IGNORECASE)
 _BRAND = re.compile(r"\bastro\s*(?:laabh|labh|lab|lap|laab|love|lav)\b", re.IGNORECASE)
@@ -63,4 +65,4 @@ def usual(text: str) -> str:
 def weights(text: str) -> tuple[str, bool]:
     """Repairs a misheard "ratti" straight after a number. Says whether it did, because a person should check it."""
     fixed = _RATTI.sub("ratti", text)
-    return fixed, fixed != text
+    return fixed, fixed.lower() != text.lower()
