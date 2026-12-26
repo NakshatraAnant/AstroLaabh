@@ -1,0 +1,25 @@
+film,start,end,seconds,step,test_passed
+consultation.mp4,00:00:00.221,00:00:53.833,53.6,Copy the sample files to the phone,yes
+consultation.mp4,00:00:54.048,00:00:57.722,3.7,Install the finished app,yes
+consultation.mp4,00:00:57.722,00:01:03.701,6.0,Open it for the first time,yes
+consultation.mp4,00:01:03.701,00:01:29.459,25.8,Connect to the server and compare the code of its certificate,yes
+consultation.mp4,00:01:29.459,00:01:55.016,25.6,Sign in as manager,yes
+consultation.mp4,00:01:55.016,00:02:14.176,19.2,Switch to the sample data,yes
+consultation.mp4,00:02:14.176,00:03:30.474,76.3,Choose a recording. Without consent it cannot be uploaded,yes
+consultation.mp4,00:03:30.474,00:04:27.421,56.9,Upload it. The server writes the transcript,yes
+consultation.mp4,00:04:27.421,00:05:09.501,42.1,"Read the transcript: times, speakers and unclear passages",yes
+consultation.mp4,00:05:09.501,00:05:47.211,37.7,Listen to the recording,yes
+consultation.mp4,00:05:47.211,00:06:52.938,65.7,"Correct the mantra, which the server cannot know",yes
+consultation.mp4,00:06:52.938,00:07:49.204,56.3,Confirm which voice belongs to the astrologer,yes
+consultation.mp4,00:07:49.204,00:09:23.085,93.9,Analyse the consultation,yes
+consultation.mp4,00:09:23.085,00:10:44.187,81.1,Open all seven parameters with their reasons,yes
+consultation.mp4,00:10:44.187,00:12:40.919,116.7,"The recommendation, its reason and the wearing instructions are found",yes
+consultation.mp4,00:12:40.919,00:12:49.620,8.7,"Open the passage behind it, with the recording",yes
+consultation.mp4,00:12:49.620,00:16:16.391,206.8,Read the internal management report,yes
+consultation.mp4,00:16:16.391,00:16:53.777,37.4,Write the separate summary for the customer,yes
+consultation.mp4,00:16:53.777,00:17:35.543,41.8,Edit the summary,yes
+consultation.mp4,00:17:35.543,00:17:57.611,22.1,"Submit it, check the open points and approve it",yes
+consultation.mp4,00:17:57.611,00:18:22.762,25.2,Copy the text. It holds nothing internal,yes
+consultation.mp4,00:18:22.762,00:19:17.648,54.9,Share and open the approved PDF,yes
+consultation.mp4,00:19:17.648,00:19:40.230,22.6,The astrologer appears in the overview of astrologers,yes
+consultation.mp4,00:19:40.230,00:19:42.366,2.1,No crash and no freeze during this part,yes

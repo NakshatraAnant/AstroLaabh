@@ -1,0 +1,38 @@
+worker-1  | 2026-12-26 19:04:49,614 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-26 19:04:49,615 INFO astro.worker: worker 96b2160742e6-1 started
+worker-1  | 2026-12-26 19:04:49,628 INFO astro.worker: job 154dc3f0-f8fc-4f07-92e1-8ccd9537c517 (evaluation_run) started
+worker-1  | 2026-12-26 19:04:50,416 INFO astro.worker: job 154dc3f0-f8fc-4f07-92e1-8ccd9537c517 (evaluation_run) finished after 0.8 s
+worker-1  | 2026-12-26 19:04:50,419 INFO astro.worker: job 0e8d7ca3-3788-45f6-a3b7-677ff20d1ddc (retention) started
+worker-1  | 2026-12-26 19:04:50,469 INFO astro.worker: job 0e8d7ca3-3788-45f6-a3b7-677ff20d1ddc (retention) finished after 0.1 s
+worker-1  | 2026-12-26 19:11:36,862 INFO astro.worker: job 2d5c3077-d212-42dc-8dbc-2bb1aa933ec2 (extract_whatsapp) started
+worker-1  | 2026-12-26 19:11:36,979 INFO astro.worker: job 2d5c3077-d212-42dc-8dbc-2bb1aa933ec2 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 19:11:52,019 INFO astro.worker: job cbcebef8-ccf7-41c4-b3f4-3fa8e38de491 (analyse) started
+worker-1  | 2026-12-26 19:12:08,965 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+api-1     | 2026-12-26 19:04:06,898 INFO astro.api: API 1.0.0 started (testing)
+worker-1  | 2026-12-26 19:13:56,618 INFO astro.worker: job cbcebef8-ccf7-41c4-b3f4-3fa8e38de491 (analyse) finished after 124.6 s
+worker-1  | 2026-12-26 19:17:26,604 INFO astro.worker: job a8321c27-32c9-430e-a327-afb1413c78fa (evaluation_run) started
+worker-1  | 2026-12-26 19:17:27,220 INFO astro.worker: job a8321c27-32c9-430e-a327-afb1413c78fa (evaluation_run) finished after 0.6 s
+proxy-1   | {"level":"info","ts":1798311851.0612943,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1   | {"level":"info","ts":1798311851.0613198,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15084288000,"previous":9223372036854775807}
+proxy-1   | {"level":"info","ts":1798311851.0613227,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311851.061325,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1   | {"level":"info","ts":1798311851.0613267,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311851.0613291,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1   | {"level":"info","ts":1798311851.061486,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x55f39467e00"}
+proxy-1   | {"level":"info","ts":1798311851.0617301,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1   | {"level":"info","ts":1798311851.0621648,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1   | {"level":"info","ts":1798311851.0622776,"msg":"failed to sufficiently increase receive buffer size (was: 1024 kiB, wanted: 7168 kiB, got: 2048 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+proxy-1   | {"level":"info","ts":1798311851.0623517,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"warn","ts":1798311851.0624313,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"warn","ts":1798311851.062437,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"info","ts":1798311851.0624392,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"info","ts":1798311851.0626895,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1   | {"level":"info","ts":1798311851.0627432,"msg":"serving initial configuration"}
+proxy-1   | {"level":"info","ts":1798311851.0635822,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1   | {"level":"info","ts":1798311851.0644727,"logger":"tls","msg":"finished cleaning storage units"}
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+39bf29f08486   astrolaabh-testing-proxy-1    0.00%     12.92MiB / 15.61GiB   0.08%     748kB / 349kB     0B / 16.4kB       10
+96b2160742e6   astrolaabh-testing-worker-1   0.17%     2.648GiB / 15.61GiB   16.96%    5.94MB / 5.25MB   2.74GB / 61.4kB   8
+e7bd77df2817   astrolaabh-testing-backup-1   0.00%     1.277MiB / 15.61GiB   0.01%     1.01MB / 42.2kB   0B / 209kB        2
+4d476996650f   astrolaabh-testing-api-1      0.14%     114.4MiB / 15.61GiB   0.72%     3.06MB / 1.38MB   2.27MB / 213kB    8
+87292e400631   astrolaabh-testing-db-1       0.05%     61.42MiB / 15.61GiB   0.38%     6.22MB / 9.92MB   1.51MB / 87MB     12

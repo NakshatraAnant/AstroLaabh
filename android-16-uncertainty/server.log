@@ -1,0 +1,57 @@
+api-1     | 2026-12-26 19:03:25,815 INFO astro.api: API 1.0.0 started (testing)
+worker-1  | 2026-12-26 19:03:37,427 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-26 19:03:37,427 INFO astro.worker: worker c54beeca0e8a-1 started
+worker-1  | 2026-12-26 19:03:37,438 INFO astro.worker: job 78753b0c-a1de-4d34-a9d1-c94d4dfbbb9e (evaluation_run) started
+worker-1  | 2026-12-26 19:03:38,080 INFO astro.worker: job 78753b0c-a1de-4d34-a9d1-c94d4dfbbb9e (evaluation_run) finished after 0.6 s
+worker-1  | 2026-12-26 19:03:38,083 INFO astro.worker: job a9ff4520-8734-4f53-bd12-3724ada8a985 (retention) started
+worker-1  | 2026-12-26 19:03:38,139 INFO astro.worker: job a9ff4520-8734-4f53-bd12-3724ada8a985 (retention) finished after 0.1 s
+worker-1  | 2026-12-26 19:08:05,079 INFO astro.worker: job f2aea62e-1f57-4ea4-a646-7cb90615b4a5 (extract_whatsapp) started
+worker-1  | [0;93m2026-12-26 19:08:05.594447681 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 19:08:05,903 WARNING astro.worker: job f2aea62e-1f57-4ea4-a646-7cb90615b4a5 failed: image_unreadable
+worker-1  | 2026-12-26 19:09:02,070 INFO astro.worker: job 2280a80e-9883-4151-834d-148df6ecb8b6 (extract_whatsapp) started
+worker-1  | 2026-12-26 19:09:03,044 INFO astro.worker: job 2280a80e-9883-4151-834d-148df6ecb8b6 (extract_whatsapp) finished after 1.0 s
+worker-1  | 2026-12-26 19:10:11,222 INFO astro.worker: job ca308a36-9aa1-496a-a717-a5ac1ece8f5c (extract_whatsapp) started
+worker-1  | 2026-12-26 19:10:12,228 INFO astro.worker: job ca308a36-9aa1-496a-a717-a5ac1ece8f5c (extract_whatsapp) finished after 1.0 s
+worker-1  | 2026-12-26 19:11:16,391 INFO astro.worker: job 34c3e424-c62e-47aa-9e17-d31e58f5b64e (extract_whatsapp) started
+worker-1  | 2026-12-26 19:11:16,495 INFO astro.worker: job 34c3e424-c62e-47aa-9e17-d31e58f5b64e (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 19:11:31,552 INFO astro.worker: job 202b3268-5ab4-4490-b229-fc24434b0e5a (analyse) started
+worker-1  | 2026-12-26 19:11:39,358 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+worker-1  | 2026-12-26 19:11:58,642 INFO astro.worker: job 202b3268-5ab4-4490-b229-fc24434b0e5a (analyse) finished after 27.1 s
+worker-1  | 2026-12-26 19:13:18,875 INFO astro.worker: job 80aa9543-3219-4bd1-8a53-da9d65b1d649 (extract_whatsapp) started
+worker-1  | 2026-12-26 19:13:19,001 INFO astro.worker: job 80aa9543-3219-4bd1-8a53-da9d65b1d649 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 19:13:34,045 INFO astro.worker: job 4609fa33-89f0-4a2c-ad0f-daa116c98f55 (analyse) started
+worker-1  | 2026-12-26 19:14:25,556 INFO astro.worker: job 4609fa33-89f0-4a2c-ad0f-daa116c98f55 (analyse) finished after 51.5 s
+worker-1  | 2026-12-26 19:16:01,885 INFO astro.worker: job 275155dc-4f30-4906-aed6-bea0e4dbcbab (import_transcript) started
+worker-1  | 2026-12-26 19:16:02,029 INFO astro.worker: job 275155dc-4f30-4906-aed6-bea0e4dbcbab (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 19:16:18,078 INFO astro.worker: job e9ca080b-547d-44a2-a855-39eff5897d68 (analyse) started
+worker-1  | 2026-12-26 19:17:50,587 INFO astro.worker: job e9ca080b-547d-44a2-a855-39eff5897d68 (analyse) finished after 92.5 s
+worker-1  | 2026-12-26 19:22:27,913 INFO astro.worker: job a52d2e96-c960-4c77-893d-a8a387c82eeb (transcribe) started
+worker-1  | [0;93m2026-12-26 19:22:29.335897673 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 19:22:56,498 INFO astro.worker: job a52d2e96-c960-4c77-893d-a8a387c82eeb (transcribe) finished after 28.6 s
+worker-1  | 2026-12-26 19:25:06,896 INFO astro.worker: job 613940e4-b6fc-4ee2-8923-4c879949a980 (analyse) started
+worker-1  | 2026-12-26 19:25:10,115 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+worker-1  | 2026-12-26 19:26:01,334 INFO astro.worker: job 613940e4-b6fc-4ee2-8923-4c879949a980 (analyse) finished after 54.4 s
+proxy-1   | {"level":"info","ts":1798311809.878365,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1   | {"level":"info","ts":1798311809.8783798,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15084284313,"previous":9223372036854775807}
+proxy-1   | {"level":"info","ts":1798311809.8783827,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311809.8783844,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1   | {"level":"info","ts":1798311809.8783858,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311809.878388,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1   | {"level":"info","ts":1798311809.8784728,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xd202df4f080"}
+proxy-1   | {"level":"info","ts":1798311809.8786445,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1   | {"level":"info","ts":1798311809.8790364,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1   | {"level":"info","ts":1798311809.8791041,"msg":"failed to sufficiently increase receive buffer size (was: 1024 kiB, wanted: 7168 kiB, got: 2048 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+proxy-1   | {"level":"info","ts":1798311809.879149,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"warn","ts":1798311809.8791835,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"warn","ts":1798311809.8791857,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"info","ts":1798311809.879187,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"info","ts":1798311809.8793952,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1   | {"level":"info","ts":1798311809.8793988,"msg":"serving initial configuration"}
+proxy-1   | {"level":"info","ts":1798311809.8796341,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1   | {"level":"info","ts":1798311809.8801951,"logger":"tls","msg":"finished cleaning storage units"}
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+e49292f241f0   astrolaabh-testing-proxy-1    0.00%     14.06MiB / 15.61GiB   0.09%     2.26MB / 1.91MB   0B / 16.4kB       10
+e482bc552e71   astrolaabh-testing-api-1      0.15%     108.7MiB / 15.61GiB   0.68%     3.67MB / 1.56MB   12.3kB / 1.67MB   5
+c54beeca0e8a   astrolaabh-testing-worker-1   0.17%     2.423GiB / 15.61GiB   15.52%    4.31MB / 3.49MB   2.95GB / 156kB    13
+29677b10f334   astrolaabh-testing-backup-1   0.00%     1.285MiB / 15.61GiB   0.01%     1.01MB / 42.3kB   0B / 209kB        2
+b014234566a9   astrolaabh-testing-db-1       0.05%     52.97MiB / 15.61GiB   0.33%     4.6MB / 7.44MB    4.1kB / 88.9MB    11

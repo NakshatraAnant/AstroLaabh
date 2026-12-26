@@ -1,0 +1,155 @@
+{
+ "films": [
+  {
+   "file": "001.mp4",
+   "start": 1798311889.98339,
+   "end": 1798312062.2636025
+  },
+  {
+   "file": "002.mp4",
+   "start": 1798312062.2639048,
+   "end": 1798312232.4674723
+  },
+  {
+   "file": "003.mp4",
+   "start": 1798312232.467739,
+   "end": 1798312402.7584364
+  },
+  {
+   "file": "004.mp4",
+   "start": 1798312402.7586114,
+   "end": 1798312433.3495448
+  },
+  {
+   "file": "005.mp4",
+   "start": 1798312433.3497138,
+   "end": 1798312433.3516843
+  },
+  {
+   "file": "006.mp4",
+   "start": 1798312435.3519213,
+   "end": 1798312472.1162841
+  }
+ ],
+ "steps": [
+  {
+   "part": "trouble",
+   "step": "Copy the sample files to the phone",
+   "start": 1798311890.3018396,
+   "ok": true,
+   "end": 1798311944.9131582
+  },
+  {
+   "part": "trouble",
+   "step": "Install the finished app",
+   "start": 1798311945.1533718,
+   "ok": true,
+   "end": 1798311954.306974
+  },
+  {
+   "part": "trouble",
+   "step": "Addresses that lead nowhere are explained",
+   "start": 1798311954.3070078,
+   "ok": true,
+   "end": 1798311983.7549195
+  },
+  {
+   "part": "trouble",
+   "step": "A certificate with another code is not accepted",
+   "start": 1798311983.7549675,
+   "ok": true,
+   "end": 1798312003.317873
+  },
+  {
+   "part": "trouble",
+   "step": "A wrong password is refused, with the on-screen keyboard open",
+   "start": 1798312003.3179076,
+   "ok": true,
+   "end": 1798312050.1251628
+  },
+  {
+   "part": "trouble",
+   "step": "An employee sees the own work, but no scores and no management pages",
+   "start": 1798312050.1251955,
+   "ok": true,
+   "end": 1798312108.4396284
+  },
+  {
+   "part": "trouble",
+   "step": "Without a network the app says so and keeps what is shown",
+   "start": 1798312108.439664,
+   "ok": true,
+   "end": 1798312144.5159829
+  },
+  {
+   "part": "trouble",
+   "step": "An upload waits without a network, survives the end of the app and then goes on",
+   "start": 1798312144.516017,
+   "ok": true,
+   "end": 1798312214.0709589
+  },
+  {
+   "part": "trouble",
+   "step": "The same file again is noticed",
+   "start": 1798312214.0709975,
+   "ok": true,
+   "end": 1798312249.5163958
+  },
+  {
+   "part": "trouble",
+   "step": "Share a chat from another app, as people do from WhatsApp",
+   "start": 1798312249.5164309,
+   "ok": true,
+   "end": 1798312295.7703297
+  },
+  {
+   "part": "trouble",
+   "step": "Turning the phone keeps what was typed",
+   "start": 1798312295.7703593,
+   "ok": true,
+   "end": 1798312347.8924196
+  },
+  {
+   "part": "trouble",
+   "step": "Large text and the dark appearance",
+   "start": 1798312347.8924556,
+   "ok": true,
+   "end": 1798312383.8871799
+  },
+  {
+   "part": "trouble",
+   "step": "The server is away for a while, and the app comes back by itself",
+   "start": 1798312383.887215,
+   "ok": true,
+   "end": 1798312404.8814828
+  },
+  {
+   "part": "trouble",
+   "step": "Start time and memory",
+   "start": 1798312404.8815181,
+   "ok": true,
+   "end": 1798312433.3397212
+  },
+  {
+   "part": "trouble",
+   "step": "What stays on the phone: no readable token, no password, no copies of uploads",
+   "start": 1798312433.3397572,
+   "ok": true,
+   "end": 1798312441.2047477
+  },
+  {
+   "part": "trouble",
+   "step": "After signing out nothing opens without the password",
+   "start": 1798312441.2047832,
+   "ok": true,
+   "end": 1798312469.1973593
+  },
+  {
+   "part": "trouble",
+   "step": "No crash and no freeze during this part",
+   "start": 1798312469.2015622,
+   "ok": true,
+   "end": 1798312471.3491504
+  }
+ ]
+}

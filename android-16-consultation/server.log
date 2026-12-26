@@ -1,0 +1,37 @@
+worker-1  | 2026-12-26 19:03:15,652 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-26 19:03:15,653 INFO astro.worker: worker 2c2c3725eed3-1 started
+worker-1  | 2026-12-26 19:03:15,662 INFO astro.worker: job c0e9d888-4f28-477d-90b4-6cd9d871537c (evaluation_run) started
+worker-1  | 2026-12-26 19:03:16,238 INFO astro.worker: job c0e9d888-4f28-477d-90b4-6cd9d871537c (evaluation_run) finished after 0.6 s
+api-1     | 2026-12-26 19:02:57,523 INFO astro.api: API 1.0.0 started (testing)
+worker-1  | 2026-12-26 19:03:16,241 INFO astro.worker: job ce64bdef-48ee-4afb-b8c0-8ea79584c89a (retention) started
+worker-1  | 2026-12-26 19:03:16,287 INFO astro.worker: job ce64bdef-48ee-4afb-b8c0-8ea79584c89a (retention) finished after 0.0 s
+worker-1  | 2026-12-26 19:08:44,231 INFO astro.worker: job 223d2b28-f006-41b2-8b52-9e02fedb5dc1 (transcribe) started
+worker-1  | [0;93m2026-12-26 19:08:45.426886101 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 19:09:25,382 INFO astro.worker: job 223d2b28-f006-41b2-8b52-9e02fedb5dc1 (transcribe) finished after 41.2 s
+worker-1  | 2026-12-26 19:12:53,020 INFO astro.worker: job 5f85b3fb-b92f-4269-8199-365096787220 (analyse) started
+worker-1  | 2026-12-26 19:13:00,260 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+worker-1  | 2026-12-26 19:14:14,950 INFO astro.worker: job 5f85b3fb-b92f-4269-8199-365096787220 (analyse) finished after 81.9 s
+proxy-1   | {"level":"info","ts":1798311781.894219,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1   | {"level":"info","ts":1798311781.8943074,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15084284313,"previous":9223372036854775807}
+proxy-1   | {"level":"info","ts":1798311781.8943129,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311781.8943155,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1   | {"level":"info","ts":1798311781.8943172,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1   | {"level":"warn","ts":1798311781.89432,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1   | {"level":"info","ts":1798311781.894514,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x1b8bf892a400"}
+proxy-1   | {"level":"info","ts":1798311781.8946774,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1   | {"level":"info","ts":1798311781.8952928,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1   | {"level":"info","ts":1798311781.8954952,"msg":"failed to sufficiently increase receive buffer size (was: 1024 kiB, wanted: 7168 kiB, got: 2048 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+proxy-1   | {"level":"info","ts":1798311781.8956258,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"warn","ts":1798311781.8957083,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"warn","ts":1798311781.8958461,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"info","ts":1798311781.8958945,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"info","ts":1798311781.8962286,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1   | {"level":"info","ts":1798311781.8962896,"msg":"serving initial configuration"}
+proxy-1   | {"level":"info","ts":1798311781.8983972,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1   | {"level":"info","ts":1798311781.9001548,"logger":"tls","msg":"finished cleaning storage units"}
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+b4eb5abe3dfb   astrolaabh-testing-proxy-1    0.00%     15.39MiB / 15.61GiB   0.10%     3.69MB / 2.93MB   0B / 16.4kB       9
+e964f61a8770   astrolaabh-testing-api-1      0.04%     115.7MiB / 15.61GiB   0.72%     3.56MB / 3.48MB   2.06MB / 987kB    5
+2c2c3725eed3   astrolaabh-testing-worker-1   0.14%     2.213GiB / 15.61GiB   14.18%    3.93MB / 3.28MB   2.26GB / 4.19MB   9
+46922448b56f   astrolaabh-testing-backup-1   0.00%     1.273MiB / 15.61GiB   0.01%     1.01MB / 42.1kB   0B / 209kB        2
+2542c99c4ed8   astrolaabh-testing-db-1       0.10%     56.42MiB / 15.61GiB   0.35%     4.22MB / 7.63MB   1.2MB / 86.3MB    11

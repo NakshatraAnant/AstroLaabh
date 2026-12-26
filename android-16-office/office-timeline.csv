@@ -1,0 +1,24 @@
+film,start,end,seconds,step,test_passed
+office.mp4,00:00:01.281,00:00:36.083,34.8,Copy the sample files to the phone,yes
+office.mp4,00:00:36.454,00:00:41.965,5.5,Install the finished app,yes
+office.mp4,00:00:41.965,00:00:49.390,7.4,Open it for the first time,yes
+office.mp4,00:00:49.390,00:01:16.263,26.9,Connect to the server and compare the code of its certificate,yes
+office.mp4,00:01:16.263,00:01:52.040,35.8,Sign in as manager,yes
+office.mp4,00:01:52.040,00:02:12.074,20.0,Switch to the sample data,yes
+office.mp4,00:02:12.074,00:03:06.061,54.0,Weights that do not add up to 100% cannot be saved,yes
+office.mp4,00:03:06.061,00:03:57.231,51.2,Save the changed rubric as version 2 and put it into use,yes
+office.mp4,00:03:57.231,00:08:32.357,275.1,A new analysis uses version 2,yes
+office.mp4,00:08:32.357,00:10:05.636,93.3,A reviewer corrects one score and gives a reason,yes
+office.mp4,00:10:05.636,00:10:20.792,15.2,Nobody can approve the own correction as an example for later tests,yes
+office.mp4,00:10:20.792,00:11:32.768,72.0,Measure the fixed rules on the labelled cases,yes
+office.mp4,00:11:32.769,00:12:19.034,46.3,One conversation is not enough for an average of a person,yes
+office.mp4,00:12:19.034,00:12:47.680,28.6,Google Meet: the page says what works and what is still needed,yes
+office.mp4,00:12:47.680,00:14:02.877,75.2,The administrator must choose an own password at the first sign-in,yes
+office.mp4,00:14:02.877,00:14:27.924,25.0,A second person approves the correction as an example for later tests,yes
+office.mp4,00:14:27.924,00:15:18.359,50.4,Add an account. Its temporary password is shown once,yes
+office.mp4,00:15:18.359,00:15:27.744,9.4,Block that account,yes
+office.mp4,00:15:27.744,00:16:31.783,64.0,Change how long conversations are kept,yes
+office.mp4,00:16:31.783,00:17:15.303,43.5,Look at the state of the server and its AI models,yes
+office.mp4,00:17:15.303,00:17:38.097,22.8,The history of the server's work,yes
+office.mp4,00:17:38.097,00:18:02.904,24.8,"The audit history names every step, and nothing in it was changed",yes
+office.mp4,00:18:02.904,00:18:05.088,2.2,No crash and no freeze during this part,yes

@@ -1,0 +1,27 @@
+film,start,end,seconds,step,test_passed
+whatsapp.mp4,00:00:00.766,00:00:47.356,46.6,Copy the sample files to the phone,yes
+whatsapp.mp4,00:00:47.660,00:00:54.020,6.4,Install the finished app,yes
+whatsapp.mp4,00:00:54.020,00:01:02.526,8.5,Open it for the first time,yes
+whatsapp.mp4,00:01:02.526,00:01:29.658,27.1,Connect to the server and compare the code of its certificate,yes
+whatsapp.mp4,00:01:29.658,00:02:07.946,38.3,Sign in as manager,yes
+whatsapp.mp4,00:02:07.946,00:02:28.744,20.8,Switch to the sample data,yes
+whatsapp.mp4,00:02:28.744,00:03:17.177,48.4,Choose a WhatsApp screenshot from the phone,yes
+whatsapp.mp4,00:03:17.177,00:03:46.229,29.1,Upload it. The server reads the picture,yes
+whatsapp.mp4,00:03:46.229,00:04:22.209,36.0,"Compare the messages with the picture, side by side",yes
+whatsapp.mp4,00:04:22.209,00:04:46.931,24.7,Correct one message by hand,yes
+whatsapp.mp4,00:04:46.931,00:05:12.403,25.5,Confirm who wrote the messages on the right,yes
+whatsapp.mp4,00:05:12.403,00:07:34.593,142.2,Analyse the conversation,yes
+whatsapp.mp4,00:07:34.593,00:09:05.633,91.0,Read the report card,yes
+whatsapp.mp4,00:09:05.633,00:11:25.201,139.6,Open all six parameters with their reasons,yes
+whatsapp.mp4,00:11:25.201,00:12:39.695,74.5,"The question at the end, which has no reply in the picture, was found",yes
+whatsapp.mp4,00:12:39.695,00:13:22.361,42.7,Open the messages behind a finding,yes
+whatsapp.mp4,00:13:22.361,00:15:01.612,99.3,Assign a follow-up to a colleague,yes
+whatsapp.mp4,00:15:01.612,00:15:45.165,43.6,The dashboard counts exactly what was analysed,yes
+whatsapp.mp4,00:15:45.165,00:16:29.239,44.1,Look at the analytics and share them as a table,yes
+whatsapp.mp4,00:16:29.239,00:17:33.017,63.8,Upload an exported chat,yes
+whatsapp.mp4,00:17:33.017,00:18:21.304,48.3,The order of the chat is kept and the speakers are suggested,yes
+whatsapp.mp4,00:18:21.304,00:21:39.434,198.1,Analyse it: a forbidden promise becomes a high risk,yes
+whatsapp.mp4,00:21:39.434,00:22:14.419,35.0,"Decide about the risk, with a reason",yes
+whatsapp.mp4,00:22:14.419,00:22:30.624,16.2,Read the notifications,yes
+whatsapp.mp4,00:22:30.624,00:23:00.294,29.7,Choose a picture with Android's photo picker,yes
+whatsapp.mp4,00:23:00.294,00:23:02.563,2.3,No crash and no freeze during this part,yes

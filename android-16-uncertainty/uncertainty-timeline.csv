@@ -1,0 +1,17 @@
+film,start,end,seconds,step,test_passed
+uncertainty.mp4,00:00:00.234,00:00:35.266,35.0,Copy the sample files to the phone,yes
+uncertainty.mp4,00:00:35.555,00:00:41.120,5.6,Install the finished app,yes
+uncertainty.mp4,00:00:41.120,00:00:47.999,6.9,Open it for the first time,yes
+uncertainty.mp4,00:00:47.999,00:01:11.818,23.8,Connect to the server and compare the code of its certificate,yes
+uncertainty.mp4,00:01:11.818,00:01:41.785,30.0,Sign in as manager,yes
+uncertainty.mp4,00:01:41.786,00:02:01.125,19.3,Switch to the sample data,yes
+uncertainty.mp4,00:02:01.125,00:02:56.713,55.6,"A screenshot that nobody can read is refused, not guessed",yes
+uncertainty.mp4,00:02:56.713,00:04:03.625,66.9,"A slightly blurred screenshot is read, with a warning to check it",yes
+uncertainty.mp4,00:04:03.625,00:05:17.199,73.6,"A screenshot that ends in the middle: what is missing is marked, not invented",yes
+uncertainty.mp4,00:05:17.200,00:07:20.913,123.7,A chat that has hardly begun gets no overall score,yes
+uncertainty.mp4,00:07:20.913,00:09:43.550,142.6,A product that no approved reference knows is left to an expert,yes
+uncertainty.mp4,00:09:43.550,00:15:51.541,368.0,"Contradictory instructions are shown, not smoothed over",yes
+uncertainty.mp4,00:15:51.541,00:18:14.161,142.6,A recording with unclear passages and a third voice,yes
+uncertainty.mp4,00:18:14.161,00:18:22.509,8.3,Nothing is analysed before somebody says who is from AstroLaabh,yes
+uncertainty.mp4,00:18:22.509,00:21:30.240,187.7,It is analysed only after a person accepts the unknown speakers,yes
+uncertainty.mp4,00:21:30.240,00:21:32.413,2.2,No crash and no freeze during this part,yes
