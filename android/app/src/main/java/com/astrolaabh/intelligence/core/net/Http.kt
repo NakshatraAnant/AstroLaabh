@@ -4,14 +4,18 @@ import android.annotation.SuppressLint
 import com.astrolaabh.intelligence.core.data.Store
 import java.io.IOException
 import java.net.ConnectException
+import java.net.InetAddress
 import java.net.NoRouteToHostException
+import java.net.Socket
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.security.KeyStore
 import java.security.MessageDigest
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
+import java.util.WeakHashMap
 import java.util.concurrent.TimeUnit
+import javax.net.SocketFactory
 import javax.net.ssl.HostnameVerifier
 import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLException
@@ -87,6 +91,21 @@ private class ServerTrust(private val accepted: () -> String?) : X509TrustManage
     override fun getAcceptedIssuers(): Array<X509Certificate> = system.acceptedIssuers
 }
 
+/** Remembers the open connections, so that they can be ended together. */
+private class Connections : SocketFactory() {
+    private val standard = getDefault()
+    private val open = WeakHashMap<Socket, Unit>()
+
+    private fun remember(socket: Socket) = socket.also { synchronized(open) { open[it] = Unit } }
+    fun end() = synchronized(open) { open.keys.toList().also { open.clear() } }.forEach { runCatching { it.close() } }
+
+    override fun createSocket(): Socket = remember(standard.createSocket())
+    override fun createSocket(host: String?, port: Int): Socket = remember(standard.createSocket(host, port))
+    override fun createSocket(host: String?, port: Int, localHost: InetAddress?, localPort: Int): Socket = remember(standard.createSocket(host, port, localHost, localPort))
+    override fun createSocket(host: InetAddress?, port: Int): Socket = remember(standard.createSocket(host, port))
+    override fun createSocket(address: InetAddress?, port: Int, localAddress: InetAddress?, localPort: Int): Socket = remember(standard.createSocket(address, port, localAddress, localPort))
+}
+
 /** One HTTPS client for data, uploads, pictures and sound. Adds the sign-in and renews it when it has expired. [online] says whether the phone has a network at all. */
 class Http(private val store: Store, private val online: () -> Boolean = { true }) {
     private val lock = Any()
@@ -96,6 +115,11 @@ class Http(private val store: Store, private val online: () -> Boolean = { true 
     /** Called when the server no longer accepts this sign-in. */
     var onSignedOut: () -> Unit = {}
 
+    private val connections = Connections()
+
+    /** An open connection does not notice that its network is gone. A request would wait on it for a minute, and only then tell the person. */
+    fun networkGone() = connections.end()
+
     private val standard = OkHttpClient().hostnameVerifier
     private val verifier = HostnameVerifier { host, session ->
         standard.verify(host, session) || (session.peerCertificates.firstOrNull() as? X509Certificate)?.fingerprint() == store.current.fingerprint
@@ -104,7 +128,7 @@ class Http(private val store: Store, private val online: () -> Boolean = { true 
     private val base: OkHttpClient = run {
         val trust = ServerTrust { store.current.fingerprint }
         val tls = SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), null) }
-        OkHttpClient.Builder().sslSocketFactory(tls.socketFactory, trust).hostnameVerifier(verifier).followRedirects(false)
+        OkHttpClient.Builder().socketFactory(connections).sslSocketFactory(tls.socketFactory, trust).hostnameVerifier(verifier).followRedirects(false)
             .dispatcher(Dispatcher().apply { maxRequestsPerHost = 16 }) // there is only one server, and a slow file must not hold up the pages
             .connectTimeout(12, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).build()
     }

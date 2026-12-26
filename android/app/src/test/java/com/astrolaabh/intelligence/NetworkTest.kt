@@ -172,6 +172,28 @@ class NetworkTest {
         }
     }
 
+    /** A connection does not notice that its network is gone, and the person was told only after a minute. */
+    @Test fun aRequestDoesNotWaitOnADeadConnection() = runBlocking {
+        val attempts = AtomicInteger()
+        val arrived = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        TestServer { request, path ->
+            if (path == "analytics/dashboard" && attempts.incrementAndGet() == 1) { arrived.countDown(); release.await(20, TimeUnit.SECONDS) }
+            sampleReply(request, path)
+        }.use { server ->
+            val http = Http(testStore(folder.root, scope, server.saved()))
+            val page = scope.async { runCatching { Api(http).dashboard(Scope()) } }
+            assertTrue(arrived.await(10, TimeUnit.SECONDS))
+            val start = System.nanoTime()
+            http.networkGone()
+            page.await() // here the server can still be reached, so the request may go out again and succeed
+            assertTrue("waited ${(System.nanoTime() - start) / 1_000_000} ms", System.nanoTime() - start < 5_000_000_000L)
+            Api(http).me() // and the next one does not use the dead connection either
+            assertTrue("waited ${(System.nanoTime() - start) / 1_000_000} ms", System.nanoTime() - start < 8_000_000_000L)
+            release.countDown()
+        }
+    }
+
     @Test fun plainHttpIsNeverUsed() = runBlocking {
         val store = testStore(folder.root, scope)
         try { Session(Api(Http(store)), store, scope) {}.reach("http://127.0.0.1:8080"); fail() } catch (e: Failure) { assertEquals("address", e.code) }

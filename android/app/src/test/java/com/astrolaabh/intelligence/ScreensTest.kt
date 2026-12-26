@@ -1,6 +1,7 @@
 package com.astrolaabh.intelligence
 
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -47,8 +48,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowNetwork
 
 /** Opens every screen of the real app with saved answers of the real server, and saves a picture of each. */
 @RunWith(RobolectricTestRunner::class)
@@ -379,7 +382,23 @@ class ScreensTest : AppTest() {
         Thread.sleep(300)
         rule.waitForIdle()
         arrive.countDown()
-        assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Play recording")).fetchSemanticsNodes().isNotEmpty() })
+        assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Play recording")).fetchSemanticsNodes().any { it.boundsInRoot.height > 0 } })
+    }
+
+    /** Android reports that the network is gone. The page that is waiting says so now, and not after a minute. */
+    @Test fun aLostNetworkIsSaidAtOnce() {
+        val answer = CountDownLatch(1)
+        val attempts = AtomicInteger()
+        special["knowledge/documents"] = {
+            if (attempts.incrementAndGet() == 1) answer.await(30, TimeUnit.SECONDS)
+            problem(409, "refused", "Nobody is at home.")
+        }
+        launch()
+        scenario!!.onActivity { it.open(KnowledgePlace) }
+        rule.waitUntil(15_000) { attempts.get() == 1 }
+        shadowOf(app.getSystemService(ConnectivityManager::class.java)).networkCallbacks.toList().forEach { it.onLost(ShadowNetwork.newInstance(1)) }
+        assertTrue(texts().toString(), within(10_000) { "Try again" in texts() })
+        answer.countDown()
     }
 
     /** Somebody who tries again sees that the app is working on it. */
