@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -171,6 +172,7 @@ class ScreensTest : AppTest() {
         special["conversations/$chat/analyse"] = { problem(409, "speakers_unconfirmed", refusal) }
         launch()
         open(ReviewPlace(chat))
+        rule.waitUntil(15_000) { "Start the analysis" in texts() } // comes with the last part of the page
         rule.onNode(hasScrollToKeyAction()).performScrollToKey(Regex("\"id\": ?\"([0-9a-f-]{36})\"").findAll(sample("messages")).last().groupValues[1])
         assertFalse("Who is who" in texts())
         rule.onNodeWithText("Start the analysis").performClick()
@@ -220,20 +222,26 @@ class ScreensTest : AppTest() {
         assertEquals(mapOf("category" to "risk", "status" to "escalated", "severity" to null), asked())
     }
 
-    /** The row of teams once came only after the list of employees had arrived. It pushed everything below it away from the finger. */
+    /** The row of teams once came after the list of employees, and “Reset filters” with the first choice. Both moved the other buttons away from the finger. */
     @Test fun theFilterDoesNotMoveWhileSomebodyUsesIt() {
         val arrives = CountDownLatch(1)
         special["staff"] = { arrives.await(20, TimeUnit.SECONDS); sampleReply(it, "staff") }
         launch()
+        val early = "GET staff" in server.paths()
         rule.onNode(hasText("30 days") and hasClickAction()).performClick()
         rule.waitForIdle()
-        fun height() = rule.onNode(hasText("Medium") and hasClickAction()).fetchSemanticsNode().positionInRoot.y
-        val before = height()
-        assertTrue(texts().toString(), "Every type" in texts() && "Test team" !in texts())
+        fun heights() = rule.onAllNodes(isRoot()).fetchSemanticsNodes().last().withChildren().filter { it.config.getOrNull(SemanticsActions.OnClick) != null }.associate { it.label() to it.positionInRoot.y }
+        val before = heights()
+        fun nothingMoved(moment: String) = assertEquals("The buttons moved $moment", before, heights().filterKeys { it in before })
+        assertTrue(before.toString(), "90 days" in before && "Medium" in before && "Test team" !in before)
         arrives.countDown()
         rule.waitUntil(15_000) { "Test team" in texts() }
         rule.waitForIdle()
-        assertEquals("the buttons moved", before, height())
+        nothingMoved("when the teams arrived")
+        rule.onNode(hasText("90 days") and hasClickAction()).performClick()
+        rule.waitForIdle()
+        nothingMoved("after the first choice")
+        assertTrue("The teams are asked for together with the page", early)
     }
 
     @Test fun nobodyApprovesTheirOwnCorrection() {

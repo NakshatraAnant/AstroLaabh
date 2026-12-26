@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.astrolaabh.intelligence.core.net.Outside
 import com.astrolaabh.intelligence.core.net.Scope
+import com.astrolaabh.intelligence.core.net.StaffRow
 import com.astrolaabh.intelligence.core.ui.Choice
 import com.astrolaabh.intelligence.core.ui.Empty
 import com.astrolaabh.intelligence.core.ui.Icons
@@ -54,12 +55,14 @@ fun rememberScope(): Pair<Scope, (Scope) -> Unit> {
 @Composable
 fun FilterRow(scope: Scope, modifier: Modifier = Modifier, people: Boolean = true, change: (Scope) -> Unit) {
     var open by remember { mutableStateOf(false) }
+    // Asked for together with the page. If the teams came only after the filter had opened, their row would push the others away from the finger.
+    val staff = if (people) one("filter-staff-${scope.demo}") { it.staff(null, scope.demo) } else null
     val chosen = listOfNotNull(scope.team, scope.staffName, scope.type?.let { KINDS.named(it) }, scope.source?.let { SOURCES.named(it) }, scope.risk?.let { "${LEVELS.named(it)} risk" })
     Row(modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 2.dp), Arrangement.spacedBy(8.dp)) {
         Pick(PERIODS.named(scope.days), false, icon = Icons.Calendar) { open = true }
         Pick(if (chosen.isEmpty()) "Everyone, every type" else chosen.joinToString(", "), chosen.isNotEmpty(), icon = Icons.Filter) { open = true }
     }
-    if (open) FilterSheet(scope, people, { open = false }) { change(it); open = false }
+    if (open) FilterSheet(scope, people, staff?.value?.items, { open = false }) { change(it); open = false }
 }
 
 /** The figures count the day of a conversation, not the day it was added. So an older chat can be analysed and still be missing here. */
@@ -71,24 +74,22 @@ fun NothingInPeriod(scope: Scope, outside: Outside, change: (Scope) -> Unit) = E
 )
 
 @Composable
-private fun FilterSheet(start: Scope, people: Boolean, close: () -> Unit, apply: (Scope) -> Unit) {
+private fun FilterSheet(start: Scope, people: Boolean, staff: List<StaffRow>?, close: () -> Unit, apply: (Scope) -> Unit) {
     var scope by remember { mutableStateOf(start) }
     var picking by remember { mutableStateOf(false) }
-    val staff = one("filter-staff-${start.demo}") { it.staff(null, start.demo) }
-    val everyone = staff.value?.items.orEmpty()
+    val everyone = staff.orEmpty()
     if (picking) return PickSheet("Team member", everyone.filter { scope.team == null || it.team == scope.team }, { it.name }, { picking = false }, { it.team }, none = "Everyone") { scope = scope.copy(staffId = it?.id, staffName = it?.name); picking = false }
     Sheet("What to show", close) {
         Choice(PERIODS, scope.days, label = "Period") { scope = scope.copy(days = it) }
         if (people) {
             val teams = everyone.mapNotNull { it.team }.distinct().sorted()
-            // This row is there before the teams are known. If it came later, it would push everything below it away from the finger.
-            if (teams.isNotEmpty() || staff.value == null) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
+            if (teams.isNotEmpty() || staff == null) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
             Selector("Team member", scope.staffName, placeholder = "Everyone") { picking = true }
         }
         Choice(KINDS.orAny("Every type"), scope.type, label = "Type of conversation") { scope = scope.copy(type = it) }
         Choice(SOURCES.orAny("Every source"), scope.source, label = "Source") { scope = scope.copy(source = it) }
         Choice(LEVELS.orAny("Any"), scope.risk, label = "With an open risk of this level") { scope = scope.copy(risk = it) }
         Primary("Show results") { apply(scope) }
-        if (scope.narrowed || scope.days != 30) Quiet("Reset filters") { scope = Scope(demo = scope.demo) }
+        Quiet("Reset filters", enabled = scope.narrowed || scope.days != 30) { scope = Scope(demo = scope.demo) } // always there, so that the first choice moves nothing
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.ComposeTimeoutException
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.performClick
@@ -43,13 +44,13 @@ class ButtonsTest(private val name: String) : AppTest() {
     private fun roots() = rule.onAllNodes(isRoot()).fetchSemanticsNodes().size
     private fun kind(label: String) = label.replace(Regex("[0-9]+"), "0").take(60)
 
-    /** Presses one button and says whether anything came of it. */
-    private fun press(number: Int): Boolean {
+    /** Presses this button and says whether anything came of it. Its number in the list would not do: it changes when a part of the page arrives late. */
+    private fun press(node: SemanticsNode): Boolean {
         val before = visible()
         val asked = server.asked.size
         val outside = shadowOf(app)
         while (outside.nextStartedActivity != null) continue
-        val button = rule.onAllNodes(buttons)[number]
+        val button = rule.onNode(SemanticsMatcher("“${node.label()}”") { it.id == node.id })
         try { button.performScrollTo() } catch (_: AssertionError) { /* not in a row that scrolls sideways */ }
         button.performClick()
         rule.waitForIdle()
@@ -62,6 +63,12 @@ class ButtonsTest(private val name: String) : AppTest() {
         true
     } catch (_: ComposeTimeoutException) {
         false
+    }
+
+    private fun find(milliseconds: Long, search: (List<SemanticsNode>) -> SemanticsNode?): SemanticsNode? {
+        var found: SemanticsNode? = null
+        within(milliseconds) { search(pressable()).also { found = it } != null }
+        return found
     }
 
     /** Some buttons appear only after their part of the page, or the rest of a dialog, has arrived. */
@@ -86,19 +93,21 @@ class ButtonsTest(private val name: String) : AppTest() {
             if (!clean) open(place)
             clean = false
             val pages = roots()
-            if (!within(3_000) { pressable().getOrNull(n)?.label() == label }) { dead += "“$label” is not always there"; return@forEachIndexed }
-            if (press(n)) done += label else dead += "“$label” does nothing"
+            val button = { find(3_000) { all -> all.getOrNull(n)?.takeIf { it.label() == label } } }
+            val first = button() ?: run { dead += "“$label” is not always there"; return@forEachIndexed }
+            if (press(first)) done += label else dead += "“$label” does nothing"
             if (roots() <= pages) return@forEachIndexed
             // a dialog or a menu opened: press everything in it as well
-            complete().filter { it.can() }.map { it.label() }.filter { inside -> labels.none { it.first == inside } }.forEach { inside ->
+            val whole = complete()
+            whole.filter { it.can() }.map { it.label() }.filter { inside -> labels.none { it.first == inside } }.forEach { inside ->
                 if (!seen.add("${kind(label)} > ${kind(inside)}")) return@forEach
-                val where = { pressable().indexOfFirst { it.label() == inside } }
                 open(place)
-                within(3_000) { pressable().getOrNull(n)?.label() == label }
-                press(n)
-                when { // a slow computer needs a moment until the dialog is complete again
-                    !within(10_000) { where() >= 0 } -> missed += "$label > $inside"
-                    press(where()) -> done += "$label > $inside"
+                button()?.let(::press)
+                within(1_000) { pressable().size >= whole.size } // a slow computer needs a moment until the dialog is complete again
+                val found = find(10_000) { all -> all.firstOrNull { it.label() == inside } }
+                when {
+                    found == null -> missed += "$label > $inside"
+                    press(found) -> done += "$label > $inside"
                     else -> dead += "“$label” > “$inside” does nothing"
                 }
             }
