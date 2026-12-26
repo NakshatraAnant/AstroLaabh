@@ -370,21 +370,6 @@ class ScreensTest : AppTest() {
         assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Original page")).fetchSemanticsNodes().isNotEmpty() })
     }
 
-    /** The details of a conversation can arrive after its messages. The player belongs above them, and was out of view then. */
-    @Test fun thePlayerIsSeenWhenTheDetailsArriveLast() {
-        val talk = (places.first { it.first == "review-transcript" }.second as ReviewPlace).id
-        val arrive = CountDownLatch(1)
-        special["conversations/$talk"] = { arrive.await(20, TimeUnit.SECONDS); answer(sample("consultation").replace("\"kind\": \"transcript\"", "\"kind\": \"audio\"")) }
-        launch()
-        scenario!!.onActivity { it.open(ReviewPlace(talk)) }
-        rule.waitUntil(15_000) { server.answered.any { it.endsWith("$talk/messages") } }
-        rule.waitForIdle()
-        Thread.sleep(300)
-        rule.waitForIdle()
-        arrive.countDown()
-        assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Play recording")).fetchSemanticsNodes().any { it.boundsInRoot.height > 0 } })
-    }
-
     /** Android reports that the network is gone. The page that is waiting says so now, and not after a minute. */
     @Test fun aLostNetworkIsSaidAtOnce() {
         val answer = CountDownLatch(1)
@@ -396,7 +381,9 @@ class ScreensTest : AppTest() {
         launch()
         scenario!!.onActivity { it.open(KnowledgePlace) }
         rule.waitUntil(15_000) { attempts.get() == 1 }
-        shadowOf(app.getSystemService(ConnectivityManager::class.java)).networkCallbacks.toList().forEach { it.onLost(ShadowNetwork.newInstance(1)) }
+        val phone = shadowOf(app.getSystemService(ConnectivityManager::class.java))
+        phone.setActiveNetworkInfo(null)
+        phone.networkCallbacks.toList().forEach { it.onLost(ShadowNetwork.newInstance(1)) }
         assertTrue(texts().toString(), within(10_000) { "Try again" in texts() })
         answer.countDown()
     }

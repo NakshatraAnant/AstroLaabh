@@ -118,7 +118,9 @@ class Http(private val store: Store, private val online: () -> Boolean = { true 
     private val connections = Connections()
 
     /** An open connection does not notice that its network is gone. A request would wait on it for a minute, and only then tell the person. */
-    fun networkGone() = connections.end()
+    fun networkGone() {
+        if (!online()) connections.end() // an app that was asleep can hear of a loss when it has a new network already
+    }
 
     private val standard = OkHttpClient().hostnameVerifier
     private val verifier = HostnameVerifier { host, session ->

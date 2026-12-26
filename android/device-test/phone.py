@@ -362,8 +362,13 @@ class Phone:
             self.shell(f"touch /sdcard/Download/{shlex.quote(f.name)}")
             if self.level < 30:
                 self.shell(f"am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d {shlex.quote('file:///sdcard/Download/' + f.name)}")
-        if self.level >= 30:
-            self.shell("content call --uri content://media --method scan_volume --arg external_primary")
+        for attempt in range(3 if self.level >= 30 else 0):  # a phone that was just switched on is still busy with a search of its own
+            try:
+                self.shell("content call --uri content://media --method scan_volume --arg external_primary", seconds=150)
+                break
+            except subprocess.TimeoutExpired:
+                if attempt == 2:
+                    raise
 
     def choose(self, file: str) -> None:
         """Finds a file in Android's own file picker."""
