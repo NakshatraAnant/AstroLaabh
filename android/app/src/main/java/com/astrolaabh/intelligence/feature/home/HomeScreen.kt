@@ -153,18 +153,18 @@ private fun MyWork() {
     val tasks = one("mine-tasks-${saved.demo}") { it.followUps(listOf("mine" to true, "status" to "active", "demo" to saved.demo), 0) }
     Page("Hello, ${me.name.substringBefore(' ')}", refreshing = recent.busy && recent.value != null, refresh = { check.reload(); recent.reload(); tasks.reload() }, actions = { BellAction() }) {
         item { Strip { Primary("Add a conversation", icon = Icons.Plus) { open(AddPlace) } } }
-        val waiting = check.value ?: Page()
-        if (waiting.items.isNotEmpty()) item {
-            Strip(title = "Check before analysis", note = "The app read these. Confirm the text and who said what.", spacing = 0.dp) { waiting.items.forEachIndexed { n, c -> if (n > 0) Line(); ConversationRow(c) { open(ConversationPlace(c.id)) } } }
-        }
-        val mine = tasks.value ?: Page()
-        item {
-            Strip(title = "Your follow-ups", action = if (mine.total > 0) "See all" to { open(ActionsPlace("follow-ups")) } else null, spacing = 0.dp) {
-                if (mine.items.isEmpty()) Note("Nothing is assigned to you.")
-                mine.items.take(5).forEachIndexed { n, f -> if (n > 0) Line(); Entry(f.title, detail = listed(due(f.dueAt), f.conversation?.customer ?: f.conversation?.title), icon = Icons.Clock) { open(ActionsPlace("follow-ups")) } }
+        loaded(recent, also = listOf(check, tasks)) { page -> // together, so that nobody reads “Nothing is assigned to you” only because an answer is missing
+            val waiting = check.value?.items.orEmpty()
+            if (waiting.isNotEmpty()) item {
+                Strip(title = "Check before analysis", note = "The app read these. Confirm the text and who said what.", spacing = 0.dp) { waiting.forEachIndexed { n, c -> if (n > 0) Line(); ConversationRow(c) { open(ConversationPlace(c.id)) } } }
             }
-        }
-        loaded(recent) { page ->
+            val mine = tasks.value?.items.orEmpty()
+            item {
+                Strip(title = "Your follow-ups", action = if (mine.isNotEmpty()) "See all" to { open(ActionsPlace("follow-ups")) } else null, spacing = 0.dp) {
+                    if (mine.isEmpty()) Note("Nothing is assigned to you.")
+                    mine.take(5).forEachIndexed { n, f -> if (n > 0) Line(); Entry(f.title, detail = listed(due(f.dueAt), f.conversation?.customer ?: f.conversation?.title), icon = Icons.Clock) { open(ActionsPlace("follow-ups")) } }
+                }
+            }
             item {
                 Strip(title = "Recent conversations", action = "See all" to { open(ConversationsPlace()) }, spacing = 0.dp) {
                     if (page.items.isEmpty()) Note("Conversations you add or take part in appear here.")

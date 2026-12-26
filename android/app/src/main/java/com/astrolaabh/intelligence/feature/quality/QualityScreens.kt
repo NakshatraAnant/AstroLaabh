@@ -55,7 +55,7 @@ fun QualityScreen() {
     val runs = many("runs", { it.id }, { r -> r.any { it.status in setOf("queued", "running") } }) { a, offset -> a.runs(offset) }
     LoadMore(list, runs)
     Page("AI quality tests", nav.back, list, model.busy && model.value != null, { model.reload(); runs.reload() }) {
-        loaded(model) { e ->
+        loaded(model, also = listOf(runs)) { e ->
             items(e.sets, key = { it.key }) { set ->
                 Strip(title = set.title, note = set.description) {
                     Tags { Tag(count(set.cases, "case")); if (set.synthetic) Tag("Made-up conversations", Tone.Evidence, icon = Icons.Flask) }

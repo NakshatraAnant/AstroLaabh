@@ -152,13 +152,13 @@ fun AccountScreen() {
         }
         item {
             Strip(title = "Signed-in devices", spacing = 0.dp) {
-                val rows = devices.value
-                if (rows == null) Note(devices.problem?.message ?: "Loading")
-                rows?.forEachIndexed { n, d ->
-                    if (n > 0) Line()
-                    Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-                        Column(Modifier.weight(1f)) { Body(d.device?.ifBlank { null } ?: "Unknown device"); Note(if (d.current) "This phone" else "Last used ${dateTime(d.lastUsed)}") }
-                        if (!d.current) Quiet("Sign out", danger = true, enabled = !act.busy) { act.run("Signed out on that device") { parts.api.endSession(d.id) } }
+                WhenLoaded(devices) { rows ->
+                    rows.forEachIndexed { n, d ->
+                        if (n > 0) Line()
+                        Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) { Body(d.device?.ifBlank { null } ?: "Unknown device"); Note(if (d.current) "This phone" else "Last used ${dateTime(d.lastUsed)}") }
+                            if (!d.current) Quiet("Sign out", danger = true, enabled = !act.busy) { act.run("Signed out on that device") { parts.api.endSession(d.id) } }
+                        }
                     }
                 }
             }

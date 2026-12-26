@@ -16,12 +16,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.astrolaabh.intelligence.core.net.Items
 import com.astrolaabh.intelligence.core.net.Outside
 import com.astrolaabh.intelligence.core.net.Scope
 import com.astrolaabh.intelligence.core.net.StaffRow
 import com.astrolaabh.intelligence.core.ui.Choice
 import com.astrolaabh.intelligence.core.ui.Empty
 import com.astrolaabh.intelligence.core.ui.Icons
+import com.astrolaabh.intelligence.core.ui.Loading
 import com.astrolaabh.intelligence.core.ui.LocalParts
 import com.astrolaabh.intelligence.core.ui.Pick
 import com.astrolaabh.intelligence.core.ui.PickSheet
@@ -62,7 +64,7 @@ fun FilterRow(scope: Scope, modifier: Modifier = Modifier, people: Boolean = tru
         Pick(PERIODS.named(scope.days), false, icon = Icons.Calendar) { open = true }
         Pick(if (chosen.isEmpty()) "Everyone, every type" else chosen.joinToString(", "), chosen.isNotEmpty(), icon = Icons.Filter) { open = true }
     }
-    if (open) FilterSheet(scope, people, staff?.value?.items, { open = false }) { change(it); open = false }
+    if (open) FilterSheet(scope, staff, { open = false }) { change(it); open = false }
 }
 
 /** The figures count the day of a conversation, not the day it was added. So an older chat can be analysed and still be missing here. */
@@ -74,16 +76,16 @@ fun NothingInPeriod(scope: Scope, outside: Outside, change: (Scope) -> Unit) = E
 )
 
 @Composable
-private fun FilterSheet(start: Scope, people: Boolean, staff: List<StaffRow>?, close: () -> Unit, apply: (Scope) -> Unit) {
+private fun FilterSheet(start: Scope, staff: Loading<Items<StaffRow>>?, close: () -> Unit, apply: (Scope) -> Unit) {
     var scope by remember { mutableStateOf(start) }
     var picking by remember { mutableStateOf(false) }
-    val everyone = staff.orEmpty()
-    if (picking) return PickSheet("Team member", everyone.filter { scope.team == null || it.team == scope.team }, { it.name }, { picking = false }, { it.team }, none = "Everyone") { scope = scope.copy(staffId = it?.id, staffName = it?.name); picking = false }
+    val everyone = staff?.value?.items.orEmpty()
+    if (picking && staff != null) return PickSheet("Team member", staff, everyone.filter { scope.team == null || it.team == scope.team }, { it.name }, { picking = false }, { it.team }, none = "Everyone") { scope = scope.copy(staffId = it?.id, staffName = it?.name); picking = false }
     Sheet("What to show", close) {
         Choice(PERIODS, scope.days, label = "Period") { scope = scope.copy(days = it) }
-        if (people) {
+        if (staff != null) {
             val teams = everyone.mapNotNull { it.team }.distinct().sorted()
-            if (teams.isNotEmpty() || staff == null) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
+            if (teams.isNotEmpty() || staff.value == null) Choice(teams.map { it to it }.orAny("All teams"), scope.team, label = "Team") { scope = scope.copy(team = it, staffId = null, staffName = null) }
             Selector("Team member", scope.staffName, placeholder = "Everyone") { picking = true }
         }
         Choice(KINDS.orAny("Every type"), scope.type, label = "Type of conversation") { scope = scope.copy(type = it) }

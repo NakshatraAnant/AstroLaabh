@@ -71,7 +71,7 @@ fun EvidenceSheet(conversationId: String, refs: List<String>, close: () -> Unit)
     Sheet(if (refs.size == 1) "Message ${refs.first()}" else "Messages ${refs.joinToString(", ")}", close) {
         val all = model.value?.items
         val problem = model.problem
-        if (all == null) { if (problem != null) Problem(problem, model::reload) else Waiting() } else {
+        if (all == null) { if (problem != null && !model.busy) Problem(problem, model::reload) else Waiting() } else {
             val near = refs.map { r -> all.indexOfFirst { it.ref == r } }.filter { it >= 0 }.flatMap { (it - 1..it + 1) }.filter { it in all.indices }.distinct().sorted()
             if (near.isEmpty()) Note("This message is no longer part of the conversation.")
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -83,6 +83,7 @@ fun EvidenceSheet(conversationId: String, refs: List<String>, close: () -> Unit)
             val audio = details.value?.audio
             val from = near.map { all[it] }.firstOrNull { it.ref in refs }?.startMs
             if (audio != null && from != null) Player(audio, from)
+            details.problem?.let { Notice(it.message, Tone.Warn, action = "Try again" to details::reload) }
             Secondary("Open the whole conversation", icon = Icons.Eye) { close(); nav.open(ReviewPlace(conversationId, refs.firstOrNull())) }
         }
     }

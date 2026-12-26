@@ -64,13 +64,12 @@ fun ReviewScreen(id: String, ref: String?) {
     }
     val audio = c?.audio
     val player = if (audio != null) playback(audio) else null
-    val ready = c != null || details.problem != null // messages and details are shown together, so that nothing moves when one of them comes later
     val warnings = model.value?.notes.orEmpty().filter { it.severity != "info" }
     val everything = view == "all" && search == null
     val who = everything && may && c != null
-    /** The rows above “Who is who”, in the order below: the top of the page, player, problem, search, views, warnings. */
-    val above = listOf(true, player != null, model.problem != null, search != null, true, everything && warnings.isNotEmpty()).count { it }
-    LaunchedEffect(ref, ready && all.isNotEmpty()) { if (ref != null && ready) all.indexOfFirst { it.ref == ref }.takeIf { it >= 0 }?.let { list.scrollToItem(above + (if (who) 1 else 0) + it) } }
+    /** The rows above “Who is who”, in the order below: the top of the page, problem, player, search, views, warnings. */
+    val above = listOf(true, model.problem != null || details.problem != null, player != null, search != null, true, everything && warnings.isNotEmpty()).count { it }
+    LaunchedEffect(ref, c != null && all.isNotEmpty()) { if (ref != null && c != null) all.indexOfFirst { it.ref == ref }.takeIf { it >= 0 }?.let { list.scrollToItem(above + (if (who) 1 else 0) + it) } }
 
     /** Counts how often the analysis was refused because nobody from AstroLaabh is known. Each time the page moves to the place where a person can say it. */
     var nobody by remember { mutableIntStateOf(0) }
@@ -87,15 +86,14 @@ fun ReviewScreen(id: String, ref: String?) {
         nav.back()
     }
 
-    Page(if (c == null) "Messages" else if (c.status == "needs_review") "Check the text" else if (c.isCall) "Transcript" else "Messages", nav.back, list, model.busy && model.value != null, model::reload, actions = {
+    Page(if (c == null) "Messages" else if (c.status == "needs_review") "Check the text" else if (c.isCall) "Transcript" else "Messages", nav.back, list, model.busy && model.value != null, { model.reload(); details.reload() }, actions = {
         if (c?.media?.any { it.mime.startsWith("image/") || it.mime == "application/pdf" } == true) IconAction(Icons.Image, "Show the original") { original = 0 }
         IconAction(Icons.Search, "Search") { search = if (search == null) "" else null }
     }, bottom = if (c != null && c.job == null && all.isNotEmpty() && (c.status == "needs_review" || c.changedSinceAnalysis) && (me.can("conversations.analyse") || me.can("conversations.upload"))) ({
         Primary(if (c.status == "needs_review") "Start the analysis" else "Analyse again", busy = act.busy) { start(false) }
     }) else null) {
-        if (!ready) return@Page item(key = "waiting") { Waiting("Opening the messages") }
-        if (audio != null && player != null) item(key = "player") { Strip { Player(audio, playback = player) } }
-        loaded(model, "Opening the messages") { value ->
+        loaded(model, "Opening the messages", also = listOf(details)) { value -> // together, so that nothing moves when one of them comes later
+            if (audio != null && player != null) item(key = "player") { Strip { Player(audio, playback = player) } }
             if (search != null) item(key = "search") { Field("Search in this conversation", search!!, { search = it }, Modifier.padding(horizontal = 20.dp), help = if (search!!.isBlank()) null else count(shown.size, "match", "matches")) }
             item(key = "views") {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 20.dp), Arrangement.spacedBy(8.dp)) {

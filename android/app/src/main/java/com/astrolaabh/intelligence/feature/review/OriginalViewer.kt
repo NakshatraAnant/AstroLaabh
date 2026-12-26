@@ -20,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -42,6 +43,7 @@ import com.astrolaabh.intelligence.core.net.Media
 import com.astrolaabh.intelligence.core.ui.*
 import java.io.File
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -50,27 +52,39 @@ import kotlinx.coroutines.withContext
 fun OriginalViewer(media: List<Media>, start: Int, close: () -> Unit) {
     val parts = LocalParts.current
     val files = media.filter { it.mime.startsWith("image/") || it.mime == "application/pdf" }
-    var problem by remember { mutableStateOf<String?>(null) }
-    val pages by produceState<List<suspend () -> Bitmap>?>(null, files) {
-        value = try { files.flatMap { open(parts, it) } } catch (e: Failure) { problem = e.message; emptyList() }
-    }
+    var attempt by remember { mutableIntStateOf(0) }
+    val pages by produceState<Result<List<suspend () -> Bitmap>>?>(null, files, attempt) { value = null; value = tried { files.flatMap { open(parts, it) } } }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Column(Modifier.fillMaxSize().background(Astro.colors.ground).safeDrawingPadding()) {
-            val list = pages
+            val list = pages?.getOrNull()
             val pager = rememberPagerState(start.coerceAtLeast(0)) { list?.size ?: 0 }
             Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
                 IconAction(Icons.Close, "Close", close)
                 Text(if (list.isNullOrEmpty()) "Original" else "Page ${pager.currentPage + 1} of ${list.size}", color = Astro.colors.ink, style = Type.strong)
             }
-            if (list == null) Waiting("Opening the original") else if (list.isEmpty()) Empty("The original cannot be shown", problem, Icons.Alert)
-            else HorizontalPager(pager, Modifier.weight(1f)) { n -> Zoomable(list[n]) }
+            if (pages == null) Waiting("Opening the original") else if (list == null) NotShown(pages) { attempt++ } else HorizontalPager(pager, Modifier.weight(1f)) { n -> Zoomable(list[n]) }
         }
     }
 }
 
+/** Without a network, or with a file that this phone cannot draw. */
+private suspend fun <T> tried(load: suspend () -> T): Result<T> = try {
+    Result.success(load())
+} catch (e: CancellationException) {
+    throw e
+} catch (e: Failure) {
+    Result.failure(e)
+} catch (e: Exception) { // Android's own reader for PDF files throws many kinds
+    Result.failure(Failure("unreadable", "This phone cannot show the file.", cause = e))
+}
+
+@Composable
+private fun NotShown(result: Result<*>?, again: () -> Unit) = (result?.exceptionOrNull() as? Failure)?.let { Problem(it, again) } ?: Unit
+
 @Composable
 private fun Zoomable(load: suspend () -> Bitmap) {
-    val picture by produceState<Result<Bitmap>?>(null, load) { value = runCatching { load() } }
+    var attempt by remember { mutableIntStateOf(0) }
+    val picture by produceState<Result<Bitmap>?>(null, load, attempt) { value = null; value = tried(load) }
     var scale by remember { mutableFloatStateOf(1f) }
     var shift by remember { mutableStateOf(Offset.Zero) }
     Box(Modifier.fillMaxSize().clipToBounds().pointerInput(Unit) {
@@ -82,9 +96,9 @@ private fun Zoomable(load: suspend () -> Bitmap) {
         }
     }, Alignment.Center) {
         val shown = picture
-        if (shown == null) Waiting("Loading") else shown.getOrNull()?.let {
+        if (shown == null) Waiting("Loading") else if (shown.isFailure) NotShown(shown) { attempt++ } else shown.getOrNull()?.let {
             Image(it.asImageBitmap(), "Original page", Modifier.fillMaxSize().graphicsLayer { scaleX = scale; scaleY = scale; translationX = shift.x; translationY = shift.y }, contentScale = ContentScale.Fit)
-        } ?: Empty("This page cannot be shown")
+        }
     }
 }
 

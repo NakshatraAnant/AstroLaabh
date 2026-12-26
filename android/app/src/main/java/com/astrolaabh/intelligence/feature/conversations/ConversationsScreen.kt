@@ -97,7 +97,7 @@ fun ConversationsScreen(place: ConversationsPlace) {
         Choice(STATES.orAny("Any"), status, label = "State") { status = it }
         Selector("Team member", staffName, placeholder = "Everyone") { picking = true }
         Primary("Show results") { filtering = false }
-        if (picking) PickSheet("Team member", people.value?.items.orEmpty(), { it.name }, { picking = false }, { it.team }, none = "Everyone") { staffId = it?.id; staffName = it?.name; picking = false }
+        if (picking) PickSheet("Team member", people, people.value?.items.orEmpty(), { it.name }, { picking = false }, { it.team }, none = "Everyone") { staffId = it?.id; staffName = it?.name; picking = false }
     }
 }
 

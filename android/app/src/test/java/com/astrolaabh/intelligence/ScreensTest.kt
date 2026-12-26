@@ -1,5 +1,6 @@
 package com.astrolaabh.intelligence
 
+import android.graphics.Bitmap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -7,13 +8,16 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasScrollToKeyAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
@@ -26,12 +30,16 @@ import com.astrolaabh.intelligence.navigation.HomePlace
 import com.astrolaabh.intelligence.navigation.KnowledgePlace
 import com.astrolaabh.intelligence.navigation.PeoplePlace
 import com.astrolaabh.intelligence.navigation.PersonPlace
+import com.astrolaabh.intelligence.navigation.Place
 import com.astrolaabh.intelligence.navigation.ReviewPlace
 import com.astrolaabh.intelligence.navigation.RubricPlace
 import com.astrolaabh.intelligence.navigation.UploadPlace
+import java.io.ByteArrayOutputStream
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import mockwebserver3.MockResponse
+import okio.Buffer
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -246,24 +254,117 @@ class ScreensTest : AppTest() {
         assertTrue("The teams are asked for together with the page", early)
     }
 
-    /** A list keeps its first row in view when another one is added above it. So on many pages nobody could see that loading again had failed. */
+    /** A page that has loaded before keeps its content when loading again fails, and says so where a person sees it. */
     @Test fun aFailedRefreshIsSeenOnEveryPage() {
+        val unchanged = setOf("upload-screenshots", "upload-export", "upload-recording", "upload-transcript", "summary-edit") // they keep what the person has entered, and the server checks it again
         launch()
         val silent = mutableListOf<String>()
         var pages = 0
-        places.forEach { (name, place) ->
+        places.filter { it.first !in unchanged }.forEach { (name, place) ->
             refusal = null
-            val before = server.asked.size
-            open(place)
-            val own = server.paths().drop(before).filter { it.startsWith("GET ") && it != "GET notifications" }.toSet()
-            if (own.isEmpty()) return@forEach // this page needs nothing from the server
+            if (needs(place).isEmpty()) return@forEach
             pages++
             refusal = "Nobody is at home."
             app.parts.api.changed()
-            if (!within(5_000) { refusal in texts() }) silent += "$name, which asked for $own"
+            if (!findable(refusal!!)) silent += name
         }
         assertEquals("pages that hide the message", emptyList<String>(), silent)
         assertTrue("$pages pages ask the server", pages > 30)
+    }
+
+    /** Whatever a page asks for: when it does not come, the page says so, and never looks as if there were nothing. */
+    @Test fun aPageSaysWhatDidNotCome() {
+        launch()
+        val silent = mutableListOf<String>()
+        var requests = 0
+        places.forEach { (name, place) ->
+            refusal = null
+            needs(place).forEach { path ->
+                requests++
+                refused = path
+                refusal = "Nobody is at home."
+                open(place)
+                if (!findable(refusal!!)) silent += "$name without $path"
+                refusal = null
+            }
+        }
+        assertEquals("pages that say nothing", emptyList<String>(), silent)
+        assertTrue("$requests requests", requests > 40)
+    }
+
+    /** What a page asks the server for. Left out is what it can do without: the dot at the bell, the limits for files, and the people in the filter, whose dialog says it. */
+    private fun needs(place: Place): Set<String> {
+        val before = server.asked.size
+        open(place)
+        return server.paths().drop(before).filter { it.startsWith("GET ") }.map { it.removePrefix("GET ") }.toSet() - setOf("notifications", "system/limits", "staff")
+    }
+
+    /** Looks as a person does: on the screen first, then further down. What was added above the first row is not found. */
+    private fun findable(text: String): Boolean {
+        if (within(3_000) { text in visible() }) return true
+        val list = rule.onAllNodes(hasScrollToIndexAction()).onFirst()
+        return (1..20).any { row -> runCatching { list.performScrollToIndex(row) }.isSuccess && text in visible() }
+    }
+
+    /** Without a network, the lists in dialogs said that there was nothing to choose from. */
+    @Test fun aListThatDidNotComeIsNotCalledEmpty() {
+        val message = "The people did not come."
+        special["staff"] = { problem(503, "unavailable", message) }
+        launch()
+        open(UploadPlace("screenshots"))
+        rule.onNodeWithText("Not known").performScrollTo().performClick()
+        assertTrue(texts().toString(), within(15_000) { message in visible() })
+        assertFalse(texts().toString(), texts().any { it.startsWith("There is nothing") })
+        special.remove("staff")
+        rule.onNodeWithText("Try again").performClick()
+        assertTrue(texts().toString(), within(15_000) { "Test employee" in texts() && message !in texts() })
+    }
+
+    /** The start page of employees and astrologers said “Nothing is assigned to you” when the answer was only missing. */
+    @Test fun employeesAreNotToldThatThereIsNothingToDo() {
+        val message = "The follow-ups did not come."
+        val employee = sample("me").replace(Regex("\"permissions\": ?\\[[^]]*]"), "\"permissions\": [\"conversations.view_own\", \"conversations.upload\"]").replace(Regex("\"role\": ?\"[a-z]+\""), "\"role\": \"employee\"")
+        special["auth/refresh"] = { answer("""{"access_token":"a","refresh_token":"b","user":$employee}""") }
+        special["auth/me"] = { answer(employee) }
+        special["follow-ups"] = { problem(503, "unavailable", message) }
+        launch()
+        assertTrue(texts().toString(), message in visible() && texts().any { it.startsWith("Hello, ") })
+        assertFalse(texts().toString(), "Nothing is assigned to you." in texts())
+        picture("home-employee-problem")
+        special.remove("follow-ups")
+        rule.onNodeWithText("Try again").performClick()
+        rule.waitUntil(15_000) { "Your follow-ups" in texts() && message !in texts() }
+        rule.waitForIdle()
+        picture("home-employee")
+    }
+
+    /** The check of a text needs the messages and the details. “Try again” once loaded only the messages, and nobody could start the analysis. */
+    @Test fun tryingAgainCompletesTheCheckOfAText() {
+        launch()
+        refusal = "Nobody is at home."
+        open(places.first { it.first == "review-chat" }.second)
+        assertTrue(texts().toString(), refusal!! in visible())
+        refusal = null
+        rule.onNodeWithText("Try again").performClick()
+        assertTrue(texts().toString(), within(15_000) { "Who is who" in texts() })
+    }
+
+    /** An original that did not come said only that it cannot be shown. */
+    @Test fun anOriginalThatDidNotComeCanBeTriedAgain() {
+        val chat = (places.first { it.first == "review-chat" }.second as ReviewPlace).id
+        val message = "The picture did not come."
+        val attempts = AtomicInteger()
+        val picture = ByteArrayOutputStream().also { Bitmap.createBitmap(20, 40, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+        special["conversations/$chat"] = { answer(sample("conversation").replace("\"mime\": \"text/plain\"", "\"mime\": \"image/png\"")) }
+        special["media/${Regex("\"media\": ?\\[\\s*\\{\\s*\"id\": ?\"([0-9a-f-]+)\"").find(sample("conversation"))!!.groupValues[1]}"] = {
+            if (attempts.incrementAndGet() == 1) problem(503, "unavailable", message) else MockResponse.Builder().addHeader("Content-Type", "image/png").body(Buffer().write(picture)).build()
+        }
+        launch()
+        open(ReviewPlace(chat))
+        rule.onNode(hasContentDescription("Show the original")).performClick()
+        assertTrue(texts().toString(), within(15_000) { message in texts() })
+        rule.onNodeWithText("Try again").performClick()
+        assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Original page")).fetchSemanticsNodes().isNotEmpty() })
     }
 
     /** The details of a conversation can arrive after its messages. The player belongs above them, and was out of view then. */

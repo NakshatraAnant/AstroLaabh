@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.astrolaabh.intelligence.core.net.Failure
 import com.astrolaabh.intelligence.core.net.Gap
 import com.astrolaabh.intelligence.core.net.KindCount
 import com.astrolaabh.intelligence.core.net.ParameterAverage
@@ -97,12 +98,19 @@ fun AnalyticsScreen(start: String) {
 
 @Composable
 fun ConversationLinks(ids: List<String>, open: (Place) -> Unit) {
-    val api = LocalParts.current.api
-    val found = one("titles-${ids.joinToString().hashCode()}") { ids.distinct().take(8).mapNotNull { id -> runCatching { api.conversation(id) }.getOrNull() } }
-    Column {
-        val list = found.value
-        if (list == null) Note(if (found.problem == null) "Loading" else found.problem!!.message)
-        list?.forEachIndexed { n, c -> if (n > 0) Line(); Entry(c.title, detail = listed(c.staff?.name, day(c.occurredAt ?: c.createdAt))) { open(ConversationPlace(c.id)) } }
+    val all = ids.distinct()
+    val found = one("titles-${all.joinToString().hashCode()}") { api ->
+        all.take(8).mapNotNull { id ->
+            try {
+                api.conversation(id)
+            } catch (e: Failure) {
+                if (e.status == 404) null else throw e // deleted since the figures were made
+            }
+        }
+    }
+    WhenLoaded(found) { list ->
+        Column { list.forEachIndexed { n, c -> if (n > 0) Line(); Entry(c.title, detail = listed(c.staff?.name, day(c.occurredAt ?: c.createdAt))) { open(ConversationPlace(c.id)) } } }
+        if (all.size > 8) Note("Only the first 8 are shown.") else if (list.size < all.size) Note("${count(all.size - list.size, "conversation")} deleted since.")
     }
 }
 
@@ -164,5 +172,6 @@ private fun Kinds(kinds: List<KindCount>, view: String) {
 private fun <T : Any> Shown(model: Loading<T>, content: @Composable (T) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     val value = model.value
     val problem = model.problem
-    if (value != null) content(value) else if (problem != null) Problem(problem, model::reload) else Waiting()
+    if (problem != null && value != null) Notice(problem.message, Tone.Warn, Modifier.padding(horizontal = 12.dp), action = "Try again" to model::reload)
+    if (value != null) content(value) else if (problem != null && !model.busy) Problem(problem, model::reload) else Waiting()
 }

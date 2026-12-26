@@ -195,7 +195,8 @@ fun AddDocumentScreen(place: AddDocumentPlace) {
     val parts = LocalParts.current
     val act = doing()
     val limits = one("limits") { it.limits() }.value ?: Limits()
-    val categories = one("documents-false") { it.documents(false) }.value?.categories.orEmpty()
+    val documents = if (place.documentId == null) one("documents-false") { it.documents(false) } else null
+    val allowed = listOfNotNull(limits.knowledge.formats.joinToString(", ").ifEmpty { null }, limits.knowledge.maxMb.takeIf { it > 0 }?.let { "up to $it MB" }).joinToString(", ")
     var picked by remember { mutableStateOf<Picked?>(null) }
     var title by rememberSaveable { mutableStateOf(place.title.orEmpty()) }
     var category by rememberSaveable { mutableStateOf(place.category) }
@@ -208,7 +209,7 @@ fun AddDocumentScreen(place: AddDocumentPlace) {
         }
     }) {
         item {
-            Strip(title = "File", note = limits.knowledge.formats.joinToString(", ") + ", up to ${limits.knowledge.maxMb} MB. A table needs a first row with column names.") {
+            Strip(title = "File", note = listOf(allowed, "A table needs a first row with column names.").filter { it.isNotEmpty() }.joinToString(". ")) {
                 picked?.let { p -> Body(p.name); if (p.size >= 0) Note(size(p.size)) }
                 problem?.let { Notice(it, Tone.Bad) }
                 Secondary(if (picked == null) "Choose the file" else "Choose another file", icon = Icons.Document) { file.launch(arrayOf("text/*", "application/pdf", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/octet-stream")) }
@@ -217,7 +218,7 @@ fun AddDocumentScreen(place: AddDocumentPlace) {
         item {
             Strip(title = "What it is") {
                 Field("Title", title, { title = it.take(200) })
-                if (place.documentId == null) Choice(categories.map { it.key to it.label }, category, label = "Category") { category = it }
+                if (documents != null) WhenLoaded(documents) { d -> Choice(d.categories.map { it.key to it.label }, category, label = "Category") { category = it } }
                 if (place.documentId == null) Toggle("This is sample data", sample, help = "Sample references are marked everywhere they are used.") { sample = it }
                 Note("The file is read first. An expert then compares the result with the original and approves it.")
             }

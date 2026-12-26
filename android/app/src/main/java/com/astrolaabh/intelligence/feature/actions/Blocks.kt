@@ -181,7 +181,7 @@ private fun FollowUpSheet(f: FollowUp, close: () -> Unit) {
 @Composable
 fun PeopleSheet(close: () -> Unit, pick: (String?, String?) -> Unit) {
     val people = one("colleagues") { it.colleagues() }
-    PickSheet("Assign to", people.value?.items.orEmpty(), { it.name }, close, { it.role }, none = "Nobody") { pick(it?.id, it?.name) }
+    PickSheet("Assign to", people, people.value?.items.orEmpty(), { it.name }, close, { it.role }, none = "Nobody") { pick(it?.id, it?.name) }
 }
 
 @Composable

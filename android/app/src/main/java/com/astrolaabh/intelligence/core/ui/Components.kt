@@ -256,19 +256,33 @@ fun Empty(title: String, text: String? = null, icon: ImageVector? = null, action
     if (action != null) Secondary(action.first, Modifier.padding(top = 6.dp), onClick = action.second)
 }
 
-/** Shows the value, or why there is none yet. A failed refresh keeps the last value and says so. */
-fun <T : Any> LazyListScope.loaded(model: Loading<T>, waiting: String = "Loading", content: LazyListScope.(T) -> Unit) {
-    val value = model.value
-    val problem = model.problem
+/**
+ * Shows the value, or why there is none yet. A failed refresh keeps the last value and says so.
+ * [also] is what the page needs besides. It waits for everything, and “Try again” loads everything.
+ */
+fun <T : Any> LazyListScope.loaded(model: Loading<T>, waiting: String = "Loading", also: List<Loading<*>> = emptyList(), content: LazyListScope.(T) -> Unit) {
+    val all = listOf(model) + also
+    val value = model.value?.takeIf { all.all { it.value != null } }
+    val problem = all.firstNotNullOfOrNull { it.problem }
+    val again = { all.forEach { it.reload() } }
     val id = System.identityHashCode(model)
     when {
         value != null -> {
-            if (problem != null) item(key = "problem-$id") { Notice(problem.message, Tone.Warn, Modifier.padding(horizontal = 12.dp), action = "Try again" to model::reload) }
+            if (problem != null) item(key = "problem-$id") { Notice(problem.message, Tone.Warn, Modifier.padding(horizontal = 12.dp), action = "Try again" to again) }
             content(value)
         }
-        problem != null && !model.busy -> item(key = "problem-$id") { Problem(problem, model::reload) } // while trying again the page says that it is loading
+        problem != null && all.none { it.busy } -> item(key = "problem-$id") { Problem(problem, again) } // while trying again the page says that it is loading
         else -> item(key = "waiting-$id") { Waiting(waiting) }
     }
+}
+
+/** The same for a part of a page and for dialogs. That there is nothing may only be said when the server has said so. */
+@Composable
+fun <T : Any> WhenLoaded(model: Loading<T>, content: @Composable (T) -> Unit) {
+    val value = model.value
+    val problem = model.problem
+    if (problem != null && (value != null || !model.busy)) Notice(problem.message, Tone.Warn, action = "Try again" to model::reload)
+    if (value != null) content(value) else if (problem == null || model.busy) Note("Loading")
 }
 
 /** Loads the next page when the end of the list comes near. */
@@ -385,7 +399,7 @@ fun ReasonSheet(title: String, action: String, close: () -> Unit, explain: Strin
 
 /** Picks one entry of a longer list, with search. */
 @Composable
-fun <T> PickSheet(title: String, options: List<T>, name: (T) -> String, close: () -> Unit, detail: (T) -> String? = { null }, none: String? = null, pick: (T?) -> Unit) {
+fun <T> PickSheet(title: String, source: Loading<*>, options: List<T>, name: (T) -> String, close: () -> Unit, detail: (T) -> String? = { null }, none: String? = null, pick: (T?) -> Unit) {
     var text by remember { mutableStateOf("") }
     Sheet(title, close) {
         if (options.size > 7) Field("Search", text, { text = it })
@@ -395,7 +409,7 @@ fun <T> PickSheet(title: String, options: List<T>, name: (T) -> String, close: (
                 Line()
                 Entry(name(option), detail = detail(option), arrow = false) { pick(option) }
             }
-            if (options.isEmpty()) Note("There is nothing to choose from yet.")
+            WhenLoaded(source) { if (options.isEmpty()) Note("There is nothing to choose from yet.") }
         }
     }
 }

@@ -41,8 +41,9 @@ abstract class AppTest {
     /** Answers that differ from the saved ones, by path. */
     protected val special = mutableMapOf<String, (RecordedRequest) -> MockResponse>()
 
-    /** With such a message the server refuses everything that is only read. */
+    /** With such a message the server refuses what is only read: everything, or only the function [refused]. */
     @Volatile protected var refusal: String? = null
+    @Volatile protected var refused: String? = null
 
     /** Answers in which everything is empty that can be empty. */
     protected val barest = mutableMapOf<Contract.Address, String>()
@@ -56,7 +57,7 @@ abstract class AppTest {
             if (Looper.myLooper() != Looper.getMainLooper()) elsewhere += Thread.currentThread().name.substringBefore("-worker") + ": " + Throwable().stackTrace.filter { it.className.startsWith("com.astrolaabh") }.drop(1).take(3).joinToString()
         }
         server = TestServer { request, path ->
-            refusal?.takeIf { request.method == "GET" }?.let { problem(409, "refused", it) } ?: special[path]?.invoke(request) ?: when (path) {
+            refusal?.takeIf { request.method == "GET" && (refused == null || refused == path) }?.let { problem(409, "refused", it) } ?: special[path]?.invoke(request) ?: when (path) {
                 "auth/me" -> answer(admin())
                 "auth/login", "auth/refresh" -> answer("""{"access_token":"a","refresh_token":"b","user":${admin()}}""")
                 else -> barest[Contract.find(request.method, path)]?.let { answer(it) } ?: sampleReply(request, path)
@@ -101,7 +102,11 @@ abstract class AppTest {
 
     protected fun nodes(): List<SemanticsNode> = rule.onAllNodes(isRoot(), useUnmergedTree = true).fetchSemanticsNodes().flatMap { it.withChildren() }
     protected fun SemanticsNode.withChildren(): List<SemanticsNode> = listOf(this) + children.flatMap { it.withChildren() }
-    protected fun texts() = nodes().flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
+    protected fun texts() = nodes().texts()
+    private fun List<SemanticsNode>.texts() = flatMap { n -> n.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } }
+
+    /** What is on the screen now, without scrolling. */
+    protected fun visible() = nodes().filter { it.boundsInRoot.width > 0 && it.boundsInRoot.height > 0 }.texts()
 
     /** What a person would read on this button, or hear from a screen reader. */
     protected fun SemanticsNode.label() = withChildren().flatMap { c -> c.config.getOrNull(SemanticsProperties.Text).orEmpty().map { it.text } + c.config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() }.filter(String::isNotBlank).joinToString(" / ")

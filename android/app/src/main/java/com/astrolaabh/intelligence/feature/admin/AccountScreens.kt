@@ -83,7 +83,7 @@ private fun AccountSheet(u: UserRow?, roles: List<Role>, close: () -> Unit, made
     var staffId by rememberSaveable { mutableStateOf(u?.staffId) }
     var staffName by rememberSaveable { mutableStateOf(u?.staffName) }
     var choosing by remember { mutableStateOf(false) }
-    val people = one("staff-all") { it.staff(null, false) }.value?.items.orEmpty()
+    val people = one("staff-all") { it.staff(null, false) }
     val own = u?.id == me.id
     Sheet(u?.name ?: "Add an account", close) {
         Field("Name", name, { name = it.take(120) })
@@ -104,7 +104,7 @@ private fun AccountSheet(u: UserRow?, roles: List<Role>, close: () -> Unit, made
             }
         }
     }
-    if (choosing) PickSheet("Team member", people.filter { it.active }, { it.name }, { choosing = false }, { listed(it.kind.capital(), it.team) }, none = "No team member") { p -> staffId = p?.id; staffName = p?.name; choosing = false }
+    if (choosing) PickSheet("Team member", people, people.value?.items.orEmpty().filter { it.active }, { it.name }, { choosing = false }, { listed(it.kind.capital(), it.team) }, none = "No team member") { p -> staffId = p?.id; staffName = p?.name; choosing = false }
 }
 
 /** Employees and astrologers whose conversations are analysed. They do not need an account. */

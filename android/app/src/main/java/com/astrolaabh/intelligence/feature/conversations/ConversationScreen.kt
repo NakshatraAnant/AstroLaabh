@@ -144,7 +144,7 @@ fun DetailsSheet(c: Conversation, close: () -> Unit) {
     var staffName by rememberSaveable { mutableStateOf(c.staff?.takeIf { it.id != null }?.name) }
     var picking by remember { mutableStateOf(false) }
     val staff = one("details-staff-${c.demo}") { it.staff(null, c.demo) }
-    if (picking) return PickSheet("Team member", staff.value?.items.orEmpty(), { it.name }, { picking = false }, { listed(it.kind.capital(), it.team) }, none = "Not known") { staffId = it?.id; staffName = it?.name; picking = false }
+    if (picking) return PickSheet("Team member", staff, staff.value?.items.orEmpty(), { it.name }, { picking = false }, { listed(it.kind.capital(), it.team) }, none = "Not known") { staffId = it?.id; staffName = it?.name; picking = false }
     Sheet("Change details", close) {
         Field("Title", title, { title = it.take(200) })
         Choice(KINDS, type, label = "Type of conversation", help = if (type != c.type) "Another type uses another rubric. Analyse again after saving." else null) { type = it }

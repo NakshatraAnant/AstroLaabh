@@ -191,7 +191,7 @@ fun StaffSheet(type: String, close: () -> Unit, pick: (String?, String?) -> Unit
     val saved by LocalParts.current.store.values.collectAsState()
     val staff = one("upload-staff-${saved.demo}") { it.staff(null, saved.demo) }
     val rows = staff.value?.items.orEmpty().sortedBy { (it.kind == "astrologer") != (type == "consultation") }
-    PickSheet("Team member", rows, { it.name }, close, { listed(it.kind.capital(), it.team) }, none = "Not known") { pick(it?.id, it?.name) }
+    PickSheet("Team member", staff, rows, { it.name }, close, { listed(it.kind.capital(), it.team) }, none = "Not known") { pick(it?.id, it?.name) }
 }
 
 @Composable
