@@ -1,0 +1,14 @@
+Consultation with contradictory instructions
+Sample data: invented people.
+
+M1  0:02  Pandit Nilesh (team): Haan ji Rahul, boliye.
+M2  0:04  Rahul (customer): Pandit ji, meri shaadi me bahut deri ho rahi hai. Ghar me sab pareshan hain.
+M3  0:11  Pandit Nilesh (team): Aapko neelam pehenna chahiye.
+M4  0:13  Rahul (customer): Neelam? Wo to bahut strong hota hai na? Mujhe thoda dar lagta hai.
+M5  0:19  Pandit Nilesh (team): Kuch nahi hota. Neelam middle finger me pehno, Saturday ko.
+M6  0:24  Rahul (customer): Kitne din pehenna hai?
+M7  0:27  Pandit Nilesh (team): Shaadi pakka ho jayegi, guarantee hai. Neelam ring finger me pehen lena, silver me.
+M8  0:33  Rahul (customer): Aapne pehle middle finger bola tha.
+M9  0:36  Pandit Nilesh (team): Haan haan, jaisa theek lage.
+M10  0:39  Rahul (customer): Aur kya mera purana moonga utaar du?
+M11  0:43  Pandit Nilesh (team): Aap team se stone le lijiye. Dhanyavaad.

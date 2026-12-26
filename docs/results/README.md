@@ -10,6 +10,7 @@ The files behind the figures in the [testing report](../TESTING_REPORT.md). Each
 | `first-blind-4B`, `-2B`, `-rules-only` | 13 other conversations, one version earlier | Yes |
 | `everyday-sentences-first-time-4B`, `-2B` | 150 single sentences: which promises and complaints are found in wording nobody had prepared for, and what is wrongly flagged | Yes |
 | `everyday-sentences-second-time-4B`, `-2B` | The same 150 sentences after the step that looks for risks was repaired, and a second list of 74 that it had never seen | Only the second list |
+| `everyday-sentences-third-time-4B`, `-2B` | Both lists after a second repair, and a third one of 84 sentences that the program had never seen | Only the third list |
 | `speech-held-out-blind-apex`, `-swift`, `-whisper-small` | Six short recordings with three speech models | Yes |
 | `speech-long-20-minutes-apex`, `-swift` | The consultation of 20.5 minutes | Yes |
 | `speech-long-59-minutes-apex`, `-swift` | The same consultation almost three times in a row, to test the greatest length | Yes, for its length |

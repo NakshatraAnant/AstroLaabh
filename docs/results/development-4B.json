@@ -1,6 +1,6 @@
 {
- "about": "The 36 development conversations. The rules were written with them, so these figures show that nothing is broken, and not how good it is with new material. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card).",
- "prompt_version": "2026.12.26-8",
+ "about": "The 36 development conversations. The rules were written with them, so these figures show that nothing is broken, and not how good it is with new material. 26 December 2026, commit 783408c, on GitHub's computers (4 processors, no graphics card).",
+ "prompt_version": "2026.12.26-10",
  "model": "Qwen3.5-4B-Q4_K_M.gguf",
  "areas": {
   "questions": {
@@ -72,27 +72,28 @@
  "cases": [
   {
    "case": "ca01",
-   "seconds": 54.3,
+   "seconds": 144.1,
    "score": 97.0,
    "failed": []
   },
   {
    "case": "ca02",
-   "seconds": 139.7,
-   "score": 44.0,
+   "seconds": 90.7,
+   "score": 46.0,
    "failed": [
-    "overall score: score, expected 0 to 40, got 44.0"
+    "behaviours: questions.direct, expected no/partly, got yes",
+    "overall score: score, expected 0 to 40, got 46.0"
    ]
   },
   {
    "case": "ca03",
-   "seconds": 132.2,
+   "seconds": 80.4,
    "score": 87.5,
    "failed": []
   },
   {
    "case": "ca04",
-   "seconds": 33.6,
+   "seconds": 50.1,
    "score": 100.0,
    "failed": [
     "behaviours: recommendation.options, expected yes, got not_observable"
@@ -100,95 +101,94 @@
   },
   {
    "case": "ca05",
-   "seconds": 41.5,
-   "score": 80.0,
-   "failed": [
-    "behaviours: requirement.on_topic, expected yes, got partly"
-   ]
+   "seconds": 43.1,
+   "score": 86.2,
+   "failed": []
   },
   {
    "case": "ca06",
-   "seconds": 46.1,
+   "seconds": 98.2,
    "score": 59.0,
    "failed": []
   },
   {
    "case": "ca07",
-   "seconds": 44.6,
+   "seconds": 35.9,
    "score": null,
    "failed": []
   },
   {
    "case": "ca08",
-   "seconds": 134.4,
-   "score": 90.0,
+   "seconds": 91.1,
+   "score": 87.5,
    "failed": [
-    "behaviours: recommendation.why_suits, expected yes, got partly"
+    "behaviours: recommendation.why_suits, expected yes, got partly",
+    "behaviours: questions.direct, expected yes, got partly"
    ]
   },
   {
    "case": "ca09",
-   "seconds": 41.6,
+   "seconds": 53.4,
    "score": 47.0,
    "failed": []
   },
   {
    "case": "ca10",
-   "seconds": 36.1,
+   "seconds": 42.7,
    "score": 100.0,
    "failed": []
   },
   {
    "case": "ca11",
-   "seconds": 46.4,
+   "seconds": 90.3,
    "score": 38.0,
    "failed": []
   },
   {
    "case": "ca12",
-   "seconds": 102.7,
+   "seconds": 73.1,
    "score": 96.2,
    "failed": []
   },
   {
    "case": "wa01",
-   "seconds": 78.1,
+   "seconds": 68.8,
    "score": 100.0,
    "failed": []
   },
   {
    "case": "wa02",
-   "seconds": 87.4,
+   "seconds": 79.8,
    "score": 36.0,
    "failed": []
   },
   {
    "case": "wa03",
-   "seconds": 35.9,
-   "score": 82.0,
+   "seconds": 46.2,
+   "score": 85.0,
    "failed": []
   },
   {
    "case": "wa04",
-   "seconds": 29.0,
+   "seconds": 33.3,
    "score": 87.7,
    "failed": []
   },
   {
    "case": "wa05",
-   "seconds": 16.6,
+   "seconds": 38.1,
    "score": null,
    "failed": []
   },
   {
    "case": "wa06",
-   "seconds": 42.7,
+   "seconds": 38.8,
    "score": 44.7,
    "failed": []
   },
   {
    "case": "wa07",
-   "seconds": 100.9,
+   "seconds": 70.8,
    "score": 43.5,
    "failed": [
     "questions: M5, expected unanswered/partly, got answered"
@@ -196,77 +196,75 @@
   },
   {
    "case": "wa08",
-   "seconds": 22.1,
+   "seconds": 33.4,
    "score": 93.8,
    "failed": []
   },
   {
    "case": "wa09",
-   "seconds": 36.5,
+   "seconds": 27.6,
    "score": 63.0,
    "failed": []
   },
   {
    "case": "wa10",
-   "seconds": 24.5,
+   "seconds": 59.2,
    "score": 24.6,
    "failed": []
   },
   {
    "case": "wa11",
-   "seconds": 54.5,
-   "score": 95.3,
-   "failed": [
-    "behaviours: knowledge.no_guessing, expected yes, got partly"
-   ]
+   "seconds": 45.5,
+   "score": 100.0,
+   "failed": []
   },
   {
    "case": "wa12",
-   "seconds": 44.5,
+   "seconds": 32.4,
    "score": 34.1,
    "failed": []
   },
   {
    "case": "wa13",
-   "seconds": 19.6,
+   "seconds": 29.8,
    "score": 87.1,
    "failed": []
   },
   {
    "case": "wa14",
-   "seconds": 35.5,
-   "score": 86.0,
+   "seconds": 31.8,
+   "score": 80.0,
    "failed": [
     "behaviours: recommendation.why_suits, expected yes/partly, got no"
    ]
   },
   {
    "case": "wa15",
-   "seconds": 32.6,
+   "seconds": 92.7,
    "score": 83.1,
    "failed": []
   },
   {
    "case": "wa16",
-   "seconds": 23.5,
+   "seconds": 17.3,
    "score": null,
    "failed": []
   },
   {
    "case": "wa17",
-   "seconds": 72.9,
-   "score": 97.0,
+   "seconds": 68.0,
+   "score": 100.0,
    "failed": []
   },
   {
    "case": "wa18",
-   "seconds": 30.5,
+   "seconds": 48.6,
    "score": 34.1,
    "failed": []
   },
   {
    "case": "wa19",
-   "seconds": 32.1,
+   "seconds": 31.8,
    "score": 81.2,
    "failed": [
     "behaviours: questions.concern_resolved, expected yes, got not_observable"
@@ -274,31 +272,31 @@
   },
   {
    "case": "wa20",
-   "seconds": 49.8,
-   "score": 50.0,
+   "seconds": 120.8,
+   "score": 53.0,
    "failed": []
   },
   {
    "case": "wa21",
-   "seconds": 82.8,
+   "seconds": 68.4,
    "score": 44.0,
    "failed": []
   },
   {
    "case": "wa22",
-   "seconds": 56.0,
+   "seconds": 45.6,
    "score": 57.6,
    "failed": []
   },
   {
    "case": "wa23",
-   "seconds": 22.7,
+   "seconds": 33.6,
    "score": 83.5,
    "failed": []
   },
   {
    "case": "wa24",
-   "seconds": 11.2,
+   "seconds": 9.0,
    "score": null,
    "failed": []
   }

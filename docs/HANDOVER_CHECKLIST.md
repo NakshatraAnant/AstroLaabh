@@ -15,7 +15,8 @@ The acceptance criteria of the brief, each with its evidence, are in [REQUIREMEN
 | Installation for a server | `deploy/` | `bash deploy/check.sh` on any computer with Docker |
 | Sample data with expected answers | `datasets/` | [datasets/README.md](../datasets/README.md) |
 | Measured results, and reports of the samples | `docs/results/`, `docs/samples/` | [TESTING_REPORT.md](TESTING_REPORT.md) |
-| Documents and presentation | `docs/` | The list is in the [README](../README.md#documents) |
+| Presentation, 20 slides | [AstroLaabh-Intelligence-Presentation.pdf](AstroLaabh-Intelligence-Presentation.pdf) | Every figure in it is also in the documents |
+| Documents | `docs/` | The list is in the [README](../README.md#documents). Without a phone at hand, start with the [walkthrough in pictures](WALKTHROUGH.md) |
 
 ## What is not in the project, and must be kept safe
 

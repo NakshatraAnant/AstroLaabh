@@ -1,0 +1,9 @@
+Unclear passages and an unknown speaker
+Sample data: invented people.
+
+M1  0:02  Jyotishi Kavita (team): Please tell me your concern.
+M2  0:04  Unknown (customer): I want to know about [unclear] marriage.   [unclear]
+M3  0:08  Unknown speaker (unknown): [unclear] the stone is not good for him.   [speaker_unknown, unclear]
+M4  0:12  Jyotishi Kavita (team): Let us see the chart. Venus is well placed.
+M5  0:16  Unknown (customer): [unclear] when [unclear]   [unclear]
+M6  0:18  Jyotishi Kavita (team): I would like to look at the chart in detail. We will talk again on Wednesday at five.

@@ -1,0 +1,13 @@
+Two screenshots of one chat
+Sample data: invented people.
+
+M1    WhatsApp (system): 18 November 2026
+M2  10:02 AM  Rohan Customer (customer): Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.
+M3  10:04 AM  Right side (phone owner) (team): Namaste Rohan ji, thank you for contacting AstroLaabh. May I know if an astrologer has suggested the weight?
+M4  10:05 AM  Rohan Customer (customer): Yes, 5.25 ratti. Is it natural or heated?
+M5  10:09 AM  Right side (phone owner) (team): Our 5.25 ratti Ceylon yellow sapphire is ₹28,500. It comes with a lab certificate.
+M6  10:10 AM  Rohan Customer (customer): ok
+M7  10:10 AM  Rohan Customer (customer): And how many days for delivery to Pune?
+M8  10:14 AM  Right side (phone owner) (team): Delivery takes 5 to 7 working days. Shall I reserve the stone for you today?
+M9  10:20 AM  Rohan Customer (customer): Let me discuss at home and confirm. Do you accept returns if we do not like the colour?
+M10  10:21 AM  Right side (phone owner) (team): Sure, please take your time.

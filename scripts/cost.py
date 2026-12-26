@@ -16,10 +16,10 @@ CONSULTATION, CALL = 30, 6  # minutes each
 TAX = 0.18
 
 # Measured on 4 processors without a graphics card
-CHAT = 45 / 60  # minutes to analyse a chat
+CHAT = 51 / 60  # minutes to analyse a chat
 PICTURE = 5 / 60  # minutes to read a picture. Half of the chats are assumed to come as two pictures each
 SPEECH = {"large": 0.6, "small": 0.1}  # minutes of work per minute of recording
-THINK_CONSULTATION, THINK_CALL = 14.0, 2.5  # minutes to analyse a transcript. A consultation of 20 minutes took up to 9.7
+THINK_CONSULTATION, THINK_CALL = 22.0, 4.5  # minutes to analyse a transcript. Consultations of 20 and 2 minutes took up to 14.7 and 2.2
 MB_CHAT, MB_MINUTE = 0.4, 1.0  # stored per chat, and per minute of recording as MP3
 SYSTEM_GB = 45  # operating system, programs, models, database
 

@@ -5,7 +5,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 ## The most important ones
 
 1. **It has never seen a real conversation.** All tests use made-up chats, drawn screenshots and computer voices. Real material will be harder. Before scores influence decisions about people, at least 50 real conversations should be labelled and measured, with the customers' consent.
-2. **It makes mistakes.** On conversations that nobody had tuned it for, the large model judged 81% of customer questions and 86% of behaviours as expected, and found 12 of 16 risky messages. People have to check important findings, and the app is built for that.
+2. **It makes mistakes.** On conversations that nobody had tuned it for, the large model judged 81% of customer questions and 86% of behaviours as expected, and found 12 of 16 risky messages. Of single promises, pressure and health claims in everyday words that it had never seen, it found 15 of 16. People have to check important findings, and the app is built for that.
 3. **It is not deployed.** The complete setup is built, started and tested automatically, but there is no server that is always on. This needs a hosting account and a domain name of AstroLaabh.
 4. **The author of the rules also wrote the test cases and their expected answers.** Somebody else will find wording that nobody here thought of.
 
@@ -32,7 +32,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 | Number of speakers | Should be given on upload. Without it, similar voices are sometimes counted as one |
 | Languages | Hindi, English and both mixed. Other Indian languages were not tested |
 | Length | 60 minutes and 300 MB per recording |
-| Time | On 4 processors without a graphics card, the large model needs between a third and two thirds of the recording's length, the small one a tenth to a fifth. The analysis comes on top: up to ten minutes for a consultation of 20 minutes |
+| Time | On 4 processors without a graphics card, the large model needs between a third and two thirds of the recording's length, the small one a tenth to a fifth. The analysis comes on top: 6 to 15 minutes for a consultation of 20 minutes, depending on the computer |
 
 ## Google Meet
 
@@ -46,6 +46,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 - **The small model is clearly weaker**, and does not compare statements with references. Reports name the model that was used.
 - **Without a language model** less than half of the risks are found. The report says that only fixed rules were used. In this mode a forbidden promise may be missing from the score, because too little of the parameter could be judged. It is still raised as a high risk.
 - **Known mistakes that remain:** an answer that does not name its topic can be missed (“Yes any time, even after a month”). “7k max” is not recognised as a budget. A second gemstone name in passing can change what a price is taken to belong to.
+- **Risks and complaints in unusual words can be missed.** Of 44 such messages that it had never seen, the large model missed 5: a claim that a stone suits everybody, and four complaints that sound like plain facts (“The weight on the bill says 5 and my jeweller measured 4.2”). The small model missed 19.
 - **Mood of the customer** comes from wording only. Irony is not recognised.
 - **Astrology is never judged.** The product compares with approved documents. It does not know whether a recommendation is astrologically right.
 - **Employees and astrologers are not ranked**, and nobody gets an average from fewer than three scored conversations. This is intended.

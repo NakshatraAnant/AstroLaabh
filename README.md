@@ -13,6 +13,14 @@ Every score shows its reason and the messages behind it. What could not be seen 
 | A catalogue, wearing guide or policy | Approved references, against which statements about products are checked |
 | Everything together | A dashboard, employees and astrologers, risks, tasks, recurring gaps and open questions of customers |
 
+## What it looks like
+
+| ![Report card of a chat](docs/pictures/whatsapp-analyse-the-conversation.png) | ![The message behind a finding](docs/pictures/whatsapp-open-the-messages-behind-evidence.png) | ![Summary for the customer](docs/pictures/consultation-write-the-separate-summary.png) | ![Overview for management](docs/pictures/management-the-overview-shows-both-averages-dials.png) |
+|---|---|---|---|
+| Report card of a chat | The message behind a finding | Summary for the customer | Overview for management |
+
+Taken by the phone test in the signed app, with sample data. [More pictures](docs/WALKTHROUGH.md).
+
 ## State
 
 | Works and was tested | Limited | Not there |
@@ -28,6 +36,7 @@ How well it works, measured once on material that nobody had seen while building
 | Customer questions judged correctly | 35 of 43 |
 | Behaviours judged as a person would | 72 of 84 |
 | Expected warnings raised | 16 of 17 |
+| Promises, pressure and complaints noticed when they are said in unusual words | 39 of 44 |
 | Overall score in the expected range | 12 of 15 |
 | Quoted messages that really exist and fit | 38 of 38 |
 | Customer summaries without anything invented | 27 of 27 |
@@ -71,7 +80,7 @@ The first line installs Python, PostgreSQL and the models into the folder `.tool
 | To | Read |
 |---|---|
 | See what was asked for, and where it is | [Requirements](docs/PRODUCT_REQUIREMENTS.md), [where they are met](docs/REQUIREMENT_TRACEABILITY.md) |
-| Show it | [Demo guide](docs/DEMO_GUIDE.md), [reports of the samples](docs/samples/README.md) |
+| Show it | [Presentation](docs/AstroLaabh-Intelligence-Presentation.pdf), [demo guide](docs/DEMO_GUIDE.md), [walkthrough in pictures](docs/WALKTHROUGH.md), [reports of the samples](docs/samples/README.md) |
 | Understand the scores | [Rubrics](docs/EVALUATION_RUBRICS.md) |
 | Judge how good it is | [Testing report](docs/TESTING_REPORT.md), [known limitations](docs/KNOWN_LIMITATIONS.md) |
 | Understand how it is built | [System](docs/SYSTEM_ARCHITECTURE.md), [AI](docs/AI_ARCHITECTURE.md), [database](docs/DATABASE_ARCHITECTURE.md), [API](docs/API_DOCUMENTATION.md) |

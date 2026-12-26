@@ -39,25 +39,25 @@ No fee is due per message, per minute or per user, because no outside AI service
 | Work of the server | Measured on 4 processors |
 |---|---|
 | Read a screenshot | 5 seconds |
-| Analyse a chat, large language model | 45 seconds |
-| Transcribe, large speech model | 0.6 of the recording's length (measured: 0.3 to 0.6) |
+| Analyse a chat, large language model | 51 seconds |
+| Transcribe, large speech model | 0.6 of the recording's length (measured: 0.3 to 0.7) |
 | Transcribe, small speech model | 0.1 of the length (measured: 0.1 to 0.2) |
-| Analyse a consultation of 30 minutes | 14 minutes, calculated from up to 9.7 minutes for one of 20 minutes |
-| Analyse a call of 6 minutes | 2.5 minutes |
+| Analyse a consultation of 30 minutes | 22 minutes, calculated from up to 14.7 minutes for one of 20 minutes |
+| Analyse a call of 6 minutes | 4.5 minutes, calculated in the same way |
 
 | Hours of work per day | Pilot | Medium | High |
 |---|---|---|---|
-| Chats and screenshots | 0.6 | 3.5 | 16.7 |
+| Chats and screenshots | 0.6 | 3.9 | 18.7 |
 | Transcription, large model | 1.6 | 9.9 | 42.0 |
-| Analysis of recordings | 1.2 | 7.5 | 31.7 |
-| **Together on 4 processors** | **3.3** | **20.9** | **90.3** |
-| With the small speech model | 2.0 | 12.6 | 55.3 |
-| With a graphics card (assumed) | 0.5 | 3.3 | 14.5 |
+| Analysis of recordings | 1.9 | 12.2 | 51.7 |
+| **Together on 4 processors** | **4.1** | **26.0** | **112.3** |
+| With the small speech model | 2.8 | 17.7 | 77.3 |
+| With a graphics card (assumed) | 0.6 | 4.0 | 17.2 |
 
 What this means:
 
 - **Pilot:** a server without a graphics card is enough. Work that arrives in the evening is finished during the night.
-- **Medium:** 16 processors should manage it in 6 to 10 hours. Measure this in the first weeks. If the queue is not empty in the morning, a T4 for ₹32,480 per month is the next step.
+- **Medium:** 16 processors should manage it in 8 to 13 hours, and in 5 to 9 with the small speech model. Measure this in the first weeks. If the queue is not empty in the morning, a T4 for ₹32,480 per month is the next step.
 - **High:** not possible without a graphics card.
 
 | Storage | Pilot | Medium | High |
@@ -87,7 +87,7 @@ In rupees. Quoted prices are before GST.
 | Monitoring from outside, for example a call every minute | 500 | 500 | 500 | estimate |
 | Maintenance: updates, control of backups, new accounts | 4,000 (4 hours) | 8,000 (8 hours) | 20,000 (20 hours) | estimate, ₹1,000 per hour |
 
-**Shares of the working time** in the pilot: analysis 51%, transcription 47%, screenshots 2%. This is where a faster computer would help first.
+**Shares of the working time** in the pilot: analysis 61%, transcription 38%, screenshots 1%. This is where a faster computer would help first.
 
 The copy of the backups to another place has to be set up once by hand. See the [runbook](OPERATIONS_RUNBOOK.md#backups).
 

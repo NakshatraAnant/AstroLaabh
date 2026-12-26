@@ -27,8 +27,8 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Missing information is no negative judgement | The same | the same | ✔ |
 | References or assumptions for product accuracy | Knowledge base; each statement names its reference | phone: knowledge | ✔ |
 | Unverifiable claims need review | “Requires expert review”, “Not verifiable”, list of open statements | phone: knowledge, uncertainty | ✔ |
-| Conversations that need attention, missed opportunities, recurring gaps | Home, Management analytics | phone: whatsapp; `test_dashboard_matches_the_stored_results` | ✔ |
-| Group by team member without assuming identities | Team member is chosen or confirmed by a person | `test_people_are_not_ranked_and_small_samples_are_marked` | ✔ |
+| Conversations that need attention, missed opportunities, recurring gaps | Home, Management analytics | phone: management; `test_dashboard_matches_the_stored_results`, `test_every_number_on_the_overview_is_the_length_of_the_list_behind_it` | ✔ |
+| Group by team member without assuming identities | Team member is chosen or confirmed by a person | phone: management; `test_people_are_not_ranked_and_small_samples_are_marked` | ✔ |
 | Misleading statements, unanswered questions, intervention | Risks and interventions | phone: whatsapp; measured | ✔ |
 | Suggested follow-ups | Actions: Follow-ups | phone: whatsapp | ✔ |
 | How to add an authorised live connection later | [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later) | document | ✔ described, not built, as asked |
@@ -89,7 +89,7 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Identify unanswered questions | ✔ | phone: whatsapp; measured |
 | Identify potentially unsupported claims | ✔ | phone: knowledge; measured |
 | Generate follow-up recommendations | ✔ | phone: whatsapp |
-| Display management analytics | ✔ | phone: whatsapp |
+| Display management analytics | ✔ | phone: management, whatsapp |
 
 ### Calls
 
@@ -113,7 +113,7 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Claim verification | ✔ | phone: knowledge; measured |
 | Risk identification | ✔ | phone: whatsapp; measured |
 | Follow-up recommendations | ✔ | phone: whatsapp |
-| Employee and astrologer analytics where data exists | ✔ | phone: consultation, office |
+| Employee and astrologer analytics where data exists | ✔ | phone: management, consultation, office |
 | Human correction feedback | ✔ | phone: office; `test_approved_corrections_become_a_test_set` |
 | Audit history | ✔ | phone: office; `test_audit_history_is_complete_and_cannot_be_changed` |
 
@@ -126,7 +126,7 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Backend, database and AI infrastructure deployed | ◐ | Complete container setup, started, used, backed up and recovered automatically. **No server that is always on**: this needs AstroLaabh's hosting account and domain |
 | Authentication working | ✔ | phone: all parts; `test_auth.py` |
 | Secure file processing | ✔ | `test_uploads.py` |
-| Actual end-to-end tests | ✔ | phone: eight runs on three Android versions |
+| Actual end-to-end tests | ✔ | phone: nine runs on three Android versions |
 | Failure handling | ✔ | phone: trouble; `test_worker.py` |
 | Documentation | ✔ | [README](../README.md) lists all documents |
 | Reproducible build | ✔ | Fixed versions and checksums for packages, models and containers |
@@ -142,11 +142,11 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | No commercial AI service | ✔ | All models run on the own server. No connection to an AI service exists in the code |
 | Research documents, model comparison | ✔ | [RESEARCH_REPORT.md](RESEARCH_REPORT.md), [MODEL_SELECTION.md](MODEL_SELECTION.md) |
 | Twelve sections, 28 screens, no dead buttons | ✔ | An automatic test presses every button on every screen |
-| Dashboard with filters, trends, drill-down, export, sample mode | ✔ | `test_analytics.py`; phone: whatsapp |
+| Dashboard with filters, trends, drill-down, export, sample mode | ✔ | `test_analytics.py`; phone: management, whatsapp |
 | 15 knowledge categories, CSV, XLSX, PDF, TXT, DOCX | ◐ | All five formats are tested. The categories are grouped into nine kinds of documents. Fields such as SKU, price, availability and link are columns of the catalogue |
 | Six statement states, audit trail | ✔ | phone: knowledge |
 | Rubrics can be changed, versions kept | ✔ | phone: office; `test_rubric_change_is_a_new_version` |
-| Coaching, astrologer quality, customer experience, opportunities, risks | ✔ | Opportunities never show money |
+| Coaching, astrologer quality, customer experience, opportunities, risks | ✔ | phone: management. Opportunities never show money |
 | Learning from corrections | ◐ | Corrections are kept, approved and measured. Whether they improve results cannot be shown yet, because there are no real ones |
 | Agents only where useful, checked output, retries, provenance | ✔ | [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md#the-agents-in-the-brief-and-what-became-of-them) |
 | Security list | ◐ | See [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md). Virus scanner built, tested with a simulated one. No second factor |
@@ -156,5 +156,5 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Four demonstrations | ✔ | [DEMO_GUIDE.md](DEMO_GUIDE.md); phone: whatsapp, consultation, knowledge, uncertainty |
 | Containers, three environments, health checks, backup, recovery, runbook | ✔ | [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md), [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) |
 | Signed APK tested on a device or emulator | ✔ | Emulators with Android 8, 9 and 16. Not on a physical phone |
-| 18 documents, presentation | ✔ | [docs](.) |
+| 18 documents, presentation | ✔ | [docs](.), [presentation](AstroLaabh-Intelligence-Presentation.pdf) |
 | Trained own model | ✘ | Not possible without reviewed real conversations, and not claimed |

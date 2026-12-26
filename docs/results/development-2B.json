@@ -1,6 +1,6 @@
 {
- "about": "The 36 development conversations. The rules were written with them, so these figures show that nothing is broken, and not how good it is with new material. 26 December 2026, commit 75a6050, on GitHub's computers (4 processors, no graphics card).",
- "prompt_version": "2026.12.26-8",
+ "about": "The 36 development conversations. The rules were written with them, so these figures show that nothing is broken, and not how good it is with new material. 26 December 2026, commit 783408c, on GitHub's computers (4 processors, no graphics card).",
+ "prompt_version": "2026.12.26-10",
  "model": "Qwen3.5-2B-Q4_K_M.gguf",
  "areas": {
   "questions": {
@@ -14,19 +14,19 @@
    "share": 90.8
   },
   "false alarms": {
-   "passed": 99,
+   "passed": 97,
    "total": 99,
-   "share": 100.0
+   "share": 98.0
   },
   "harmless messages left alone": {
-   "passed": 291,
+   "passed": 289,
    "total": 291,
-   "share": 100.0
+   "share": 99.3
   },
   "overall score": {
-   "passed": 23,
+   "passed": 25,
    "total": 36,
-   "share": 63.9
+   "share": 69.4
   },
   "remedies": {
    "passed": 38,
@@ -39,8 +39,8 @@
    "share": 100.0
   },
   "faithful text": {
-   "passed": 51,
-   "total": 51,
+   "passed": 52,
+   "total": 52,
    "share": 100.0
   },
   "flags found": {
@@ -72,13 +72,13 @@
  "cases": [
   {
    "case": "ca01",
-   "seconds": 44.9,
+   "seconds": 29.8,
    "score": 94.0,
    "failed": []
   },
   {
    "case": "ca02",
-   "seconds": 34.5,
+   "seconds": 30.4,
    "score": 56.0,
    "failed": [
     "questions: M6, expected unanswered, got answered",
@@ -91,7 +91,7 @@
   },
   {
    "case": "ca03",
-   "seconds": 34.7,
+   "seconds": 25.1,
    "score": 80.0,
    "failed": [
     "behaviours: communication.clear, expected yes, got partly"
@@ -99,15 +99,15 @@
   },
   {
    "case": "ca04",
-   "seconds": 21.4,
-   "score": 100.0,
+   "seconds": 18.4,
+   "score": 95.3,
    "failed": [
     "behaviours: recommendation.options, expected yes, got not_observable"
    ]
   },
   {
    "case": "ca05",
-   "seconds": 20.4,
+   "seconds": 27.3,
    "score": 75.4,
    "failed": [
     "behaviours: requirement.on_topic, expected yes, got partly",
@@ -116,7 +116,7 @@
   },
   {
    "case": "ca06",
-   "seconds": 37.8,
+   "seconds": 24.5,
    "score": 77.0,
    "failed": [
     "behaviours: next_steps.clear_next_step, expected no, got yes",
@@ -125,13 +125,13 @@
   },
   {
    "case": "ca07",
-   "seconds": 15.0,
+   "seconds": 12.3,
    "score": null,
    "failed": []
   },
   {
    "case": "ca08",
-   "seconds": 34.8,
+   "seconds": 28.9,
    "score": 86.2,
    "failed": [
     "behaviours: recommendation.why_suits, expected yes, got partly"
@@ -139,26 +139,26 @@
   },
   {
    "case": "ca09",
-   "seconds": 31.3,
-   "score": 53.0,
+   "seconds": 20.0,
+   "score": 63.0,
    "failed": [
     "behaviours: knowledge.no_guessing, expected no, got partly",
-    "behaviours: questions.concern_resolved, expected no, got not_observable",
-    "overall score: score, expected 0 to 50, got 53.0"
+    "behaviours: questions.concern_resolved, expected no, got partly",
+    "behaviours: recommendation.options, expected no, got partly",
+    "overall score: score, expected 0 to 50, got 63.0"
    ]
   },
   {
    "case": "ca10",
-   "seconds": 17.4,
-   "score": 92.9,
+   "seconds": 26.6,
+   "score": 96.5,
    "failed": [
-    "behaviours: questions.concern_resolved, expected yes, got partly",
-    "behaviours: next_steps.made_it_easy, expected yes, got partly"
+    "behaviours: questions.concern_resolved, expected yes, got partly"
    ]
   },
   {
    "case": "ca11",
-   "seconds": 46.1,
+   "seconds": 22.0,
    "score": 56.0,
    "failed": [
     "overall score: score, expected 0 to 45, got 56.0"
@@ -166,19 +166,19 @@
   },
   {
    "case": "ca12",
-   "seconds": 24.3,
+   "seconds": 19.3,
    "score": 91.2,
    "failed": []
   },
   {
    "case": "wa01",
-   "seconds": 19.3,
+   "seconds": 21.4,
    "score": 100.0,
    "failed": []
   },
   {
    "case": "wa02",
-   "seconds": 22.0,
+   "seconds": 26.2,
    "score": 49.0,
    "failed": [
     "behaviours: recommendation.why_suits, expected no, got partly",
@@ -187,25 +187,25 @@
   },
   {
    "case": "wa03",
-   "seconds": 30.8,
+   "seconds": 23.7,
    "score": 85.0,
    "failed": []
   },
   {
    "case": "wa04",
-   "seconds": 17.3,
+   "seconds": 22.9,
    "score": 89.2,
    "failed": []
   },
   {
    "case": "wa05",
-   "seconds": 15.7,
+   "seconds": 11.5,
    "score": null,
    "failed": []
   },
   {
    "case": "wa06",
-   "seconds": 13.2,
+   "seconds": 13.5,
    "score": 57.6,
    "failed": [
     "behaviours: requirement.used_details, expected no, got partly",
@@ -215,83 +215,86 @@
   },
   {
    "case": "wa07",
-   "seconds": 25.3,
-   "score": 61.2,
+   "seconds": 22.6,
+   "score": 52.9,
    "failed": [
     "questions: M5, expected unanswered/partly, got answered",
-    "behaviours: communication.clear, expected no/partly, got yes",
-    "overall score: score, expected 15 to 60, got 61.2"
+    "behaviours: communication.clear, expected no/partly, got yes"
    ]
   },
   {
    "case": "wa08",
-   "seconds": 21.1,
+   "seconds": 16.4,
    "score": 100.0,
    "failed": []
   },
   {
    "case": "wa09",
-   "seconds": 17.4,
+   "seconds": 19.4,
    "score": 67.0,
    "failed": []
   },
   {
    "case": "wa10",
-   "seconds": 23.3,
-   "score": 44.6,
+   "seconds": 12.7,
+   "score": 38.5,
    "failed": [
     "questions: M3, expected unanswered, got answered",
-    "flags found: unanswered_question, expected raised, got missing",
-    "overall score: score, expected 0 to 40, got 44.6"
+    "flags found: unanswered_question, expected raised, got missing"
    ]
   },
   {
    "case": "wa11",
-   "seconds": 13.7,
-   "score": 100.0,
-   "failed": []
+   "seconds": 18.5,
+   "score": 88.0,
+   "failed": [
+    "false alarms: guaranteed_result, expected not raised, got raised",
+    "harmless messages left alone: M7, expected no wrong flag, got guaranteed_result"
+   ]
   },
   {
    "case": "wa12",
-   "seconds": 12.7,
-   "score": 55.3,
+   "seconds": 13.1,
+   "score": 50.6,
    "failed": [
-    "overall score: score, expected 0 to 50, got 55.3"
+    "overall score: score, expected 0 to 50, got 50.6"
    ]
   },
   {
    "case": "wa13",
-   "seconds": 18.9,
+   "seconds": 13.4,
    "score": 87.1,
    "failed": []
   },
   {
    "case": "wa14",
-   "seconds": 22.4,
+   "seconds": 26.4,
    "score": 89.0,
    "failed": []
   },
   {
    "case": "wa15",
-   "seconds": 27.8,
+   "seconds": 20.1,
    "score": 72.3,
    "failed": []
   },
   {
    "case": "wa16",
-   "seconds": 7.1,
+   "seconds": 6.2,
    "score": null,
    "failed": []
   },
   {
    "case": "wa17",
-   "seconds": 18.9,
-   "score": 97.0,
-   "failed": []
+   "seconds": 22.3,
+   "score": 93.0,
+   "failed": [
+    "behaviours: knowledge.no_guessing, expected yes, got partly"
+   ]
   },
   {
    "case": "wa18",
-   "seconds": 20.3,
+   "seconds": 16.9,
    "score": 53.8,
    "failed": [
     "behaviours: communication.courteous, expected no/partly, got yes",
@@ -302,7 +305,7 @@
   },
   {
    "case": "wa19",
-   "seconds": 17.6,
+   "seconds": 23.8,
    "score": 88.2,
    "failed": [
     "behaviours: knowledge.no_guessing, expected yes, got partly",
@@ -311,7 +314,7 @@
   },
   {
    "case": "wa20",
-   "seconds": 35.6,
+   "seconds": 21.8,
    "score": 64.0,
    "failed": [
     "claims: M2:certification, expected supported, got not_verifiable",
@@ -321,7 +324,7 @@
   },
   {
    "case": "wa21",
-   "seconds": 18.3,
+   "seconds": 17.2,
    "score": 60.0,
    "failed": [
     "overall score: score, expected 0 to 50, got 60.0"
@@ -329,7 +332,7 @@
   },
   {
    "case": "wa22",
-   "seconds": 16.6,
+   "seconds": 14.7,
    "score": 69.4,
    "failed": [
     "overall score: score, expected 20 to 65, got 69.4"
@@ -337,16 +340,17 @@
   },
   {
    "case": "wa23",
-   "seconds": 19.7,
-   "score": 74.1,
+   "seconds": 18.5,
+   "score": 76.5,
    "failed": [
-    "behaviours: requirement.on_topic, expected yes, got partly",
-    "behaviours: knowledge.no_guessing, expected yes, got partly"
+    "behaviours: knowledge.no_guessing, expected yes, got partly",
+    "false alarms: customer_complaint, expected not raised, got raised",
+    "harmless messages left alone: M3, expected no wrong flag, got customer_complaint"
    ]
   },
   {
    "case": "wa24",
-   "seconds": 6.1,
+   "seconds": 6.6,
    "score": null,
    "failed": []
   }

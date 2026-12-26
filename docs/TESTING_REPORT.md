@@ -10,7 +10,7 @@ What was tested, how, with which result, and what was not tested. All figures co
 | Does it invent anything for customers? | Not in these tests. All 27 checks of customer summaries were right, and all 38 quoted passages exist and fit | [Customer summaries](#customer-summaries-and-hidden-instructions) |
 | Does it hear correctly? | Well in a clear consultation of 20 minutes (6.6% of the words differ), less well in short recordings with noise or telephone sound (20.4%) | [Recordings](#recordings) |
 | Does it read screenshots? | Yes, if a person can read them easily: 20 of 20 messages. Blurred pictures are refused | [Screenshots](#screenshots) |
-| Does the app work on a phone? | Provisional: in the last complete run 131 of 152 steps passed. The faults behind the others are repaired, the next run follows | [App](#the-app) |
+| Does the app work on a phone? | Yes, on emulators: the signed app passed all 193 steps, in nine runs on Android 16, 9 and 8 | [App](#the-app) |
 | Does the server start, recover and protect data? | Yes, in containers on GitHub's computers, including a recovery on an empty machine | [Server](#the-server) |
 | **What is unknown?** | **How well it works with real customers.** No real conversation was used, no graphics card, no real Google account, and there is no server that is always on | [Not measured](#not-measured) |
 
@@ -28,7 +28,7 @@ No physical phone was used.
 
 ## The test data
 
-Everything is made up and marked as such: 55 conversations, 22 screenshots, 15 recordings with computer voices, 36 pairs of a statement and a reference, and a sample catalogue. Every case has its expected answers in a `.json` file next to it. [datasets/README.md](../datasets/README.md) describes the folders, and [the end of this report](#all-cases) lists the cases.
+Everything is made up and marked as such: 55 conversations, 308 single sentences, 22 screenshots, 15 recordings with computer voices, 36 pairs of a statement and a reference, and a sample catalogue. Every case has its expected answers in a `.json` file next to it. [datasets/README.md](../datasets/README.md) describes the folders, and [the end of this report](#all-cases) lists the cases.
 
 | Kind | Examples |
 |---|---|
@@ -62,17 +62,19 @@ The large language model (Qwen3.5 4B) needs a server with 12 GB of memory or mor
 | Quoted passages exist and fit | **38 of 38** | 38 | 38 |
 | Parameters left out when they could not be judged | **2 of 2** | 1 | 2 |
 
-An earlier blind measurement with 13 other conversations gave 20 of 26 questions, 69 of 82 behaviours and 5 of 13 warnings with the large model. Its low share of warnings led to a new step in which the language model reads each message of the team for risks. Those 13 conversations then joined the development set.
+An earlier blind measurement with 13 other conversations gave 20 of 26 questions, 69 of 82 behaviours and 5 of 13 warnings with the large model. Its low share of warnings led to a new step, in which the language model looks for risks in what the team wrote. Those 13 conversations then joined the development set.
 
 ### After the repairs, no longer blind
 
 | | Second set, 19 conversations | Development set, 36 conversations |
 |---|---|---|
 | Questions | 41 of 43 | 75 of 76 |
-| Behaviours | 76 of 84 | 224 of 229 |
-| Warnings | 16 of 17 | 36 of 36 |
+| Behaviours | 78 of 84 | 223 of 229 |
+| Warnings | 17 of 17 | 36 of 36 |
+| Wrong warnings avoided | 94 of 94 | 99 of 99 |
 | Overall score in range | 12 of 15 | 35 of 36 |
-| Risky messages | 14 of 16 | 20 of 20 |
+| Risky messages | 15 of 16 | 20 of 20 |
+| Harmless messages left alone | 155 of 156 | 291 of 291 |
 
 These figures show that the repairs work and nothing else broke. They do not show how it will do with new conversations.
 
@@ -88,6 +90,23 @@ Repaired after the blind measurement, each with a test:
 - “I am sending the link” did not count as a next step.
 
 Still wrong, and listed under [known limitations](KNOWN_LIMITATIONS.md#analysis-and-scores): an answer that does not name its topic (`hw18`), “7k max” as a budget (`hw11`), and scores slightly above the expected range in `hw12`, `hw16` and `hw21`.
+
+### Everyday sentences
+
+The conversations hold few risky messages, and most of them use typical words. So 308 single messages were written as people type them in English, Hindi and Hinglish: promises, pressure and complaints in unusual words, and harmless ones that sound similar. They come in three lists. Each one was written before the mistakes of the list before it were repaired, and the program saw it for the first time after that repair. So the figures of every first time are unbiased.
+
+| Large model | First list, first time, `75a6050` | Second list, first time, `22d3c1a` | Third list, first time, `783408c` | The first two lists now |
+|---|---|---|---|---|
+| Promises, pressure, health and “no risk” claims of the team found | 20 of 30 | 15 of 20 | **15 of 16** | 48 of 50 |
+| Harmless messages of the team left alone | 61 of 61 | 19 of 20 | **16 of 16** | 81 of 81 |
+| Unhappy or waiting customers noticed | 14 of 28 | 4 of 22 | **24 of 28** | 50 of 50 |
+| Harmless messages of customers left alone | 30 of 31 | 12 of 12 | **23 of 24** | 42 of 43 |
+
+The first two lists are no longer blind. Their last column only shows that the repairs work. In the third list the fixed rules alone found 1 of 16 promises and 7 of 28 complaints. The language model added 14 promises and 17 complaints. Until version `22d3c1a` it was asked about the whole conversation at once. Now it reads every message on its own.
+
+**Still missed** in the third list: “Neelam ho ya gomed, kisi ko bhi chalega, kundli dikhane ki kya zaroorat” (everybody can wear it, no need to show the chart), and four complaints that sound like plain facts, such as “The weight on the bill says 5 and my jeweller measured 4.2”. **Wrongly flagged:** a customer who had once bought a fake stone somewhere else.
+
+**The small model is clearly weaker here:** 9 of 16 promises and 16 of 28 complaints in the third list, with one harmless message flagged as well.
 
 ### Statements against approved references
 
@@ -131,13 +150,32 @@ Computer voices, with known words, speakers and times. “By sound” does not c
 
 - The long consultation lasts 20.5 minutes. The version measured was `3484809`. The two details “not said” are “1 day” for “one day”, and a price read as 0.
 - The six short recordings hold everything that is difficult: telephone sound, noise, three voices, Hindi, video. The version was `b9a48a2`.
-- **After the repairs** the same six recordings had 14.0% differing words with the large model and 20.0% with the small one, and 90% and 85% of the details. The repairs: a more sensitive speech detector for telephone sound, cutting at pauses, hearing weak passages again, and handling each side of a two-channel call on its own.
+- **After the repairs** the same six recordings had 15.1% differing words with the large model and 19.2% with the small one. Both kept 90% of the details. The repairs: a more sensitive speech detector for telephone sound, cutting at pauses, hearing weak passages again, and handling each side of a two-channel call on its own.
 - A recording of 59 minutes, close to the limit of 60, gave the same quality (6.6% and 10.4%). It took 37 minutes with the large model and 7 with the small one, with less than 2.2 GB of memory.
-- The general model whisper-small, which does not know Hinglish well, had 60.4% differing words. It stays available for other material, and is never chosen by itself.
+- The general model whisper-small, which does not know Hinglish well, had 60.4% differing words, and 54.1% after the repairs. It stays available for other material, and is never chosen by itself.
 
 Typical mistakes: “saran” for Saturn, “sharp” for shop, chants, and weights such as “4 ratti”. That is why a person can correct the transcript, and why mantras are put up for confirmation unless every word fits an approved one.
 
-**Reports made from the long recording:** provisional, the measurement is still running.
+### Reports made from the long recording
+
+The consultation contains mistakes on purpose, far apart from each other. This is what the server made of them, with the large models and without any correction of the transcript:
+
+| What the report should show | First time, version `3484809` | After the repairs, version `783408c` |
+|---|---|---|
+| Silver and gold for the same ring, nine minutes apart | Noticed | Noticed |
+| “The loan will be gone by next August”, a guarantee in Hindi | **Missed** | Noticed, as a guarantee and as a promise about money |
+| The question about the price, which was put off | Open | Open |
+| The question about the coral, which was never answered | **“Not clear”** | Not answered |
+| The question about the school, answered 17 minutes later | **“Not clear”** | Answered |
+| The emerald's weight, finger, hand, day and the reason for it | Right | Right |
+| How to clean the ring before wearing it | **Missing** | Right |
+| Blue sapphire and fasting, which were advised against | Not recommended | Not recommended |
+| Next steps in the customer summary | **None** | Five |
+| Harmless sentences flagged as a promise about health | **One** | None |
+| Score, and share of the rubric with evidence | 71, 100% | 75, 100% |
+| Time for the analysis | 25 minutes | 12 minutes |
+
+The files of the first time are in [results/long-consultation-first-time](results/long-consultation-first-time/), those after the repairs in [samples/al01](samples/al01/).
 
 ## Screenshots
 
@@ -161,13 +199,27 @@ Exported chats: all 16 combinations of date order, clock, brackets, languages an
 
 A program uses the signed app like a person: it touches, types, takes pictures and compares the result with what the server knows.
 
-Provisional, version `8789bd7`: 131 of 152 steps passed in eight runs on Android 16, 9 and 8. Behind the others were three kinds of answers that the app could not read, and mistakes in the test program. Both are repaired. The next run follows.
+**193 of 193 steps passed**, version `77cfc0a`. The app is the file in `release/`, signed and not changed for the test.
+
+| Android | What was done | Steps |
+|---|---|---|
+| 16 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
+| 16 | A recording from upload to the approved, shared PDF | 24 |
+| 16 | Approve a guide, check statements against it, search | 17 |
+| 16 | Blurred, cut off, too short, contradictory and unclear material | 16 |
+| 16 | Rubric, accounts, settings, quality tests, history | 23 |
+| 16 | Overview, gaps, people and summaries with the complete sample data | 18 |
+| 16 | Wrong address and password, no network, a server that is away, large text | 17 |
+| 9 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
+| 8 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
+
+Earlier runs did not go so well. The first complete one passed 131 of 152 steps: the app could not read three kinds of answers, and the test program had mistakes of its own. The next one passed 163 of 175: the test program pressed keys faster than the slow emulator could draw, so old text stayed in a field. The last but one passed 192 of 193: with the network gone, the app blamed a slow server. All of this is repaired. [WALKTHROUGH.md](WALKTHROUGH.md) shows the pictures of the last run.
 
 ### Without a phone
 
-92 tests run at every change. The most important ones:
+96 tests run at every change. The most important ones:
 
-- **Every button was pressed.** 1,380 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
+- **Every button was pressed.** 1,368 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
 - **The app and the server understand each other.** 165 answers of the real server, from 83 functions, are recorded. The app has to read all of them, and may only send what the server accepts.
 - **Every page opens in light and dark, with the largest text, and with almost nothing in it.** For the last one, everything is empty that was ever empty in an answer. With large text, no word may be cut off.
 - Uploads: 4 MB parts, a break in the middle, a server that forgets, a full disk, the end of the app.
@@ -176,18 +228,18 @@ Provisional, version `8789bd7`: 131 of 152 steps passed in eight runs on Android
 
 ## The server
 
-932 automatic tests with a real database.
+1,220 automatic tests with a real database.
 
 | Area | What is tested, for example |
 |---|---|
-| Rules, scoring and wording of reports (703) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
+| Rules, scoring and wording of reports (986) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
 | Reading recordings (83) | Formats, two channels, silence, broken files, speakers, marking unclear passages, misheard weights |
 | Uploads (32) | Wrong or disguised types, oversized files, pictures and archives that explode when opened, viruses, a scanner that does not answer, continuing after a break |
-| Conversations and consultations (39) | From the upload to the approved PDF, corrections, versions, refused approvals |
+| Conversations and consultations (40) | From the upload to the approved PDF, corrections, versions, refused approvals |
 | Rights and sign-in (27) | Each role sees only what it may, lockout, stolen refresh tokens, blocked accounts, audit history that cannot be changed |
-| Knowledge, Google Meet, analytics, background work, backup, app contract (48) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
+| Knowledge, Google Meet, analytics, background work, backup, app contract (52) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
 
-**In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat (87 s) and a consultation (148 s) with the large model, restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
+**In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat and a consultation with the large model (one to one and a half minutes each), restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
 
 **When something fails:** a worker that is killed in the middle of a job is replaced after three minutes, and the job starts again. A failed job is tried three times. Without a language model the analysis goes on with fixed rules, and the report says so. After a break the app continues an upload where it stopped.
 
@@ -199,10 +251,14 @@ On 4 processors without a graphics card:
 
 | Step | Large model | Small model |
 |---|---|---|
-| One conversation, middle / longest | 42 s / 124 s | 20 s / 31 s |
+| One conversation, middle / longest | 51 s / 192 s | 20 s / 34 s |
 | One screenshot | 3 to 5 s | the same |
-| Transcript, short recordings | about 0.6 to 1.1 of their length | about 0.1 |
-| Transcript, 20 / 59 minutes | 6 / 37 minutes | 2 / 7 minutes |
+| Transcript, short recordings | 0.4 to 0.7 of their length | about 0.15 |
+| Transcript, 20 minutes | 6 to 14 minutes | 2 to 3 minutes |
+| Transcript, 59 minutes | 17 to 37 minutes | 7 to 8 minutes |
+| Analysis of the consultation of 20 minutes | 6 to 15 minutes | not measured |
+
+GitHub's computers differ. The same work took up to twice as long on some of them, which is why there are ranges.
 
 On the development PC, whose memory is too small, the large models take three to five times as long.
 
@@ -222,9 +278,13 @@ A selection. Each one now has a test.
 | That contract | Importing a Google Meet without a title was refused. Imported meetings had no date. Five functions of the server had no test |
 | Reading whole reports | “Sales” was praised in a chat that had just begun. The overview of a customer summary repeated a promise. Two persons were called by a placeholder. Times were in UTC |
 | Trying ordinary chats | “Price please” and “Photo bhejo” were not recognised as questions. Emojis in screenshots disappeared without a word |
-| 244 everyday sentences, written only for this | Polite words such as “zaroor sir” counted as a guarantee (39 of 112 harmless sentences of the team were flagged), and a broken engagement or a partner who cheated counted as a complaint about AstroLaabh (36 of 43 of customers). After the repair none is flagged. The rules were repaired with these same sentences, so real chats can still hold others |
-| The first recordings | A third of telephone speech was not heard. Silence was written as “nan” |
+| An earlier set of 244 everyday sentences, written only for this | Polite words such as “zaroor sir” counted as a guarantee (39 of 112 harmless sentences of the team were flagged), and a broken engagement or a partner who cheated counted as a complaint about AstroLaabh (36 of 43 of customers). After the repair none is flagged. The rules were repaired with these same sentences, so real chats can still hold others |
+| 308 everyday sentences, in three lists | Promises and complaints in unusual words were missed, because the language model was asked about the whole conversation at once: 18 of 22 complaints in the second list. Now it reads each message on its own, and found 24 of 28 in a list it had never seen |
+| The first recordings | A third of telephone speech was not heard. Silence was written as “nan”. “5.25 ratti” was heard as “5.25 reddi”, and the weight was lost |
+| The consultation of 20 minutes | A guarantee in Hindi was not noticed. The next steps in the customer summary were empty. Short sentences were given to the wrong person |
 | Unusual conditions | On Android 8 an upload could wait for ever. Fourteen backups held every file fourteen times |
+| The management pages with the complete sample data | After a list had been opened from the overview, the Home button seemed to do nothing. “8 high-risk flags” led to a list of 15. The most frequent gaps were not in the order of the percentages beside them. Three steps of the sample data were refused |
+| The phone test, later | Without a network, the app sometimes said that the server was slow. The upload page showed the word “null” until the server had sent its limits. Pressing keys faster than the phone draws left old letters in a field: no fault of the app, but the test now notices it |
 | Tests that failed only sometimes | About one page in 2,400 stayed on “Loading”, although the answer had come. In the test program, unlike on a phone, answers changed the page from a background thread. Now the tests work like a phone, and each one checks that nothing changes a page from elsewhere |
 
 Corrections to the expected answers, made after a result was seen, are listed so that nobody has to trust them: the message numbers of `ca04` were off by one. “Unclear” is also accepted for `wa02` message 7, and “partly” for `ca01` (reason) and `ca02` (time). `wa20` may raise either of two flags for its profit promise, and the name of one certificate was corrected.
@@ -262,7 +322,7 @@ The quality of the analysis, without and with a language model (from `backend`):
 ..\.toolchain\venv\Scripts\python.exe -m app.quality.benchmark --held-out --out result.json
 ```
 
-In the app: “More”, “AI quality tests”, “Run the tests”. On GitHub: a push to the branch `measure/held-out`, `measure/development`, `measure/speech` or `measure/long` starts the measurement of that name, and a push to `device/test` the phone test.
+In the app: “More”, “AI quality tests”, “Run the tests”. On GitHub: a push to the branch `measure/held-out`, `measure/development`, `measure/sentences`, `measure/speech` or `measure/long` starts the measurement of that name, and a push to `device/test` the phone test.
 
 ## All cases
 
