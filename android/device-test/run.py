@@ -1204,12 +1204,23 @@ def trouble(a: App) -> None:
                     raise Missing("With the network back, “Try again” did not load the page")
                 time.sleep(3)
             note.append("with the network back, “Try again” loads the page")
+            opened = p.connections()
             p.network(False)
             time.sleep(3)
-            p.swipe(down=False, share=0.6)  # pulls the page down, which loads it again. Only once: a second try would hide that the first one waits
-            pulled = time.monotonic()
-            note.append(p.wait(UNREACHABLE, 20).text)
-            note.append(f"{time.monotonic() - pulled:.0f} s after the page was pulled down")
+            left = p.connections()
+            note.append(f"open connections before the loss: {len(opened)}, after it: {len(left)}")
+            if left:
+                raise Missing(f"The app still waits on a connection whose network is gone: {left[0]}")
+            for pulled in (1, 2, 3):  # as a person does when a gesture was too short
+                p.pull()
+                started = time.monotonic()
+                try:
+                    note.append(p.wait(UNREACHABLE, 15).text)
+                    note.append(f"{time.monotonic() - started:.0f} s after pull {pulled}")
+                    break
+                except Missing:
+                    if pulled == 3:
+                        raise
             note.append("still there: " + p.wait(document, 10).text)
         except Missing:
             p.network(True)

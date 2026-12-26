@@ -200,13 +200,21 @@ class Phone:
         self.touch(node, hold)
         return node
 
-    def swipe(self, down: bool = True, nodes: list[Node] | None = None, share: float = 0.42) -> None:
+    def swipe(self, down: bool = True, nodes: list[Node] | None = None, share: float = 0.42, ms: int = 650) -> None:
         """Moves the longest list on the screen by less than its height, slowly enough that it does not run on."""
         nodes = nodes or self.screen()
         lists = sorted((n for n in nodes if "scrollable" in n.flags and n.box[3] - n.box[1] > 200), key=lambda n: n.box[3] - n.box[1])
         left, top, right, bottom = lists[-1].box if lists else (0, nodes[0].box[1], nodes[0].box[2], nodes[0].box[3])
         x, high, low = left + (right - left) * 9 // 10, top + int((bottom - top) * (0.5 - share / 2)), top + int((bottom - top) * (0.5 + share / 2))
-        self.shell(f"input swipe {x} {low if down else high} {x} {high if down else low} 650")
+        self.shell(f"input swipe {x} {low if down else high} {x} {high if down else low} {ms}")
+
+    def pull(self) -> None:
+        """Pulls a page down, which loads it again. Slowly: Android's tool waits for the app after every step, and a busy app would get too short a gesture."""
+        self.swipe(down=False, share=0.6, ms=1800)
+
+    def connections(self) -> list[str]:
+        """The connections to the test server that are open on the phone."""
+        return [" → ".join(line.split()[-2:]) for line in self.shell("ss -tn 2>/dev/null | grep ESTAB | grep 8443").splitlines()]
 
     @staticmethod
     def _sign(nodes: list[Node]) -> list:
