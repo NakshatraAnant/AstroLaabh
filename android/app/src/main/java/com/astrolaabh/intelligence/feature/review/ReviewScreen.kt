@@ -175,7 +175,7 @@ private fun WhoIsWho(c: Conversation, value: Messages) {
             }
         }
     }
-    if (picking) PickSheet("Team member", staff.value?.items.orEmpty(), { it.name }, { picking = false }, { listed(it.kind.capital(), it.team) }) { staffId = it?.id; staffName = it?.name; picking = false }
+    if (picking) PickSheet("Team member", staff, staff.value?.items.orEmpty(), { it.name }, { picking = false }, { listed(it.kind.capital(), it.team) }) { staffId = it?.id; staffName = it?.name; picking = false }
 }
 
 @Composable

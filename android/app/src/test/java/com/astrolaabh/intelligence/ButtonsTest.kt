@@ -31,7 +31,7 @@ class ButtonsTest(private val name: String) : AppTest() {
     private val buttons = hasClickAction()
 
     /** All that a person could notice, except the parts that move by themselves. */
-    private fun visible() = nodes().map { n ->
+    private fun noticeable() = nodes().map { n ->
         val c = n.config
         listOf(c.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }, c.getOrNull(SemanticsProperties.EditableText)?.text, c.getOrNull(SemanticsProperties.ContentDescription)?.joinToString(), c.getOrNull(SemanticsProperties.Selected), c.getOrNull(SemanticsProperties.ToggleableState))
     }
@@ -45,7 +45,7 @@ class ButtonsTest(private val name: String) : AppTest() {
 
     /** Presses this button and says whether anything came of it. Its number in the list would not do: it changes when a part of the page arrives late. */
     private fun press(node: SemanticsNode): Boolean {
-        val before = visible()
+        val before = noticeable()
         val asked = server.asked.size
         val outside = shadowOf(app)
         while (outside.nextStartedActivity != null) continue
@@ -53,7 +53,7 @@ class ButtonsTest(private val name: String) : AppTest() {
         try { button.performScrollTo() } catch (_: AssertionError) { /* not in a row that scrolls sideways */ }
         button.performClick()
         rule.waitForIdle()
-        val happened = { server.asked.size > asked || outside.peekNextStartedActivity() != null || visible() != before }
+        val happened = { server.asked.size > asked || outside.peekNextStartedActivity() != null || noticeable() != before }
         return within(1_500) { happened() }
     }
 
