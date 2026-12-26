@@ -80,12 +80,12 @@ Made-up recordings with computer voices, in Hinglish, Hindi and English. Measure
 
 | Criterion | PP-OCRv5 mobile |
 |---|---|
-| Wrong characters, 16 pictures used in development | 1.25% |
+| Wrong characters, 16 pictures used in development | 0.95% |
 | Wrong characters, 6 unseen pictures | 0.2% |
 | Messages found in readable unseen pictures | 20 of 20 |
 | Side (who wrote it) and time | 20 of 20 |
 | Pictures too blurred to read | refused, not guessed |
-| Time per picture | 3 to 4 s on the development PC |
+| Time per picture | about 1 s on 4 processors, 3 to 5 s on the development PC |
 
 **Decision.** It is accurate on screenshots, small, and reads Devanagari. The pictures were drawn by a program that imitates WhatsApp. Photos of a screen or unusual colour themes will be harder.
 

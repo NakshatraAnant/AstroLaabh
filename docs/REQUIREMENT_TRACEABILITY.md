@@ -129,7 +129,7 @@ Every requirement of the AstroLaabh assignment (PDF) and of the owner's build br
 | Actual end-to-end tests | ✔ | phone: nine runs on three Android versions |
 | Failure handling | ✔ | phone: trouble; `test_worker.py` |
 | Documentation | ✔ | [README](../README.md) lists all documents |
-| Reproducible build | ✔ | Fixed versions and checksums for packages, models and containers |
+| Reproducible build | ✔ | Fixed versions and checksums for packages, models and containers. The README is followed on a new Windows computer at every change |
 | Complete source code | ✔ | This repository |
 | Cost estimation | ✔ | [COST_ESTIMATION.md](COST_ESTIMATION.md) |
 | Final handover | ✔ | [HANDOVER_CHECKLIST.md](HANDOVER_CHECKLIST.md) |

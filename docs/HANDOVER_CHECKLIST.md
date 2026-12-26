@@ -13,6 +13,7 @@ The acceptance criteria of the brief, each with its evidence, are in [REQUIREMEN
 | Database with its changes | `backend/migrations`, [DATABASE_ARCHITECTURE.md](DATABASE_ARCHITECTURE.md) | `prepare` runs them at every start |
 | AI models with fixed versions and licences | `models/manifest.json`, [audit](LICENSE_AND_DEPENDENCY_AUDIT.md) | Downloaded during setup, each compared with its checksum |
 | Installation for a server | `deploy/` | `bash deploy/check.sh` on any computer with Docker |
+| Installation on a Windows PC, for trying it out | `scripts/` | `scripts\check.ps1` in a fresh copy of the project |
 | Sample data with expected answers | `datasets/` | [datasets/README.md](../datasets/README.md) |
 | Measured results, and reports of the samples | `docs/results/`, `docs/samples/` | [TESTING_REPORT.md](TESTING_REPORT.md) |
 | Presentation, 20 slides | [AstroLaabh-Intelligence-Presentation.pdf](AstroLaabh-Intelligence-Presentation.pdf) | Every figure in it is also in the documents |

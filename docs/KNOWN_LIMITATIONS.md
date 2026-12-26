@@ -62,6 +62,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 
 - The texts of the app are in English only. Conversations can be in Hindi or Hinglish.
 - It needs a connection. There is no offline reading. If a connection dies without Android noticing it, for example in a lift, a page can wait up to a minute before it says so.
+- If the connection breaks at the very moment of saving, the app cannot know whether it still arrived. A new task, team member, rubric draft or added message can then exist twice after a second attempt. Uploads, changed texts and approvals are protected against this.
 - Filters on the overview, such as a team, change its numbers. The lists behind the numbers show everything, and the page says so.
 - Android 8 or newer. There is no iPhone version.
 - It was tested on Android emulators and not on a physical phone.

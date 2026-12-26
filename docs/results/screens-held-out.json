@@ -1,4 +1,5 @@
 {
+ "about": "First and only unbiased measurement of the six drawn screenshots that were made after the reader was finished. 25 December 2026, saved with commit ea21d44, on the development PC (Windows 11, 8 GB). Measured again on 26 December 2026, commit 029de5d, on GitHub's computers (4 processors, no graphics card): the same result, and 0.6 seconds per picture.",
  "summary": {
   "pictures": 6,
   "messages": 24,

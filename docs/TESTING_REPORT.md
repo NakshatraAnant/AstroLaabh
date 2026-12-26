@@ -19,7 +19,8 @@ What was tested, how, with which result, and what was not tested. All figures co
 | Place | What ran there |
 |---|---|
 | GitHub's computers: Linux, 4 processors, 16 GB, no graphics card | All automatic tests at every change, all measurements below, the containers, and the app on Android emulators |
-| The development PC: Windows 11, 8 GB, no graphics card | The same tests while building, and the Windows scripts |
+| GitHub's computers: Windows, 4 processors, 16 GB | The steps of the README on a computer that has nothing of this project |
+| The development PC: Windows 11, 8 GB, no graphics card | The same tests while building |
 | Android emulators with Android 16, 9 and 8 | The signed app, used step by step like a person would |
 
 No physical phone was used.
@@ -185,9 +186,9 @@ Pictures drawn like WhatsApp chats, with known text.
 |---|---|---|
 | Messages found | 20 of 24 | 79 of 85 |
 | Missing | 4, all in one blurred picture, which is refused | 6, all in one blurred picture, which is refused |
-| Wrong characters in what was read | 0.19% (2 of 1,032) | 1.25% |
-| Right side and right time | 20 of 20 each | 79 and 77 of 79 |
-| Seconds per picture | 2.6 | 4.0 |
+| Wrong characters in what was read | 0.19% (2 of 1,032) | 0.95% |
+| Right side and right time | 20 of 20 each | 79 and 78 of 79. The last one is cut off above its time |
+| Seconds per picture, on 4 processors | 0.6 | 0.8 |
 
 One extra message appeared in `hs06`, where the first message is cut off at the top. A scanned page of a guide gave 11 of 11 facts and a warning that it was read by text recognition.
 
@@ -199,7 +200,7 @@ Exported chats: all 16 combinations of date order, clock, brackets, languages an
 
 A program uses the signed app like a person: it touches, types, takes pictures and compares the result with what the server knows.
 
-**193 of 193 steps passed**, version `77cfc0a`. The app is the file in `release/`, signed and not changed for the test.
+**193 of 193 steps passed**, with the app of version `08fae6f` and the server of version `a6b90f8`. The app is the file in `release/`, signed and not changed for the test.
 
 | Android | What was done | Steps |
 |---|---|---|
@@ -213,33 +214,40 @@ A program uses the signed app like a person: it touches, types, takes pictures a
 | 9 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
 | 8 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
 
-Earlier runs did not go so well. The first complete one passed 131 of 152 steps: the app could not read three kinds of answers, and the test program had mistakes of its own. The next one passed 163 of 175: the test program pressed keys faster than the slow emulator could draw, so old text stayed in a field. The last but one passed 192 of 193: with the network gone, the app blamed a slow server. All of this is repaired. [WALKTHROUGH.md](WALKTHROUGH.md) shows the pictures of the last run.
+Earlier runs did not go so well. The first complete one passed 131 of 152 steps: the app could not read three kinds of answers, and the test program had mistakes of its own. The next one passed 163 of 175: the test program pressed keys faster than the slow emulator could draw, so old text stayed in a field. Two later ones passed 192 of 193: once the app blamed a slow server although the network was gone, and once the test program looked for a line that was out of view.
+
+After that, the step without a network failed now and then. The cause was measured: when mobile data goes, Android can leave the old connection open, and the app waited on it. With the earlier app the message came only after 63 seconds, with the delivered one after 2 seconds in all 24 attempts. A first repair passed its own tests but not the phone test, because Android still named the lost network as the active one. The step now creates this case every time and looks at the phone's connections.
+
+Three failures lay outside the app. A new emulator did not answer for a minute. A simulated gesture was too short, because the emulator was busy. And the file manager came back when a chat was shared: the test program had pressed so low on the screen that Android took it for the gesture that leads home. The test program now does all three better. [WALKTHROUGH.md](WALKTHROUGH.md) shows the pictures of the last run.
 
 ### Without a phone
 
-96 tests run at every change. The most important ones:
+107 tests run at every change. The most important ones:
 
-- **Every button was pressed.** 1,368 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
+- **Every button was pressed.** 1,380 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
 - **The app and the server understand each other.** 165 answers of the real server, from 83 functions, are recorded. The app has to read all of them, and may only send what the server accepts.
 - **Every page opens in light and dark, with the largest text, and with almost nothing in it.** For the last one, everything is empty that was ever empty in an answer. With large text, no word may be cut off.
+- **Every page says when loading again has failed**, where a person sees it, and keeps what it showed.
 - Uploads: 4 MB parts, a break in the middle, a server that forgets, a full disk, the end of the app.
 - Text stands out clearly from its background: at least 5.2 to 1 in light, 6.1 to 1 in dark.
 - Android's own code checker reports no problem.
 
 ## The server
 
-1,220 automatic tests with a real database.
+1,224 automatic tests with a real database.
 
 | Area | What is tested, for example |
 |---|---|
-| Rules, scoring and wording of reports (986) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
+| Rules, scoring and wording of reports (987) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
 | Reading recordings (83) | Formats, two channels, silence, broken files, speakers, marking unclear passages, misheard weights |
 | Uploads (32) | Wrong or disguised types, oversized files, pictures and archives that explode when opened, viruses, a scanner that does not answer, continuing after a break |
 | Conversations and consultations (40) | From the upload to the approved PDF, corrections, versions, refused approvals |
 | Rights and sign-in (27) | Each role sees only what it may, lockout, stolen refresh tokens, blocked accounts, audit history that cannot be changed |
-| Knowledge, Google Meet, analytics, background work, backup, app contract (52) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
+| Knowledge, Google Meet, analytics, background work, backup, app contract, package lists (55) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
 
 **In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat and a consultation with the large model (one to one and a half minutes each), restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
+
+**On a Windows computer that has nothing of this project** (`scripts\check.ps1`): the steps of the README, one after the other. Set up, start, analyse samples, read the reports, back up, stop, start again. In a short form without AI models this runs at every change. The complete form passed with version `91ee22c`, and so did 1,224 server tests there.
 
 **When something fails:** a worker that is killed in the middle of a job is replaced after three minutes, and the job starts again. A failed job is tried three times. If the language model is missing or does not start, the analysis stops with a clear message, instead of giving a weaker result that nobody notices. Fixed rules alone are a setting, and every report made with it says so. After a break the app continues an upload where it stopped.
 
@@ -252,7 +260,7 @@ On 4 processors without a graphics card:
 | Step | Large model | Small model |
 |---|---|---|
 | One conversation, middle / longest | 51 s / 192 s | 20 s / 34 s |
-| One screenshot | 3 to 5 s | the same |
+| One screenshot | about 1 s | the same |
 | Transcript, short recordings | 0.4 to 0.7 of their length | about 0.15 |
 | Transcript, 20 minutes | 6 to 14 minutes | 2 to 3 minutes |
 | Transcript, 59 minutes | 17 to 37 minutes | 7 to 8 minutes |
@@ -282,10 +290,13 @@ A selection. Each one now has a test.
 | 308 everyday sentences, in three lists | Promises and complaints in unusual words were missed, because the language model was asked about the whole conversation at once: 18 of 22 complaints in the second list. Now it reads each message on its own, and found 24 of 28 in a list it had never seen |
 | The first recordings | A third of telephone speech was not heard. Silence was written as “nan”. “5.25 ratti” was heard as “5.25 reddi”, and the weight was lost |
 | The consultation of 20 minutes | A guarantee in Hindi was not noticed. The next steps in the customer summary were empty. Short sentences were given to the wrong person |
+| A look at the pictures of the phone test | In a screenshot, the ticks behind a time were read as “1 W”. The time was not recognised and stayed in the text of the message |
+| Following the README on a new Windows computer | The setup did not install the database. Nobody could notice on the PC where the product was made, because more was installed there |
+| Looking into a step of the phone test that failed now and then | With mobile data gone, a page could wait a whole minute before it said so. The search showed more: on 17 pages nobody could see that loading again had failed, employees were told “Nothing is assigned to you” although the answer had not come, and “Try again” completed only half of one page |
 | Unusual conditions | On Android 8 an upload could wait for ever. Fourteen backups held every file fourteen times |
 | The management pages with the complete sample data | After a list had been opened from the overview, the Home button seemed to do nothing. “8 high-risk flags” led to a list of 15. The most frequent gaps were not in the order of the percentages beside them. Three steps of the sample data were refused |
 | The phone test, later | Without a network, the app sometimes said that the server was slow. The upload page showed the word “null” until the server had sent its limits. Pressing keys faster than the phone draws left old letters in a field: no fault of the app, but the test now notices it |
-| Tests that failed only sometimes | About one page in 2,400 stayed on “Loading”, although the answer had come. In the test program, unlike on a phone, answers changed the page from a background thread. Now the tests work like a phone, and each one checks that nothing changes a page from elsewhere |
+| Tests that failed only sometimes | The filter of the overview moved while it was open: the teams came later, and a button came with the first choice. The test program had a mistake as well. It remembered a button by its number in the list, and pressed another one after a row had been added. Besides, about one page in 2,400 stayed on “Loading”, although the answer had come. In the test program, unlike on a phone, answers changed the page from a background thread. Now the tests work like a phone, and each one checks that nothing changes a page from elsewhere |
 
 Corrections to the expected answers, made after a result was seen, are listed so that nobody has to trust them: the message numbers of `ca04` were off by one. “Unclear” is also accepted for `wa02` message 7, and “partly” for `ca01` (reason) and `ca02` (time). `wa20` may raise either of two flags for its profit promise, and the name of one certificate was corrected.
 
@@ -322,7 +333,7 @@ The quality of the analysis, without and with a language model (from `backend`):
 ..\.toolchain\venv\Scripts\python.exe -m app.quality.benchmark --held-out --out result.json
 ```
 
-In the app: “More”, “AI quality tests”, “Run the tests”. On GitHub: a push to the branch `measure/held-out`, `measure/development`, `measure/sentences`, `measure/speech` or `measure/long` starts the measurement of that name, and a push to `device/test` the phone test.
+In the app: “More”, “AI quality tests”, “Run the tests”. On GitHub: a push to the branch `measure/held-out`, `measure/development`, `measure/sentences`, `measure/screens`, `measure/speech` or `measure/long` starts the measurement of that name, a push to `device/test` the phone test, and a push to `windows/readme` the complete test on a Windows computer.
 
 ## All cases
 
