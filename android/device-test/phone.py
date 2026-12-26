@@ -69,6 +69,7 @@ class Phone:
         self.program = adb or shutil.which("adb") or next((str(p) for p in (local / "adb.exe", local / "adb") if p.exists()), "adb")
         self.chosen = ["-s", serial] if serial else []
         self.interruptions: list[str] = []  # windows of the system that got in the way, for the report
+        self.notes: list[str] = []  # what the report of the current step has to mention
         self.level = int(self.shell("getprop ro.build.version.sdk"))
         self.about = f"{self.shell('getprop ro.product.manufacturer')} {self.shell('getprop ro.product.model')}, Android {self.shell('getprop ro.build.version.release')} (API {self.level})"
         self.emulator = self.shell("getprop ro.kernel.qemu") == "1" or self.shell("getprop ro.boot.qemu") == "1"
@@ -281,7 +282,22 @@ class Phone:
         raise Missing(f"The field “{label}” was not found below “{below}”")
 
     def typed(self, label: str, text: str, clear: bool = True, secret: bool = False, end: bool = False, below: str | None = None) -> None:
-        """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb."""
+        """Types into the field with this label and checks that the text has arrived. Only plain Latin letters can be typed through adb.
+
+        A text field counts several moves of the cursor between two pictures as one. These keys come faster than any person could press them, and a
+        slow phone draws seldom, so a part of the old text can stay. Then the field is filled once more, and the report says so."""
+        wanted = " ".join(text.split())
+        for _ in range(3):
+            shown = self._fill(label, text, clear, end, below)
+            if len(shown) == len(text) if secret else shown == wanted if clear else shown.endswith(wanted) if end else wanted in shown:
+                return
+            if not clear:
+                break
+            self.notes.append(f"“{label}” was filled again: it held {len(shown)} characters instead of {len(text)}")
+        raise Missing(f"The field “{label}” holds {len(shown)} characters instead of {len(text)}" if secret else f"The field “{label}” shows “{shown}” instead of “{text}”")
+
+    def _fill(self, label: str, text: str, clear: bool, end: bool, below: str | None) -> str:
+        """Types once, and returns what the field shows afterwards."""
         field = self.field(label, below)
         if end:  # the cursor goes where the finger is
             self.shell(f"input tap {field.box[2] - 24} {field.box[3] - 24}")
@@ -291,20 +307,17 @@ class Phone:
             self.wait_keyboard(label)
         else:
             self.wait_focus(label)
-        if end or (clear and field.text):
-            self.shell("input keyevent " + " ".join(["20"] * 12) + " 123")  # to the end of the last line
-        if clear and field.text:
-            self.shell("input keyevent " + " ".join(["67"] * (len(field.text) + 2)))
+        if clear and field.text and self.level >= 31:
+            self.shell("input keycombination 113 29; sleep 0.5; input keyevent 67")  # Ctrl+A marks everything, then it is deleted
+        elif end or (clear and field.text):
+            self.shell(f"for i in {' '.join(map(str, range(6 if end else 12)))}; do input keyevent 20; done; input keyevent 123")  # line by line to the end of the last one
+            if clear:
+                self.shell("input keyevent " + " ".join(["67"] * (len(field.text) + 2)))
         for at in range(0, len(text), 60):  # long lines get lost on slow phones
             self.shell("input text " + shlex.quote(text[at:at + 60].replace(" ", "%s")))
         self.hide_keyboard()
         self.leave_field()
-        shown = (self.field(label, below) if below else self.wait(label, field=True)).text
-        if secret:
-            if len(shown) != len(text):
-                raise Missing(f"The field “{label}” holds {len(shown)} characters instead of {len(text)}")
-        elif (" ".join(text.split()) != shown) if clear else not shown.endswith(" ".join(text.split())) if end else (" ".join(text.split()) not in shown):
-            raise Missing(f"The field “{label}” shows “{shown}” instead of “{text}”")
+        return (self.field(label, below) if below else self.wait(label, field=True)).text
 
     def wait_focus(self, label: str) -> None:
         end = time.monotonic() + 8
@@ -425,6 +438,8 @@ class Journal:
                 raise
         finally:
             row["seconds"] = round(time.monotonic() - started, 1)
+            row["notes"] += self.phone.notes
+            self.phone.notes = []
             try:
                 self.phone.picture(self.folder / row["picture"])
             except Exception as e:  # noqa: BLE001 - a missing picture must not hide the result
