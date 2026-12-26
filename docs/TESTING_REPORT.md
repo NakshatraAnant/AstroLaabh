@@ -241,7 +241,7 @@ Earlier runs did not go so well. The first complete one passed 131 of 152 steps:
 
 **In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat and a consultation with the large model (one to one and a half minutes each), restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
 
-**When something fails:** a worker that is killed in the middle of a job is replaced after three minutes, and the job starts again. A failed job is tried three times. Without a language model the analysis goes on with fixed rules, and the report says so. After a break the app continues an upload where it stopped.
+**When something fails:** a worker that is killed in the middle of a job is replaced after three minutes, and the job starts again. A failed job is tried three times. If the language model is missing or does not start, the analysis stops with a clear message, instead of giving a weaker result that nobody notices. Fixed rules alone are a setting, and every report made with it says so. After a break the app continues an upload where it stopped.
 
 **Packages with known security problems:** one, in a function that is not used (Pillow, ImageMath). See [licences and dependencies](LICENSE_AND_DEPENDENCY_AUDIT.md).
 

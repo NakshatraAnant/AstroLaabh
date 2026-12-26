@@ -169,6 +169,8 @@ The text detector for screenshots, PP-OCRv6 small, comes with the package `rapid
 |---|---|---|---|
 | llama.cpp | b13691 | MIT | Runs the language model |
 | PostgreSQL | 16 | PostgreSQL Licence | Database |
+| `pixeltable-pgserver` with `fasteners`, `platformdirs`, `psutil` | 0.7.2 | Apache-2.0, MIT, BSD-3-Clause | Brings PostgreSQL to a Windows PC without Docker, and to the tests. Not on a server with containers |
+| Microsoft Visual C++ runtime | 14 | Microsoft's terms | The AI parts need it on Windows. It is not included, most PCs have it already |
 | Caddy | 2 | Apache-2.0 | HTTPS in the container setup |
 | ClamAV | stable | GPL-2.0, a separate program that is only spoken to over the network | Optional virus scanner |
 | Python | 3.12 | PSF | Server |
@@ -189,7 +191,7 @@ These are never installed on a production server and are not part of the app.
 |---|---|---|
 | Kokoro-82M voices | Apache-2.0 | Reads the made-up test conversations aloud |
 | espeak-ng through `espeakng-loader` | GPL-3.0 | Pronunciation for these test voices |
-| pytest, Ruff, pip-audit, pixeltable-pgserver, Robolectric, JUnit, MockWebServer | MIT, Apache-2.0, EPL-1.0 and others | Tests and checks |
+| pytest, Ruff, pip-audit, Robolectric, JUnit, MockWebServer | MIT, Apache-2.0, EPL-1.0 and others | Tests and checks |
 
 ## Known security problems
 

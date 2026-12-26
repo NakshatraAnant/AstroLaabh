@@ -38,7 +38,7 @@ No fee is due per message, per minute or per user, because no outside AI service
 
 | Work of the server | Measured on 4 processors |
 |---|---|
-| Read a screenshot | 5 seconds |
+| Read a screenshot | 5 seconds, on the safe side (measured: about 1) |
 | Analyse a chat, large language model | 51 seconds |
 | Transcribe, large speech model | 0.6 of the recording's length (measured: 0.3 to 0.7) |
 | Transcribe, small speech model | 0.1 of the length (measured: 0.1 to 0.2) |

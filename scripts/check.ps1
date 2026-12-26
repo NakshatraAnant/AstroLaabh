@@ -16,9 +16,11 @@ function Invoke-Step([string]$Title, [string]$Call) {
     $log = Join-Path $Out ('{0:00}-{1}.log' -f $script:number, ($Title -replace '[^A-Za-z0-9]+', '-').ToLower())
     Write-Host "`n== $Title`n   > $Call"
     $clock = [Diagnostics.Stopwatch]::StartNew()
-    # Into a file and not through a pipe: the server that a step starts would keep the pipe open, and this script would wait for ever
-    & cmd.exe /d /c "$Call > ""$log"" 2>&1"
-    $code = $LASTEXITCODE
+    # Into a file, and started without a pipe: the server that a step starts would keep a pipe open, and this script would wait for ever
+    $process = Start-Process cmd.exe -ArgumentList "/d /c ""$Call > ""$log"" 2>&1""" -WorkingDirectory $Root -NoNewWindow -PassThru
+    $null = $process.Handle  # without this, Windows PowerShell forgets the exit code
+    $process.WaitForExit()
+    $code = $process.ExitCode
     $text = @(Get-Content -LiteralPath $log -Encoding UTF8)
     $text | Select-Object -Last 25 | ForEach-Object { Write-Host "   $_" }
     Write-Host ('   took {0:N0} s' -f $clock.Elapsed.TotalSeconds)
@@ -38,6 +40,7 @@ function Test-Reports([string]$Title, [string]$Folder) {
 }
 
 $env:PYTHONUTF8 = '1'
+if ($SkipModels) { $env:ASTRO_LANGUAGE_MODEL = 'false' }  # otherwise the analysis stops and says that the model is missing
 Push-Location $Root
 try {
     Invoke-Step 'Set up' "$shell scripts\setup\setup-backend.ps1$(if ($SkipModels) { ' -SkipModels' })" | Out-Null

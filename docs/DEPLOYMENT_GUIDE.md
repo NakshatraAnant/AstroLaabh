@@ -98,9 +98,9 @@ The test server answers on port 8443, so enter an address such as `192.168.1.20:
 
 If a start stops with “address already in use”, another program uses the port: 80 or 443 for the real server, 8443 for the test server. `sudo ss -ltnp` shows which one.
 
-## 4. Development on Windows
+## 4. On a Windows PC
 
-No administrator rights are needed. Everything is installed inside the project folder.
+For trying it out and for development. No administrator rights are needed, and everything is installed inside the project folder. The only thing the PC must have already is Microsoft's Visual C++ runtime, which most PCs have. If it is missing, the setup stops at once and names [the download](https://aka.ms/vc14/vc_redist.x64.exe).
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\setup\setup-backend.ps1
@@ -111,6 +111,8 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Demo
 ```
 
 The start script prints the address for the app and the certificate code. The passwords of the demo accounts are in `.runtime\first-logins.txt`. Phones must be in the same network, and Windows may ask once whether Python may accept connections. `scripts\stop.ps1` stops everything.
+
+`scripts\check.ps1` does all of this in a fresh copy of the project, analyses samples, makes a backup, and starts everything a second time.
 
 ## 5. The Android app
 

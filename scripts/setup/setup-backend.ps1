@@ -2,7 +2,7 @@
   Installs Python, PostgreSQL, the backend's packages, llama.cpp and the AI models into this folder.
   Usage: powershell -ExecutionPolicy Bypass -File scripts\setup\setup-backend.ps1 [-SkipModels] [-Dev]
 
-    -SkipModels  no AI models: exported chats are then judged by fixed rules only, pictures and recordings cannot be read
+    -SkipModels  no AI models. Pictures and recordings cannot be read then, and exported chats only with fixed rules: set ASTRO_LANGUAGE_MODEL=false
     -Dev         also what the tests need
 #>
 param([switch]$SkipModels, [switch]$Dev)
