@@ -647,6 +647,23 @@ def test_an_emoji_in_a_picture_is_pointed_out():
     assert not bubble(lambda i: cv2.putText(i, "Kabir Mehta", (20, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (40, 90, 220), 1))
 
 
+def test_ticks_behind_the_time_do_not_hide_it():
+    """Every message sent from the phone has ticks behind its time. Text recognition takes them for letters or strokes."""
+    from app.services import whatsapp_screenshot as shots
+    from app.services.ocr import TextLine
+
+    def read(last: str) -> tuple[str, str | None]:
+        lines = [TextLine(10, 10, 390, 32, "May I know if an astrologer", 0.99), TextLine(10, 40, 390, 62, last, 0.98)]
+        item = shots._message(shots.Bubble(0, 0, 400, 72, lines, side="right"), 0, None)
+        return item.text.removeprefix("May I know if an astrologer").strip(), item.time_text
+
+    for ticks in ("", " W", " 1 W", " W 1", " //", " V/", " I/", " ✓✓", " 1 1 W", " |/"):
+        assert read(f"has suggested the weight? 10:04 am{ticks}") == ("has suggested the weight?", "10:04 AM"), ticks
+    assert read("will you come at 5:30 pm ok") == ("will you come at 5:30 pm ok", None)
+    assert read("the shop opens at 10:30 am 7") == ("the shop opens at 10:30 am 7", None)
+    assert read("the ratio is 10:04 1") == ("the ratio is 10:04 1", None)
+
+
 # ---------------------------------------------------------------- what the first long consultation showed
 
 def test_an_observation_names_the_stone_it_means():

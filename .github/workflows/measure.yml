@@ -4,6 +4,7 @@
 #   git push -f origin HEAD:measure/speech          only the recordings, of both kinds
 #   git push -f origin HEAD:measure/long            a consultation of realistic length, and a recording at the length limit
 #   git push -f origin HEAD:measure/sentences       only single everyday sentences, which are part of development too
+#   git push -f origin HEAD:measure/screens         only the screenshots, of both kinds
 # The results are on the branch of the same name, results/ instead of measure/.
 name: Measure the AI
 
@@ -30,7 +31,7 @@ defaults:
 jobs:
   conversations:
     name: Conversations, ${{ matrix.model }}, part ${{ matrix.part }}
-    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') }}
+    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') && !contains(github.ref_name, 'screens') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -57,7 +58,7 @@ jobs:
 
   references:
     name: Statements and references, ${{ matrix.model }}
-    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') }}
+    if: ${{ !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') && !contains(github.ref_name, 'screens') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
@@ -108,9 +109,31 @@ jobs:
         if: always()
         with: {name: "sentences-${{ matrix.model }}-${{ matrix.part }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
 
+  screens:
+    name: Screenshots
+    if: ${{ contains(github.ref_name, 'screens') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: ./.github/actions/server
+        with:
+          database: "false"
+          models: ocr-devanagari ocr-english
+      - name: Read the pictures whose messages are known
+        working-directory: backend
+        run: |
+          out="$RUNNER_TEMP/out"; mkdir -p "$out"
+          ../.toolchain/venv/bin/python -m app.quality.screen_eval --save "$out/screens-development.json" 2>&1 | tee "$out/screens-development.log"
+          ../.toolchain/venv/bin/python -m app.quality.screen_eval --held-out --save "$out/screens-held-out.json" 2>&1 | tee "$out/screens-held-out.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: screens, path: "${{ runner.temp }}/out", if-no-files-found: ignore, retention-days: 30}
+
   speech:
     name: Recordings, ${{ matrix.model }}
-    if: ${{ !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') }}
+    if: ${{ !contains(github.ref_name, 'long') && !contains(github.ref_name, 'sentences') && !contains(github.ref_name, 'screens') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -170,7 +193,7 @@ jobs:
 
   samples:
     name: Results of the samples
-    if: ${{ !contains(github.ref_name, 'held-out') && !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'sentences') }}
+    if: ${{ !contains(github.ref_name, 'held-out') && !contains(github.ref_name, 'speech') && !contains(github.ref_name, 'sentences') && !contains(github.ref_name, 'screens') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -199,7 +222,7 @@ jobs:
 
   results:
     name: Keep the results
-    needs: [conversations, references, sentences, speech, long, samples]
+    needs: [conversations, references, sentences, screens, speech, long, samples]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -209,4 +232,4 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: {persist-credentials: false}
       - uses: ./.github/actions/results
-        with: {name: "${{ contains(github.ref_name, 'sentences') && 'sentences' || contains(github.ref_name, 'long') && 'long' || contains(github.ref_name, 'speech') && 'speech' || contains(github.ref_name, 'held-out') && 'held-out' || 'development' }}", token: "${{ github.token }}"}
+        with: {name: "${{ contains(github.ref_name, 'sentences') && 'sentences' || contains(github.ref_name, 'screens') && 'screens' || contains(github.ref_name, 'long') && 'long' || contains(github.ref_name, 'speech') && 'speech' || contains(github.ref_name, 'held-out') && 'held-out' || 'development' }}", token: "${{ github.token }}"}

@@ -19,7 +19,8 @@ from .extraction import Extraction, ExtractionError, Item, mask_phone
 from .ocr import TextLine, sharpness
 
 LOW, UNREADABLE = 0.80, 0.50
-_CLOCK = re.compile(r"(?<!\d)(\d{1,2})\s?[:.;]\s?(\d{2})\s*([AaPp]\s?\.?\s?[Mm]\.?)?(?:\s*[^\w\s]{0,3}|\s*[vVwWJjIl/\\]{1,3})?\s*$")
+# The ticks behind the time are read as letters or strokes: "10:04 am W", "10:04 am 1 W". A number alone may belong to the message and is kept.
+_CLOCK = re.compile(r"(?<!\d)(\d{1,2})\s?[:.;]\s?(\d{2})\s*([AaPp]\s?\.?\s?[Mm]\.?)?(?:\s*[^\w\s]{0,3}|\s*[vVwWJjIl/\\]{1,3}|(?<=[Mm.])(?=[\s1]*[vVwWJjIl/\\|])(?:\s?[vVwWJjIl/\\|1]){1,4})?\s*$")
 _FAINT_CLOCK = re.compile(r"^\W*(\d{1,2})\s?[:.;,]?\s?([0-5]\d)\s*([AaPp])\s?\.?\s?(?:[Mm]|[Rr]?[Nn])\.?(?:\s*\S{0,3})?$")  # "1010 am", "10:09 an"
 _EDITED = re.compile(r"\bedited\s*$", re.IGNORECASE)
 _DAY = re.compile(r"^(?:today|yesterday|(?:mon|tues|wednes|thurs|fri|satur|sun)day|\d{1,2}[ /.-](?:\d{1,2}|[a-z]{3,9})[ /.,-]+\d{2,4}|[a-z]{3,9} \d{1,2},? \d{4})$", re.IGNORECASE)
