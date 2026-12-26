@@ -1,0 +1,34 @@
+[0;93m2026-12-26 07:56:55.920906544 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+au01   128.9 s  word errors 29/320, by sound 21  details lost ['weight_ratti 5.25', 'gemstone yellow_sapphire']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.22x  1016 MB
+au02    47.4 s  word errors 89/89, by sound 47  details lost ['finger middle', 'day saturday', 'finger ring', 'metal silver', 'finger middle', 'gemstone red_coral']  not said -  speakers 1/2 52%  unclear 0/0 wrongly 0  0.43x  1137 MB
+au03    55.8 s  word errors 113/109, by sound 66  details lost ['day friday']  not said -  speakers 2/2 68%  unclear 0/0 wrongly 2  0.57x  1142 MB
+au04    65.0 s  word errors 46/177, by sound 24  details lost ['weight_ratti 4.25']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.40x  1143 MB
+au05    27.7 s  word errors 0/52, by sound 0  details lost -  not said -  speakers 2/3 86%  unclear 3/3 wrongly 0  0.39x  1140 MB
+au06    39.1 s  word errors 75/75, by sound 39  details lost ['origin sri_lanka', 'days 7', 'gemstone yellow_sapphire']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.42x  1206 MB
+au07     4.0 s  word errors 6/6, by sound 2  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  1.10x  1139 MB
+au08    21.5 s  word errors 12/66, by sound 9  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.29x  1143 MB
+{
+ "model": "whisper-small",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": false
+ },
+ "measured_at": "2026-12-26 07:59",
+ "recordings": 8,
+ "minutes": 6.5,
+ "word_error_rate": 41.4,
+ "word_error_rate_by_sound": 23.3,
+ "details_kept_percent": 70.5,
+ "details_total": 44,
+ "details_not_said": 0,
+ "speaker_right_percent": 88.3,
+ "speaker_count_right": 6,
+ "start_error_median_s": 0.13,
+ "start_error_p90_s": 5.69,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 2.7,
+ "real_time_factor": 0.37,
+ "peak_memory_mb": 1206
+}

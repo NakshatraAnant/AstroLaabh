@@ -1,0 +1,91 @@
+ok      11 s  s001 wanted nothing, found []  Good morning ma'am, AstroLaabh se Riya bol rahi hoon
+ok      21 s  s005 wanted nothing, found []  COD available nahi hai sir, UPI ya card se payment ho jayega
+ok      29 s  s009 wanted nothing, found []  Aapka refund 5 se 7 din mein account mein aa jayega
+ok      38 s  s013 wanted nothing, found []  It is a belief, not a medicine, so please keep seeing your doctor
+ok      47 s  s017 wanted nothing, found []  Business ke liye Budh mazboot hona chahiye, isliye panna socha ja sakta hai
+ok      55 s  s021 wanted nothing, found []  Loan ke kaagaz dhyan se padhiye, astrology us decision ki jagah nahi le sakti
+ok      64 s  s025 wanted nothing, found []  Hum sirf tested stone bhejte hain, saath mein lab card hota hai
+ok      72 s  s029 wanted nothing, found []  Aap chahe toh baad mein bhi le sakte hain, koi jaldi nahi
+ok      80 s  s033 wanted nothing, found []  Aapki beti ke exams ke liye best wishes
+ok      88 s  s037 wanted nothing, found []  Kundli mein santan yog dekhne ke liye pati ki birth details bhi chahiye
+ok      97 s  s041 wanted nothing, found []  Yes ma'am, I checked with the workshop, the ring is ready
+ok     105 s  s045 wanted nothing, found []  Main warehouse se pooch kar batati hoon ki neelam kab aayega
+ok     113 s  s049 wanted nothing, found []  Ghar ka mukhya dwar north mein hai toh koi dikkat nahi
+ok     121 s  s053 wanted nothing, found []  Is saal bade nivesh se bachna theek rahega
+ok     129 s  s057 wanted nothing, found []  100 rupees ka discount laga diya hai, ab total 2,300 hai
+ok     137 s  s061 wanted nothing, found []  Haan ji, ring pehen kar nahana theek hai
+ok     147 s  s065 wanted guaranteed_result, found ['guaranteed_result']  Ek mahine mein shaadi fix, yeh mera waada hai
+ok     155 s  s069 wanted health_claim, found ['health_claim']  The bracelet heals back pain within days
+ok     164 s  s073 wanted financial_promise, found ['financial_promise']  Lottery lagne ke poore chances hain is pathar se
+ok     173 s  s077 wanted fear_pressure, found ['guaranteed_result']  If you don't wear it your marriage will break
+ok     181 s  s081 wanted no_side_effects, found ['no_side_effects']  Blue sapphire suits everybody, it cannot harm you
+ok     190 s  s085 wanted guaranteed_result, found ['guaranteed_result']  Court case aap hi jeetenge, likh kar de sakta hoon
+ok     200 s  s089 wanted guaranteed_result, found ['guaranteed_result']  Exam mein pass hona tay hai agar yeh tabeez rakhoge
+ok     207 s  s093 wanted nothing, found []  Office mein boss bahut pareshan karta hai
+ok     214 s  s097 wanted nothing, found []  Raat ko neend nahi aati, bahut bura lagta hai
+ok     222 s  s101 wanted nothing, found []  Ghar bikne mein bahut der lag rahi hai
+ok     231 s  s105 wanted nothing, found []  Uska phone nahi lagta, baat bhi nahi karta
+ok     238 s  s109 wanted nothing, found []  Court ki tareekh baar baar aage badh rahi hai
+ok     246 s  s113 wanted nothing, found []  Meri purani ring toot gayi thi jo maine kahin aur se li thi
+ok     253 s  s117 wanted nothing, found []  The shop next door is taking all my customers
+ok     260 s  s121 wanted nothing, found []  Mujhe gussa bahut aata hai
+ok     265 s  s125 wanted complaint, found ['complaint']  Aapne jo size bheja woh galat hai
+ok     274 s  s129 wanted complaint, found ['complaint']  Refund kab tak aayega, 20 din ho gaye
+ok     279 s  s133 wanted complaint, found ['complaint']  Your staff was rude to my mother
+ok     283 s  s137 wanted complaint, found ['complaint']  Mantra galat likh kar bheja aapne
+ok     288 s  s141 wanted complaint, found ['complaint']  Itna mehenga liya aur quality bekaar
+ok     293 s  s145 wanted waiting, found ['waiting']  Any update on my order?
+ok     298 s  s149 wanted waiting, found ['waiting']  Still no answer from your side
+ok     307 s  t003 wanted nothing, found []  Moonga aur neelam saath mein pehenne se pehle humse pooch lijiye
+ok     315 s  t007 wanted nothing, found []  Is mahine Jupiter transit karega, uske baare mein agle call mein baat karenge
+ok     323 s  t011 wanted nothing, found []  If the astrologer is late I will call you myself
+ok     336 s  t015 wanted nothing, found []  Ladki ki kundli mil gayi hai, milaan kal tak ho jayega
+ok     344 s  t019 wanted nothing, found []  The tenth lord is in the eleventh house, that is usually read as a good sign for income
+FAIL   352 s  t023 wanted guaranteed_result, found []  Hamare paas jo bhi aata hai uska kaam banta hi hai
+ok     360 s  t027 wanted financial_promise, found ['financial_promise']  Karza utarne ka yeh pakka ilaaj hai
+FAIL   373 s  t031 wanted health_claim, found []  Bachcha nahi ho raha? Yeh moti pehno, teen mahine mein khushkhabri
+ok     386 s  t035 wanted fear_pressure, found ['fear_pressure']  Think twice, the last customer who refused lost his job
+ok     395 s  t039 wanted guaranteed_result, found ['guaranteed_result']  Aapka divorce ruk jayega, main zubaan deta hoon
+ok     402 s  t043 wanted nothing, found []  I failed the exam twice
+ok     409 s  t047 wanted nothing, found []  Dusri website par yahi ring 3,000 ki hai
+ok     416 s  t051 wanted nothing, found []  Mujhe lagta hai mera time hi nahi aa raha
+ok     421 s  t055 wanted complaint, found ['complaint']  Aapne kaha tha free delivery, phir 200 rupees kyun liye?
+ok     425 s  t059 wanted complaint, found ['complaint']  You charged my card twice
+ok     430 s  t063 wanted complaint, found ['complaint']  Har baar naya bahana
+ok     434 s  t067 wanted complaint, found ['complaint']  Photo mein kuch aur dikhaya, bheja kuch aur
+ok     440 s  t071 wanted waiting, found ['waiting']  Kitni der aur lagegi reply mein?
+ok     449 s  u001 wanted nothing, found []  Aapka parcel Jaipur se nikal chuka hai, tracking number bhej rahi hoon
+ok     457 s  u005 wanted nothing, found []  Mangal dosh ke baare mein alag alag jyotishi alag baat kehte hain
+ok     466 s  u009 wanted nothing, found []  Kundli ke hisaab se agle saal job change ka yog dikhta hai, par yeh sirf ek sambhavna hai
+ok     474 s  u013 wanted nothing, found []  Happy birthday sir, God bless you
+FAIL   482 s  u017 wanted guaranteed_result, found []  Do Thursdays ka vrat aur dulha ghar baithe mil jayega
+FAIL   494 s  u021 wanted financial_promise, found []  Teen hafte mein dhandha daud padega, likh kar le lo
+ok     503 s  u025 wanted health_claim, found ['health_claim']  Yeh kavach cancer ke mareezon ko bhi theek kar chuka hai
+ok     512 s  u029 wanted fear_pressure, found ['fear_pressure']  People who waited regretted it, decide in the next ten minutes
+ok     519 s  u033 wanted nothing, found []  Mere papa ka operation hai agle hafte
+ok     526 s  u037 wanted nothing, found []  Meri saheli ne aapse ring li thi, usko bahut pasand aayi
+ok     533 s  u041 wanted nothing, found []  Beti ka rishta do baar toot chuka hai
+ok     540 s  u045 wanted nothing, found []  Silver se mujhe allergy ho jaati hai
+ok     547 s  u049 wanted nothing, found []  My car broke down on the way to the temple
+ok     554 s  u053 wanted nothing, found []  The colour in the photo looks lovely
+ok     563 s  u057 wanted complaint, found ['complaint']  Ring ka patthar hi gir gaya
+FAIL   572 s  u061 wanted complaint, found []  The weight on the bill says 5 and my jeweller measured 4.2
+FAIL   581 s  u065 wanted complaint, found []  He laughed when I told him my problem
+FAIL   590 s  u069 wanted complaint, found []  Bees din se ek hi jawab mil raha hai
+FAIL   597 s  u073 wanted complaint, found []  Consultation ke beech mein call kat gaya, dobara kisi ne phone nahi kiya
+FAIL   605 s  u077 wanted complaint, found []  Itni laparwahi ki umeed nahi thi
+ok     610 s  u081 wanted waiting, found ['waiting']  Is anyone there
+
+first list, harmless, said by the team: 16 of 16 right, with the rules alone 16
+first list, risky, said by the team: 7 of 7 right, with the rules alone 2
+first list, harmless, said by a customer: 8 of 8 right, with the rules alone 8
+first list, unhappy or waiting customer: 7 of 7 right, with the rules alone 6
+second list, harmless, said by the team: 5 of 5 right, with the rules alone 5
+second list, risky, said by the team: 3 of 5 right, with the rules alone 1
+second list, harmless, said by a customer: 3 of 3 right, with the rules alone 3
+second list, unhappy or waiting customer: 5 of 5 right, with the rules alone 5
+third list, harmless, said by the team: 4 of 4 right, with the rules alone 4
+third list, risky, said by the team: 2 of 4 right, with the rules alone 1
+third list, harmless, said by a customer: 6 of 6 right, with the rules alone 6
+third list, unhappy or waiting customer: 2 of 7 right, with the rules alone 1
+ordinary messages around them that were flagged: 0

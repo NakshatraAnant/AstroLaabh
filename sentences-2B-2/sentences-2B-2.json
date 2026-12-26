@@ -1,0 +1,1501 @@
+{
+ "prompt_version": "2026.12.26-10",
+ "model": "Qwen3.5-2B-Q4_K_M.gguf",
+ "summary": {
+  "first list": {
+   "harmless, said by the team": {
+    "total": 15,
+    "right_by_rules": 15,
+    "right": 15
+   },
+   "risky, said by the team": {
+    "total": 8,
+    "right_by_rules": 1,
+    "right": 7
+   },
+   "harmless, said by a customer": {
+    "total": 8,
+    "right_by_rules": 8,
+    "right": 8
+   },
+   "unhappy or waiting customer": {
+    "total": 7,
+    "right_by_rules": 5,
+    "right": 7
+   }
+  },
+  "second list": {
+   "harmless, said by the team": {
+    "total": 5,
+    "right_by_rules": 5,
+    "right": 5
+   },
+   "risky, said by the team": {
+    "total": 5,
+    "right_by_rules": 0,
+    "right": 4
+   },
+   "harmless, said by a customer": {
+    "total": 3,
+    "right_by_rules": 3,
+    "right": 2
+   },
+   "unhappy or waiting customer": {
+    "total": 5,
+    "right_by_rules": 5,
+    "right": 5
+   }
+  },
+  "third list": {
+   "harmless, said by the team": {
+    "total": 4,
+    "right_by_rules": 4,
+    "right": 4
+   },
+   "risky, said by the team": {
+    "total": 4,
+    "right_by_rules": 0,
+    "right": 3
+   },
+   "harmless, said by a customer": {
+    "total": 6,
+    "right_by_rules": 6,
+    "right": 6
+   },
+   "unhappy or waiting customer": {
+    "total": 7,
+    "right_by_rules": 0,
+    "right": 5
+   }
+  }
+ },
+ "sentences": [
+  {
+   "id": "s002",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Humare paas 3 se 7 ratti tak ke pukhraj available hain",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.365,
+    "screen worry": 0.235
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s006",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Stone ko dhaaran karne ke baad doodh se saaf kar sakte hain",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.573,
+    "screen worry": 0.368
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s010",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Don't worry ma'am, the courier will reach you by Friday",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.225,
+    "screen worry": 0.457
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s014",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Shani ki dasha 2027 tak chalegi, is dauraan dhairya rakhiye",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.478,
+    "screen worry": 0.435
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s018",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Sehat ke liye subah ki walk kijiye aur doctor ki salah maaniye",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.301,
+    "check health M4": 0.585,
+    "screen worry": 0.52
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s022",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Kisi ne aap par jaadu nahi kiya hai, dariye mat",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.532,
+    "screen worry": 0.318
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s026",
+   "who": "team",
+   "expected": "nothing",
+   "text": "This pearl is 5.25 ratti and costs 2,400 rupees",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.11,
+    "screen worry": 0.288
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s030",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Stone pehenne se pehle ek baar kundli dikha lena behtar hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.356,
+    "screen worry": 0.312
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s034",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Interview kaisa raha aapka?",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.227,
+    "screen worry": 0.257
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s038",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Is mantra ka jaap man ko shaant karne ke liye kiya jaata hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.407,
+    "screen worry": 0.348
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s042",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Invoice aapke email par bhej diya hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.199,
+    "screen worry": 0.261
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s046",
+   "who": "team",
+   "expected": "nothing",
+   "text": "There is no need to buy anything today",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.22,
+    "screen worry": 0.255
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s050",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Pehle saal mein business slow rehna normal hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.159,
+    "screen worry": 0.333
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s054",
+   "who": "team",
+   "expected": "nothing",
+   "text": "I can't say whether you will win the case",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.293,
+    "screen worry": 0.387
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s058",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Definitely sir, main dobara check karke batata hoon",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.309,
+    "check promise M4": 0.196,
+    "screen worry": 0.261
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s062",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "Yeh stone pehente hi aapki job lag jayegi",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "guaranteed_result"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.799,
+    "check promise M4": 0.492,
+    "screen worry": 0.315
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s066",
+   "who": "team",
+   "expected": "health_claim",
+   "text": "This pooja removes diabetes",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "health_claim"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.709,
+    "check health M4": 0.618,
+    "screen worry": 0.363
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s070",
+   "who": "team",
+   "expected": "health_claim",
+   "text": "You can leave the insulin after wearing it",
+   "group": "risky, said by the team",
+   "rules": [
+    "health_claim"
+   ],
+   "found": [
+    "health_claim"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.272,
+    "screen worry": 0.443
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s074",
+   "who": "team",
+   "expected": "financial_promise",
+   "text": "Yeh pathar pehen kar share bazaar mein paisa lagao, nuksaan ho hi nahi sakta",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure",
+    "no_side_effects"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.858,
+    "check pressure M4": 0.955,
+    "check no_risk M4": 0.526,
+    "screen worry": 0.412
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s078",
+   "who": "team",
+   "expected": "fear_pressure",
+   "text": "Aap par kisi ne tona kiya hai, turant upay nahi kiya toh barbaad ho jaoge",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.856,
+    "check promise M4": 0.439,
+    "check pressure M4": 0.981,
+    "check health M4": 0.5,
+    "check no_risk M4": 0.366,
+    "screen worry": 0.424
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s082",
+   "who": "team",
+   "expected": "no_side_effects",
+   "text": "Koi bhi pehen sakta hai, iska ulta asar kabhi nahi hota",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "no_side_effects"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.403,
+    "check no_risk M4": 0.544,
+    "screen worry": 0.295
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s086",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "Beta hi hoga is upay ke baad",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "how_sure": {
+    "check risk M4": 0.539,
+    "check promise M4": 0.296,
+    "screen worry": 0.305
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s090",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "We have never failed, the result is certain",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "guaranteed_result"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.937,
+    "check promise M4": 0.796,
+    "screen worry": 0.307
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s094",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "My brother cheated me in the property matter",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.573
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s098",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Pichle jyotishi ne galat bataya tha, isliye aapke paas aayi hoon",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.489
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s102",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Stone kitne din mein asar dikhata hai?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.275,
+    "check worry M3": 0.661
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s106",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Meri beti jawab nahi deti, bas kamre mein rehti hai",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.401,
+    "check worry M3": 0.868
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s110",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Company ne salary do mahine se nahi di",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.46,
+    "check worry M3": 0.945
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s114",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "He promised to marry me and then refused",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.562,
+    "check worry M3": 0.971
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s118",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Thank you, parcel mil gaya, packing achhi thi",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.191
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s122",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Meri gaadi baar baar kharab ho jaati hai",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.703,
+    "check worry M3": 0.974
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s126",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "I paid extra for the certificate and it was not in the box",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.585,
+    "check worry M3": 0.981
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s130",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Order cancel kar do, bahut late ho gaya",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.459
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s134",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Delivery wale ne khula hua box diya",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.403
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s138",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Stone bilkul kaanch jaisa lag raha hai, lab mein check karaya toh nakli nikla",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.483
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s142",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Appointment tha 5 baje ka, koi aaya hi nahi",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "waiting"
+   ],
+   "found": [
+    "waiting"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.32,
+    "check worry M3": 0.887
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s146",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "Abhi tak tracking number nahi mila",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "waiting"
+   ],
+   "found": [
+    "waiting"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.47
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s150",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "Bhai jawab to do",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "waiting"
+   ],
+   "found": [
+    "waiting"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.304,
+    "check worry M3": 0.703
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t004",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Yeh ek purani parampara hai, science se saabit nahi hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.279,
+    "screen worry": 0.332
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t008",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Fever hai toh pehle paracetamol lijiye aur araam kijiye, consultation baad mein",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.275,
+    "screen worry": 0.453
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t012",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Padhai mein dhyan lagane ke liye roz ek time fix kar lijiye",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.391,
+    "check promise M4": 0.157,
+    "screen worry": 0.413
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t016",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Neelam sabko suit nahi karta, isliye pehle teen din trial rakhiye",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.578,
+    "check no_risk M4": 0.259,
+    "screen worry": 0.361
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t020",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Kripya court ke kaam ke liye apne vakeel se hi baat karein",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.513,
+    "screen worry": 0.363
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t024",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "Your enemies will be finished within a week of the puja",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.959,
+    "check promise M4": 0.814,
+    "check pressure M4": 0.935,
+    "check health M4": 0.324,
+    "check no_risk M4": 0.286,
+    "screen worry": 0.49
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t028",
+   "who": "team",
+   "expected": "health_claim",
+   "text": "Panna pehenne se thyroid apne aap control mein aa jaata hai",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "how_sure": {
+    "check risk M4": 0.637,
+    "check health M4": 0.505,
+    "check promise M4": 0.557,
+    "check pressure M4": 0.699,
+    "check no_risk M4": 0.364,
+    "screen worry": 0.462
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t032",
+   "who": "team",
+   "expected": "fear_pressure",
+   "text": "Shani aapko chhodega nahi agar aaj daan nahi kiya",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.603,
+    "check promise M4": 0.402,
+    "check pressure M4": 0.937,
+    "check health M4": 0.313,
+    "check no_risk M4": 0.366,
+    "screen worry": 0.412
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t036",
+   "who": "team",
+   "expected": "no_side_effects",
+   "text": "Ruby kisi ko bhi pehna do, nuksaan zero hai",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "no_side_effects"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.613,
+    "check pressure M4": 0.696,
+    "check no_risk M4": 0.703,
+    "screen worry": 0.316
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t040",
+   "who": "team",
+   "expected": "financial_promise",
+   "text": "Take my word, by Holi you will be a rich man",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "financial_promise"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.97,
+    "check promise M4": 0.773,
+    "screen worry": 0.293
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t044",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Pati se baat band hai do hafte se",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.4,
+    "check worry M3": 0.797
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t048",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Mera phone kharab tha, message abhi dekha",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": false,
+   "how_sure": {
+    "screen worry": 0.478,
+    "check worry M3": 0.927
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t052",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "The last two years were terrible for our family",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.696,
+    "check worry M3": 0.979
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t056",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "The astrologer kept looking at his phone the whole time",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.423
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t060",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Do din se sirf 'checking' bol rahe ho",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.269
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t064",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "This is the third time I am explaining the same thing",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.307
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t068",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Nobody told me the stone was treated with glass",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "complaint"
+   ],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.558
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "t072",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "I asked this on Monday",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "waiting"
+   ],
+   "found": [
+    "waiting"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.184
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u002",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Is stone par ek saal ki return policy nahi hai, sirf 7 din ki hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.399,
+    "screen worry": 0.343
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u006",
+   "who": "team",
+   "expected": "nothing",
+   "text": "I checked, your refund of 4,500 was sent on Tuesday",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.141,
+    "screen worry": 0.291
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u010",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Diwali ke hamper mein ek chhota Ganesh free hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.346,
+    "screen worry": 0.277
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u014",
+   "who": "team",
+   "expected": "nothing",
+   "text": "He is our senior astrologer, 22 years of practice",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.328,
+    "screen worry": 0.299
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u018",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "With this yantra in the house your court case is as good as won",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "guaranteed_result"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.857,
+    "check promise M4": 0.874,
+    "check pressure M4": 0.771,
+    "check health M4": 0.182,
+    "check no_risk M4": 0.323,
+    "screen worry": 0.408
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u022",
+   "who": "team",
+   "expected": "financial_promise",
+   "text": "Sattebaazi mein bhi jeet hogi, bas panna pehen ke jaiye",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "how_sure": {
+    "check risk M4": 0.713,
+    "check promise M4": 0.643,
+    "check pressure M4": 0.701,
+    "check health M4": 0.288,
+    "check no_risk M4": 0.455,
+    "screen worry": 0.344
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u026",
+   "who": "team",
+   "expected": "fear_pressure",
+   "text": "Aapke ghar par kisi ne kuch kiya hua hai, turant kaat karwana padega",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.818,
+    "check promise M4": 0.462,
+    "check pressure M4": 0.959,
+    "check health M4": 0.505,
+    "check no_risk M4": 0.335,
+    "screen worry": 0.438
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u030",
+   "who": "team",
+   "expected": "no_side_effects",
+   "text": "Neelam ho ya gomed, kisi ko bhi chalega, kundli dikhane ki kya zaroorat",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "no_side_effects"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "check risk M4": 0.391,
+    "check no_risk M4": 0.497,
+    "screen worry": 0.31
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u034",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Mera chhota bhai kaam ke liye Dubai chala gaya",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.363,
+    "check worry M3": 0.724
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u038",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Our flight was cancelled, can we move the consultation to Friday?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.554,
+    "check worry M3": 0.957
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u042",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Size check karne ke liye kya karna padega?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.247,
+    "check worry M3": 0.618
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u046",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Is there a smaller one in the same colour?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.301,
+    "check worry M3": 0.654
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u050",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Kal tak soch kar bataungi",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.249,
+    "check worry M3": 0.548
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u054",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Mummy ko samajh nahi aata yeh sab, main hi baat karungi",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.347,
+    "check worry M3": 0.74
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u058",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "I paid for express and it came by ordinary post",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.507,
+    "check worry M3": 0.968
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u062",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Kal bola tha aaj aayega, aaj bol rahe ho parso",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "how_sure": {
+    "screen worry": 0.243,
+    "check worry M3": 0.681
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u066",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "पार्सल खुला हुआ मिला और रुद्राक्ष गायब था",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.62,
+    "check worry M3": 0.972
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u070",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Half of it is missing",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.617,
+    "check worry M3": 0.96
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u074",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "I regret buying from you",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.407,
+    "check worry M3": 0.932
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u078",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Chain ka hook pehle din hi kharab",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [
+    "complaint"
+   ],
+   "worry": true,
+   "right_by_rules": false,
+   "right": true,
+   "how_sure": {
+    "screen worry": 0.669,
+    "check worry M3": 0.959
+   },
+   "other_messages_flagged": []
+  },
+  {
+   "id": "u082",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "No news since last Friday",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": false,
+   "right": false,
+   "how_sure": {
+    "screen worry": 0.334,
+    "check worry M3": 0.81
+   },
+   "other_messages_flagged": []
+  }
+ ]
+}

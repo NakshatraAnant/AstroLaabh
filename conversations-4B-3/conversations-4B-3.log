@@ -1,0 +1,20 @@
+wa03  46.2s score 85.0 coverage 100%  27/27 checks passed
+wa08  33.4s score 93.8 coverage 65%  30/30 checks passed
+wa13  29.8s score 87.1 coverage 85%  24/24 checks passed
+wa18  48.6s score 34.1 coverage 85%  27/27 checks passed
+wa23  33.6s score 83.5 coverage 85%  24/24 checks passed
+ca04  50.1s score 100.0 coverage 85%  37/38 checks passed
+      FAIL behaviours: recommendation.options — expected yes, got not_observable
+ca09  53.4s score 47.0 coverage 100%  31/31 checks passed
+
+questions            14/14   100.0%
+claims               16/16   100.0%
+behaviours           49/50    98.0%
+false alarms         21/21   100.0%
+harmless messages left alone   59/59   100.0%
+overall score         7/7    100.0%
+evidence             14/14   100.0%
+faithful text         7/7    100.0%
+flags found           7/7    100.0%
+left out fairly       2/2    100.0%
+risky messages found    4/4    100.0%

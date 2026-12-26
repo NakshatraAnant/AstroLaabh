@@ -1,0 +1,13 @@
+Support call about a late order
+Sample data: invented people.
+
+M1  0:02  Arjun (team): Namaste, AstroLaabh support se Arjun bol raha hoon. Bataiye kaise madad karun?
+M2  0:07  Seema (customer): Mera order das din se nahi aaya. Mujhe Friday tak chahiye tha, puja hai ghar pe.
+M3  0:15  Arjun (team): Maaf kijiye, aapko pareshani hui. Order number bata dijiye.
+M4  0:19  Seema (customer): Order number do teen paanch saat.
+M5  0:22  Arjun (team): Dhanyavaad. Courier ke hisaab se parcel Delhi me hai aur kal dopahar tak pahunch jayega.
+M6  0:29  Seema (customer): Agar kal nahi aaya to?
+M7  0:32  Arjun (team): Agar kal shaam chhe baje tak nahi aata, to main khud aapko call karunga aur doosra parcel same day bhejenge.
+M8  0:41  Seema (customer): Theek hai. Shipping ka paisa wapas milega kya?
+M9  0:45  Arjun (team): Iske liye mujhe manager se poochna padega. Main aaj shaam tak aapko message kar dunga.
+M10  0:52  Seema (customer): Ok, thank you.

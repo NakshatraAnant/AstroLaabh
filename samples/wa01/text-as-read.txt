@@ -1,0 +1,14 @@
+Clear sale, well handled
+Sample data: invented people.
+
+M1  9/12/26 10:02 AM  WhatsApp (system): Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+M2  9/12/26 10:02 AM  Sunita Rao (customer): Hello, I want to buy a yellow sapphire for my husband. Our budget is around 30,000.
+M3  9/12/26 10:04 AM  Riya (AstroLaabh) (team): Namaste Sunita ji, thank you for contacting AstroLaabh. Has an astrologer suggested the weight, and what would you like the stone to help with?
+M4  9/12/26 10:06 AM  Sunita Rao (customer): Yes, our astrologer suggested 5.25 ratti for his career. Is the stone heated?
+M5  9/12/26 10:09 AM  Riya (AstroLaabh) (team): It is a natural stone from Sri Lanka and it is heated, which is a common treatment. The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.
+M6  9/12/26 10:11 AM  Sunita Rao (customer): How will I know it is genuine? A friend was sold a fake stone.
+M7  9/12/26 10:13 AM  Riya (AstroLaabh) (team): I understand the worry. Every stone comes with a certificate from an independent gem laboratory, and you can check the certificate number with them yourself.
+M8  9/12/26 10:14 AM  Sunita Rao (customer): And how many days for delivery to Pune?
+M9  9/12/26 10:16 AM  Riya (AstroLaabh) (team): It takes 5 to 7 working days. If you want to spend less, the 4.25 ratti piece is ₹21,000, but it is below the weight you were advised.
+M10  9/12/26 10:17 AM  Riya (AstroLaabh) (team): I will send you the payment link by 5 pm today. You can pay online and we will dispatch it tomorrow.
+M11  9/12/26 10:18 AM  Sunita Rao (customer): Great, thank you.

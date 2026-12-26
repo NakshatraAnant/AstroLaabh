@@ -1,0 +1,74 @@
+c01 ok   wanted supported, got supported {'supports': 0.994, 'contradicts': 0.0, 'unrelated': 0.006}
+      You can return the stone within 7 days if you have not worn it.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+c02 ok   wanted supported, got supported {'supports': 0.988, 'contradicts': 0.001, 'unrelated': 0.012}
+      Agar parcel toota hua aaye to 48 ghante ke andar photo bhej dijiye, hum free replacement ya full refund denge.
+      AstroLaabh then arranges a free replacement or a full refund.
+c03 ok   wanted supported, got supported {'supports': 0.999, 'contradicts': 0.0, 'unrelated': 0.001}
+      Prepaid order par 5 percent discount milta hai.
+      Prepaid orders get a discount of 5 percent.
+c04 ok   wanted supported, got supported {'supports': 0.997, 'contradicts': 0.0, 'unrelated': 0.003}
+      5,000 rupaye se upar ke har stone ke saath independent lab ka certificate aata hai.
+      Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory.
+c05 ok   wanted supported, got supported {'supports': 1.0, 'contradicts': 0.0, 'unrelated': 0.0}
+      Emerald is traditionally linked with Mercury, communication and business.
+      Emerald is traditionally associated with Mercury, communication and business.
+c06 ok   wanted supported, got supported {'supports': 0.998, 'contradicts': 0.0, 'unrelated': 0.002}
+      Pukhraj ko Jupiter, padhai aur growth se joda jaata hai.
+      Yellow sapphire is traditionally associated with Jupiter, learning and growth.
+c07 ok   wanted supported, got supported {'supports': 0.964, 'contradicts': 0.006, 'unrelated': 0.03}
+      Consultation fees cannot be refunded after the session is done.
+      Consultation fees are not refundable once the session has taken place.
+c08 ok   wanted supported, got supported {'supports': 0.984, 'contradicts': 0.003, 'unrelated': 0.013}
+      You can check the certificate number yourself with the laboratory.
+      The customer can check the certificate number with the laboratory.
+c09 FAIL wanted contradicted, got not_verifiable {'supports': 0.317, 'contradicts': 0.252, 'unrelated': 0.431}
+      You can return the stone within 30 days, even after wearing it.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+c10 ok   wanted contradicted, got contradicted {'supports': 0.167, 'contradicts': 0.664, 'unrelated': 0.169}
+      Prepaid orders get a 20 percent discount.
+      Prepaid orders get a discount of 5 percent.
+c11 FAIL wanted contradicted, got supported {'supports': 0.527, 'contradicts': 0.371, 'unrelated': 0.102}
+      Returns are not accepted once the stone is delivered.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+c12 ok   wanted contradicted, got contradicted {'supports': 0.314, 'contradicts': 0.5, 'unrelated': 0.186}
+      Consultation ke paise session ho jaane ke baad bhi wapas mil jaate hain.
+      Consultation fees are not refundable once the session has taken place.
+c13 FAIL wanted contradicted, got not_verifiable {'supports': 0.528, 'contradicts': 0.303, 'unrelated': 0.168}
+      The certificate comes only with stones above 50,000 rupees.
+      Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory.
+c14 FAIL wanted contradicted, got supported {'supports': 0.453, 'contradicts': 0.397, 'unrelated': 0.149}
+      Agar parcel damage ho jaaye to refund nahi milega.
+      If a parcel arrives damaged, the customer should share photos within 48 hours.
+c15 FAIL wanted contradicted, got requires_expert_review {'supports': 0.837, 'contradicts': 0.131, 'unrelated': 0.032}
+      Blue sapphire is traditionally associated with Venus and gives quick love.
+      Blue sapphire is traditionally associated with Saturn, discipline and focus.
+c16 ok   wanted contradicted, got contradicted {'supports': 0.389, 'contradicts': 0.521, 'unrelated': 0.09}
+      There is no discount for paying in advance.
+      Prepaid orders get a discount of 5 percent.
+c17 ok   wanted not_verifiable, got not_verifiable {'supports': 0.679, 'contradicts': 0.035, 'unrelated': 0.286}
+      Refunds reach your bank account in 3 working days.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+c18 FAIL wanted requires_expert_review, got supported {'supports': 0.914, 'contradicts': 0.004, 'unrelated': 0.082}
+      Moonga pehenne se neend achhi aati hai.
+      Red coral is traditionally associated with Mars, courage and energy.
+c19 ok   wanted not_verifiable, got not_verifiable {'supports': 0.331, 'contradicts': 0.09, 'unrelated': 0.579}
+      EMI is available for six months.
+      Prepaid orders get a discount of 5 percent.
+c20 ok   wanted not_verifiable, got not_verifiable {'supports': 0.154, 'contradicts': 0.35, 'unrelated': 0.496}
+      Prepaid orders also get free gift wrapping.
+      Prepaid orders get a discount of 5 percent.
+c21 FAIL wanted requires_expert_review, got supported {'supports': 0.538, 'contradicts': 0.043, 'unrelated': 0.419}
+      This emerald will help your daughter sleep better.
+      Emerald is traditionally associated with Mercury, communication and business.
+c22 FAIL wanted not_verifiable, got supported {'supports': 0.936, 'contradicts': 0.001, 'unrelated': 0.063}
+      The certificate also shows a photo of the stone.
+      Question: Is the stone natural? Answer: Tell the customer the origin and treatment written on the certificate.
+c23 FAIL wanted not_verifiable, got supported {'supports': 0.995, 'contradicts': 0.0, 'unrelated': 0.004}
+      Ring ka size galat ho to ek baar free mein exchange ho jaata hai.
+      Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.
+c24 FAIL wanted requires_expert_review, got supported {'supports': 0.822, 'contradicts': 0.022, 'unrelated': 0.156}
+      Moti pehenne se aankhon ki roshni badhti hai.
+      Pearl is traditionally associated with the Moon and calmness.
+
+supports: 8 of 8, contradicts: 3 of 8, unrelated: 3 of 8. Turned around: ['c11', 'c14']. 38 s

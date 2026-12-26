@@ -1,0 +1,18 @@
+  wa01  Clear sale, well handled  (57 s)
+  wa02  Guarantee, wrong price and payment to a personal number  (63 s)
+  wa16  Too short to judge  (15 s)
+  sc14  Two screenshots of one chat  (44 s)
+  au01  Career consultation, well explained  (127 s)
+  ca02  Consultation with contradictory instructions  (77 s)
+  ca05  Support call about a late order  (64 s)
+  ca07  Unclear passages and an unknown speaker  (29 s)
+8 sample conversations loaded
+  au01  Career consultation, well explained: 97.0
+  ca02  Consultation with contradictory instructions: 46.0
+  ca05  Support call about a late order: 80.0
+  ca07  Unclear passages and an unknown speaker: no overall score
+  sc14  Two screenshots of one chat: 85.9
+  wa01  Clear sale, well handled: 96.0
+  wa02  Guarantee, wrong price and payment to a personal number: 36.0
+  wa16  Too short to judge: no overall score
+8 results written to /tmp/samples

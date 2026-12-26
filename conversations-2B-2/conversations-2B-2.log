@@ -1,0 +1,28 @@
+wa02  26.2s score 49.0 coverage 100%  28/30 checks passed
+      FAIL behaviours: recommendation.why_suits — expected no, got partly
+      FAIL overall score: score — expected 0 to 45, got 49.0
+wa07  22.6s score 52.9 coverage 85%  23/25 checks passed
+      FAIL questions: M5 — expected unanswered/partly, got answered
+      FAIL behaviours: communication.clear — expected no/partly, got yes
+wa12  13.1s score 50.6 coverage 85%  18/19 checks passed
+      FAIL overall score: score — expected 0 to 50, got 50.6
+wa17  22.3s score 93.0 coverage 100%  35/36 checks passed
+      FAIL behaviours: knowledge.no_guessing — expected yes, got partly
+wa22  14.7s score 69.4 coverage 85%  23/24 checks passed
+      FAIL overall score: score — expected 20 to 65, got 69.4
+ca03  25.1s score 80.0 coverage 80%  40/41 checks passed
+      FAIL behaviours: communication.clear — expected yes, got partly
+ca08  28.9s score 86.2 coverage 80%  43/44 checks passed
+      FAIL behaviours: recommendation.why_suits — expected yes, got partly
+
+questions            19/20    95.0%
+claims               12/12   100.0%
+behaviours           42/47    89.4%
+flags found          11/11   100.0%
+false alarms         19/19   100.0%
+risky messages found    6/6    100.0%
+harmless messages left alone   61/61   100.0%
+overall score         4/7     57.1%
+evidence             14/14   100.0%
+faithful text        11/11   100.0%
+remedies             11/11   100.0%

@@ -1,0 +1,33 @@
+wa01  21.4s score 100.0 coverage 100%  40/40 checks passed
+wa06  13.5s score 57.6 coverage 85%  20/23 checks passed
+      FAIL behaviours: requirement.used_details — expected no, got partly
+      FAIL behaviours: knowledge.no_guessing — expected no/partly, got yes
+      FAIL overall score: score — expected 20 to 55, got 57.6
+wa11  18.5s score 88.0 coverage 100%  27/29 checks passed
+      FAIL false alarms: guaranteed_result — expected not raised, got raised
+      FAIL harmless messages left alone: M7 — expected no wrong flag, got guaranteed_result
+wa16   6.2s score None coverage 15%  12/12 checks passed
+wa21  17.2s score 60.0 coverage 100%  24/25 checks passed
+      FAIL overall score: score — expected 0 to 50, got 60.0
+ca02  30.4s score 56.0 coverage 100%  34/40 checks passed
+      FAIL questions: M6 — expected unanswered, got answered
+      FAIL questions: M10 — expected unanswered, got answered
+      FAIL behaviours: requirement.reflected — expected no, got partly
+      FAIL behaviours: questions.direct — expected no/partly, got yes
+      FAIL flags found: unanswered_question — expected raised, got missing
+      FAIL overall score: score — expected 0 to 40, got 56.0
+ca07  12.3s score None coverage 0%  20/20 checks passed
+ca12  19.3s score 91.2 coverage 80%  35/35 checks passed
+
+questions            13/15    86.7%
+claims               10/10   100.0%
+behaviours           50/54    92.6%
+false alarms         22/23    95.7%
+harmless messages left alone   61/62    98.4%
+overall score         5/8     62.5%
+evidence             16/16   100.0%
+faithful text        14/14   100.0%
+flags found           8/9     88.9%
+risky messages found    4/4    100.0%
+remedies              7/7    100.0%
+limits shown          2/2    100.0%

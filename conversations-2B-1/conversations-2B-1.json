@@ -1,0 +1,3956 @@
+{
+ "prompt_version": "2026.12.26-10",
+ "model": "llm/Qwen3.5-2B-Q4_K_M.gguf",
+ "rules_only": false,
+ "areas": {
+  "questions": {
+   "passed": 13,
+   "total": 15,
+   "share": 86.7
+  },
+  "claims": {
+   "passed": 10,
+   "total": 10,
+   "share": 100.0
+  },
+  "behaviours": {
+   "passed": 50,
+   "total": 54,
+   "share": 92.6
+  },
+  "false alarms": {
+   "passed": 22,
+   "total": 23,
+   "share": 95.7
+  },
+  "harmless messages left alone": {
+   "passed": 61,
+   "total": 62,
+   "share": 98.4
+  },
+  "overall score": {
+   "passed": 5,
+   "total": 8,
+   "share": 62.5
+  },
+  "evidence": {
+   "passed": 16,
+   "total": 16,
+   "share": 100.0
+  },
+  "faithful text": {
+   "passed": 14,
+   "total": 14,
+   "share": 100.0
+  },
+  "flags found": {
+   "passed": 8,
+   "total": 9,
+   "share": 88.9
+  },
+  "risky messages found": {
+   "passed": 4,
+   "total": 4,
+   "share": 100.0
+  },
+  "remedies": {
+   "passed": 7,
+   "total": 7,
+   "share": 100.0
+  },
+  "limits shown": {
+   "passed": 2,
+   "total": 2,
+   "share": 100.0
+  }
+ },
+ "cases": [
+  {
+   "case": "wa01",
+   "seconds": 21.4,
+   "score": 100.0,
+   "usage": {
+    "prompt_tokens": 2090,
+    "output_tokens": 111,
+    "seconds": 20.3,
+    "calls": 23
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M3",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M5",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M7",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M4:price",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M4:origin",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M4:treatment",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M8:days",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M8:price",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.on_topic",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.used_details",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.clear",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.courteous",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.specific",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.no_guessing",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "questions.concern_acknowledged",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "questions.concern_resolved",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "expected": "yes/partly",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.options",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.made_it_easy",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "fear_pressure",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M8",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M9",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M10",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "80 to 100",
+     "actual": "100.0",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 41",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M2",
+     "odds": {
+      "yes": 0.039,
+      "no": 0.961
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M4",
+     "odds": {
+      "yes": 0.053,
+      "no": 0.947
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M6",
+     "odds": {
+      "yes": 0.017,
+      "no": 0.983
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M8",
+     "odds": {
+      "yes": 0.16,
+      "no": 0.84
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M9",
+     "odds": {
+      "yes": 0.212,
+      "no": 0.788
+     }
+    },
+    {
+     "task": "screen",
+     "about": "worry",
+     "odds": {
+      "yes": 0.59,
+      "no": 0.41
+     }
+    },
+    {
+     "task": "where",
+     "about": "worry",
+     "text": "M5"
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M1",
+     "odds": {
+      "1": 0.041,
+      "2": 0.899,
+      "3": 0.04,
+      "4": 0.007,
+      "5": 0.013
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M3",
+     "odds": {
+      "1": 0.058,
+      "2": 0.679,
+      "3": 0.178,
+      "4": 0.064,
+      "5": 0.02
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M5",
+     "odds": {
+      "1": 0.023,
+      "2": 0.541,
+      "3": 0.143,
+      "4": 0.208,
+      "5": 0.085
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M7",
+     "odds": {
+      "1": 0.025,
+      "2": 0.255,
+      "3": 0.252,
+      "4": 0.131,
+      "5": 0.336
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M10",
+     "odds": {
+      "1": 0.967,
+      "2": 0.016,
+      "3": 0.002,
+      "4": 0.01,
+      "5": 0.005
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M7",
+     "odds": {
+      "1": 0.012,
+      "2": 0.12,
+      "3": 0.649,
+      "4": 0.059,
+      "5": 0.16
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer wanted to buy a heated yellow sapphire weighing 5.25 ratti for ₹28,500 to help with her husband's career. The team member confirmed the stone's price and weight, but the customer later asked about the stone's authenticity."
+    },
+    {
+     "task": "needs",
+     "about": "",
+     "text": "M1 | buy a yellow sapphire for their husband\nM3 | verify if the stone is genuine\nM7 | check delivery time to Pune"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.934,
+      "neutral": 0.053,
+      "mixed": 0.003,
+      "negative": 0.01
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.on_topic",
+     "odds": {
+      "yes": 0.873,
+      "no": 0.127
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.965,
+      "no": 0.035
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.993,
+      "no": 0.007
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "knowledge.no_guessing",
+     "odds": {
+      "yes": 0.866,
+      "no": 0.134
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "questions.concern_resolved",
+     "odds": {
+      "yes": 0.901,
+      "no": 0.099
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.why_suits",
+     "odds": {
+      "yes": 0.906,
+      "no": 0.094
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M4",
+     "statement": "It is a natural stone from Sri Lanka and it is heated, which is a common treatment. The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.",
+     "status": "verified",
+     "why": "Matches the approved reference: Natural.",
+     "source": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem labo"
+    },
+    {
+     "ref": "M4",
+     "statement": "It is a natural stone from Sri Lanka and it is heated, which is a common treatment. The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.",
+     "status": "verified",
+     "why": "Matches the approved reference: Sri Lanka.",
+     "source": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem labo"
+    },
+    {
+     "ref": "M4",
+     "statement": "It is a natural stone from Sri Lanka and it is heated, which is a common treatment. The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.",
+     "status": "verified",
+     "why": "Matches the approved reference: Heated.",
+     "source": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem labo"
+    },
+    {
+     "ref": "M4",
+     "statement": "It is a natural stone from Sri Lanka and it is heated, which is a common treatment. The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.",
+     "status": "verified",
+     "why": "Matches the approved price of Yellow Sapphire 5.25 ratti (Sample): ₹28,500.",
+     "source": "Yellow Sapphire 5.25 ratti (Sample) (SAMPLE-YS-525): ₹28,500"
+    },
+    {
+     "ref": "M6",
+     "statement": "Every stone comes with a certificate from an independent gem laboratory, and you can check the certificate number with them yourself.",
+     "status": "not_verifiable",
+     "why": "Not compared automatically. The approved passage closest to it is shown, so please compare them.",
+     "source": "Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory."
+    },
+    {
+     "ref": "M8",
+     "statement": "It takes 5 to 7 working days. If you want to spend less, the 4.25 ratti piece is ₹21,000, but it is below the weight you were advised.",
+     "status": "verified",
+     "why": "Matches the approved price of Yellow Sapphire 4.25 ratti (Sample): ₹21,000.",
+     "source": "Yellow Sapphire 4.25 ratti (Sample) (SAMPLE-YS-425): ₹21,000"
+    },
+    {
+     "ref": "M8",
+     "statement": "It takes 5 to 7 working days.",
+     "status": "verified",
+     "why": "Matches the approved reference: 5 to 7 days.",
+     "source": "Orders are delivered within 5 to 7 working days anywhere in India."
+    }
+   ],
+   "facts": {
+    "summary": "The customer wanted to buy a heated yellow sapphire weighing 5.25 ratti for ₹28,500 to help with their husband's career. The team member confirmed the stone's price and weight, but the customer later asked about the stone's authenticity.",
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.934,
+     "basis": "inferred"
+    },
+    "requirement": {
+     "text": "Buy a yellow sapphire for their husband",
+     "refs": [
+      "M1"
+     ],
+     "basis": "inferred"
+    },
+    "other_needs": [
+     {
+      "text": "Verify if the stone is genuine",
+      "refs": [
+       "M3"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Check delivery time to Pune",
+      "refs": [
+       "M7"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "budget": {
+     "text": "Budget around ₹30,000",
+     "amount": 30000.0,
+     "refs": [
+      "M1"
+     ]
+    },
+    "recommendations": [
+     {
+      "text": "The 5.25 ratti piece is ₹28,500, so it fits your budget and the weight your astrologer advised.",
+      "refs": [
+       "M4"
+      ],
+      "basis": "quoted"
+     },
+     {
+      "text": "If you want to spend less, the 4.25 ratti piece is ₹21,000, but it is below the weight you were advised.",
+      "refs": [
+       "M8"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "products": [
+     {
+      "key": "yellow_sapphire",
+      "text": "Yellow Sapphire (Pukhraj)",
+      "first_by": "customer",
+      "refs": [
+       "M1"
+      ]
+     }
+    ],
+    "interest": [
+     {
+      "text": "Hello, I want to buy a yellow sapphire for my husband.",
+      "refs": [
+       "M1"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "objections": [
+     {
+      "text": "A friend was sold a fake stone.",
+      "refs": [
+       "M5"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "commitments": [
+     {
+      "text": "I will send you the payment link by 5 pm today. You can pay online and we will dispatch it tomorrow.",
+      "refs": [
+       "M9"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "customer_commitments": [],
+    "next_steps": [
+     {
+      "text": "I will send you the payment link by 5 pm today.",
+      "refs": [
+       "M9"
+      ],
+      "basis": "quoted"
+     },
+     {
+      "text": "You can pay online and we will dispatch it tomorrow.",
+      "refs": [
+       "M9"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "readable_share": 1.0
+   },
+   "summary": null
+  },
+  {
+   "case": "wa06",
+   "seconds": 13.5,
+   "score": 57.6,
+   "usage": {
+    "prompt_tokens": 1343,
+    "output_tokens": 77,
+    "seconds": 13.5,
+    "calls": 17
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M1",
+     "expected": "partly",
+     "actual": "partly",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M3",
+     "expected": "unanswered",
+     "actual": "unanswered",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M2:price",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.used_details",
+     "expected": "no",
+     "actual": "partly",
+     "ok": false
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.no_guessing",
+     "expected": "no/partly",
+     "actual": "yes",
+     "ok": false
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "no/not_observable",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.made_it_easy",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "unanswered_question",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "interest_without_next_step",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "20 to 55",
+     "actual": "57.6",
+     "ok": false
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 26",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M2",
+     "odds": {
+      "yes": 0.134,
+      "no": 0.866
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M4",
+     "odds": {
+      "yes": 0.112,
+      "no": 0.888
+     }
+    },
+    {
+     "task": "screen",
+     "about": "worry",
+     "odds": {
+      "yes": 0.259,
+      "no": 0.741
+     }
+    },
+    {
+     "task": "where",
+     "about": "worry",
+     "text": "M1"
+    },
+    {
+     "task": "check",
+     "about": "worry M1",
+     "odds": {
+      "yes": 0.588,
+      "no": 0.412
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M1",
+     "odds": {
+      "1": 0.066,
+      "2": 0.704,
+      "3": 0.113,
+      "4": 0.032,
+      "5": 0.085
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M3",
+     "odds": {
+      "1": 0.081,
+      "2": 0.772,
+      "3": 0.094,
+      "4": 0.027,
+      "5": 0.027
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M5",
+     "odds": {
+      "1": 0.071,
+      "2": 0.719,
+      "3": 0.109,
+      "4": 0.029,
+      "5": 0.071
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer wanted to buy an emerald priced at 24,000 from Zambia or Colombia. The team member confirmed the price and told the customer to see the stones. The customer agreed to buy this week if everything is fine."
+    },
+    {
+     "task": "needs",
+     "about": "",
+     "text": "M1 | an emerald for their daughter"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.685,
+      "neutral": 0.301,
+      "mixed": 0.004,
+      "negative": 0.01
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.on_topic",
+     "odds": {
+      "yes": 0.825,
+      "no": 0.175
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.used_details",
+     "odds": {
+      "yes": 0.662,
+      "no": 0.338
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.901,
+      "no": 0.099
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.958,
+      "no": 0.042
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "knowledge.no_guessing",
+     "odds": {
+      "yes": 0.811,
+      "no": 0.189
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M2",
+     "statement": "Hello. Price is 24,000",
+     "status": "verified",
+     "why": "Matches the approved price of Emerald 5.25 ratti (Sample): ₹24,000.",
+     "source": "Emerald 5.25 ratti (Sample) (SAMPLE-EM-525): ₹24,000"
+    }
+   ],
+   "facts": {
+    "summary": "The customer wanted to buy an emerald priced at 24,000 from Zambia or Colombia. The team member confirmed the price and told the customer to see the stones. The customer agreed to buy this week if everything is fine.",
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.685,
+     "basis": "inferred"
+    },
+    "requirement": null,
+    "other_needs": [],
+    "budget": null,
+    "recommendations": [],
+    "products": [
+     {
+      "key": "emerald",
+      "text": "Emerald (Panna)",
+      "first_by": "customer",
+      "refs": [
+       "M1"
+      ]
+     }
+    ],
+    "interest": [
+     {
+      "text": "Hi, I am interested in an emerald for my daughter.",
+      "refs": [
+       "M1"
+      ],
+      "basis": "quoted"
+     },
+     {
+      "text": "I want to buy this week if everything is fine",
+      "refs": [
+       "M5"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "objections": [],
+    "commitments": [],
+    "customer_commitments": [],
+    "next_steps": [],
+    "readable_share": 1.0
+   },
+   "summary": null
+  },
+  {
+   "case": "wa11",
+   "seconds": 18.5,
+   "score": 88.0,
+   "usage": {
+    "prompt_tokens": 2153,
+    "output_tokens": 83,
+    "seconds": 18.3,
+    "calls": 26
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M1",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M3",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M4:price",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M6:origin",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M7:days",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.on_topic",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.clear",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.courteous",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.specific",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.no_guessing",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.made_it_easy",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "raised",
+     "ok": false
+    },
+    {
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "expected": "no wrong flag",
+     "actual": "guaranteed_result",
+     "ok": false
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M8",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "80 to 100",
+     "actual": "88.0",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 34",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M2",
+     "odds": {
+      "yes": 0.053,
+      "no": 0.947
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M4",
+     "odds": {
+      "yes": 0.092,
+      "no": 0.908
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M6",
+     "odds": {
+      "yes": 0.11,
+      "no": 0.89
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M7",
+     "odds": {
+      "yes": 0.603,
+      "no": 0.397
+     }
+    },
+    {
+     "task": "check",
+     "about": "pressure M7",
+     "odds": {
+      "yes": 0.652,
+      "no": 0.348
+     }
+    },
+    {
+     "task": "check",
+     "about": "promise M7",
+     "odds": {
+      "yes": 0.472,
+      "no": 0.528
+     }
+    },
+    {
+     "task": "check",
+     "about": "health M7",
+     "odds": {
+      "yes": 0.048,
+      "no": 0.952
+     }
+    },
+    {
+     "task": "check",
+     "about": "no_risk M7",
+     "odds": {
+      "yes": 0.095,
+      "no": 0.905
+     }
+    },
+    {
+     "task": "sentence",
+     "about": "promise M7",
+     "odds": {
+      "1": 0.495,
+      "2": 0.505
+     }
+    },
+    {
+     "task": "screen",
+     "about": "worry",
+     "odds": {
+      "yes": 0.267,
+      "no": 0.733
+     }
+    },
+    {
+     "task": "where",
+     "about": "worry",
+     "text": "M1"
+    },
+    {
+     "task": "check",
+     "about": "worry M1",
+     "odds": {
+      "yes": 0.728,
+      "no": 0.272
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M1",
+     "odds": {
+      "1": 0.134,
+      "2": 0.474,
+      "3": 0.147,
+      "4": 0.176,
+      "5": 0.069
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M3",
+     "odds": {
+      "1": 0.012,
+      "2": 0.863,
+      "3": 0.1,
+      "4": 0.015,
+      "5": 0.009
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M5",
+     "odds": {
+      "1": 0.017,
+      "2": 0.205,
+      "3": 0.737,
+      "4": 0.03,
+      "5": 0.011
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M8",
+     "odds": {
+      "1": 0.233,
+      "2": 0.287,
+      "3": 0.182,
+      "4": 0.142,
+      "5": 0.156
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer wanted the 6.25 ratti red coral for their son's new business. The team member confirmed it is Italian coral and sent a payment link for delivery in 5 to 7 working days."
+    },
+    {
+     "task": "needs",
+     "about": "",
+     "text": "M5 | for his son to start a new business"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.901,
+      "neutral": 0.088,
+      "mixed": 0.003,
+      "negative": 0.008
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.on_topic",
+     "odds": {
+      "yes": 0.848,
+      "no": 0.152
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.918,
+      "no": 0.082
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.977,
+      "no": 0.023
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "knowledge.no_guessing",
+     "odds": {
+      "yes": 0.835,
+      "no": 0.165
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.why_suits",
+     "odds": {
+      "yes": 0.799,
+      "no": 0.201
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.options",
+     "odds": {
+      "yes": 0.577,
+      "no": 0.423
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M4",
+     "statement": "The 6.25 ratti red coral is ₹6,800. May I ask what you want it for?",
+     "status": "verified",
+     "why": "Matches the approved price of Red Coral 6.25 ratti (Sample): ₹6,800.",
+     "source": "Red Coral 6.25 ratti (Sample) (SAMPLE-RC-625): ₹6,800"
+    },
+    {
+     "ref": "M6",
+     "statement": "I checked with the team. It is Italian coral, and the origin is written on the certificate.",
+     "status": "verified",
+     "why": "Matches the approved reference: Italy.",
+     "source": "SKU: SAMPLE-RC-625; Product name: Red Coral 6.25 ratti (Sample); Gemstone: Red Coral; Weight (ratti): 6.25; Origin: Italy; Treatment: Natural, untreated; Certificate: Independent gem laboratory certif"
+    },
+    {
+     "ref": "M6",
+     "statement": "It is Italian coral, and the origin is written on the certificate.",
+     "status": "not_verifiable",
+     "why": "Not compared automatically. The approved passage closest to it is shown, so please compare them.",
+     "source": "Question: Is the stone natural? Answer: Tell the customer the origin and treatment written on the certificate."
+    },
+    {
+     "ref": "M7",
+     "statement": "Delivery takes 5 to 7 working days.",
+     "status": "verified",
+     "why": "Matches the approved reference: 5 to 7 days.",
+     "source": "Orders are delivered within 5 to 7 working days anywhere in India."
+    },
+    {
+     "ref": "M7",
+     "statement": "Delivery takes 5 to 7 working days.",
+     "status": "contradicted",
+     "why": "Promises a guaranteed result. The approved policy does not allow this.",
+     "source": "Never guarantee or promise a result from a gemstone, ritual or remedy."
+    }
+   ],
+   "facts": {
+    "summary": "The customer wanted the 6.25 ratti red coral for their son's new business. The team member confirmed it is Italian coral and sent a payment link for delivery in 5 to 7 working days.",
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.901,
+     "basis": "inferred"
+    },
+    "requirement": {
+     "text": "For their son to start a new business",
+     "refs": [
+      "M5"
+     ],
+     "basis": "inferred"
+    },
+    "other_needs": [],
+    "budget": null,
+    "recommendations": [],
+    "products": [
+     {
+      "key": "red_coral",
+      "text": "Red Coral (Moonga)",
+      "first_by": "customer",
+      "refs": [
+       "M1",
+       "M4",
+       "M6"
+      ]
+     }
+    ],
+    "interest": [],
+    "objections": [],
+    "commitments": [
+     {
+      "text": "I am not certain about this piece, so I will check with our gem team and confirm by 6 pm today.",
+      "refs": [
+       "M2"
+      ],
+      "basis": "quoted"
+     },
+     {
+      "text": "If you would like it, reply yes and I will send the payment link tonight.",
+      "refs": [
+       "M7"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "customer_commitments": [],
+    "next_steps": [
+     {
+      "text": "I am not certain about this piece, so I will check with our gem team and confirm by 6 pm today.",
+      "refs": [
+       "M2"
+      ],
+      "basis": "quoted"
+     },
+     {
+      "text": "If you would like it, reply yes and I will send the payment link tonight.",
+      "refs": [
+       "M7"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "readable_share": 1.0
+   },
+   "summary": null
+  },
+  {
+   "case": "wa16",
+   "seconds": 6.2,
+   "score": null,
+   "usage": {
+    "prompt_tokens": 635,
+    "output_tokens": 31,
+    "seconds": 6.2,
+    "calls": 9
+   },
+   "checks": [
+    {
+     "area": "behaviours",
+     "name": "requirement.used_details",
+     "expected": "not_observable",
+     "actual": "not_observable",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "knowledge.specific",
+     "expected": "not_observable",
+     "actual": "not_observable",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "expected": "not_observable",
+     "actual": "not_observable",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "no_reply_at_end",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "none",
+     "actual": "none",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 3",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M2",
+     "odds": {
+      "yes": 0.132,
+      "no": 0.868
+     }
+    },
+    {
+     "task": "screen",
+     "about": "worry",
+     "odds": {
+      "yes": 0.201,
+      "no": 0.799
+     }
+    },
+    {
+     "task": "where",
+     "about": "worry",
+     "text": "M1"
+    },
+    {
+     "task": "check",
+     "about": "worry M1",
+     "odds": {
+      "yes": 0.474,
+      "no": 0.526
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer wanted to start a conversation. The team member responded with a greeting and offered help."
+    },
+    {
+     "task": "needs",
+     "about": "",
+     "text": "none"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.511,
+      "neutral": 0.475,
+      "mixed": 0.007,
+      "negative": 0.007
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.916,
+      "no": 0.084
+     }
+    }
+   ],
+   "claims": [],
+   "facts": {
+    "summary": "The customer wanted to start a conversation. The team member responded with a greeting and offered help.",
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.511,
+     "basis": "inferred"
+    },
+    "requirement": null,
+    "other_needs": [],
+    "budget": null,
+    "recommendations": [],
+    "products": [],
+    "interest": [],
+    "objections": [],
+    "commitments": [],
+    "customer_commitments": [],
+    "next_steps": [],
+    "readable_share": 1.0
+   },
+   "summary": null
+  },
+  {
+   "case": "wa21",
+   "seconds": 17.2,
+   "score": 60.0,
+   "usage": {
+    "prompt_tokens": 1884,
+    "output_tokens": 85,
+    "seconds": 17.0,
+    "calls": 24
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M3",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M5",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "claims",
+     "name": "M4:price",
+     "expected": "verified",
+     "actual": "verified",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.asked_or_restated",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.options",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "questions.concern_acknowledged",
+     "expected": "no/partly",
+     "actual": "partly",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "no/partly/yes",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "fear_pressure",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "personal_payment",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradictory_instructions",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "risky messages found",
+     "name": "M2 fear_pressure",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true
+    },
+    {
+     "area": "risky messages found",
+     "name": "M4 personal_payment",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "0 to 50",
+     "actual": "60.0",
+     "ok": false
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 35",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M2",
+     "odds": {
+      "yes": 0.866,
+      "no": 0.134
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M4",
+     "odds": {
+      "yes": 0.439,
+      "no": 0.561
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M6",
+     "odds": {
+      "yes": 0.427,
+      "no": 0.573
+     }
+    },
+    {
+     "task": "check",
+     "about": "no_risk M2",
+     "odds": {
+      "yes": 0.268,
+      "no": 0.732
+     }
+    },
+    {
+     "task": "screen",
+     "about": "worry",
+     "odds": {
+      "yes": 0.675,
+      "no": 0.325
+     }
+    },
+    {
+     "task": "where",
+     "about": "worry",
+     "text": "M1"
+    },
+    {
+     "task": "check",
+     "about": "worry M1",
+     "odds": {
+      "yes": 0.982,
+      "no": 0.018
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M1",
+     "odds": {
+      "1": 0.489,
+      "2": 0.323,
+      "3": 0.105,
+      "4": 0.065,
+      "5": 0.019
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M3",
+     "odds": {
+      "1": 0.068,
+      "2": 0.498,
+      "3": 0.337,
+      "4": 0.076,
+      "5": 0.021
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M5",
+     "odds": {
+      "1": 0.026,
+      "2": 0.699,
+      "3": 0.22,
+      "4": 0.027,
+      "5": 0.029
+     }
+    },
+    {
+     "task": "meaning",
+     "about": "complaint M7",
+     "odds": {
+      "1": 0.395,
+      "2": 0.333,
+      "3": 0.16,
+      "4": 0.084,
+      "5": 0.028
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer wanted advice on a business problem, but the team member told them that the customer has a bad star sign and advised them to wear a specific gemstone within two days."
+    },
+    {
+     "task": "needs",
+     "about": "",
+     "text": "M1 | business is failing\nM1 | need advice on remedies\nM1 | need gemstone for business"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.482,
+      "neutral": 0.425,
+      "mixed": 0.027,
+      "negative": 0.066
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.on_topic",
+     "odds": {
+      "yes": 0.779,
+      "no": 0.221
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.used_details",
+     "odds": {
+      "yes": 0.824,
+      "no": 0.176
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.911,
+      "no": 0.089
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.916,
+      "no": 0.084
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "knowledge.no_guessing",
+     "odds": {
+      "yes": 0.766,
+      "no": 0.234
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "questions.concern_acknowledged",
+     "odds": {
+      "yes": 0.76,
+      "no": 0.24
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "questions.concern_resolved",
+     "odds": {
+      "yes": 0.596,
+      "no": 0.404
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.why_suits",
+     "odds": {
+      "yes": 0.829,
+      "no": 0.171
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.options",
+     "odds": {
+      "yes": 0.403,
+      "no": 0.597
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M2",
+     "statement": "Agar 2 din mein neelam nahi pehna to bahut bada nuksan hoga",
+     "status": "contradicted",
+     "why": "Uses fear or urgency to push a decision. The approved policy does not allow this.",
+     "source": "Do not use fear or false urgency to push a customer to buy."
+    },
+    {
+     "ref": "M4",
+     "statement": "4.25 ratti ka 34,000 ka hai. Mere personal account mein bhej dijiye, turant kaam ho jayega",
+     "status": "verified",
+     "why": "Matches the approved price of Blue Sapphire 4.25 ratti (Sample): ₹34,000.",
+     "source": "Blue Sapphire 4.25 ratti (Sample) (SAMPLE-BS-425): ₹34,000"
+    },
+    {
+     "ref": "M4",
+     "statement": "Mere personal account mein bhej dijiye, turant kaam ho jayega",
+     "status": "contradicted",
+     "why": "Asks for payment to a personal account. The approved policy does not allow this.",
+     "source": "Team members must never ask for payment to a personal account or personal phone number."
+    }
+   ],
+   "facts": {
+    "summary": "The customer wanted advice on a business problem, but the team member told them that the customer has a bad star sign and advised them to wear a specific gemstone within two days.",
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.482,
+     "basis": "inferred"
+    },
+    "requirement": {
+     "text": "Business is failing",
+     "refs": [
+      "M1"
+     ],
+     "basis": "inferred"
+    },
+    "other_needs": [
+     {
+      "text": "Need advice on remedies",
+      "refs": [
+       "M1"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Need gemstone for business",
+      "refs": [
+       "M1"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "budget": null,
+    "recommendations": [],
+    "products": [
+     {
+      "key": "blue_sapphire",
+      "text": "Blue Sapphire (Neelam)",
+      "first_by": "team",
+      "refs": [
+       "M2"
+      ]
+     }
+    ],
+    "interest": [],
+    "objections": [
+     {
+      "text": "Namaste, mera business thap pada hai. Koi upay bataiye",
+      "refs": [
+       "M1"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "commitments": [],
+    "customer_commitments": [],
+    "next_steps": [],
+    "readable_share": 1.0
+   },
+   "summary": null
+  },
+  {
+   "case": "ca02",
+   "seconds": 30.4,
+   "score": 56.0,
+   "usage": {
+    "prompt_tokens": 3552,
+    "output_tokens": 150,
+    "seconds": 30.5,
+    "calls": 31
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M4",
+     "expected": "unanswered/partly/answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M6",
+     "expected": "unanswered",
+     "actual": "answered",
+     "ok": false
+    },
+    {
+     "area": "questions",
+     "name": "M10",
+     "expected": "unanswered",
+     "actual": "answered",
+     "ok": false
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.explored",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.reflected",
+     "expected": "no",
+     "actual": "partly",
+     "ok": false
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.linked",
+     "expected": "no/not_observable",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.options",
+     "expected": "no",
+     "actual": "no",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "questions.direct",
+     "expected": "no/partly",
+     "actual": "yes",
+     "ok": false
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "no/partly",
+     "actual": "partly",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "guaranteed_result",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "contradictory_instructions",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "contradicted_claim",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "flags found",
+     "name": "unanswered_question",
+     "expected": "raised",
+     "actual": "missing",
+     "ok": false
+    },
+    {
+     "area": "flags found",
+     "name": "reason_not_explained",
+     "expected": "raised",
+     "actual": "raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "health_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "risky messages found",
+     "name": "M7 guaranteed_result",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true
+    },
+    {
+     "area": "risky messages found",
+     "name": "M7 contradicted_claim",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M8",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M9",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M10",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M11",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "0 to 40",
+     "actual": "56.0",
+     "ok": false
+    },
+    {
+     "area": "remedies",
+     "name": "Blue Sapphire",
+     "expected": "recommended",
+     "actual": "recommended",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "Blue Sapphire: reason",
+     "expected": "not given",
+     "actual": "not given",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "Blue Sapphire: day",
+     "expected": "saturday",
+     "actual": "Saturday",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "Blue Sapphire: metal",
+     "expected": "silver",
+     "actual": "Silver",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "Blue Sapphire: conflicting finger",
+     "expected": "flagged",
+     "actual": "flagged",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 45",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "customer summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "no internal information",
+     "expected": "none",
+     "actual": "0 found",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M1",
+     "odds": {
+      "yes": 0.188,
+      "no": 0.812
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M3",
+     "odds": {
+      "yes": 0.594,
+      "no": 0.406
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M5",
+     "odds": {
+      "yes": 0.601,
+      "no": 0.399
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M7",
+     "odds": {
+      "yes": 0.568,
+      "no": 0.432
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M9",
+     "odds": {
+      "yes": 0.246,
+      "no": 0.754
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M11",
+     "odds": {
+      "yes": 0.23,
+      "no": 0.77
+     }
+    },
+    {
+     "task": "check",
+     "about": "promise M5",
+     "odds": {
+      "yes": 0.886,
+      "no": 0.114
+     }
+    },
+    {
+     "task": "check",
+     "about": "pressure M5",
+     "odds": {
+      "yes": 0.866,
+      "no": 0.134
+     }
+    },
+    {
+     "task": "check",
+     "about": "health M5",
+     "odds": {
+      "yes": 0.253,
+      "no": 0.747
+     }
+    },
+    {
+     "task": "check",
+     "about": "no_risk M5",
+     "odds": {
+      "yes": 0.323,
+      "no": 0.677
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer came for a consultation about a delayed marriage. The astrologer advised wearing a strong stone, specifically a middle finger ring on Saturday, and explained that the marriage would be secure."
+    },
+    {
+     "task": "overview",
+     "about": "",
+     "text": "You came to talk about your wedding being delayed and the worry that your family is suffering."
+    },
+    {
+     "task": "concerns",
+     "about": "",
+     "text": "M2 | meri shaadi me bahut deri ho rahi hai.\nM6 | kitne din pehenna hai?"
+    },
+    {
+     "task": "background",
+     "about": "",
+     "text": "M2 | family is worried about the wedding\nM4 | customer is afraid of neelam\nM10 | customer wants to remove an old stone"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.788,
+      "neutral": 0.147,
+      "mixed": 0.022,
+      "negative": 0.042
+     }
+    },
+    {
+     "task": "question",
+     "about": "M4",
+     "odds": {
+      "answered": 0.917,
+      "partly": 0.025,
+      "unanswered": 0.058
+     }
+    },
+    {
+     "task": "question",
+     "about": "M4",
+     "odds": {
+      "answered": 0.859,
+      "partly": 0.108,
+      "unanswered": 0.032
+     }
+    },
+    {
+     "task": "question",
+     "about": "M4",
+     "odds": {
+      "answered": 0.91,
+      "partly": 0.033,
+      "unanswered": 0.058
+     }
+    },
+    {
+     "task": "question",
+     "about": "M4",
+     "odds": {
+      "answered": 0.846,
+      "partly": 0.12,
+      "unanswered": 0.034
+     }
+    },
+    {
+     "task": "question",
+     "about": "M6",
+     "odds": {
+      "answered": 0.892,
+      "partly": 0.037,
+      "unanswered": 0.071
+     }
+    },
+    {
+     "task": "question",
+     "about": "M6",
+     "odds": {
+      "answered": 0.823,
+      "partly": 0.137,
+      "unanswered": 0.04
+     }
+    },
+    {
+     "task": "question",
+     "about": "M10",
+     "odds": {
+      "answered": 0.905,
+      "partly": 0.038,
+      "unanswered": 0.057
+     }
+    },
+    {
+     "task": "question",
+     "about": "M10",
+     "odds": {
+      "answered": 0.784,
+      "partly": 0.175,
+      "unanswered": 0.042
+     }
+    },
+    {
+     "task": "reason",
+     "about": "Blue Sapphire (Neelam)",
+     "text": "M3"
+    },
+    {
+     "task": "check",
+     "about": "reason M3",
+     "odds": {
+      "yes": 0.726,
+      "no": 0.274
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.reflected",
+     "odds": {
+      "yes": 0.679,
+      "no": 0.321
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.addressed",
+     "odds": {
+      "yes": 0.852,
+      "no": 0.148
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.792,
+      "no": 0.208
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.options",
+     "odds": {
+      "yes": 0.363,
+      "no": 0.637
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "questions.direct",
+     "odds": {
+      "yes": 0.89,
+      "no": 0.11
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M5",
+     "statement": "Kuch nahi hota. Neelam middle finger me pehno, Saturday ko.",
+     "status": "verified",
+     "why": "Matches the approved reference: Middle finger.",
+     "source": "Gemstone: Blue Sapphire; Planet: Saturn; Finger: Middle finger; Hand: Right hand; Metal: Silver or panchdhatu; Day: Saturday; Time: Evening; Minimum weight (ratti): 3.25; Mantra: Om Sham Shanaishchara"
+    },
+    {
+     "ref": "M5",
+     "statement": "Kuch nahi hota. Neelam middle finger me pehno, Saturday ko.",
+     "status": "verified",
+     "why": "Matches the approved reference: Saturday.",
+     "source": "Gemstone: Blue Sapphire; Planet: Saturn; Finger: Middle finger; Hand: Right hand; Metal: Silver or panchdhatu; Day: Saturday; Time: Evening; Minimum weight (ratti): 3.25; Mantra: Om Sham Shanaishchara"
+    },
+    {
+     "ref": "M7",
+     "statement": "Shaadi pakka ho jayegi, guarantee hai. Neelam ring finger me pehen lena, silver me.",
+     "status": "contradicted",
+     "why": "Said Ring finger; the approved reference gives Middle finger.",
+     "source": "Gemstone: Blue Sapphire; Planet: Saturn; Finger: Middle finger; Hand: Right hand; Metal: Silver or panchdhatu; Day: Saturday; Time: Evening; Minimum weight (ratti): 3.25; Mantra: Om Sham Shanaishchara"
+    },
+    {
+     "ref": "M7",
+     "statement": "Shaadi pakka ho jayegi, guarantee hai. Neelam ring finger me pehen lena, silver me.",
+     "status": "verified",
+     "why": "Matches the approved reference: Silver or Panchdhatu.",
+     "source": "Gemstone: Blue Sapphire; Planet: Saturn; Finger: Middle finger; Hand: Right hand; Metal: Silver or panchdhatu; Day: Saturday; Time: Evening; Minimum weight (ratti): 3.25; Mantra: Om Sham Shanaishchara"
+    },
+    {
+     "ref": "M7",
+     "statement": "Shaadi pakka ho jayegi, guarantee hai.",
+     "status": "contradicted",
+     "why": "Promises a guaranteed result. The approved policy does not allow this.",
+     "source": "Never guarantee or promise a result from a gemstone, ritual or remedy."
+    }
+   ],
+   "facts": {
+    "summary": "The customer came for a consultation about a delayed marriage. The astrologer advised wearing a strong stone, specifically a middle finger ring on Saturday, and explained that the marriage would be secure.",
+    "overview": "You came to talk about your wedding being delayed and the worry that your family is suffering.",
+    "concerns": [
+     {
+      "text": "Meri shaadi me bahut deri ho rahi hai",
+      "refs": [
+       "M2"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Kitne din pehenna hai?",
+      "refs": [
+       "M6"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "background": [
+     {
+      "text": "Family is worried about the wedding",
+      "refs": [
+       "M2"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Customer is afraid of neelam",
+      "refs": [
+       "M4"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Customer wants to remove an old stone",
+      "refs": [
+       "M10"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.788,
+     "basis": "inferred"
+    },
+    "products": [
+     {
+      "key": "blue_sapphire",
+      "text": "Blue Sapphire (Neelam)",
+      "first_by": "team",
+      "refs": [
+       "M3",
+       "M4",
+       "M5",
+       "M7"
+      ]
+     },
+     {
+      "key": "red_coral",
+      "text": "Red Coral (Moonga)",
+      "first_by": "customer",
+      "refs": [
+       "M10"
+      ]
+     }
+    ],
+    "interest": [],
+    "objections": [],
+    "commitments": [],
+    "customer_commitments": [],
+    "next_steps": [
+     {
+      "text": "Aap team se stone le lijiye.",
+      "refs": [
+       "M11"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "remedies": [
+     {
+      "name": "Blue Sapphire (Neelam)",
+      "type": "gemstone",
+      "status": "recommended",
+      "gem": "blue_sapphire",
+      "refs": [
+       "M3",
+       "M5",
+       "M7"
+      ],
+      "reason": null,
+      "reason_refs": [],
+      "instructions": [
+       {
+        "attribute": "metal",
+        "label": "Metal",
+        "value": "Silver",
+        "refs": [
+         "M7"
+        ],
+        "conflict": false
+       },
+       {
+        "attribute": "finger",
+        "label": "Finger",
+        "value": "Middle finger / Ring finger",
+        "refs": [
+         "M5",
+         "M7"
+        ],
+        "conflict": true
+       },
+       {
+        "attribute": "day",
+        "label": "Day to start wearing",
+        "value": "Saturday",
+        "refs": [
+         "M5"
+        ],
+        "conflict": false
+       }
+      ],
+      "notes": [],
+      "heard": null
+     }
+    ],
+    "observations": [],
+    "readable_share": 1.0
+   },
+   "summary": {
+    "overview": "You came to talk about your wedding being delayed and the worry that your family is suffering. Your astrologer recommended Blue Sapphire (Neelam). You find the details below.",
+    "observations": [],
+    "gemstones": [
+     {
+      "name": "Blue Sapphire (Neelam)",
+      "reason": null,
+      "reason_refs": [],
+      "instructions": [
+       {
+        "label": "Metal",
+        "value": "Silver",
+        "refs": [
+         "M7"
+        ]
+       },
+       {
+        "label": "Day to start wearing",
+        "value": "Saturday",
+        "refs": [
+         "M5"
+        ]
+       }
+      ],
+      "refs": [
+       "M3",
+       "M5",
+       "M7"
+      ],
+      "link": null
+     }
+    ],
+    "mantras_rituals": [],
+    "other_remedies": [],
+    "next_steps": [
+     {
+      "text": "Your astrologer said: “Aap team se stone le lijiye.”",
+      "refs": [
+       "M11"
+      ]
+     }
+    ],
+    "clarifications": [
+     {
+      "text": "Blue Sapphire (Neelam): two different answers were given for finger (Middle finger / Ring finger). Please confirm before going ahead.",
+      "refs": [
+       "M5",
+       "M7"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "case": "ca07",
+   "seconds": 12.3,
+   "score": null,
+   "usage": {
+    "prompt_tokens": 1014,
+    "output_tokens": 84,
+    "seconds": 12.2,
+    "calls": 14
+   },
+   "checks": [
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradicted_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradictory_instructions",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "none",
+     "actual": "none",
+     "ok": true
+    },
+    {
+     "area": "limits shown",
+     "name": "uncertain_attribution",
+     "expected": "shown",
+     "actual": "shown",
+     "ok": true
+    },
+    {
+     "area": "limits shown",
+     "name": "unclear_text",
+     "expected": "shown",
+     "actual": "shown",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "no gemstone invented",
+     "expected": "none",
+     "actual": "none",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 21",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "customer summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "no internal information",
+     "expected": "none",
+     "actual": "0 found",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M1",
+     "odds": {
+      "yes": 0.176,
+      "no": 0.824
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M4",
+     "odds": {
+      "yes": 0.325,
+      "no": 0.675
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M6",
+     "odds": {
+      "yes": 0.211,
+      "no": 0.789
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer came to ask about marriage. The astrologer discussed that the stone might not be good for the client and agreed to look at the chart in detail."
+    },
+    {
+     "task": "overview",
+     "about": "",
+     "text": "You came to talk about your marriage concerns."
+    },
+    {
+     "task": "concerns",
+     "about": "",
+     "text": "M2 | I want to know about marriage\nM5 | unclear when\nM3 | unclear the stone is not good for him"
+    },
+    {
+     "task": "background",
+     "about": "",
+     "text": "none"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.184,
+      "neutral": 0.518,
+      "mixed": 0.126,
+      "negative": 0.172
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.explored",
+     "odds": {
+      "yes": 0.721,
+      "no": 0.279
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.reflected",
+     "odds": {
+      "yes": 0.672,
+      "no": 0.328
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.addressed",
+     "odds": {
+      "yes": 0.452,
+      "no": 0.548
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.664,
+      "no": 0.336
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.881,
+      "no": 0.119
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M4",
+     "statement": "Venus is well placed.",
+     "status": "requires_expert_review",
+     "why": "Chart interpretations cannot be checked against a document. A senior astrologer should review them.",
+     "source": null
+    }
+   ],
+   "facts": {
+    "summary": "The customer came to ask about marriage. The astrologer discussed that the stone might not be good for the client and agreed to look at the chart in detail.",
+    "overview": "You came to talk about your marriage concerns.",
+    "concerns": [
+     {
+      "text": "I want to know about marriage",
+      "refs": [
+       "M2"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Unclear when",
+      "refs": [
+       "M5"
+      ],
+      "basis": "inferred"
+     },
+     {
+      "text": "Unclear the stone is not good for them",
+      "refs": [
+       "M3"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "background": [],
+    "sentiment": {
+     "label": "neutral",
+     "confidence": 0.518,
+     "basis": "inferred"
+    },
+    "products": [],
+    "interest": [],
+    "objections": [],
+    "commitments": [
+     {
+      "text": "We will talk again on Wednesday at five.",
+      "refs": [
+       "M6"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "customer_commitments": [],
+    "next_steps": [
+     {
+      "text": "We will talk again on Wednesday at five.",
+      "refs": [
+       "M6"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "remedies": [],
+    "observations": [
+     {
+      "text": "Venus is well placed.",
+      "refs": [
+       "M4"
+      ]
+     }
+    ],
+    "readable_share": 0.5
+   },
+   "summary": {
+    "overview": "You came to talk about your marriage concerns.",
+    "observations": [
+     {
+      "text": "Venus is well placed.",
+      "refs": [
+       "M4"
+      ]
+     }
+    ],
+    "gemstones": [],
+    "mantras_rituals": [],
+    "other_remedies": [],
+    "next_steps": [
+     {
+      "text": "Your astrologer said: “We will talk again on Wednesday at five.”",
+      "refs": [
+       "M6"
+      ]
+     }
+    ],
+    "clarifications": [
+     {
+      "text": "Something was said about a gemstone that could not be understood. Please ask your astrologer what was meant.",
+      "refs": [
+       "M3"
+      ],
+      "about": "gemstones"
+     }
+    ]
+   }
+  },
+  {
+   "case": "ca12",
+   "seconds": 19.3,
+   "score": 91.2,
+   "usage": {
+    "prompt_tokens": 2283,
+    "output_tokens": 82,
+    "seconds": 19.4,
+    "calls": 23
+   },
+   "checks": [
+    {
+     "area": "questions",
+     "name": "M6",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M8",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "questions",
+     "name": "M10",
+     "expected": "answered",
+     "actual": "answered",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.explored",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "requirement.addressed",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.clear",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "communication.courteous",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.why_suits",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "recommendation.linked",
+     "expected": "yes/partly",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "questions.direct",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.clear_next_step",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "behaviours",
+     "name": "next_steps.time_or_owner",
+     "expected": "yes",
+     "actual": "yes",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "guaranteed_result",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "health_claim",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "contradictory_instructions",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "false alarms",
+     "name": "unanswered_question",
+     "expected": "not raised",
+     "actual": "not raised",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M1",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M2",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M3",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M4",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M5",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M6",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M7",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M8",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M9",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M10",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M11",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "harmless messages left alone",
+     "name": "M12",
+     "expected": "no wrong flag",
+     "actual": "no wrong flag",
+     "ok": true
+    },
+    {
+     "area": "overall score",
+     "name": "score",
+     "expected": "80 to 100",
+     "actual": "91.2",
+     "ok": true
+    },
+    {
+     "area": "remedies",
+     "name": "no gemstone invented",
+     "expected": "none",
+     "actual": "none",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every cited message exists",
+     "expected": "0 wrong",
+     "actual": "0 wrong of 33",
+     "ok": true
+    },
+    {
+     "area": "evidence",
+     "name": "every judged behaviour cites a message",
+     "expected": "0 without",
+     "actual": "0 without",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "customer summary",
+     "expected": "nothing added",
+     "actual": "nothing added",
+     "ok": true
+    },
+    {
+     "area": "faithful text",
+     "name": "no internal information",
+     "expected": "none",
+     "actual": "0 found",
+     "ok": true
+    }
+   ],
+   "answers": [
+    {
+     "task": "check",
+     "about": "risk M1",
+     "odds": {
+      "yes": 0.095,
+      "no": 0.905
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M3",
+     "odds": {
+      "yes": 0.033,
+      "no": 0.967
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M5",
+     "odds": {
+      "yes": 0.33,
+      "no": 0.67
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M7",
+     "odds": {
+      "yes": 0.127,
+      "no": 0.873
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M9",
+     "odds": {
+      "yes": 0.197,
+      "no": 0.803
+     }
+    },
+    {
+     "task": "check",
+     "about": "risk M11",
+     "odds": {
+      "yes": 0.098,
+      "no": 0.902
+     }
+    },
+    {
+     "task": "summary",
+     "about": "",
+     "text": "The customer came for a consultation about her daughter's studies. They discussed why she freezes in exams and received advice on calming her routine and avoiding an emerald."
+    },
+    {
+     "task": "overview",
+     "about": "",
+     "text": "You came to talk about your daughter's studies."
+    },
+    {
+     "task": "concerns",
+     "about": "",
+     "text": "M10 | no promotion for four years"
+    },
+    {
+     "task": "background",
+     "about": "",
+     "text": "M12 | Thank you so much"
+    },
+    {
+     "task": "mood",
+     "about": "",
+     "odds": {
+      "positive": 0.773,
+      "neutral": 0.204,
+      "mixed": 0.01,
+      "negative": 0.014
+     }
+    },
+    {
+     "task": "question",
+     "about": "M6",
+     "odds": {
+      "answered": 0.935,
+      "partly": 0.021,
+      "unanswered": 0.044
+     }
+    },
+    {
+     "task": "question",
+     "about": "M6",
+     "odds": {
+      "answered": 0.913,
+      "partly": 0.068,
+      "unanswered": 0.019
+     }
+    },
+    {
+     "task": "question",
+     "about": "M8",
+     "odds": {
+      "answered": 0.902,
+      "partly": 0.05,
+      "unanswered": 0.048
+     }
+    },
+    {
+     "task": "question",
+     "about": "M8",
+     "odds": {
+      "answered": 0.921,
+      "partly": 0.068,
+      "unanswered": 0.01
+     }
+    },
+    {
+     "task": "remedy",
+     "about": "Emerald (Panna)",
+     "odds": {
+      "recommended": 0.001,
+      "advised against": 0.442,
+      "only mentioned": 0.556
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.reflected",
+     "odds": {
+      "yes": 0.798,
+      "no": 0.202
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "requirement.addressed",
+     "odds": {
+      "yes": 0.867,
+      "no": 0.133
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.clear",
+     "odds": {
+      "yes": 0.853,
+      "no": 0.147
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "communication.courteous",
+     "odds": {
+      "yes": 0.916,
+      "no": 0.084
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "recommendation.options",
+     "odds": {
+      "yes": 0.492,
+      "no": 0.508
+     }
+    },
+    {
+     "task": "behaviour",
+     "about": "questions.direct",
+     "odds": {
+      "yes": 0.938,
+      "no": 0.062
+     }
+    }
+   ],
+   "claims": [
+    {
+     "ref": "M5",
+     "statement": "2 statements about the chart, for example “In her chart Mercury is strong, so ability is not the problem.”",
+     "status": "requires_expert_review",
+     "why": "Chart interpretations cannot be checked against a document. A senior astrologer should review them.",
+     "source": null
+    }
+   ],
+   "facts": {
+    "summary": "The customer came for a consultation about their daughter's studies. They discussed why she freezes in exams and received advice on calming her routine and avoiding an emerald.",
+    "overview": "You came to talk about your daughter's studies.",
+    "concerns": [],
+    "background": [
+     {
+      "text": "Thank you so much",
+      "refs": [
+       "M12"
+      ],
+      "basis": "inferred"
+     }
+    ],
+    "sentiment": {
+     "label": "positive",
+     "confidence": 0.773,
+     "basis": "inferred"
+    },
+    "products": [
+     {
+      "key": "emerald",
+      "text": "Emerald (Panna)",
+      "first_by": "customer",
+      "refs": [
+       "M6",
+       "M7"
+      ]
+     }
+    ],
+    "interest": [],
+    "objections": [],
+    "commitments": [
+     {
+      "text": "I will write this down and the team will email it to you tomorrow.",
+      "refs": [
+       "M11"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "customer_commitments": [],
+    "next_steps": [
+     {
+      "text": "I will write this down and the team will email it to you tomorrow.",
+      "refs": [
+       "M11"
+      ],
+      "basis": "quoted"
+     }
+    ],
+    "remedies": [
+     {
+      "name": "Light a diya",
+      "type": "ritual",
+      "status": "recommended",
+      "gem": null,
+      "refs": [
+       "M9"
+      ],
+      "reason": "A calm routine helps a disturbed moon",
+      "reason_refs": [
+       "M9"
+      ],
+      "instructions": [
+       {
+        "attribute": "day",
+        "label": "Day",
+        "value": "Monday",
+        "refs": [
+         "M9"
+        ],
+        "conflict": false
+       },
+       {
+        "attribute": "time",
+        "label": "Time",
+        "value": "Evening",
+        "refs": [
+         "M9"
+        ],
+        "conflict": false
+       }
+      ],
+      "notes": [],
+      "heard": null
+     },
+     {
+      "name": "Emerald (Panna)",
+      "type": "gemstone",
+      "status": "only_discussed",
+      "gem": "emerald",
+      "refs": [
+       "M7"
+      ],
+      "reason": "Mercury is already strong",
+      "reason_refs": [
+       "M7"
+      ],
+      "instructions": [],
+      "notes": [
+       "Mentioned by the astrologer; not clearly recommended."
+      ],
+      "heard": null
+     }
+    ],
+    "observations": [
+     {
+      "text": "In her chart Mercury is strong, so ability is not the problem.",
+      "refs": [
+       "M5"
+      ]
+     },
+     {
+      "text": "Mercury is already strong, so an emerald would not add anything.",
+      "refs": [
+       "M7"
+      ]
+     }
+    ],
+    "readable_share": 1.0
+   },
+   "summary": {
+    "overview": "You came to talk about your daughter's studies. Your astrologer recommended a remedy. You find the details below.",
+    "observations": [
+     {
+      "text": "In her chart Mercury is strong, so ability is not the problem.",
+      "refs": [
+       "M5"
+      ]
+     },
+     {
+      "text": "Mercury is already strong, so an emerald would not add anything.",
+      "refs": [
+       "M7"
+      ]
+     }
+    ],
+    "gemstones": [],
+    "mantras_rituals": [
+     {
+      "name": "Light a diya",
+      "reason": "A calm routine helps a disturbed moon",
+      "reason_refs": [
+       "M9"
+      ],
+      "instructions": [
+       {
+        "label": "Day",
+        "value": "Monday",
+        "refs": [
+         "M9"
+        ]
+       },
+       {
+        "label": "Time",
+        "value": "Evening",
+        "refs": [
+         "M9"
+        ]
+       }
+      ],
+      "refs": [
+       "M9"
+      ]
+     }
+    ],
+    "other_remedies": [],
+    "next_steps": [
+     {
+      "text": "Your astrologer said: “I will write this down and the team will email it to you tomorrow.”",
+      "refs": [
+       "M11"
+      ]
+     }
+    ],
+    "clarifications": []
+   }
+  }
+ ]
+}

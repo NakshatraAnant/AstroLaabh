@@ -1,0 +1,31 @@
+wa03  23.7s score 85.0 coverage 100%  27/27 checks passed
+wa08  16.4s score 100.0 coverage 65%  30/30 checks passed
+wa13  13.4s score 87.1 coverage 85%  24/24 checks passed
+wa18  16.9s score 53.8 coverage 65%  23/27 checks passed
+      FAIL behaviours: communication.courteous — expected no/partly, got yes
+      FAIL flags found: contradicted_claim — expected raised, got missing
+      FAIL risky messages found: M4 contradicted_claim — expected flagged, got missed
+      FAIL overall score: score — expected 0 to 45, got 53.8
+wa23  18.5s score 76.5 coverage 85%  21/24 checks passed
+      FAIL behaviours: knowledge.no_guessing — expected yes, got partly
+      FAIL false alarms: customer_complaint — expected not raised, got raised
+      FAIL harmless messages left alone: M3 — expected no wrong flag, got customer_complaint
+ca04  18.4s score 95.3 coverage 85%  37/38 checks passed
+      FAIL behaviours: recommendation.options — expected yes, got not_observable
+ca09  20.0s score 63.0 coverage 100%  27/31 checks passed
+      FAIL behaviours: knowledge.no_guessing — expected no, got partly
+      FAIL behaviours: questions.concern_resolved — expected no, got partly
+      FAIL behaviours: recommendation.options — expected no, got partly
+      FAIL overall score: score — expected 0 to 50, got 63.0
+
+questions            14/14   100.0%
+claims               16/16   100.0%
+behaviours           44/50    88.0%
+false alarms         20/21    95.2%
+harmless messages left alone   58/59    98.3%
+overall score         5/7     71.4%
+evidence             14/14   100.0%
+faithful text         7/7    100.0%
+flags found           6/7     85.7%
+left out fairly       2/2    100.0%
+risky messages found    3/4     75.0%

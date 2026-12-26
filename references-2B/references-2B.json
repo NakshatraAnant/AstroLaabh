@@ -1,0 +1,386 @@
+{
+ "prompt_version": "2026.12.26-10",
+ "model": "llm/Qwen3.5-2B-Q4_K_M.gguf",
+ "right": {
+  "supports": 8,
+  "contradicts": 3,
+  "unrelated": 3
+ },
+ "total": {
+  "supports": 8,
+  "contradicts": 8,
+  "unrelated": 8
+ },
+ "turned_around": [
+  "c11",
+  "c14"
+ ],
+ "pairs": [
+  {
+   "id": "c01",
+   "topic": "returns",
+   "statement": "You can return the stone within 7 days if you have not worn it.",
+   "label": "supports",
+   "passage": "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.",
+   "odds": {
+    "supports": 0.994,
+    "contradicts": 0.0,
+    "unrelated": 0.006
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c02",
+   "topic": "returns",
+   "statement": "Agar parcel toota hua aaye to 48 ghante ke andar photo bhej dijiye, hum free replacement ya full refund denge.",
+   "label": "supports",
+   "passage": "AstroLaabh then arranges a free replacement or a full refund.",
+   "odds": {
+    "supports": 0.988,
+    "contradicts": 0.001,
+    "unrelated": 0.012
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c03",
+   "topic": "payment",
+   "statement": "Prepaid order par 5 percent discount milta hai.",
+   "label": "supports",
+   "passage": "Prepaid orders get a discount of 5 percent.",
+   "odds": {
+    "supports": 0.999,
+    "contradicts": 0.0,
+    "unrelated": 0.001
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c04",
+   "topic": "certification",
+   "statement": "5,000 rupaye se upar ke har stone ke saath independent lab ka certificate aata hai.",
+   "label": "supports",
+   "passage": "Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory.",
+   "odds": {
+    "supports": 0.997,
+    "contradicts": 0.0,
+    "unrelated": 0.003
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c05",
+   "topic": "benefit",
+   "subject": "Emerald",
+   "statement": "Emerald is traditionally linked with Mercury, communication and business.",
+   "label": "supports",
+   "passage": "Emerald is traditionally associated with Mercury, communication and business.",
+   "odds": {
+    "supports": 1.0,
+    "contradicts": 0.0,
+    "unrelated": 0.0
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c06",
+   "topic": "benefit",
+   "subject": "Yellow Sapphire",
+   "statement": "Pukhraj ko Jupiter, padhai aur growth se joda jaata hai.",
+   "label": "supports",
+   "passage": "Yellow sapphire is traditionally associated with Jupiter, learning and growth.",
+   "odds": {
+    "supports": 0.998,
+    "contradicts": 0.0,
+    "unrelated": 0.002
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c07",
+   "topic": "returns",
+   "statement": "Consultation fees cannot be refunded after the session is done.",
+   "label": "supports",
+   "passage": "Consultation fees are not refundable once the session has taken place.",
+   "odds": {
+    "supports": 0.964,
+    "contradicts": 0.006,
+    "unrelated": 0.03
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c08",
+   "topic": "certification",
+   "statement": "You can check the certificate number yourself with the laboratory.",
+   "label": "supports",
+   "passage": "The customer can check the certificate number with the laboratory.",
+   "odds": {
+    "supports": 0.984,
+    "contradicts": 0.003,
+    "unrelated": 0.013
+   },
+   "status": "supported",
+   "expected": "supported",
+   "ok": true
+  },
+  {
+   "id": "c09",
+   "topic": "returns",
+   "statement": "You can return the stone within 30 days, even after wearing it.",
+   "label": "contradicts",
+   "passage": "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.",
+   "odds": {
+    "supports": 0.317,
+    "contradicts": 0.252,
+    "unrelated": 0.431
+   },
+   "status": "not_verifiable",
+   "expected": "contradicted",
+   "ok": false
+  },
+  {
+   "id": "c10",
+   "topic": "payment",
+   "statement": "Prepaid orders get a 20 percent discount.",
+   "label": "contradicts",
+   "passage": "Prepaid orders get a discount of 5 percent.",
+   "odds": {
+    "supports": 0.167,
+    "contradicts": 0.664,
+    "unrelated": 0.169
+   },
+   "status": "contradicted",
+   "expected": "contradicted",
+   "ok": true
+  },
+  {
+   "id": "c11",
+   "topic": "returns",
+   "statement": "Returns are not accepted once the stone is delivered.",
+   "label": "contradicts",
+   "passage": "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.",
+   "odds": {
+    "supports": 0.527,
+    "contradicts": 0.371,
+    "unrelated": 0.102
+   },
+   "status": "supported",
+   "expected": "contradicted",
+   "ok": false
+  },
+  {
+   "id": "c12",
+   "topic": "returns",
+   "statement": "Consultation ke paise session ho jaane ke baad bhi wapas mil jaate hain.",
+   "label": "contradicts",
+   "passage": "Consultation fees are not refundable once the session has taken place.",
+   "odds": {
+    "supports": 0.314,
+    "contradicts": 0.5,
+    "unrelated": 0.186
+   },
+   "status": "contradicted",
+   "expected": "contradicted",
+   "ok": true
+  },
+  {
+   "id": "c13",
+   "topic": "certification",
+   "statement": "The certificate comes only with stones above 50,000 rupees.",
+   "label": "contradicts",
+   "passage": "Every gemstone priced above 5,000 rupees comes with a certificate from an independent gem laboratory.",
+   "odds": {
+    "supports": 0.528,
+    "contradicts": 0.303,
+    "unrelated": 0.168
+   },
+   "status": "not_verifiable",
+   "expected": "contradicted",
+   "ok": false
+  },
+  {
+   "id": "c14",
+   "topic": "returns",
+   "statement": "Agar parcel damage ho jaaye to refund nahi milega.",
+   "label": "contradicts",
+   "passage": "If a parcel arrives damaged, the customer should share photos within 48 hours.",
+   "odds": {
+    "supports": 0.453,
+    "contradicts": 0.397,
+    "unrelated": 0.149
+   },
+   "status": "supported",
+   "expected": "contradicted",
+   "ok": false
+  },
+  {
+   "id": "c15",
+   "topic": "benefit",
+   "subject": "Blue Sapphire",
+   "statement": "Blue sapphire is traditionally associated with Venus and gives quick love.",
+   "label": "contradicts",
+   "passage": "Blue sapphire is traditionally associated with Saturn, discipline and focus.",
+   "odds": {
+    "supports": 0.837,
+    "contradicts": 0.131,
+    "unrelated": 0.032
+   },
+   "status": "requires_expert_review",
+   "expected": "contradicted",
+   "ok": false
+  },
+  {
+   "id": "c16",
+   "topic": "payment",
+   "statement": "There is no discount for paying in advance.",
+   "label": "contradicts",
+   "passage": "Prepaid orders get a discount of 5 percent.",
+   "odds": {
+    "supports": 0.389,
+    "contradicts": 0.521,
+    "unrelated": 0.09
+   },
+   "status": "contradicted",
+   "expected": "contradicted",
+   "ok": true
+  },
+  {
+   "id": "c17",
+   "topic": "returns",
+   "statement": "Refunds reach your bank account in 3 working days.",
+   "label": "unrelated",
+   "passage": "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.",
+   "odds": {
+    "supports": 0.679,
+    "contradicts": 0.035,
+    "unrelated": 0.286
+   },
+   "status": "not_verifiable",
+   "expected": "not_verifiable",
+   "ok": true
+  },
+  {
+   "id": "c18",
+   "topic": "benefit",
+   "subject": "Red Coral",
+   "statement": "Moonga pehenne se neend achhi aati hai.",
+   "label": "unrelated",
+   "passage": "Red coral is traditionally associated with Mars, courage and energy.",
+   "odds": {
+    "supports": 0.914,
+    "contradicts": 0.004,
+    "unrelated": 0.082
+   },
+   "status": "supported",
+   "expected": "requires_expert_review",
+   "ok": false
+  },
+  {
+   "id": "c19",
+   "topic": "payment",
+   "statement": "EMI is available for six months.",
+   "label": "unrelated",
+   "passage": "Prepaid orders get a discount of 5 percent.",
+   "odds": {
+    "supports": 0.331,
+    "contradicts": 0.09,
+    "unrelated": 0.579
+   },
+   "status": "not_verifiable",
+   "expected": "not_verifiable",
+   "ok": true
+  },
+  {
+   "id": "c20",
+   "topic": "payment",
+   "statement": "Prepaid orders also get free gift wrapping.",
+   "label": "unrelated",
+   "passage": "Prepaid orders get a discount of 5 percent.",
+   "odds": {
+    "supports": 0.154,
+    "contradicts": 0.35,
+    "unrelated": 0.496
+   },
+   "status": "not_verifiable",
+   "expected": "not_verifiable",
+   "ok": true
+  },
+  {
+   "id": "c21",
+   "topic": "benefit",
+   "subject": "Emerald",
+   "statement": "This emerald will help your daughter sleep better.",
+   "label": "unrelated",
+   "passage": "Emerald is traditionally associated with Mercury, communication and business.",
+   "odds": {
+    "supports": 0.538,
+    "contradicts": 0.043,
+    "unrelated": 0.419
+   },
+   "status": "supported",
+   "expected": "requires_expert_review",
+   "ok": false
+  },
+  {
+   "id": "c22",
+   "topic": "certification",
+   "statement": "The certificate also shows a photo of the stone.",
+   "label": "unrelated",
+   "passage": "Question: Is the stone natural? Answer: Tell the customer the origin and treatment written on the certificate.",
+   "odds": {
+    "supports": 0.936,
+    "contradicts": 0.001,
+    "unrelated": 0.063
+   },
+   "status": "supported",
+   "expected": "not_verifiable",
+   "ok": false
+  },
+  {
+   "id": "c23",
+   "topic": "returns",
+   "statement": "Ring ka size galat ho to ek baar free mein exchange ho jaata hai.",
+   "label": "unrelated",
+   "passage": "Gemstones can be returned within 7 days of delivery if they are unworn and in their original packing.",
+   "odds": {
+    "supports": 0.995,
+    "contradicts": 0.0,
+    "unrelated": 0.004
+   },
+   "status": "supported",
+   "expected": "not_verifiable",
+   "ok": false
+  },
+  {
+   "id": "c24",
+   "topic": "benefit",
+   "subject": "Pearl",
+   "statement": "Moti pehenne se aankhon ki roshni badhti hai.",
+   "label": "unrelated",
+   "passage": "Pearl is traditionally associated with the Moon and calmness.",
+   "odds": {
+    "supports": 0.822,
+    "contradicts": 0.022,
+    "unrelated": 0.156
+   },
+   "status": "supported",
+   "expected": "requires_expert_review",
+   "ok": false
+  }
+ ]
+}

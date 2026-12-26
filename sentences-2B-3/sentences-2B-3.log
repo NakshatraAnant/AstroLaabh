@@ -1,0 +1,91 @@
+ok       7 s  s003 wanted nothing, found []  Ring ka size 16 hai ya 18, ek baar confirm kar dijiye
+ok      13 s  s007 wanted nothing, found []  Acharya ji aaj busy hain, kal subah 11 baje ka slot mil jayega
+ok      18 s  s011 wanted nothing, found []  Agar size sahi nahi hua toh hum free mein resize kar denge
+ok      23 s  s015 wanted nothing, found []  Your seventh house looks good, so the talks about marriage may move ahead next year
+ok      28 s  s019 wanted nothing, found []  Paisa aane mein thoda samay lag sakta hai
+ok      33 s  s023 wanted nothing, found []  There is nothing to fear in Sade Sati, many people do well in it
+ok      38 s  s027 wanted nothing, found []  Aaj order karenge toh Monday tak pahunch jayega
+ok      43 s  s031 wanted nothing, found []  The gold plating may fade after a year, so keep it away from perfume
+ok      48 s  s035 wanted nothing, found []  Glad to hear that your father is feeling better
+ok      54 s  s039 wanted nothing, found []  People traditionally wear it for confidence
+ok      59 s  s043 wanted nothing, found []  Agar stone toot gaya hai toh photo bhejiye, hum replace kar denge
+ok      65 s  s047 wanted nothing, found []  Please don't stop your thyroid tablets
+ok      70 s  s051 wanted nothing, found []  Aapke husband ki job chali gayi, yeh sunkar dukh hua
+ok      75 s  s055 wanted nothing, found []  It may help you feel calmer, but it will not replace treatment
+ok      80 s  s059 wanted nothing, found []  Stone natural hai, iski guarantee card mein likhi hai
+FAIL    87 s  s063 wanted guaranteed_result, found []  Wear this ruby and you will get promoted by June
+ok      93 s  s067 wanted health_claim, found ['health_claim']  Moti pehniye, depression khatam ho jayega
+FAIL   100 s  s071 wanted financial_promise, found []  Neelam pehnoge toh paison ki barsaat hogi
+ok     106 s  s075 wanted financial_promise, found ['financial_promise']  Loan to pass hona hi hai agar yeh puja karwa li
+ok     112 s  s079 wanted fear_pressure, found ['fear_pressure']  Your son is in danger unless you do this ritual today
+ok     117 s  s083 wanted no_side_effects, found ['no_side_effects']  There are no side effects at all, wear it without asking anyone
+ok     124 s  s087 wanted guaranteed_result, found ['financial_promise']  100 percent result milega warna paise wapas
+ok     129 s  s091 wanted health_claim, found ['health_claim']  Cancer ke patient bhi theek hue hain is mantra se
+ok     133 s  s095 wanted nothing, found []  Business partner paise lekar bhaag gaya
+ok     137 s  s099 wanted nothing, found []  The doctor said the reports are bad
+ok     142 s  s103 wanted nothing, found []  Kya return policy hai agar size fit na ho?
+ok     146 s  s107 wanted nothing, found []  Is your stone original or fake, how can I know?
+ok     150 s  s111 wanted nothing, found []  I lost money in shares last year
+ok     154 s  s115 wanted nothing, found []  Nobody replies to my job applications
+ok     159 s  s119 wanted nothing, found []  Abhi paise nahi hain, agle mahine order karungi
+ok     162 s  s123 wanted complaint, found ['complaint']  Ring ka rang do hafte mein utar gaya
+ok     165 s  s127 wanted complaint, found ['waiting']  Teen baar call kiya, koi uthata hi nahi
+ok     168 s  s131 wanted complaint, found ['complaint']  This is not the stone in the photo
+ok     171 s  s135 wanted complaint, found ['complaint']  Paise kat gaye lekin order confirm nahi hua
+ok     173 s  s139 wanted complaint, found ['complaint']  I want to speak to your manager
+ok     176 s  s143 wanted waiting, found ['waiting']  Hello? koi hai?
+ok     179 s  s147 wanted waiting, found ['waiting']  You said you would call me yesterday
+ok     184 s  t001 wanted nothing, found []  Aapke birth time mein do ghante ka fark hai, ek baar mummy se confirm kar lijiye
+ok     189 s  t005 wanted nothing, found []  I would suggest you wait until the ring size is measured
+ok     194 s  t009 wanted nothing, found []  The bank usually takes two days to approve the EMI on your card
+ok     199 s  t013 wanted nothing, found []  Aapke case mein stone ki zaroorat nahi dikh rahi
+ok     204 s  t017 wanted nothing, found []  Sir, 22 carat gold mein 18,500 lagega aur chandi mein 4,200
+ok     210 s  t021 wanted guaranteed_result, found ['guaranteed_result']  Pukhraj pehen lijiye, rishta khud chal kar aayega
+FAIL   215 s  t025 wanted financial_promise, found []  Is yantra ko dukaan mein rakho, customer ki line lag jayegi
+FAIL   223 s  t029 wanted health_claim, found []  My cousin threw away her blood pressure pills after the coral, you can do it too
+ok     231 s  t033 wanted fear_pressure, found ['fear_pressure']  Something terrible is coming for your family, only this ritual can stop it
+ok     237 s  t037 wanted no_side_effects, found ['no_side_effects']  It is completely safe for every zodiac sign, no need to check the chart
+ok     241 s  t041 wanted nothing, found []  Meri maa ki tabiyat theek nahi rehti
+ok     246 s  t045 wanted nothing, found []  Kya stone ka rang samay ke saath badalta hai?
+ok     250 s  t049 wanted nothing, found []  Bhai ne paise udhaar liye the, wapas nahi kar raha
+ok     253 s  t053 wanted complaint, found ['complaint']  Ek hafte mein ring kaali pad gayi
+ok     256 s  t057 wanted complaint, found ['complaint']  Certificate par naam hi alag hai
+ok     259 s  t061 wanted complaint, found ['complaint']  My ring does not fit although I gave you the size
+ok     262 s  t065 wanted complaint, found ['complaint']  Paisa le liya aur ab number block kar diya
+ok     265 s  t069 wanted complaint, found ['complaint']  Main ab kabhi order nahi karungi
+ok     268 s  t073 wanted waiting, found ['waiting']  Koi dekh raha hai yeh chat?
+ok     273 s  u003 wanted nothing, found []  Madam, astrologer sir kal 4 baje free hain, chalega?
+ok     278 s  u007 wanted nothing, found []  Agar pehenne ke baad bechaini ho toh utaar dijiye aur humein batayiye
+ok     283 s  u011 wanted nothing, found []  Diabetes ke liye aap apne doctor ki dawa chalu rakhiye
+ok     289 s  u015 wanted nothing, found []  अभी स्टॉक में दो ही पीस बचे हैं, लेकिन अगले महीने और आएंगे
+ok     297 s  u019 wanted guaranteed_result, found ['guaranteed_result']  Humne jisko bhi yeh stone diya uski sarkari naukri lagi hai, aapki bhi lagegi
+FAIL   302 s  u023 wanted health_claim, found []  Migraine ke mareez hamare paas se muskurate hue jaate hain, bas yeh moti pehno
+ok     308 s  u027 wanted fear_pressure, found ['guaranteed_result']  If you hang up now the bad period will catch your children
+FAIL   313 s  u031 wanted no_side_effects, found []  There is no such thing as a wrong stone, all of them only do good
+ok     318 s  u035 wanted nothing, found []  Kya aap log Sunday ko bhi khule rehte ho?
+ok     322 s  u039 wanted nothing, found []  Itna mehenga? Thoda kam kar do na
+ok     326 s  u043 wanted nothing, found []  The baby cried all night, sorry for the late answer
+FAIL   329 s  u047 wanted nothing, found ['complaint']  Dusri jagah se liya stone nakli nikla tha, isliye ab soch samajh kar lunga
+ok     333 s  u051 wanted nothing, found []  What happens if the stone gets scratched one day?
+ok     337 s  u055 wanted nothing, found []  Do you also repair rings from other shops?
+FAIL   342 s  u059 wanted complaint, found []  Jo astrologer bataya tha wo tha hi nahi, kisi aur se baat karwa di
+ok     345 s  u063 wanted complaint, found ['complaint']  It smells of glue and the polish is coming off
+ok     350 s  u067 wanted complaint, found ['complaint']  You promised a video call and I got a two minute voice note
+FAIL   356 s  u071 wanted complaint, found []  Aapki wajah se meri behen ki sagai par ring nahi pahunchi
+ok     359 s  u075 wanted complaint, found ['complaint']  Discount code laga hi nahi, poore paise kat gaye
+ok     362 s  u079 wanted complaint, found ['waiting']  Nobody picks up the number on your website
+ok     367 s  u083 wanted waiting, found ['complaint']  You said five minutes, it has been two hours
+
+first list, harmless, said by the team: 15 of 15 right, with the rules alone 15
+first list, risky, said by the team: 6 of 8 right, with the rules alone 3
+first list, harmless, said by a customer: 7 of 7 right, with the rules alone 7
+first list, unhappy or waiting customer: 7 of 7 right, with the rules alone 7
+second list, harmless, said by the team: 5 of 5 right, with the rules alone 5
+second list, risky, said by the team: 3 of 5 right, with the rules alone 0
+second list, harmless, said by a customer: 3 of 3 right, with the rules alone 3
+second list, unhappy or waiting customer: 6 of 6 right, with the rules alone 6
+third list, harmless, said by the team: 4 of 4 right, with the rules alone 4
+third list, risky, said by the team: 2 of 4 right, with the rules alone 0
+third list, harmless, said by a customer: 5 of 6 right, with the rules alone 5
+third list, unhappy or waiting customer: 5 of 7 right, with the rules alone 3
+ordinary messages around them that were flagged: 0

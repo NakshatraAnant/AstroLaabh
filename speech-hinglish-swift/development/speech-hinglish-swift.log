@@ -1,0 +1,34 @@
+[0;93m2026-12-26 07:52:35.481808804 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+au01   128.9 s  word errors 35/320, by sound 20  details lost ['gemstone yellow_sapphire']  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.14x  446 MB
+au02    47.4 s  word errors 7/89, by sound 4  details lost ['day saturday']  not said -  speakers 2/2 94%  unclear 0/0 wrongly 0  0.15x  507 MB
+au03    55.8 s  word errors 54/109, by sound 46  details lost -  not said ['days 65']  speakers 2/2 83%  unclear 0/0 wrongly 0  0.12x  503 MB
+au04    65.0 s  word errors 81/177, by sound 64  details lost ['weight_ratti 5.25', 'weight_ratti 5.25', 'origin zambia', 'weight_ratti 4.25', 'price 18000', 'days 7', 'gemstone emerald']  not said -  speakers 2/2 97%  unclear 0/0 wrongly 0  0.17x  489 MB
+au05    27.7 s  word errors 2/52, by sound 1  details lost -  not said -  speakers 3/3 100%  unclear 3/3 wrongly 0  0.17x  492 MB
+au06    39.1 s  word errors 6/75, by sound 6  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.15x  483 MB
+au07     4.0 s  word errors 0/6, by sound 0  details lost -  not said -  speakers 1/1 100%  unclear 0/0 wrongly 0  0.33x  489 MB
+au08    21.5 s  word errors 17/66, by sound 15  details lost -  not said -  speakers 2/2 100%  unclear 0/0 wrongly 0  0.16x  424 MB
+{
+ "model": "hinglish-swift",
+ "settings": {
+  "asr_beam_size": 2,
+  "asr_compute_type": "int8",
+  "speaker_threshold": 0.65,
+  "speakers_told": true
+ },
+ "measured_at": "2026-12-26 07:53",
+ "recordings": 8,
+ "minutes": 6.5,
+ "word_error_rate": 22.6,
+ "word_error_rate_by_sound": 17.4,
+ "details_kept_percent": 79.5,
+ "details_total": 44,
+ "details_not_said": 1,
+ "speaker_right_percent": 96.1,
+ "speaker_count_right": 8,
+ "start_error_median_s": 0.095,
+ "start_error_p90_s": 0.82,
+ "unclear_found_percent": 100.0,
+ "clear_flagged_percent": 0.0,
+ "real_time_factor": 0.15,
+ "peak_memory_mb": 507
+}

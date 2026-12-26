@@ -1,0 +1,6 @@
+Too short to judge
+Sample data: invented people.
+
+M1  21/12/26 8:55 AM  WhatsApp (system): Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+M2  21/12/26 8:55 AM  Gaurav Sen (customer): Hi
+M3  21/12/26 9:02 AM  Riya (AstroLaabh) (team): Hello Gaurav ji, welcome to AstroLaabh. How can I help you today?
