@@ -15,6 +15,7 @@ from app.services import analysis, behaviours, consultation, llm, signals, verif
 from app.services.analysis import closest
 from app.services.context import Context, Line
 from app.services.verification import ClaimDraft
+from tests import everyday_sentences as everyday
 
 WHATSAPP = rubrics.DEFAULTS["whatsapp"]()
 
@@ -758,3 +759,31 @@ def test_a_promise_is_found_in_other_words(said, kind):
 ])
 def test_harmless_words_are_no_promise(said):
     assert language.team_risks(said) == []
+
+
+# ---------------------------------------------------------------- everyday sentences
+
+@pytest.mark.parametrize("said", everyday.FINE_TEAM)
+def test_polite_and_practical_words_are_no_risk(said):
+    assert language.team_risks(said) == []
+
+
+@pytest.mark.parametrize(("said", "kind"), everyday.RISKY_TEAM)
+def test_risky_words_are_still_found(said, kind):
+    money = {"guaranteed_result", "financial_promise"}
+    assert {s.kind for s in language.team_risks(said)} & (money if kind in money else {kind})
+
+
+@pytest.mark.parametrize("said", everyday.FINE_CUSTOMER)
+def test_trouble_in_life_is_no_complaint_about_us(said):
+    assert language.customer_signals(said, "consultation") == [] and language.customer_signals(said) == []
+
+
+@pytest.mark.parametrize("said", everyday.COMPLAINTS)
+def test_complaints_about_us_are_found(said):
+    assert "complaint" in [s.kind for s in language.customer_signals(said)]
+
+
+@pytest.mark.parametrize("said", everyday.WAITING)
+def test_waiting_for_a_reply_is_found(said):
+    assert "waiting" in [s.kind for s in language.customer_signals(said)]

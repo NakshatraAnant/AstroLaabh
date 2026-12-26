@@ -70,12 +70,12 @@ class Context:
     @cached_property
     def risks(self) -> dict[str, list[language.Signal]]:
         """Risky statements of the team member: message -> what is risky about it."""
-        return {l.ref: found for l in self.team if (found := language.team_risks(l.text))}
+        return {l.ref: found for l in self.team if (found := language.team_risks(l.text, self.kind))}
 
     @cached_property
     def moods(self) -> dict[str, list[language.Signal]]:
         """Complaints, and customers who had to chase for an answer."""
-        return {l.ref: found for l in self.customer if (found := language.customer_signals(l.text))}
+        return {l.ref: found for l in self.customer if (found := language.customer_signals(l.text, self.kind))}
 
     @cached_property
     def concerns(self) -> list[str]:

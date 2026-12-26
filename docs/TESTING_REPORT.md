@@ -1,6 +1,6 @@
 # Testing report
 
-What was tested, how, with which result, and what was not tested. All figures come from runs on 25 December 2026. The files behind them are in [results/](results/).
+What was tested, how, with which result, and what was not tested. All figures come from runs on 25 and 26 December 2026. The files behind them are in [results/](results/README.md).
 
 ## In short
 
@@ -165,27 +165,27 @@ Provisional, version `8789bd7`: 131 of 152 steps passed in eight runs on Android
 
 ### Without a phone
 
-87 tests run at every change. The most important ones:
+92 tests run at every change. The most important ones:
 
-- **Every button was pressed.** 1,360 buttons on 99 pages and states, light and dark. All of them did something, none crashed.
-- **The app and the server understand each other.** The real server's answers to 88 functions are recorded, 171 in total. The app has to read all of them, and may only send what the server accepts.
-- **Pages cope with nothing.** Every page is opened once with everything empty that was ever empty in an answer.
+- **Every button was pressed.** 1,380 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
+- **The app and the server understand each other.** 165 answers of the real server, from 83 functions, are recorded. The app has to read all of them, and may only send what the server accepts.
+- **Every page opens in light and dark, with the largest text, and with almost nothing in it.** For the last one, everything is empty that was ever empty in an answer. With large text, no word may be cut off.
 - Uploads: 4 MB parts, a break in the middle, a server that forgets, a full disk, the end of the app.
 - Text stands out clearly from its background: at least 5.2 to 1 in light, 6.1 to 1 in dark.
 - Android's own code checker reports no problem.
 
 ## The server
 
-507 automatic tests with a real database.
+932 automatic tests with a real database.
 
 | Area | What is tested, for example |
 |---|---|
-| Rules and scoring (315) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises, wording of reports |
-| Reading recordings (47) | Formats, two channels, silence, broken files, speakers, marking unclear passages |
+| Rules, scoring and wording of reports (703) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
+| Reading recordings (83) | Formats, two channels, silence, broken files, speakers, marking unclear passages, misheard weights |
 | Uploads (32) | Wrong or disguised types, oversized files, pictures and archives that explode when opened, viruses, a scanner that does not answer, continuing after a break |
 | Conversations and consultations (39) | From the upload to the approved PDF, corrections, versions, refused approvals |
 | Rights and sign-in (27) | Each role sees only what it may, lockout, stolen refresh tokens, blocked accounts, audit history that cannot be changed |
-| Knowledge, Google Meet, analytics, background work, backup, app contract (47) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
+| Knowledge, Google Meet, analytics, background work, backup, app contract (48) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
 
 **In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat (87 s) and a consultation (148 s) with the large model, restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
 
@@ -222,6 +222,7 @@ A selection. Each one now has a test.
 | That contract | Importing a Google Meet without a title was refused. Imported meetings had no date. Five functions of the server had no test |
 | Reading whole reports | “Sales” was praised in a chat that had just begun. The overview of a customer summary repeated a promise. Two persons were called by a placeholder. Times were in UTC |
 | Trying ordinary chats | “Price please” and “Photo bhejo” were not recognised as questions. Emojis in screenshots disappeared without a word |
+| 244 everyday sentences, written only for this | Polite words such as “zaroor sir” counted as a guarantee (39 of 112 harmless sentences of the team were flagged), and a broken engagement or a partner who cheated counted as a complaint about AstroLaabh (36 of 43 of customers). After the repair none is flagged. The rules were repaired with these same sentences, so real chats can still hold others |
 | The first recordings | A third of telephone speech was not heard. Silence was written as “nan” |
 | Unusual conditions | On Android 8 an upload could wait for ever. Fourteen backups held every file fourteen times |
 | Tests that failed only sometimes | About one page in 2,400 stayed on “Loading”, although the answer had come. In the test program, unlike on a phone, answers changed the page from a background thread. Now the tests work like a phone, and each one checks that nothing changes a page from elsewhere |
