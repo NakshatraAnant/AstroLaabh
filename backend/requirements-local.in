@@ -1,0 +1,3 @@
+# Only for a PC without Docker: a private PostgreSQL in the folder of the project. It is installed together with
+# requirements.lock by scripts/setup/setup-backend.ps1. A server uses the official PostgreSQL container instead.
+pixeltable-pgserver>=0.5
