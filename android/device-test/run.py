@@ -1194,7 +1194,7 @@ def trouble(a: App) -> None:
         try:
             a.more("Knowledge base")
             p.wait(UNREACHABLE, 60)
-            p.network(True)
+            p.network(True, wifi=False)  # when mobile data goes, Android leaves the old connection open, and the app has to end it
             end = time.monotonic() + 90
             while not p.look(document):  # the phone needs a moment to connect again
                 again = p.look("Try again", press=True)
@@ -1206,16 +1206,10 @@ def trouble(a: App) -> None:
             note.append("with the network back, “Try again” loads the page")
             p.network(False)
             time.sleep(3)
-            for pulled in (1, 2, 3):  # a slow emulator does not notice every gesture
-                p.swipe(down=False, share=0.6)  # pulls the page down, which loads it again
-                try:
-                    note.append(p.wait(UNREACHABLE, 20).text)
-                    break
-                except Missing:
-                    if pulled == 3:
-                        raise
-            if pulled > 1:
-                note.append(f"the page was pulled {pulled} times")
+            p.swipe(down=False, share=0.6)  # pulls the page down, which loads it again. Only once: a second try would hide that the first one waits
+            pulled = time.monotonic()
+            note.append(p.wait(UNREACHABLE, 20).text)
+            note.append(f"{time.monotonic() - pulled:.0f} s after the page was pulled down")
             note.append("still there: " + p.wait(document, 10).text)
         except Missing:
             p.network(True)

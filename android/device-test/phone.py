@@ -413,11 +413,11 @@ class Phone:
         own = {n for pair in re.findall(rf"(?:Start proc (\d+):{re.escape(APP)}/|\bpid[= ](\d+)[^\n]{{0,40}}{re.escape(APP)}\b)", log) for n in pair if n} | set(self.shell(f"pidof {APP}").split())
         return "\n".join(line for line in log.splitlines() if APP in line or re.search(r" [A-Z]/(?:wm_|ActivityTaskManager|WindowManagerShell)", line) or (m := re.search(r"\(\s*(\d+)\):", line)) and m[1] in own)
 
-    def network(self, on: bool) -> None:
+    def network(self, on: bool, wifi: bool = True) -> None:
         """Switches Wi-Fi and mobile data, and waits until Android itself says so. A slow emulator needs a while, and forgets an order that comes too early."""
         end = time.monotonic() + 45
         while time.monotonic() < end:
-            self.shell(f"svc wifi {'enable' if on else 'disable'}; svc data {'enable' if on else 'disable'}")
+            self.shell(f"svc wifi {'enable' if on and wifi else 'disable'}; svc data {'enable' if on else 'disable'}")
             for _ in range(8):
                 now = re.search(r"Active default network: (\S+)", self.shell("dumpsys connectivity | grep -m 1 'Active default network'"))
                 if not now or (now[1] != "none") == on:
