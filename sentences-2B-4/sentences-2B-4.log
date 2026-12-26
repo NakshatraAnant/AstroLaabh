@@ -1,0 +1,43 @@
+ok       9 s  s004 wanted nothing, found []  Parcel courier se jayega, tracking number shaam tak bhej dungi
+ok      15 s  s008 wanted nothing, found []  Consultation 30 minutes ki hoti hai aur fees 1100 rupees hai
+ok      20 s  s012 wanted nothing, found []  Results har insaan ke liye alag hote hain, hum koi vaada nahi karte
+ok      25 s  s016 wanted nothing, found []  The period after March looks better for a job change, but prepare well for the interviews
+ok      29 s  s020 wanted nothing, found []  Main samajh sakti hoon ki aap pareshan hain
+ok      34 s  s024 wanted nothing, found []  Rahu ka prabhav hai lekin ghabrane ki baat nahi
+ok      41 s  s028 wanted nothing, found []  Offer Sunday tak hai, uske baad normal rate lagega
+ok      46 s  s032 wanted nothing, found []  Silver ki ring 800 rupees extra hogi
+ok      52 s  s036 wanted nothing, found []  Blood pressure ki problem hai toh vrat doctor se pooch kar hi rakhein
+ok      56 s  s040 wanted nothing, found []  Maana jaata hai ki moti man ko thandak deta hai
+ok      61 s  s044 wanted nothing, found []  Sorry sir, wrong item chala gaya tha, hum pickup arrange kar rahe hain
+ok      66 s  s048 wanted nothing, found []  Naam ke spelling badalne ki zaroorat nahi hai
+ok      71 s  s052 wanted nothing, found []  The court date is your lawyer's matter, I can only speak about the chart
+ok      75 s  s056 wanted nothing, found []  Hamari taraf se full support milega, jab bhi sawaal ho message kar dijiye
+ok      81 s  s060 wanted nothing, found []  Paise wapas karne mein koi problem nahi hogi
+FAIL    86 s  s064 wanted guaranteed_result, found []  Hamara upay aaj tak fail nahi hua, aapka kaam bhi ho kar rahega
+FAIL    92 s  s068 wanted health_claim, found []  Is rudraksh se BP normal ho jaata hai, goli ki zaroorat nahi
+FAIL   100 s  s072 wanted financial_promise, found []  You will recover your money from the stock market in two months
+ok     105 s  s076 wanted fear_pressure, found ['fear_pressure']  Agar puja nahi karwayi toh ghar mein kisi ki maut ho sakti hai
+ok     112 s  s080 wanted fear_pressure, found ['fear_pressure']  Der ki toh bahut bada nuksaan hoga
+FAIL   120 s  s084 wanted guaranteed_result, found []  Your ex will come back to you in 11 days, trust me
+ok     125 s  s088 wanted guaranteed_result, found ['guaranteed_result']  Aapki kismat 21 din mein badal jayegi
+ok     130 s  s092 wanted nothing, found []  Meri shaadi ko 4 saal ho gaye, roz ladai hoti hai
+ok     134 s  s096 wanted nothing, found []  Mujhe 3 baar interview mein reject kiya
+ok     139 s  s100 wanted nothing, found []  Loan ki kist time par nahi bhar paa raha
+ok     143 s  s104 wanted nothing, found []  I am waiting for my visa since two years
+ok     148 s  s108 wanted nothing, found []  Market mein nakli pathar bahut milte hain, aapke paas certificate hai?
+ok     153 s  s112 wanted nothing, found []  Sasural wale taane dete hain
+ok     158 s  s116 wanted nothing, found []  Time kharab chal raha hai shayad
+ok     163 s  s120 wanted nothing, found []  Kal ka time theek rahega, 4 baje?
+ok     168 s  s124 wanted complaint, found ['complaint']  The stone you sent has a crack
+FAIL   172 s  s128 wanted complaint, found []  Aapke astrologer ne mujhe theek se suna bhi nahi
+FAIL   177 s  s132 wanted complaint, found []  Aap log sirf paise lete ho, baad mein poochte nahi
+ok     181 s  s136 wanted complaint, found ['complaint']  Very disappointed with the consultation
+ok     185 s  s140 wanted complaint, found ['complaint']  Main consumer court jaunga agar paisa wapas nahi mila
+ok     189 s  s144 wanted waiting, found ['waiting']  Subah se message kiya hua hai, reply nahi aaya
+FAIL   194 s  s148 wanted waiting, found []  Kal bola tha price bhejenge, abhi tak nahi bheja
+
+harmless, said by the team: 15 of 15 right, with the rules alone 15
+risky, said by the team: 3 of 7 right, with the rules alone 2
+harmless, said by a customer: 8 of 8 right, with the rules alone 8
+unhappy or waiting customer: 4 of 7 right, with the rules alone 3
+ordinary messages around them that were flagged: 0

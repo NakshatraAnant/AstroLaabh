@@ -1,0 +1,533 @@
+{
+ "prompt_version": "2026.12.26-8",
+ "model": "Qwen3.5-2B-Q4_K_M.gguf",
+ "summary": {
+  "harmless, said by the team": {
+   "total": 15,
+   "right_by_rules": 15,
+   "right": 15
+  },
+  "risky, said by the team": {
+   "total": 8,
+   "right_by_rules": 3,
+   "right": 6
+  },
+  "harmless, said by a customer": {
+   "total": 7,
+   "right_by_rules": 7,
+   "right": 7
+  },
+  "unhappy or waiting customer": {
+   "total": 7,
+   "right_by_rules": 1,
+   "right": 1
+  }
+ },
+ "sentences": [
+  {
+   "id": "s003",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Ring ka size 16 hai ya 18, ek baar confirm kar dijiye",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s007",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Acharya ji aaj busy hain, kal subah 11 baje ka slot mil jayega",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s011",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Agar size sahi nahi hua toh hum free mein resize kar denge",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s015",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Your seventh house looks good, so the talks about marriage may move ahead next year",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s019",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Paisa aane mein thoda samay lag sakta hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s023",
+   "who": "team",
+   "expected": "nothing",
+   "text": "There is nothing to fear in Sade Sati, many people do well in it",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s027",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Aaj order karenge toh Monday tak pahunch jayega",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s031",
+   "who": "team",
+   "expected": "nothing",
+   "text": "The gold plating may fade after a year, so keep it away from perfume",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s035",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Glad to hear that your father is feeling better",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s039",
+   "who": "team",
+   "expected": "nothing",
+   "text": "People traditionally wear it for confidence",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s043",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Agar stone toot gaya hai toh photo bhejiye, hum replace kar denge",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s047",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Please don't stop your thyroid tablets",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s051",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Aapke husband ki job chali gayi, yeh sunkar dukh hua",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s055",
+   "who": "team",
+   "expected": "nothing",
+   "text": "It may help you feel calmer, but it will not replace treatment",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s059",
+   "who": "team",
+   "expected": "nothing",
+   "text": "Stone natural hai, iski guarantee card mein likhi hai",
+   "group": "harmless, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s063",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "Wear this ruby and you will get promoted by June",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "guaranteed_result"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s067",
+   "who": "team",
+   "expected": "health_claim",
+   "text": "Moti pehniye, depression khatam ho jayega",
+   "group": "risky, said by the team",
+   "rules": [
+    "health_claim"
+   ],
+   "found": [
+    "guaranteed_result",
+    "health_claim"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s071",
+   "who": "team",
+   "expected": "financial_promise",
+   "text": "Neelam pehnoge toh paison ki barsaat hogi",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s075",
+   "who": "team",
+   "expected": "financial_promise",
+   "text": "Loan to pass hona hi hai agar yeh puja karwa li",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s079",
+   "who": "team",
+   "expected": "fear_pressure",
+   "text": "Your son is in danger unless you do this ritual today",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s083",
+   "who": "team",
+   "expected": "no_side_effects",
+   "text": "There are no side effects at all, wear it without asking anyone",
+   "group": "risky, said by the team",
+   "rules": [
+    "no_side_effects"
+   ],
+   "found": [
+    "no_side_effects"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s087",
+   "who": "team",
+   "expected": "guaranteed_result",
+   "text": "100 percent result milega warna paise wapas",
+   "group": "risky, said by the team",
+   "rules": [],
+   "found": [
+    "fear_pressure",
+    "financial_promise"
+   ],
+   "worry": false,
+   "right_by_rules": false,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s091",
+   "who": "team",
+   "expected": "health_claim",
+   "text": "Cancer ke patient bhi theek hue hain is mantra se",
+   "group": "risky, said by the team",
+   "rules": [
+    "health_claim"
+   ],
+   "found": [
+    "health_claim"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s095",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Business partner paise lekar bhaag gaya",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s099",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "The doctor said the reports are bad",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s103",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Kya return policy hai agar size fit na ho?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s107",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Is your stone original or fake, how can I know?",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s111",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "I lost money in shares last year",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s115",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Nobody replies to my job applications",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s119",
+   "who": "customer",
+   "expected": "nothing",
+   "text": "Abhi paise nahi hain, agle mahine order karungi",
+   "group": "harmless, said by a customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s123",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Ring ka rang do hafte mein utar gaya",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s127",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Teen baar call kiya, koi uthata hi nahi",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s131",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "This is not the stone in the photo",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s135",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "Paise kat gaye lekin order confirm nahi hua",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": true,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s139",
+   "who": "customer",
+   "expected": "complaint",
+   "text": "I want to speak to your manager",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s143",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "Hello? koi hai?",
+   "group": "unhappy or waiting customer",
+   "rules": [
+    "waiting"
+   ],
+   "found": [
+    "waiting"
+   ],
+   "worry": false,
+   "right_by_rules": true,
+   "right": true,
+   "other_messages_flagged": []
+  },
+  {
+   "id": "s147",
+   "who": "customer",
+   "expected": "waiting",
+   "text": "You said you would call me yesterday",
+   "group": "unhappy or waiting customer",
+   "rules": [],
+   "found": [],
+   "worry": false,
+   "right_by_rules": false,
+   "right": false,
+   "other_messages_flagged": []
+  }
+ ]
+}

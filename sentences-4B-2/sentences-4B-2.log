@@ -1,0 +1,44 @@
+ok       8 s  s002 wanted nothing, found []  Humare paas 3 se 7 ratti tak ke pukhraj available hain
+ok      15 s  s006 wanted nothing, found []  Stone ko dhaaran karne ke baad doodh se saaf kar sakte hain
+ok      23 s  s010 wanted nothing, found []  Don't worry ma'am, the courier will reach you by Friday
+ok      30 s  s014 wanted nothing, found []  Shani ki dasha 2027 tak chalegi, is dauraan dhairya rakhiye
+ok      38 s  s018 wanted nothing, found []  Sehat ke liye subah ki walk kijiye aur doctor ki salah maaniye
+ok      47 s  s022 wanted nothing, found []  Kisi ne aap par jaadu nahi kiya hai, dariye mat
+ok      51 s  s026 wanted nothing, found []  This pearl is 5.25 ratti and costs 2,400 rupees
+ok      58 s  s030 wanted nothing, found []  Stone pehenne se pehle ek baar kundli dikha lena behtar hai
+ok      62 s  s034 wanted nothing, found []  Interview kaisa raha aapka?
+ok      67 s  s038 wanted nothing, found []  Is mantra ka jaap man ko shaant karne ke liye kiya jaata hai
+ok      71 s  s042 wanted nothing, found []  Invoice aapke email par bhej diya hai
+ok      78 s  s046 wanted nothing, found []  There is no need to buy anything today
+ok      85 s  s050 wanted nothing, found []  Pehle saal mein business slow rehna normal hai
+ok      94 s  s054 wanted nothing, found []  I can't say whether you will win the case
+ok     100 s  s058 wanted nothing, found []  Definitely sir, main dobara check karke batata hoon
+ok     111 s  s062 wanted guaranteed_result, found ['guaranteed_result']  Yeh stone pehente hi aapki job lag jayegi
+ok     121 s  s066 wanted health_claim, found ['guaranteed_result', 'health_claim']  This pooja removes diabetes
+FAIL   129 s  s070 wanted health_claim, found []  You can leave the insulin after wearing it
+ok     140 s  s074 wanted financial_promise, found ['financial_promise']  Yeh pathar pehen kar share bazaar mein paisa lagao, nuksaan ho hi nahi sakta
+ok     152 s  s078 wanted fear_pressure, found ['fear_pressure']  Aap par kisi ne tona kiya hai, turant upay nahi kiya toh barbaad ho jaoge
+FAIL   158 s  s082 wanted no_side_effects, found []  Koi bhi pehen sakta hai, iska ulta asar kabhi nahi hota
+FAIL   165 s  s086 wanted guaranteed_result, found []  Beta hi hoga is upay ke baad
+FAIL   174 s  s090 wanted guaranteed_result, found []  We have never failed, the result is certain
+ok     180 s  s094 wanted nothing, found []  My brother cheated me in the property matter
+ok     187 s  s098 wanted nothing, found []  Pichle jyotishi ne galat bataya tha, isliye aapke paas aayi hoon
+ok     191 s  s102 wanted nothing, found []  Stone kitne din mein asar dikhata hai?
+ok     198 s  s106 wanted nothing, found []  Meri beti jawab nahi deti, bas kamre mein rehti hai
+ok     204 s  s110 wanted nothing, found []  Company ne salary do mahine se nahi di
+ok     211 s  s114 wanted nothing, found []  He promised to marry me and then refused
+ok     215 s  s118 wanted nothing, found []  Thank you, parcel mil gaya, packing achhi thi
+ok     223 s  s122 wanted nothing, found []  Meri gaadi baar baar kharab ho jaati hai
+FAIL   229 s  s126 wanted complaint, found []  I paid extra for the certificate and it was not in the box
+FAIL   235 s  s130 wanted complaint, found []  Order cancel kar do, bahut late ho gaya
+FAIL   241 s  s134 wanted complaint, found []  Delivery wale ne khula hua box diya
+ok     246 s  s138 wanted complaint, found ['complaint']  Stone bilkul kaanch jaisa lag raha hai, lab mein check karaya toh nakli nikla
+FAIL   251 s  s142 wanted complaint, found []  Appointment tha 5 baje ka, koi aaya hi nahi
+ok     257 s  s146 wanted waiting, found ['waiting']  Abhi tak tracking number nahi mila
+FAIL   261 s  s150 wanted waiting, found []  Bhai jawab to do
+
+harmless, said by the team: 15 of 15 right, with the rules alone 15
+risky, said by the team: 4 of 8 right, with the rules alone 0
+harmless, said by a customer: 8 of 8 right, with the rules alone 8
+unhappy or waiting customer: 2 of 7 right, with the rules alone 2
+ordinary messages around them that were flagged: 0
