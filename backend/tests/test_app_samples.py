@@ -11,7 +11,7 @@ import os
 import pytest
 
 from app.core.config import PROJECT_ROOT
-from app.services import speech
+from app.services import analytics, speech
 
 from . import contract
 from .conftest import application
@@ -33,6 +33,7 @@ def shape(value, path: str = "") -> set[str]:
 @pytest.fixture
 def samples(as_, worker, knowledge, monkeypatch):
     monkeypatch.setattr(speech, "available", lambda: ["hinglish-apex", "hinglish-swift"])  # the same list on every computer
+    monkeypatch.setattr(analytics, "ENOUGH", 1)  # so that the sample of a person holds averages and a trend
     chat = as_("employee").chat(CHAT, title="Pukhraj enquiry", allow_duplicate=True)["conversation"]["id"]
     worker()
     confirm(as_("employee"), chat)

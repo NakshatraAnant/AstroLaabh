@@ -47,7 +47,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 - **Known mistakes that remain:** an answer that does not name its topic can be missed (“Yes any time, even after a month”). “7k max” is not recognised as a budget. A second gemstone name in passing can change what a price is taken to belong to.
 - **Mood of the customer** comes from wording only. Irony is not recognised.
 - **Astrology is never judged.** The product compares with approved documents. It does not know whether a recommendation is astrologically right.
-- **Employees and astrologers are not ranked**, and averages appear only after a minimum number of conversations. This is intended.
+- **Employees and astrologers are not ranked**, and nobody gets an average from fewer than three scored conversations. This is intended.
 
 ## Knowledge
 

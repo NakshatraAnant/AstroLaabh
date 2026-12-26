@@ -79,6 +79,11 @@ def _mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 1) if values else None
 
 
+def _too_few(f: Filter, scored: int) -> bool:
+    """No average is given for one person from only a few conversations. For everybody together the number behind it is shown."""
+    return f.staff_id is not None and scored < ENOUGH
+
+
 def dashboard(s: Session, f: Filter) -> dict:
     ids = _current(f)
     rows = s.execute(select(m.Conversation.channel, m.Conversation.type, m.Analysis.overall_score, m.Analysis.evidence_coverage, m.Analysis.needs_attention).join(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(*_where(f))).all()
@@ -87,7 +92,7 @@ def dashboard(s: Session, f: Filter) -> dict:
     def average(keep) -> dict:
         group = [r for r in rows if keep(r)]
         scores = [r.overall_score for r in group if r.overall_score is not None]
-        return {"average": _mean(scores), "coverage": _mean([r.evidence_coverage for r in group if r.overall_score is not None]), "scored": len(scores), "analysed": len(group), "enough_data": len(scores) >= ENOUGH}
+        return {"average": None if _too_few(f, len(scores)) else _mean(scores), "coverage": _mean([r.evidence_coverage for r in group if r.overall_score is not None]), "scored": len(scores), "analysed": len(group), "enough_data": len(scores) >= ENOUGH}
 
     risks = dict(s.execute(select(m.Finding.severity, func.count(func.distinct(m.Finding.conversation_id))).where(m.Finding.analysis_id.in_(ids), m.Finding.category == "risk", m.Finding.status.in_(("open", "escalated"))).group_by(m.Finding.severity)).all())
     questions = dict(s.execute(select(m.Question.status, func.count()).where(m.Question.analysis_id.in_(ids)).group_by(m.Question.status)).all())
@@ -110,14 +115,16 @@ def dashboard(s: Session, f: Filter) -> dict:
 def trend(s: Session, f: Filter) -> list[dict]:
     """Average score per week, with the number of conversations behind it."""
     week = func.date_trunc("week", WHEN, ZONE).label("week")
-    rows = s.execute(select(week, func.count(), func.avg(m.Analysis.overall_score).filter(m.Conversation.type != "consultation"), func.avg(m.Analysis.overall_score).filter(m.Conversation.type == "consultation")).join(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(*_where(f)).group_by(week).order_by(week)).all()
-    return [{"week": india(w).date().isoformat(), "conversations": n, "conversation_score": round(a, 1) if a is not None else None, "consultation_score": round(c, 1) if c is not None else None} for w, n, a, c in rows][-26:]
+    rows = s.execute(select(week, func.count(), func.avg(m.Analysis.overall_score).filter(m.Conversation.type != "consultation"), func.avg(m.Analysis.overall_score).filter(m.Conversation.type == "consultation"), func.count(m.Analysis.overall_score)).join(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(*_where(f)).group_by(week).order_by(week)).all()
+    if _too_few(f, sum(r[4] for r in rows)):
+        return []
+    return [{"week": india(w).date().isoformat(), "conversations": n, "conversation_score": round(a, 1) if a is not None else None, "consultation_score": round(c, 1) if c is not None else None} for w, n, a, c, _ in rows][-26:]
 
 
 def parameters(s: Session, f: Filter) -> list[dict]:
     """Average per scoring parameter. Parameters that could not be observed are left out of the average, not counted as zero."""
     rows = s.execute(select(m.Score.parameter_key, func.max(m.Score.name), func.count(m.Score.score), func.count(), func.avg(m.Score.score), func.count().filter(m.Score.score <= 2)).where(m.Score.analysis_id.in_(_current(f))).group_by(m.Score.parameter_key)).all()
-    return sorted(({"key": k, "name": name, "scored": n, "not_observable": total - n, "average": round(float(a), 2) if a is not None else None, "low": low} for k, name, n, total, a, low in rows), key=lambda x: (x["average"] is None, x["average"] or 0))
+    return sorted(({"key": k, "name": name, "scored": n, "not_observable": total - n, "average": round(float(a), 2) if a is not None and not _too_few(f, n) else None, "low": low} for k, name, n, total, a, low in rows), key=lambda x: (x["average"] is None, x["average"] or 0))
 
 
 def _behaviours(s: Session, f: Filter):
@@ -156,7 +163,7 @@ def staff_list(s: Session, f: Filter, kind: str | None) -> list[dict]:
     rows = s.execute(select(m.Staff, func.count(m.Analysis.id), func.count(m.Analysis.overall_score), func.avg(m.Analysis.overall_score), func.avg(m.Analysis.evidence_coverage), func.count(case((m.Conversation.id.in_(wrong), 1))))
                      .outerjoin(m.Conversation, and_(m.Conversation.staff_id == m.Staff.id, *_where(f))).outerjoin(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(m.Staff.is_active, m.Staff.is_demo == f.demo, *([m.Staff.kind == kind] if kind else []), *([m.Staff.team == f.team] if f.team else []))
                      .group_by(m.Staff.id).order_by(m.Staff.display_name)).all()
-    return [{"id": str(p.id), "name": p.display_name, "kind": p.kind, "team": p.team, "conversations": n, "scored": k, "average": round(a, 1) if a is not None else None, "coverage": round(c, 1) if c is not None else None, "with_high_risk": h, "enough_data": k >= ENOUGH,
+    return [{"id": str(p.id), "name": p.display_name, "kind": p.kind, "team": p.team, "conversations": n, "scored": k, "average": round(a, 1) if a is not None and k >= ENOUGH else None, "coverage": round(c, 1) if c is not None else None, "with_high_risk": h, "enough_data": k >= ENOUGH,
              "note": None if k >= ENOUGH else f"{k} of {ENOUGH} scored conversations needed for a reliable average"} for p, n, k, a, c, h in rows]
 
 

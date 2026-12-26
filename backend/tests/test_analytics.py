@@ -80,7 +80,8 @@ def test_people_are_not_ranked_and_small_samples_are_marked(as_, team):
     people = as_("manager").get("/analytics/staff")["items"]
     assert [p["name"] for p in people] == sorted(p["name"] for p in people)
     few = next(p for p in people if p["scored"] < 3)
-    assert not few["enough_data"] and few["note"]
+    assert not few["enough_data"] and few["average"] is None and few["note"]
+    assert all(p["average"] is not None for p in people if p["enough_data"])
 
 
 def test_person_page_explains_its_advice(as_, team):
@@ -88,6 +89,25 @@ def test_person_page_explains_its_advice(as_, team):
     assert page["summary"]["conversations"] == 3 and page["parameters"]
     for advice in page["coaching"]:
         assert advice["advice"] and len(set(advice["conversation_ids"])) >= 2
+
+
+def test_no_average_of_a_person_from_too_few_conversations(as_, team):
+    """Neither an overall average nor one for a single parameter, but the page says how many were scored."""
+    with session_scope() as s:
+        s.get(m.Conversation, team[1][0]).is_demo = True
+    try:
+        page = as_("manager").get(f"/analytics/staff/{team[0]['id']}")
+        assert page["summary"]["conversations"] == 2 and not page["summary"]["enough_data"] and page["note"]
+        assert page["parameters"] and all(x["average"] is None for x in page["parameters"]) and any(x["scored"] for x in page["parameters"])
+        only = as_("manager").get(f"/analytics/dashboard?staff_id={team[0]['id']}")
+        assert only["totals"]["analysed"] == 2 and only["quality"]["conversations"]["average"] is None and all(x["average"] is None for x in only["parameters"])
+        assert page["trend"] == [] and only["trend"] == []
+        everybody = as_("manager").get("/analytics/dashboard?team=Figures team")["quality"]["conversations"]
+        assert everybody["scored"] == only["quality"]["conversations"]["scored"] and (everybody["average"] is not None or not everybody["scored"])
+    finally:
+        with session_scope() as s:
+            s.get(m.Conversation, team[1][0]).is_demo = False
+    assert any(x["average"] for x in as_("manager").get(f"/analytics/staff/{team[0]['id']}")["parameters"] if x["scored"] >= 3)
 
 
 def test_demo_and_live_figures_never_mix(as_, team):
