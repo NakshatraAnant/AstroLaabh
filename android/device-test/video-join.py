@@ -9,17 +9,30 @@ from pathlib import Path
 
 out, name = Path(sys.argv[1]), sys.argv[2]
 found = json.loads((out / "segments.json").read_text("utf-8"))
-films, ready = [f for f in found["films"] if (out / "segments" / f["file"]).is_file() and (out / "segments" / f["file"]).stat().st_size > 5000], []
+
+
+def readable(film: dict) -> bool:
+    place = out / "segments" / film["file"]
+    seen = subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries", "stream=nb_read_packets,duration", "-of", "csv=p=0", str(place)], check=False, capture_output=True, text=True)
+    good = place.is_file() and seen.returncode == 0 and seen.stdout.strip() != ""
+    print(film["file"], f"{film['end'] - film['start']:.1f} s", place.stat().st_size if place.is_file() else "missing", seen.stdout.strip(), seen.stderr.strip()[-200:], flush=True)
+    if not good:
+        print(f"::warning title={name} {film['file']}::This film cannot be read ({film['end'] - film['start']:.0f} s). {seen.stderr.strip()[-200:]}")
+    return good
+
+
+films, ready = [f for f in found["films"] if readable(f)], []
 if not films:
     raise SystemExit("No film was recorded")
 began = films[0]["start"]
 for n, film in enumerate(films):
     end = films[n + 1]["start"] if n + 1 < len(films) else film["end"]
     long, target = end - film["start"], out / "segments" / f"r{film['file']}"
-    made = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / "segments" / film["file"]), "-an", "-vf", f"scale=720:1600:force_original_aspect_ratio=decrease,pad=720:1600:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration={long:.3f}",
-                           "-t", f"{long:.3f}", "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "30000", str(target)], check=False, capture_output=True, text=True)
+    made = subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out / "segments" / film["file"]), "-an", "-vf", f"fps=30,scale=720:1600:force_original_aspect_ratio=decrease,pad=720:1600:(ow-iw)/2:(oh-ih)/2,setsar=1,tpad=stop_mode=clone:stop_duration={long:.3f}",
+                           "-t", f"{long:.3f}", "-c:v", "libx264", "-crf", "21", "-preset", "medium", "-pix_fmt", "yuv420p", "-video_track_timescale", "30000", str(target)], check=False, capture_output=True, text=True)
     if made.returncode:
-        raise SystemExit(f"{film['file']}: {made.stderr[-500:]}")
+        print(f"::error title={name} {film['file']}::{' '.join(made.stderr.split())[-600:]}")
+        raise SystemExit(1)
     ready.append(target)
 (out / "list.txt").write_text("".join(f"file '{r.resolve()}'\n" for r in ready))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(out / "list.txt"), "-c", "copy", "-movflags", "+faststart", str(out / f"{name}.mp4")], check=True)
