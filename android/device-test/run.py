@@ -1259,6 +1259,7 @@ def trouble(a: App) -> None:
             node = p.bring(re.compile("^(Analyse in )?AstroLaabh"), up=False)  # the first row holds the apps that were used most
             note.append(f"offered as “{node.text or node.desc}”")
             a.journal.shot("share-list")
+            time.sleep(1.5)  # nobody presses while the list is still moving, and Android mixes up the two apps then
             p.touch(node)
             end = time.monotonic() + 20
             while time.monotonic() < end:

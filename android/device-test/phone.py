@@ -403,10 +403,10 @@ class Phone:
         self.shell(f"am force-stop {APP}")
 
     def own_log(self) -> str:
-        """What Android wrote about the app: lines of its processes, and lines of the system that name it."""
-        log = self.adb("logcat", "-d", "-v", "time", "-b", "main,system,crash", check=False).decode("utf-8", "replace").replace("\r", "")
+        """What Android wrote about the app: lines of its processes, lines of the system that name it, and which app was brought to the front, and why."""
+        log = self.adb("logcat", "-d", "-v", "time", "-b", "main,system,crash,events", check=False).decode("utf-8", "replace").replace("\r", "")
         own = {n for pair in re.findall(rf"(?:Start proc (\d+):{re.escape(APP)}/|\bpid[= ](\d+)[^\n]{{0,40}}{re.escape(APP)}\b)", log) for n in pair if n} | set(self.shell(f"pidof {APP}").split())
-        return "\n".join(line for line in log.splitlines() if APP in line or (m := re.search(r"\(\s*(\d+)\):", line)) and m[1] in own)
+        return "\n".join(line for line in log.splitlines() if APP in line or re.search(r" [A-Z]/(?:wm_|ActivityTaskManager|WindowManagerShell)", line) or (m := re.search(r"\(\s*(\d+)\):", line)) and m[1] in own)
 
     def network(self, on: bool) -> None:
         """Switches Wi-Fi and mobile data, and waits until Android itself says so. A slow emulator needs a while, and forgets an order that comes too early."""
