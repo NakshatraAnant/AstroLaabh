@@ -4,8 +4,8 @@
     python -m app.quality.sentence_eval --model llm/Qwen3.5-4B-Q4_K_M.gguf --part 1/4 --out part1.json
     python -m app.quality.sentence_eval --merge part*.json --out all.json --about "…"
 
-The sentences and what should be flagged in them are in datasets/sentences.json, in two lists: the first one was used to
-repair the program, the second one was kept aside. All of them are made up. The model reads whole conversations, so every
+The sentences and what should be flagged in them are in datasets/sentences.json, in three lists. Each one was written
+before the program was repaired with the list before it, and measured only afterwards. All of them are made up. The model reads whole conversations, so every
 sentence stands in the middle of an ordinary short chat.
 """
 from __future__ import annotations
@@ -52,8 +52,8 @@ def judge(sentence: dict, model_file: str | None, use_model: bool) -> dict:
 
 
 def summary(rows: list[dict]) -> dict:
-    """Counts per list and group. The numbers of the second list start with a "t"."""
-    lists = {"first list": [r for r in rows if r["id"][0] == "s"], "second list": [r for r in rows if r["id"][0] == "t"]}
+    """Counts per list and group."""
+    lists = {name: [r for r in rows if r["id"][0] == letter] for name, letter in (("first list", "s"), ("second list", "t"), ("third list", "u"))}
     return {name: {g: {"total": len(part), "right_by_rules": sum(r["right_by_rules"] for r in part), "right": sum(r["right"] for r in part)} for g in GROUPS.values() if (part := [r for r in of if r["group"] == g])}
             for name, of in lists.items() if of}
 
@@ -78,7 +78,7 @@ def main() -> None:
         first = {"prompt_version": prompts.PROMPT_VERSION, "model": None if args.no_model else Path(args.model or llm.standard()).name}
         number, of = map(int, (args.part or "1/1").split("/"))
         lists = json.loads((get_settings().datasets_dir / "sentences.json").read_text("utf-8"))
-        for s in (lists["first"] + lists["second"])[number - 1::of]:
+        for s in (lists["first"] + lists["second"] + lists["third"])[number - 1::of]:
             rows.append(judge(s, args.model, not args.no_model))
             print(f"{'ok  ' if rows[-1]['right'] else 'FAIL'} {time.monotonic() - started:5.0f} s  {s['id']} wanted {s['expected']}, found {rows[-1]['found']}  {s['text']}", flush=True)
         llm.server.stop()

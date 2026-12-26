@@ -191,7 +191,7 @@ class ScreensTest : AppTest() {
             press("Home")
             assertTrue("Home after $row shows ${texts().take(5)}", "Overview" in texts())
         }
-        listOf("Conversations" to "Conversations", "Actions" to "Actions", "More" to "Settings", "Home" to "Overview").forEach { (tab, shows) -> press(tab); assertTrue("$tab shows ${texts().take(5)}", shows in texts()) }
+        listOf("Conversations" to "Conversations", "Actions" to "Actions", "More" to "Manager, account and app settings", "Home" to "Overview").forEach { (tab, shows) -> press(tab); assertTrue("$tab shows ${texts().take(5)}", shows in texts()) }
     }
 
     /** "8 high-risk flags" once led to a list of 15. The number and the list behind it now always count the same. */
