@@ -23,6 +23,7 @@ import com.astrolaabh.intelligence.navigation.AnalysisPlace
 import com.astrolaabh.intelligence.navigation.AnalyticsPlace
 import com.astrolaabh.intelligence.navigation.CorrectionsPlace
 import com.astrolaabh.intelligence.navigation.HomePlace
+import com.astrolaabh.intelligence.navigation.KnowledgePlace
 import com.astrolaabh.intelligence.navigation.PeoplePlace
 import com.astrolaabh.intelligence.navigation.PersonPlace
 import com.astrolaabh.intelligence.navigation.ReviewPlace
@@ -30,6 +31,7 @@ import com.astrolaabh.intelligence.navigation.RubricPlace
 import com.astrolaabh.intelligence.navigation.UploadPlace
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -242,6 +244,84 @@ class ScreensTest : AppTest() {
         rule.waitForIdle()
         nothingMoved("after the first choice")
         assertTrue("The teams are asked for together with the page", early)
+    }
+
+    /** A list keeps its first row in view when another one is added above it. So on many pages nobody could see that loading again had failed. */
+    @Test fun aFailedRefreshIsSeenOnEveryPage() {
+        launch()
+        val silent = mutableListOf<String>()
+        var pages = 0
+        places.forEach { (name, place) ->
+            refusal = null
+            val before = server.asked.size
+            open(place)
+            val own = server.paths().drop(before).filter { it.startsWith("GET ") && it != "GET notifications" }.toSet()
+            if (own.isEmpty()) return@forEach // this page needs nothing from the server
+            pages++
+            refusal = "Nobody is at home."
+            app.parts.api.changed()
+            if (!within(5_000) { refusal in texts() }) silent += "$name, which asked for $own"
+        }
+        assertEquals("pages that hide the message", emptyList<String>(), silent)
+        assertTrue("$pages pages ask the server", pages > 30)
+    }
+
+    /** The details of a conversation can arrive after its messages. The player belongs above them, and was out of view then. */
+    @Test fun thePlayerIsSeenWhenTheDetailsArriveLast() {
+        val talk = (places.first { it.first == "review-transcript" }.second as ReviewPlace).id
+        val arrive = CountDownLatch(1)
+        special["conversations/$talk"] = { arrive.await(20, TimeUnit.SECONDS); answer(sample("consultation").replace("\"kind\": \"transcript\"", "\"kind\": \"audio\"")) }
+        launch()
+        scenario!!.onActivity { it.open(ReviewPlace(talk)) }
+        rule.waitUntil(15_000) { server.answered.any { it.endsWith("$talk/messages") } }
+        rule.waitForIdle()
+        Thread.sleep(300)
+        rule.waitForIdle()
+        arrive.countDown()
+        assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Play recording")).fetchSemanticsNodes().isNotEmpty() })
+    }
+
+    /** Somebody who tries again sees that the app is working on it. */
+    @Test fun tryingAgainCanBeSeen() {
+        val arrive = CountDownLatch(1)
+        val attempts = AtomicInteger()
+        special["knowledge/documents"] = {
+            if (attempts.incrementAndGet() == 1) problem(409, "refused", "This attempt failed.") else { arrive.await(20, TimeUnit.SECONDS); sampleReply(it, "knowledge/documents") }
+        }
+        launch()
+        open(KnowledgePlace)
+        rule.onNodeWithText("Try again").performClick()
+        assertTrue(texts().toString(), within(5_000) { "Loading" in texts() && "Try again" !in texts() })
+        arrive.countDown()
+        settle()
+        assertFalse(texts().toString(), "Try again" in texts())
+    }
+
+    /** Two attempts can overlap. What the later one brought stays, even when the earlier one fails after it. */
+    @Test fun anEarlierAttemptDoesNotSpoilALaterOne() {
+        val message = "This attempt failed."
+        val arrive = CountDownLatch(1)
+        val attempts = AtomicInteger()
+        special["knowledge/documents"] = {
+            when (attempts.incrementAndGet()) {
+                2 -> problem(409, "refused", message)
+                3 -> { arrive.await(20, TimeUnit.SECONDS); problem(409, "refused", message) }
+                else -> sampleReply(it, "knowledge/documents")
+            }
+        }
+        launch()
+        open(KnowledgePlace)
+        app.parts.api.changed()
+        rule.waitUntil(15_000) { message in texts() }
+        repeat(2) { n ->
+            rule.onNodeWithText("Try again").performClick()
+            rule.waitUntil(15_000) { attempts.get() == n + 3 }
+        }
+        rule.waitUntil(15_000) { "Try again" !in texts() }
+        val answered = server.answered.size
+        arrive.countDown()
+        rule.waitUntil(15_000) { server.answered.size > answered }
+        assertFalse(texts().toString(), within(1_000) { message in texts() })
     }
 
     @Test fun nobodyApprovesTheirOwnCorrection() {

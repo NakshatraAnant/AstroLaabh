@@ -93,7 +93,12 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 fun Page(
     title: String, back: (() -> Unit)? = null, list: LazyListState = rememberLazyListState(), refreshing: Boolean = false, refresh: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}, bottom: (@Composable ColumnScope.() -> Unit)? = null, content: LazyListScope.() -> Unit,
 ) = Frame(title, back, actions, bottom) {
-    val column = @Composable { LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content) }
+    val column = @Composable {
+        LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            item(key = "top") {} // A list keeps its first row in view when another one is added above it. This empty one stays first, so nothing arrives out of view
+            content()
+        }
+    }
     if (refresh == null) column() else PullToRefreshBox(refreshing, refresh, Modifier.fillMaxSize()) { column() }
 }
 
@@ -104,7 +109,7 @@ private fun Modifier.firstFocus() = if (Build.VERSION.SDK_INT < Build.VERSION_CO
 fun Frame(title: String, back: (() -> Unit)? = null, actions: @Composable RowScope.() -> Unit = {}, bottom: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable () -> Unit) {
     val c = Astro.colors
     Column(Modifier.fillMaxSize().background(c.ground).windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)).imePadding()) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(start = if (back == null) 20.dp else 6.dp, end = 8.dp, top = 6.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(start = if (back == null) 20.dp else 6.dp, end = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             if (back != null) IconAction(Icons.Back, "Back", back)
             Text(title, Modifier.weight(1f).firstFocus().semantics { heading() }, c.ink, style = if (back == null) Type.display else Type.title, maxLines = titleLines(), overflow = TextOverflow.Ellipsis)
             actions()
@@ -261,7 +266,7 @@ fun <T : Any> LazyListScope.loaded(model: Loading<T>, waiting: String = "Loading
             if (problem != null) item(key = "problem-$id") { Notice(problem.message, Tone.Warn, Modifier.padding(horizontal = 12.dp), action = "Try again" to model::reload) }
             content(value)
         }
-        problem != null -> item(key = "problem-$id") { Problem(problem, model::reload) }
+        problem != null && !model.busy -> item(key = "problem-$id") { Problem(problem, model::reload) } // while trying again the page says that it is loading
         else -> item(key = "waiting-$id") { Waiting(waiting) }
     }
 }

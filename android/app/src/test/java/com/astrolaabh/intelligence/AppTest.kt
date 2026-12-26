@@ -41,6 +41,9 @@ abstract class AppTest {
     /** Answers that differ from the saved ones, by path. */
     protected val special = mutableMapOf<String, (RecordedRequest) -> MockResponse>()
 
+    /** With such a message the server refuses everything that is only read. */
+    @Volatile protected var refusal: String? = null
+
     /** Answers in which everything is empty that can be empty. */
     protected val barest = mutableMapOf<Contract.Address, String>()
 
@@ -53,7 +56,7 @@ abstract class AppTest {
             if (Looper.myLooper() != Looper.getMainLooper()) elsewhere += Thread.currentThread().name.substringBefore("-worker") + ": " + Throwable().stackTrace.filter { it.className.startsWith("com.astrolaabh") }.drop(1).take(3).joinToString()
         }
         server = TestServer { request, path ->
-            special[path]?.invoke(request) ?: when (path) {
+            refusal?.takeIf { request.method == "GET" }?.let { problem(409, "refused", it) } ?: special[path]?.invoke(request) ?: when (path) {
                 "auth/me" -> answer(admin())
                 "auth/login", "auth/refresh" -> answer("""{"access_token":"a","refresh_token":"b","user":${admin()}}""")
                 else -> barest[Contract.find(request.method, path)]?.let { answer(it) } ?: sampleReply(request, path)
@@ -110,6 +113,13 @@ abstract class AppTest {
             throw AssertionError("The page did not finish loading. It shows ${texts().take(20)}. The last requests: ${server.asked.takeLast(6).map { "${it.method} ${it.url.encodedPath}" }}, answered: ${server.answered.takeLast(6)}", e)
         }
         rule.waitForIdle()
+    }
+
+    protected fun within(milliseconds: Long, condition: () -> Boolean): Boolean = try {
+        rule.waitUntil(milliseconds) { condition() }
+        true
+    } catch (_: ComposeTimeoutException) {
+        false
     }
 
     protected fun open(place: Place) {

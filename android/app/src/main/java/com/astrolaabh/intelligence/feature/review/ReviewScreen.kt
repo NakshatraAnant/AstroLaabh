@@ -64,11 +64,17 @@ fun ReviewScreen(id: String, ref: String?) {
     }
     val audio = c?.audio
     val player = if (audio != null) playback(audio) else null
-    LaunchedEffect(ref, all.isNotEmpty()) { if (ref != null && all.isNotEmpty()) all.indexOfFirst { it.ref == ref }.takeIf { it >= 0 }?.let { list.scrollToItem((it + 2).coerceAtLeast(0)) } }
+    val ready = c != null || details.problem != null // messages and details are shown together, so that nothing moves when one of them comes later
+    val warnings = model.value?.notes.orEmpty().filter { it.severity != "info" }
+    val everything = view == "all" && search == null
+    val who = everything && may && c != null
+    /** The rows above “Who is who”, in the order below: the top of the page, player, problem, search, views, warnings. */
+    val above = listOf(true, player != null, model.problem != null, search != null, true, everything && warnings.isNotEmpty()).count { it }
+    LaunchedEffect(ref, ready && all.isNotEmpty()) { if (ref != null && ready) all.indexOfFirst { it.ref == ref }.takeIf { it >= 0 }?.let { list.scrollToItem(above + (if (who) 1 else 0) + it) } }
 
     /** Counts how often the analysis was refused because nobody from AstroLaabh is known. Each time the page moves to the place where a person can say it. */
     var nobody by remember { mutableIntStateOf(0) }
-    LaunchedEffect(nobody) { if (nobody > 0) list.animateScrollToItem(listOf(player != null, model.problem != null, true, model.value?.notes.orEmpty().any { it.severity != "info" }).count { it }) }
+    LaunchedEffect(nobody) { if (nobody > 0) list.animateScrollToItem(above) }
 
     fun start(accept: Boolean) = act.run("Analysis started", failed = { e ->
         when {
@@ -87,6 +93,7 @@ fun ReviewScreen(id: String, ref: String?) {
     }, bottom = if (c != null && c.job == null && all.isNotEmpty() && (c.status == "needs_review" || c.changedSinceAnalysis) && (me.can("conversations.analyse") || me.can("conversations.upload"))) ({
         Primary(if (c.status == "needs_review") "Start the analysis" else "Analyse again", busy = act.busy) { start(false) }
     }) else null) {
+        if (!ready) return@Page item(key = "waiting") { Waiting("Opening the messages") }
         if (audio != null && player != null) item(key = "player") { Strip { Player(audio, playback = player) } }
         loaded(model, "Opening the messages") { value ->
             if (search != null) item(key = "search") { Field("Search in this conversation", search!!, { search = it }, Modifier.padding(horizontal = 20.dp), help = if (search!!.isBlank()) null else count(shown.size, "match", "matches")) }
@@ -101,10 +108,9 @@ fun ReviewScreen(id: String, ref: String?) {
                     if (removed > 0 || view == "removed") Pick("Removed $removed", view == "removed") { view = "removed" }
                 }
             }
-            if (view == "all" && search == null) {
-                val notes = value.notes.filter { it.severity != "info" }
-                if (notes.isNotEmpty()) item(key = "notes") { Column(Modifier.padding(horizontal = 12.dp), Arrangement.spacedBy(6.dp)) { notes.forEach { Notice(it.message, if (it.severity == "high") Tone.Bad else Tone.Warn) } } }
-                if (may && c != null) item(key = "who") { WhoIsWho(c, value) }
+            if (everything) {
+                if (warnings.isNotEmpty()) item(key = "notes") { Column(Modifier.padding(horizontal = 12.dp), Arrangement.spacedBy(6.dp)) { warnings.forEach { Notice(it.message, if (it.severity == "high") Tone.Bad else Tone.Warn) } } }
+                if (who) item(key = "who") { WhoIsWho(c, value) }
             }
             if (shown.isEmpty()) item { Empty(if (view == "unclear") "Nothing unclear" else "Nothing found", icon = Icons.Done) }
             itemsIndexed(shown, key = { _, m -> m.id }) { _, m ->

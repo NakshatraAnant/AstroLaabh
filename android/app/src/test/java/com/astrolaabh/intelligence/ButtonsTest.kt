@@ -5,7 +5,6 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsNode
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
-import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.isRoot
@@ -56,13 +55,6 @@ class ButtonsTest(private val name: String) : AppTest() {
         rule.waitForIdle()
         val happened = { server.asked.size > asked || outside.peekNextStartedActivity() != null || visible() != before }
         return within(1_500) { happened() }
-    }
-
-    private fun within(milliseconds: Long, condition: () -> Boolean): Boolean = try {
-        rule.waitUntil(milliseconds) { condition() }
-        true
-    } catch (_: ComposeTimeoutException) {
-        false
     }
 
     private fun find(milliseconds: Long, search: (List<SemanticsNode>) -> SemanticsNode?): SemanticsNode? {

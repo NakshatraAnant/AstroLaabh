@@ -40,23 +40,27 @@ abstract class Loading<T : Any>(protected val api: Api, private val pollWhile: (
         private set
     private var seen = -1
     private var at = 0L
+    private var latest = 0
 
     protected abstract suspend fun fetch(): T
 
     fun reload() { viewModelScope.launch { load() } }
 
     protected suspend fun load() {
+        val mine = ++latest // attempts can overlap, for example when “Try again” is pressed twice. The last one counts
         busy = true
         val version = api.changes.value
         try {
-            value = fetch()
+            val new = fetch()
+            if (mine != latest) return
+            value = new
             problem = null
             seen = version
             at = System.nanoTime()
         } catch (e: Failure) {
-            problem = e
+            if (mine == latest) problem = e
         } finally {
-            busy = false
+            if (mine == latest) busy = false
         }
     }
 
