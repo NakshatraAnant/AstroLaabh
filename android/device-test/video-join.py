@@ -24,6 +24,11 @@ def readable(film: dict) -> bool:
 films, ready = [f for f in found["films"] if readable(f)], []
 if not films:
     raise SystemExit("No film was recorded")
+finish = max(s["end"] for s in found["steps"])
+if len(films) != len(found["films"]) or films[-1]["end"] < finish:
+    print(f"::error title={name}::{len(films)} of {len(found['films'])} films can be read, and the last one ends {films[-1]['end'] - finish:.0f} s after the last step")
+    raise SystemExit(1)
+films[-1]["end"] = min(films[-1]["end"], finish + 1)
 began = films[0]["start"]
 for n, film in enumerate(films):
     end = films[n + 1]["start"] if n + 1 < len(films) else film["end"]

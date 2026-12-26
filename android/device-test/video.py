@@ -38,14 +38,14 @@ class Camera(threading.Thread):
                 time.sleep(2)
 
     def fetch(self, name: str) -> None:
-        time.sleep(1.5)
+        time.sleep(4)
         subprocess.run(["adb", "pull", f"/data/local/tmp/{name}", str(self.folder / name)], capture_output=True, timeout=170)
         subprocess.run(["adb", "shell", f"rm -f /data/local/tmp/{name}"], capture_output=True, timeout=60)
 
     def finish(self) -> None:
         self.ending.set()
-        subprocess.run(["adb", "shell", "pkill -INT screenrecord"], capture_output=True, timeout=60)
-        self.join(60)
+        self.join(LENGTH + 90)  # the last film runs to its own end: one that is interrupted cannot be read
+        time.sleep(3)
         for t in threading.enumerate():
             if t is not threading.current_thread() and not t.daemon:
                 t.join(180)
