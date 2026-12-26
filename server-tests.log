@@ -1,0 +1,32 @@
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 23%]
+........................................................................ [ 29%]
+........................................................................ [ 35%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 64%]
+........................................................................ [ 70%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+........................................................................ [100%]
+============================== warnings summary ===============================
+tests/test_uploads.py::test_pictures_with_absurd_dimensions_are_refused_before_decoding
+  D:\a\AstroLaabh\AstroLaabh\.toolchain\venv\Lib\site-packages\PIL\Image.py:3593: DecompressionBombWarning: Image size (81000000 pixels) exceeds limit of 60000000 pixels, could be decompression bomb DOS attack.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================= slowest 8 durations =============================
+25.28s setup    tests/test_demo_backup.py::test_samples_are_loaded_and_marked
+11.78s call     tests/test_recordings.py::test_a_voice_note_from_upload_to_transcript
+3.60s call     tests/test_recordings.py::test_a_stuck_process_is_stopped
+2.21s call     tests/test_knowledge.py::test_a_scanned_page_is_read_and_marked
+2.09s call     tests/test_uploads.py::test_nothing_is_accepted_while_the_scanner_is_away
+2.06s setup    tests/test_app_samples.py::test_samples_match_the_server
+1.57s call     tests/test_demo_backup.py::test_results_can_be_written_as_files
+1.27s call     tests/test_consultation_flow.py::test_a_consultation_of_twenty_minutes_goes_through_to_both_reports

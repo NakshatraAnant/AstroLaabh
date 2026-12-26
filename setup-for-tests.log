@@ -1,0 +1,49 @@
+cached   uv-0.14.0.zip
+present  uv
+Using Python 3.12.16 environment at: .toolchain\venv
+Resolved 108 packages in 297ms
+Downloading pip (1.9MiB)
+Downloading pygments (1.2MiB)
+Downloading ruff (10.0MiB)
+Downloading espeakng-loader (9.0MiB)
+ Downloaded pygments
+ Downloaded ruff
+ Downloaded pip
+ Downloaded espeakng-loader
+Prepared 28 packages in 314ms
+Installed 28 packages in 195ms
+ + boolean-py==5.0
+ + cachecontrol==0.15.0
+ + cyclonedx-python-lib==11.14.0
+ + espeakng-loader==0.2.4
+ + execnet==2.1.2
+ + iniconfig==2.3.1
+ + jiwer==4.0.0
+ + license-expression==30.4.4
+ + markdown-it-py==4.4.0
+ + mdurl==0.1.2
+ + msgpack==1.2.4
+ + packageurl-python==0.17.6
+ + pip==26.3.1
+ + pip-api==0.0.35
+ + pip-audit==2.10.1
+ + pip-requirements-parser==32.0.1
+ + pluggy==1.7.0
+ + py-serializable==2.2.0
+ + pygments==2.21.1
+ + pyparsing==3.3.4
+ + pytest==9.2.0
+ + pytest-xdist==3.9.0
+ + rich==15.0.0
+ + ruff==0.17.8
+ + safetensors==0.8.0
+ + sortedcontainers==2.4.0
+ + tomli==2.5.0
+ + tomli-w==1.2.0
+cached   llama-b13691-cpu.zip
+present  llama
+ready    asr-hinglish-apex-src: asr/hinglish-apex
+ready    asr-hinglish-swift-src: asr/hinglish-swift
+version: 1.2.0-dev (build 13691, commit 76bce6dbf)
+built with Clang 22.1.8 for Windows x86_64
+Backend toolchain ready
