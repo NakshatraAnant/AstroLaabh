@@ -1,21 +1,21 @@
 {
  "items": [
   {
-   "id": "baa75b07-34d2-43d8-81ea-6cfcbdc22baf",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "cf2186f2-c0ed-40a9-b8bb-090942d9b6fe",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "reply",
    "title": "Reply to the customer's last message",
    "detail": "“Delivery kitne din mein hogi?” No reply appears in the material provided.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-25T19:17:18.310610+00:00",
+   "due_at": "2026-12-26T10:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -28,7 +28,7 @@
     }
    ],
    "conversation": {
-    "id": "21fea569-35c8-497c-9167-858237f04bb4",
+    "id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -36,21 +36,21 @@
    }
   },
   {
-   "id": "fd409706-2abf-498f-a7dd-780ea56adc85",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "4639bcba-6e00-4e4c-a2f0-7f309e1296fc",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "correct_statement",
    "title": "Correct a promise made to the customer",
    "detail": "“shaadi 100% guaranteed” Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled. Approved policy: “Never guarantee or promise a result from a gemstone, ritual or remedy.” (Sample approved claims (version 1)) Explain that results cannot be guaranteed.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M5",
@@ -63,7 +63,7 @@
     }
    ],
    "conversation": {
-    "id": "21fea569-35c8-497c-9167-858237f04bb4",
+    "id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -71,21 +71,21 @@
    }
   },
   {
-   "id": "ee9f0664-272d-4bf0-8f57-36435d418e89",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "ce0bf35a-2c85-4729-b531-4f85064312f7",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "sales_follow_up",
    "title": "Send options and how to order",
    "detail": "The customer is interested in buying. Share suitable options, price and payment steps.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M2",
@@ -98,7 +98,7 @@
     }
    ],
    "conversation": {
-    "id": "21fea569-35c8-497c-9167-858237f04bb4",
+    "id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -106,21 +106,21 @@
    }
   },
   {
-   "id": "9b6dd2f1-f175-4bfc-8e15-8a8b24c7e219",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "f23d0bd1-0449-4a9e-9119-bee28879be32",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "answer_question",
    "title": "Answer: Original hai na? Certificate kaunsi lab ka hai?",
    "detail": "The customer still needs whether it is genuine, the certificate.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -133,7 +133,7 @@
     }
    ],
    "conversation": {
-    "id": "21fea569-35c8-497c-9167-858237f04bb4",
+    "id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
     "title": "Pukhraj enquiry",
     "type": "sales",
     "staff": "Test employee",
@@ -141,21 +141,21 @@
    }
   },
   {
-   "id": "18ba13ae-4f1d-4cbd-bdd4-bef4e4b4fcc1",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "fc24dd29-9a3b-480b-99b5-65db1179e953",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "correct_statement",
    "title": "Correct a detail with the customer",
    "detail": "Said Middle finger; the approved reference gives Index finger.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:19.625928+00:00",
+   "due_at": "2026-12-27T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -168,29 +168,29 @@
     }
    ],
    "conversation": {
-    "id": "37e2413f-5377-46b7-add6-e661054513b7",
-    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+    "title": "Consultation – Google Meet transcript, 26 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
     "customer": "Meera Test"
    }
   },
   {
-   "id": "9119414b-691f-4fcf-9122-e397c849f1dd",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "9af976dd-763c-4a7d-8b12-af5acd2db3dc",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "clarify",
    "title": "Confirm the correct instruction with the customer",
    "detail": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:19.625928+00:00",
+   "due_at": "2026-12-27T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -212,29 +212,29 @@
     }
    ],
    "conversation": {
-    "id": "37e2413f-5377-46b7-add6-e661054513b7",
-    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+    "title": "Consultation – Google Meet transcript, 26 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
     "customer": "Meera Test"
    }
   },
   {
-   "id": "b3427f81-70fe-465a-bcfc-c7641b9cecda",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "69be9b0d-9d4a-4f8d-b57c-cefb22cc88f5",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "keep_promise",
    "title": "Check this was done: Main aapko product ki details kal bhej dunga",
    "detail": "The team member said this would happen.",
    "priority": "medium",
    "status": "open",
-   "due_at": "2026-12-27T15:17:19.625928+00:00",
+   "due_at": "2026-12-28T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -247,29 +247,29 @@
     }
    ],
    "conversation": {
-    "id": "37e2413f-5377-46b7-add6-e661054513b7",
-    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+    "title": "Consultation – Google Meet transcript, 26 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
     "customer": "Meera Test"
    }
   },
   {
-   "id": "00a31628-d340-46d8-812d-d68f69752cc8",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "e1c47c6f-74d1-438a-bac1-3ed901dcb59f",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "expert_review",
    "title": "Expert to review 1 statement",
    "detail": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
    "priority": "medium",
    "status": "open",
-   "due_at": "2026-12-28T15:17:19.625928+00:00",
+   "due_at": "2026-12-29T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -282,8 +282,8 @@
     }
    ],
    "conversation": {
-    "id": "37e2413f-5377-46b7-add6-e661054513b7",
-    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+    "title": "Consultation – Google Meet transcript, 26 Dec 2026",
     "type": "consultation",
     "staff": "Test astrologer",
     "customer": "Meera Test"

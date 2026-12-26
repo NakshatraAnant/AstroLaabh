@@ -1,6 +1,6 @@
 {
- "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
- "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
+ "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
+ "document_id": "36ec5d7e-1a04-4051-bf01-27d5da8d97ea",
  "version": 1,
  "status": "approved",
  "file_name": "sample_catalogue.csv",
@@ -13,8 +13,8 @@
   "warnings": 0
  },
  "review_note": "Sample data, approved by the demo setup and not by an expert.",
- "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
- "created_at": "2026-12-25T15:17:14.795470+00:00",
+ "reviewed_at": "2026-12-26T06:20:07.629986+00:00",
+ "created_at": "2026-12-26T06:20:07.311258+00:00",
  "title": "Sample gemstone catalogue",
  "category": "catalogue",
  "category_label": "Gemstone catalogue and prices",
@@ -203,7 +203,7 @@
    "subject": "Blue Sapphire (Neelam)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-BS-425; Product name: Blue Sapphire 4.25 ratti (Sample); Gemstone: Blue Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 34000; Unit: piece; Availability: In stock",
    "location": "row 4"
@@ -212,7 +212,7 @@
    "subject": "Blue Sapphire (Neelam)",
    "attribute": "origin",
    "values": [
-    "sri_lanka"
+    "Sri Lanka"
    ],
    "source_text": "SKU: SAMPLE-BS-425; Product name: Blue Sapphire 4.25 ratti (Sample); Gemstone: Blue Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 34000; Unit: piece; Availability: In stock",
    "location": "row 4"
@@ -221,7 +221,7 @@
    "subject": "Blue Sapphire (Neelam)",
    "attribute": "treatment",
    "values": [
-    "heated"
+    "Heated"
    ],
    "source_text": "SKU: SAMPLE-BS-425; Product name: Blue Sapphire 4.25 ratti (Sample); Gemstone: Blue Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 34000; Unit: piece; Availability: In stock",
    "location": "row 4"
@@ -230,7 +230,7 @@
    "subject": "Cat's Eye (Lehsunia)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-CE-525; Product name: Cat's Eye 5.25 ratti (Sample); Gemstone: Cat's Eye; Weight (ratti): 5.25; Origin: India; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5900; Unit: piece; Availability: In stock",
    "location": "row 11"
@@ -239,7 +239,7 @@
    "subject": "Cat's Eye (Lehsunia)",
    "attribute": "origin",
    "values": [
-    "india"
+    "India"
    ],
    "source_text": "SKU: SAMPLE-CE-525; Product name: Cat's Eye 5.25 ratti (Sample); Gemstone: Cat's Eye; Weight (ratti): 5.25; Origin: India; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5900; Unit: piece; Availability: In stock",
    "location": "row 11"
@@ -248,7 +248,7 @@
    "subject": "Cat's Eye (Lehsunia)",
    "attribute": "treatment",
    "values": [
-    "untreated"
+    "Untreated"
    ],
    "source_text": "SKU: SAMPLE-CE-525; Product name: Cat's Eye 5.25 ratti (Sample); Gemstone: Cat's Eye; Weight (ratti): 5.25; Origin: India; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5900; Unit: piece; Availability: In stock",
    "location": "row 11"
@@ -257,7 +257,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-EM-425; Product name: Emerald 4.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 4.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 18000; Unit: piece; Availability: In stock",
    "location": "row 6"
@@ -266,7 +266,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-EM-525; Product name: Emerald 5.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 5.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 24000; Unit: piece; Availability: In stock",
    "location": "row 5"
@@ -275,7 +275,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "origin",
    "values": [
-    "zambia"
+    "Zambia"
    ],
    "source_text": "SKU: SAMPLE-EM-525; Product name: Emerald 5.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 5.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 24000; Unit: piece; Availability: In stock",
    "location": "row 5"
@@ -284,7 +284,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "origin",
    "values": [
-    "zambia"
+    "Zambia"
    ],
    "source_text": "SKU: SAMPLE-EM-425; Product name: Emerald 4.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 4.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 18000; Unit: piece; Availability: In stock",
    "location": "row 6"
@@ -293,7 +293,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "treatment",
    "values": [
-    "oiled"
+    "Minor oil"
    ],
    "source_text": "SKU: SAMPLE-EM-425; Product name: Emerald 4.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 4.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 18000; Unit: piece; Availability: In stock",
    "location": "row 6"
@@ -302,7 +302,7 @@
    "subject": "Emerald (Panna)",
    "attribute": "treatment",
    "values": [
-    "oiled"
+    "Minor oil"
    ],
    "source_text": "SKU: SAMPLE-EM-525; Product name: Emerald 5.25 ratti (Sample); Gemstone: Emerald; Weight (ratti): 5.25; Origin: Zambia; Treatment: Natural, minor oil; Certificate: Independent gem laboratory certificate; Price (INR): 24000; Unit: piece; Availability: In stock",
    "location": "row 5"
@@ -311,7 +311,7 @@
    "subject": "Hessonite (Gomed)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-HS-625; Product name: Hessonite 6.25 ratti (Sample); Gemstone: Hessonite; Weight (ratti): 6.25; Origin: Sri Lanka; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5400; Unit: piece; Availability: Limited stock",
    "location": "row 10"
@@ -320,7 +320,7 @@
    "subject": "Hessonite (Gomed)",
    "attribute": "origin",
    "values": [
-    "sri_lanka"
+    "Sri Lanka"
    ],
    "source_text": "SKU: SAMPLE-HS-625; Product name: Hessonite 6.25 ratti (Sample); Gemstone: Hessonite; Weight (ratti): 6.25; Origin: Sri Lanka; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5400; Unit: piece; Availability: Limited stock",
    "location": "row 10"
@@ -329,7 +329,7 @@
    "subject": "Hessonite (Gomed)",
    "attribute": "treatment",
    "values": [
-    "untreated"
+    "Untreated"
    ],
    "source_text": "SKU: SAMPLE-HS-625; Product name: Hessonite 6.25 ratti (Sample); Gemstone: Hessonite; Weight (ratti): 6.25; Origin: Sri Lanka; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 5400; Unit: piece; Availability: Limited stock",
    "location": "row 10"
@@ -338,7 +338,7 @@
    "subject": "Pearl (Moti)",
    "attribute": "nature",
    "values": [
-    "cultured"
+    "Cultured"
    ],
    "source_text": "SKU: SAMPLE-PL-725; Product name: Pearl 7.25 ratti (Sample); Gemstone: Pearl; Weight (ratti): 7.25; Origin: South Sea; Treatment: Cultured; Certificate: Not included; Price (INR): 4200; Unit: piece; Availability: In stock",
    "location": "row 8"
@@ -347,7 +347,7 @@
    "subject": "Pearl (Moti)",
    "attribute": "origin",
    "values": [
-    "south_sea"
+    "South Sea"
    ],
    "source_text": "SKU: SAMPLE-PL-725; Product name: Pearl 7.25 ratti (Sample); Gemstone: Pearl; Weight (ratti): 7.25; Origin: South Sea; Treatment: Cultured; Certificate: Not included; Price (INR): 4200; Unit: piece; Availability: In stock",
    "location": "row 8"
@@ -356,7 +356,7 @@
    "subject": "Red Coral (Moonga)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-RC-625; Product name: Red Coral 6.25 ratti (Sample); Gemstone: Red Coral; Weight (ratti): 6.25; Origin: Italy; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 6800; Unit: piece; Availability: In stock",
    "location": "row 9"
@@ -365,7 +365,7 @@
    "subject": "Red Coral (Moonga)",
    "attribute": "origin",
    "values": [
-    "italy"
+    "Italy"
    ],
    "source_text": "SKU: SAMPLE-RC-625; Product name: Red Coral 6.25 ratti (Sample); Gemstone: Red Coral; Weight (ratti): 6.25; Origin: Italy; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 6800; Unit: piece; Availability: In stock",
    "location": "row 9"
@@ -374,7 +374,7 @@
    "subject": "Red Coral (Moonga)",
    "attribute": "treatment",
    "values": [
-    "untreated"
+    "Untreated"
    ],
    "source_text": "SKU: SAMPLE-RC-625; Product name: Red Coral 6.25 ratti (Sample); Gemstone: Red Coral; Weight (ratti): 6.25; Origin: Italy; Treatment: Natural, untreated; Certificate: Independent gem laboratory certificate; Price (INR): 6800; Unit: piece; Availability: In stock",
    "location": "row 9"
@@ -383,7 +383,7 @@
    "subject": "Ruby (Manik)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-RB-325; Product name: Ruby 3.25 ratti (Sample); Gemstone: Ruby; Weight (ratti): 3.25; Origin: Mozambique; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 18500; Unit: piece; Availability: In stock",
    "location": "row 7"
@@ -392,7 +392,7 @@
    "subject": "Ruby (Manik)",
    "attribute": "origin",
    "values": [
-    "mozambique"
+    "Mozambique"
    ],
    "source_text": "SKU: SAMPLE-RB-325; Product name: Ruby 3.25 ratti (Sample); Gemstone: Ruby; Weight (ratti): 3.25; Origin: Mozambique; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 18500; Unit: piece; Availability: In stock",
    "location": "row 7"
@@ -401,7 +401,7 @@
    "subject": "Ruby (Manik)",
    "attribute": "treatment",
    "values": [
-    "heated"
+    "Heated"
    ],
    "source_text": "SKU: SAMPLE-RB-325; Product name: Ruby 3.25 ratti (Sample); Gemstone: Ruby; Weight (ratti): 3.25; Origin: Mozambique; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 18500; Unit: piece; Availability: In stock",
    "location": "row 7"
@@ -410,7 +410,7 @@
    "subject": "Rudraksha",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-RD-05M; Product name: 5 Mukhi Rudraksha Mala (Sample); Gemstone: Rudraksha; Origin: Nepal; Treatment: Natural; Certificate: Not included; Price (INR): 1100; Unit: piece; Availability: In stock",
    "location": "row 12"
@@ -419,7 +419,7 @@
    "subject": "Rudraksha",
    "attribute": "origin",
    "values": [
-    "nepal"
+    "Nepal"
    ],
    "source_text": "SKU: SAMPLE-RD-05M; Product name: 5 Mukhi Rudraksha Mala (Sample); Gemstone: Rudraksha; Origin: Nepal; Treatment: Natural; Certificate: Not included; Price (INR): 1100; Unit: piece; Availability: In stock",
    "location": "row 12"
@@ -428,7 +428,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-YS-425; Product name: Yellow Sapphire 4.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 21000; Unit: piece; Availability: In stock",
    "location": "row 3"
@@ -437,7 +437,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "nature",
    "values": [
-    "natural"
+    "Natural"
    ],
    "source_text": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 28500; Unit: piece; Availability: In stock",
    "location": "row 2"
@@ -446,7 +446,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "origin",
    "values": [
-    "sri_lanka"
+    "Sri Lanka"
    ],
    "source_text": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 28500; Unit: piece; Availability: In stock",
    "location": "row 2"
@@ -455,7 +455,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "origin",
    "values": [
-    "sri_lanka"
+    "Sri Lanka"
    ],
    "source_text": "SKU: SAMPLE-YS-425; Product name: Yellow Sapphire 4.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 21000; Unit: piece; Availability: In stock",
    "location": "row 3"
@@ -464,7 +464,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "treatment",
    "values": [
-    "heated"
+    "Heated"
    ],
    "source_text": "SKU: SAMPLE-YS-525; Product name: Yellow Sapphire 5.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 5.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 28500; Unit: piece; Availability: In stock",
    "location": "row 2"
@@ -473,7 +473,7 @@
    "subject": "Yellow Sapphire (Pukhraj)",
    "attribute": "treatment",
    "values": [
-    "heated"
+    "Heated"
    ],
    "source_text": "SKU: SAMPLE-YS-425; Product name: Yellow Sapphire 4.25 ratti (Sample); Gemstone: Yellow Sapphire; Weight (ratti): 4.25; Origin: Sri Lanka; Treatment: Natural, heated; Certificate: Independent gem laboratory certificate; Price (INR): 21000; Unit: piece; Availability: In stock",
    "location": "row 3"
@@ -543,8 +543,8 @@
  ],
  "history": [
   {
-   "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
-   "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
+   "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
+   "document_id": "36ec5d7e-1a04-4051-bf01-27d5da8d97ea",
    "version": 1,
    "status": "approved",
    "file_name": "sample_catalogue.csv",
@@ -557,8 +557,8 @@
     "warnings": 0
    },
    "review_note": "Sample data, approved by the demo setup and not by an expert.",
-   "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
-   "created_at": "2026-12-25T15:17:14.795470+00:00"
+   "reviewed_at": "2026-12-26T06:20:07.629986+00:00",
+   "created_at": "2026-12-26T06:20:07.311258+00:00"
   }
  ]
 }

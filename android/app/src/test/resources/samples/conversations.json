@@ -1,8 +1,8 @@
 {
  "items": [
   {
-   "id": "37e2413f-5377-46b7-add6-e661054513b7",
-   "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+   "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+   "title": "Consultation – Google Meet transcript, 26 Dec 2026",
    "channel": "meet_transcript",
    "channel_label": "Google Meet transcript",
    "type": "consultation",
@@ -10,14 +10,14 @@
    "status": "analysed",
    "is_demo": false,
    "staff": {
-    "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+    "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
     "name": "Test astrologer",
     "kind": "astrologer",
     "attribution": "suggested"
    },
    "customer": "Meera Test",
    "occurred_at": null,
-   "created_at": "2026-12-25T15:17:18.586688+00:00",
+   "created_at": "2026-12-26T06:20:11.872890+00:00",
    "score": 76.9,
    "coverage": 65.0,
    "needs_attention": true,
@@ -30,7 +30,7 @@
    "job": null
   },
   {
-   "id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "title": "Pukhraj enquiry",
    "channel": "whatsapp_export",
    "channel_label": "WhatsApp chat export",
@@ -39,14 +39,14 @@
    "status": "analysed",
    "is_demo": false,
    "staff": {
-    "id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
+    "id": "5be1c6a1-734e-4cc4-8f94-5672b86df698",
     "name": "Test employee",
     "kind": "employee",
     "attribution": "suggested"
    },
    "customer": "Aarav Test",
    "occurred_at": "2026-11-12T04:32:00+00:00",
-   "created_at": "2026-12-25T15:17:16.731797+00:00",
+   "created_at": "2026-12-26T06:20:09.692813+00:00",
    "score": 64.0,
    "coverage": 50.0,
    "needs_attention": true,

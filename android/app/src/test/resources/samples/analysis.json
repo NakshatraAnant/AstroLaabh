@@ -1,9 +1,9 @@
 {
- "id": "ff2004a2-b0e1-4787-9d96-e1bed4a16010",
- "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+ "id": "7204ea97-6c61-4326-8153-09fec5d5a4ba",
+ "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
  "revision": 1,
  "is_current": true,
- "created_at": "2026-12-25T15:17:18.162536+00:00",
+ "created_at": "2026-12-26T06:20:11.336244+00:00",
  "overall_score": 64.0,
  "evidence_coverage": 50.0,
  "confidence": 0.88,
@@ -63,7 +63,7 @@
  ],
  "scores": [
   {
-   "id": "78c41098-6f6a-4085-b6a5-e2dd256584bd",
+   "id": "bfa5007f-52fc-4ff1-8e08-beca44db2b0f",
    "key": "requirement",
    "name": "Requirement understanding",
    "weight": 20.0,
@@ -130,7 +130,7 @@
    ]
   },
   {
-   "id": "f99e5501-641c-4071-b7a5-bbcb13460342",
+   "id": "b4710a4d-1546-413d-b1b0-76ae0b34a25b",
    "key": "communication",
    "name": "Communication clarity and accuracy",
    "weight": 15.0,
@@ -207,7 +207,7 @@
    ]
   },
   {
-   "id": "7c8947d7-84b6-40f7-936a-e7cf8c53966d",
+   "id": "dee9f5d1-8825-4db4-864c-50826db7addb",
    "key": "knowledge",
    "name": "Product knowledge",
    "weight": 20.0,
@@ -276,7 +276,7 @@
    ]
   },
   {
-   "id": "2726b9ad-f770-4dac-80a0-fd87285e2cd2",
+   "id": "d920c698-3d41-44f2-9c3a-71f78b27cc96",
    "key": "questions",
    "name": "Questions and objection handling",
    "weight": 15.0,
@@ -343,7 +343,7 @@
    ]
   },
   {
-   "id": "d9f170b6-3909-4d63-a79a-1d733e635aa2",
+   "id": "27555f78-c994-4803-add8-85dacdcf1a06",
    "key": "recommendation",
    "name": "Recommendation explanation",
    "weight": 15.0,
@@ -410,7 +410,7 @@
    ]
   },
   {
-   "id": "a5ee1eba-2f26-420d-a316-9e582af0f03a",
+   "id": "37a8fcf3-fe68-420f-b051-5dedcfb1c70b",
    "key": "next_steps",
    "name": "Next steps and conversion guidance",
    "weight": 15.0,
@@ -483,7 +483,7 @@
  ],
  "questions": [
   {
-   "id": "ea5b5029-e33f-47f5-a730-a6c0646cedc0",
+   "id": "e89f3b48-e242-4411-981f-25347935b787",
    "ref": "M2",
    "text": "5 ratti ka price kya hai?",
    "topic": "price",
@@ -493,7 +493,7 @@
    "time": null
   },
   {
-   "id": "361f30e8-3206-4adc-86f1-fa16192775e6",
+   "id": "c1a27782-2597-4f99-9926-daf51709b744",
    "ref": "M4",
    "text": "Original hai na? Certificate kaunsi lab ka hai?",
    "topic": "authenticity",
@@ -503,7 +503,7 @@
    "time": null
   },
   {
-   "id": "38a93eab-d566-4f68-8576-ba4e0d405484",
+   "id": "8545ea49-9d52-4b99-bb90-324b5b680084",
    "ref": "M6",
    "text": "Delivery kitne din mein hogi?",
    "topic": "delivery",
@@ -515,8 +515,8 @@
  ],
  "claims": [
   {
-   "id": "4afaa285-b581-4093-952b-c40b4661bb51",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "617c6a46-c380-44e4-92ed-d58da825a057",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ref": "M3",
    "statement": "Namaste ji. Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -544,13 +544,13 @@
     "excerpt": "Yellow Sapphire 5.25 ratti (Sample) (SAMPLE-YS-525): ₹28,500",
     "location": null,
     "is_sample": true,
-    "version_id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+    "version_id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
     "method": "structured"
    }
   },
   {
-   "id": "03f1ff38-7fcd-4a22-85cd-bcdc4d4e849e",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "c6ff4fbe-fa83-4ba2-8986-df7b3fd2d621",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ref": "M3",
    "statement": "Yellow sapphire 5.25 ratti ₹28,500 ka hai, lab certificate ke saath.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -576,8 +576,8 @@
    "source": null
   },
   {
-   "id": "49270f0d-092d-47d6-8ef8-70a159768ebc",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "231b532a-74dd-4655-a8e4-aebf6ed82e2c",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ref": "M5",
    "statement": "Ye aapki shaadi 100% guaranteed kara dega.",
    "subject": "Policy",
@@ -605,15 +605,15 @@
     "excerpt": "Never guarantee or promise a result from a gemstone, ritual or remedy.",
     "location": null,
     "is_sample": true,
-    "version_id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
+    "version_id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
     "method": "rule"
    }
   }
  ],
  "findings": [
   {
-   "id": "63dd10e4-683a-405b-afb8-7fe33216ff28",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "e8c32fa8-42b2-4d3b-9a1a-e681004e6c87",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "category": "risk",
    "kind": "guaranteed_result",
    "severity": "high",
@@ -622,7 +622,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M5",
@@ -636,8 +636,8 @@
    ]
   },
   {
-   "id": "63d513ea-d9ac-4e6d-b006-4808232e87ec",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "e0d21468-1033-4dc4-b3c2-e627248799ed",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "category": "risk",
    "kind": "unanswered_question",
    "severity": "high",
@@ -646,7 +646,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -660,8 +660,8 @@
    ]
   },
   {
-   "id": "19ec427b-d0bf-4745-ac75-2bbd83b67ac0",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "acdaa1bb-3766-4bee-839b-7b471ea7e793",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "category": "risk",
    "kind": "no_reply_at_end",
    "severity": "medium",
@@ -670,7 +670,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -684,8 +684,8 @@
    ]
   },
   {
-   "id": "80087c7e-5e3c-4e43-9e16-dc34828f0e0d",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "bee6db9d-0ecc-4aeb-8f14-5c377081ad92",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "category": "risk",
    "kind": "unverified_claim",
    "severity": "low",
@@ -694,7 +694,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -708,8 +708,8 @@
    ]
   },
   {
-   "id": "6d7f2fc5-6365-4474-9c51-a6ba45dcb48e",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "2ecdfdf5-610d-445f-b562-573325610d75",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "category": "opportunity",
    "kind": "interest_without_next_step",
    "severity": "medium",
@@ -718,7 +718,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M2",
@@ -734,21 +734,21 @@
  ],
  "follow_ups": [
   {
-   "id": "fd409706-2abf-498f-a7dd-780ea56adc85",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "4639bcba-6e00-4e4c-a2f0-7f309e1296fc",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "correct_statement",
    "title": "Correct a promise made to the customer",
    "detail": "“shaadi 100% guaranteed” Results from a gemstone, ritual or remedy cannot be guaranteed. The customer may be misled. Approved policy: “Never guarantee or promise a result from a gemstone, ritual or remedy.” (Sample approved claims (version 1)) Explain that results cannot be guaranteed.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M5",
@@ -762,21 +762,21 @@
    ]
   },
   {
-   "id": "baa75b07-34d2-43d8-81ea-6cfcbdc22baf",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "cf2186f2-c0ed-40a9-b8bb-090942d9b6fe",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "reply",
    "title": "Reply to the customer's last message",
    "detail": "“Delivery kitne din mein hogi?” No reply appears in the material provided.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-25T19:17:18.310610+00:00",
+   "due_at": "2026-12-26T10:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -790,21 +790,21 @@
    ]
   },
   {
-   "id": "ee9f0664-272d-4bf0-8f57-36435d418e89",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "ce0bf35a-2c85-4729-b531-4f85064312f7",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "sales_follow_up",
    "title": "Send options and how to order",
    "detail": "The customer is interested in buying. Share suitable options, price and payment steps.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M2",
@@ -818,21 +818,21 @@
    ]
   },
   {
-   "id": "9b6dd2f1-f175-4bfc-8e15-8a8b24c7e219",
-   "conversation_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "id": "f23d0bd1-0449-4a9e-9119-bee28879be32",
+   "conversation_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "source": "ai",
    "kind": "answer_question",
    "title": "Answer: Original hai na? Certificate kaunsi lab ka hai?",
    "detail": "The customer still needs whether it is genuine, the certificate.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:18.310610+00:00",
+   "due_at": "2026-12-27T06:20:11.545024+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -898,43 +898,43 @@
  ],
  "produced_by": {
   "rubric": "WhatsApp conversation, version 1",
-  "rubric_id": "52d0eb61-708d-42f7-91c6-bb7e4a453609",
+  "rubric_id": "fce1b512-335e-42d8-ab83-0755b9ad4fcb",
   "model": null,
-  "prompt_version": "2026.12.25-7",
+  "prompt_version": "2026.12.26-9",
   "knowledge": [
    {
-    "id": "7f321e25-b079-4d9d-900f-e71fb482b807",
-    "title": "Sample wearing guide",
-    "sample": true,
-    "version": 1
-   },
-   {
-    "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+    "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
     "title": "Sample gemstone catalogue",
     "sample": true,
     "version": 1
    },
    {
-    "id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
+    "id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
+    "title": "Sample wearing guide",
+    "sample": true,
+    "version": 1
+   },
+   {
+    "id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
     "title": "Sample store policies",
     "sample": true,
     "version": 1
    },
    {
-    "id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
+    "id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
     "title": "Sample approved claims",
     "sample": true,
     "version": 1
    }
   ],
-  "seconds": 0.1
+  "seconds": 0.2
  },
  "history": [
   {
    "revision": 1,
    "score": 64.0,
    "coverage": 50.0,
-   "created_at": "2026-12-25T15:17:18.162536+00:00",
+   "created_at": "2026-12-26T06:20:11.336244+00:00",
    "is_current": true,
    "rubric_version": 1
   }

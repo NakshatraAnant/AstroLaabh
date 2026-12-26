@@ -52,7 +52,7 @@ fun ActionsScreen(place: ActionsPlace) {
 @Composable
 private fun Findings(category: String, place: ActionsPlace?, header: @Composable () -> Unit) {
     val saved by LocalParts.current.store.values.collectAsState()
-    var status by rememberSaveable(category) { mutableStateOf("open") }
+    var status by rememberSaveable(category) { mutableStateOf(place?.status ?: "open") }
     var severity by rememberSaveable(category) { mutableStateOf(place?.severity) }
     var kind by rememberSaveable(category) { mutableStateOf(place?.kind) }
     val query = listOf("category" to category, "status" to status, "severity" to severity, "kind" to kind, "demo" to saved.demo)

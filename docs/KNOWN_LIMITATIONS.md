@@ -60,6 +60,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 
 - The texts of the app are in English only. Conversations can be in Hindi or Hinglish.
 - It needs a connection. There is no offline reading.
+- Filters on the overview, such as a team, change its numbers. The lists behind the numbers show everything, and the page says so.
 - Android 8 or newer. There is no iPhone version.
 - It was tested on Android emulators and not on a physical phone.
 - Notices arrive within about 15 minutes, not at once, because the app does not use Google's push service.

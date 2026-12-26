@@ -9,7 +9,7 @@ interface Place
 @Serializable data object HomePlace : Place
 @Serializable data class ConversationsPlace(val source: String? = null, val attention: Boolean = false, val status: String? = null, val staffId: String? = null, val staffName: String? = null) : Place
 @Serializable data object AddPlace : Place
-@Serializable data class ActionsPlace(val view: String = "flags", val severity: String? = null, val kind: String? = null) : Place
+@Serializable data class ActionsPlace(val view: String = "flags", val severity: String? = null, val kind: String? = null, val status: String? = null) : Place
 @Serializable data object MorePlace : Place
 
 @Serializable data class UploadPlace(val kind: String) : Place

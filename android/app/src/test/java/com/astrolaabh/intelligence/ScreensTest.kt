@@ -1,8 +1,10 @@
 package com.astrolaabh.intelligence
 
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToKeyAction
@@ -10,6 +12,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.text.TextLayoutResult
@@ -173,6 +176,46 @@ class ScreensTest : AppTest() {
         rule.waitForIdle()
         picture("review-nobody-known")
         assertTrue("still on the page", "Start the analysis" in texts())
+    }
+
+    /** Pressing Home used to bring back the list that had been opened from the overview, so the button seemed to do nothing. */
+    @Test fun everyTabLeadsToItsOwnPage() {
+        fun press(name: String) { rule.onNode(hasText(name) and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick(); rule.waitForIdle(); settle() }
+        launch()
+        val rows = listOf("high-risk conversations" to "Actions", "conversations to look at" to "Conversations", "statements to verify" to "Actions", "WhatsApp chats" to "Conversations")
+        rows.forEach { (row, title) ->
+            rule.onNode(hasScrollToKeyAction()).performScrollToKey(if (row == "WhatsApp chats") "totals" else "decisions")
+            rule.onNode(hasText(row, substring = true) and hasClickAction()).performScrollTo().performClick()
+            rule.waitForIdle(); settle()
+            assertTrue("$row opens $title", title in texts() && "Overview" !in texts())
+            press("Home")
+            assertTrue("Home after $row shows ${texts().take(5)}", "Overview" in texts())
+        }
+        listOf("Conversations" to "Conversations", "Actions" to "Actions", "More" to "Settings", "Home" to "Overview").forEach { (tab, shows) -> press(tab); assertTrue("$tab shows ${texts().take(5)}", shows in texts()) }
+    }
+
+    /** "8 high-risk flags" once led to a list of 15. The number and the list behind it now always count the same. */
+    @Test fun numbersOnTheOverviewLeadToListsOfTheSameKind() {
+        fun shows(vararg fields: Pair<String, Int>) { special["analytics/dashboard"] = { answer(fields.fold(sample("dashboard")) { all, (name, n) -> all.replace(Regex("\"$name\": ?\\d+"), "\"$name\": $n") }) } }
+        fun openRow(row: String) { rule.onNode(hasScrollToKeyAction()).performScrollToKey("decisions"); rule.onNode(hasText(row, substring = true) and hasClickAction()).performScrollTo().performClick(); rule.waitForIdle(); settle() }
+        fun asked() = server.asked.last { it.url.encodedPath.endsWith("/findings") }.url.let { u -> listOf("category", "status", "severity").associateWith(u::queryParameter) }
+        shows("high_risk" to 8, "high_risk_flags" to 15, "escalated_flags" to 1, "unanswered_questions" to 7)
+        launch()
+        picture("home-open-work")
+        assertTrue(texts().toString(), listOf("8 high-risk conversations", "15 open flags", "1 escalated risk", "Open work from every day, not only from the last 30 days.", "in the last 30 days, 7 not answered at all").all { it in texts() })
+        openRow("high-risk conversations")
+        assertEquals(mapOf("category" to "risk", "status" to "open", "severity" to "high"), asked())
+        shows("high_risk" to 1, "high_risk_flags" to 0, "escalated_flags" to 1)
+        app.parts.period.value = null
+        app.parts.api.changed()
+        open(HomePlace)
+        rule.waitUntil(15_000) { "1 high-risk conversation" in texts() }
+        assertFalse("nothing to explain for all time", texts().any { it.startsWith("Open work") || it.endsWith("open flags") })
+        openRow("1 high-risk conversation")
+        assertEquals("nothing is open, so the escalated ones", mapOf("category" to "risk", "status" to "escalated", "severity" to "high"), asked())
+        open(HomePlace)
+        openRow("escalated risk")
+        assertEquals(mapOf("category" to "risk", "status" to "escalated", "severity" to null), asked())
     }
 
     @Test fun nobodyApprovesTheirOwnCorrection() {

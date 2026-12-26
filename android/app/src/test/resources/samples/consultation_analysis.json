@@ -1,9 +1,9 @@
 {
- "id": "5e213e77-6c55-467f-bdc0-327d704bcf1c",
- "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+ "id": "1a22b49e-befd-4e9c-b4bc-bfeedf470591",
+ "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
  "revision": 1,
  "is_current": true,
- "created_at": "2026-12-25T15:17:19.544380+00:00",
+ "created_at": "2026-12-26T06:20:12.896080+00:00",
  "overall_score": 76.9,
  "evidence_coverage": 65.0,
  "confidence": 0.87,
@@ -168,7 +168,7 @@
  ],
  "scores": [
   {
-   "id": "abc2c9ac-a52f-4d3c-be75-0fa6372c07fe",
+   "id": "76e80dec-4237-4d50-a9ac-40019b5fde24",
    "key": "requirement",
    "name": "Understanding customer concerns",
    "weight": 20.0,
@@ -223,7 +223,7 @@
    "evidence": []
   },
   {
-   "id": "f795a4d6-fa9d-411f-b054-a5d88a6043bf",
+   "id": "3b4720ca-a82a-4547-abee-e02b06ac59a4",
    "key": "communication",
    "name": "Communication and explanation",
    "weight": 15.0,
@@ -300,7 +300,7 @@
    ]
   },
   {
-   "id": "f781fee6-f767-4f65-9692-89c05f13037c",
+   "id": "6fd73c77-3489-473a-afdd-4040f9e42114",
    "key": "knowledge",
    "name": "Domain and product knowledge",
    "weight": 20.0,
@@ -376,7 +376,7 @@
    ]
   },
   {
-   "id": "b749fed3-fa5a-4ca0-86f7-f5e740a2a5ad",
+   "id": "4472f392-bb18-46a1-a1f9-e35e3d587845",
    "key": "recommendation",
    "name": "Recommendation reasoning",
    "weight": 15.0,
@@ -456,7 +456,7 @@
    ]
   },
   {
-   "id": "25309bf8-46c8-490b-bc3f-f38b50f1b32f",
+   "id": "8b222526-03f3-41a6-962f-848fe08c46a7",
    "key": "questions",
    "name": "Customer questions handling",
    "weight": 10.0,
@@ -521,7 +521,7 @@
    ]
   },
   {
-   "id": "d840bf54-848e-49ab-8123-9d371203b993",
+   "id": "813d9277-9be4-46b9-bfe1-d4fbe9f7afb2",
    "key": "instructions",
    "name": "Practical instruction clarity",
    "weight": 10.0,
@@ -600,7 +600,7 @@
    ]
   },
   {
-   "id": "a45dcdfc-a104-4f38-a775-1e90b28cb369",
+   "id": "7c04e4f6-f0fc-4ba6-98f5-50880304cf36",
    "key": "next_steps",
    "name": "Next steps and follow-up",
    "weight": 10.0,
@@ -659,7 +659,7 @@
  ],
  "questions": [
   {
-   "id": "d68c6d62-9dd6-4d2d-9d65-b5b32149a8a0",
+   "id": "722b39a5-5482-42b2-91a5-3823055e9023",
    "ref": "M5",
    "text": "Kitne din mein asar dikhega?",
    "topic": "benefit",
@@ -671,8 +671,8 @@
  ],
  "claims": [
   {
-   "id": "ec6d32e2-e263-42eb-a6a9-c7568c1dd6a3",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "ec423b64-8ff7-45e2-b9ee-827b2a66c2e6",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M3",
    "statement": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
    "subject": null,
@@ -698,8 +698,8 @@
    "source": null
   },
   {
-   "id": "4c90e52f-ca61-46f8-a20a-7851e29db1b6",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "a3560709-da23-497c-b3da-2b76ee3ca797",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M4",
    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -727,13 +727,13 @@
     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
     "location": "table 1, row 2",
     "is_sample": true,
-    "version_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+    "version_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
     "method": "structured"
    }
   },
   {
-   "id": "86ada6a1-74ad-4b6a-ae30-504a4f7bd991",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "ef3ba229-567d-45b2-8ad9-7ddb59aacf9c",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M4",
    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -761,13 +761,13 @@
     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
     "location": "table 1, row 2",
     "is_sample": true,
-    "version_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+    "version_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
     "method": "structured"
    }
   },
   {
-   "id": "a25dd166-1cdf-436c-bbf3-155d75d009a2",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "749eff05-9d0b-4774-a736-d883360e40bf",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M4",
    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -795,13 +795,13 @@
     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
     "location": "table 1, row 2",
     "is_sample": true,
-    "version_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+    "version_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
     "method": "structured"
    }
   },
   {
-   "id": "41da1f7c-eb2b-4da1-940b-d22e46379d5e",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "6766c48a-dbf3-4b15-8202-09f74926e0cd",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M4",
    "statement": "5.25 ratti ka pukhraj sone ki angoothi mein, index finger mein, Thursday subah pehniye.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -829,13 +829,13 @@
     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
     "location": "table 1, row 2",
     "is_sample": true,
-    "version_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+    "version_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
     "method": "structured"
    }
   },
   {
-   "id": "bf2b02f2-0fd8-449d-8def-180b6a6a8c97",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "2d195a13-799f-42f4-a34b-c9e6be44e0db",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ref": "M6",
    "statement": "Pukhraj ko middle finger mein pehniye. Roz subah Om Brim Brihaspataye Namah 108 baar bolna. Asar har vyakti ke liye alag hota hai, koi guarantee nahi hai. Main aapko product ki details kal bhej dunga.",
    "subject": "Yellow Sapphire (Pukhraj)",
@@ -863,15 +863,15 @@
     "excerpt": "Gemstone: Yellow Sapphire; Planet: Jupiter; Finger: Index finger; Hand: Right hand; Metal: Gold or panchdhatu; Day: Thursday; Time: Morning, after a bath; Minimum weight (ratti): 3.25; Mantra: Om Brim Brihaspataye Namah; Mantra count: 108; Caution: An astrologer should confirm suitability first.",
     "location": "table 1, row 2",
     "is_sample": true,
-    "version_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+    "version_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
     "method": "structured"
    }
   }
  ],
  "findings": [
   {
-   "id": "7de11f2c-fb93-478d-9545-a8a2496f6b7b",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "4d432dc1-b420-467a-815e-289f6c47440b",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "category": "risk",
    "kind": "contradicted_claim",
    "severity": "high",
@@ -880,7 +880,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -894,8 +894,8 @@
    ]
   },
   {
-   "id": "f5d1c5cd-98e5-43c3-81b3-3d70a736d701",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "fe81d060-7291-4ef6-bd06-57f51d2ac1ee",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "category": "risk",
    "kind": "contradictory_instructions",
    "severity": "high",
@@ -904,7 +904,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -927,8 +927,8 @@
    ]
   },
   {
-   "id": "68d4ac9b-939a-434f-919a-d01d4987b509",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "af4c8c18-abcb-4ec7-8ee9-b51cc4f816eb",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "category": "risk",
    "kind": "reason_not_explained",
    "severity": "medium",
@@ -937,7 +937,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -951,8 +951,8 @@
    ]
   },
   {
-   "id": "6aba16f5-975c-4872-a3eb-b58fc1dbce43",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "fc457a78-9c5c-4c84-b450-d1a74a0842da",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "category": "risk",
    "kind": "unverified_claim",
    "severity": "low",
@@ -961,7 +961,7 @@
    "status": "open",
    "resolution_reason": null,
    "resolved_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -977,21 +977,21 @@
  ],
  "follow_ups": [
   {
-   "id": "18ba13ae-4f1d-4cbd-bdd4-bef4e4b4fcc1",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "fc24dd29-9a3b-480b-99b5-65db1179e953",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "correct_statement",
    "title": "Correct a detail with the customer",
    "detail": "Said Middle finger; the approved reference gives Index finger.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:19.625928+00:00",
+   "due_at": "2026-12-27T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -1005,21 +1005,21 @@
    ]
   },
   {
-   "id": "9119414b-691f-4fcf-9122-e397c849f1dd",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "9af976dd-763c-4a7d-8b12-af5acd2db3dc",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "clarify",
    "title": "Confirm the correct instruction with the customer",
    "detail": "Yellow Sapphire (Pukhraj): “Index finger” in M4, then “Middle finger” in M6.",
    "priority": "high",
    "status": "open",
-   "due_at": "2026-12-26T15:17:19.625928+00:00",
+   "due_at": "2026-12-27T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M4",
@@ -1042,21 +1042,21 @@
    ]
   },
   {
-   "id": "00a31628-d340-46d8-812d-d68f69752cc8",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "e1c47c6f-74d1-438a-bac1-3ed901dcb59f",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "expert_review",
    "title": "Expert to review 1 statement",
    "detail": "Aapki kundli mein Guru kamzor hai, isliye main pukhraj recommend karta hoon.",
    "priority": "medium",
    "status": "open",
-   "due_at": "2026-12-28T15:17:19.625928+00:00",
+   "due_at": "2026-12-29T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M3",
@@ -1070,21 +1070,21 @@
    ]
   },
   {
-   "id": "b3427f81-70fe-465a-bcfc-c7641b9cecda",
-   "conversation_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "id": "69be9b0d-9d4a-4f8d-b57c-cefb22cc88f5",
+   "conversation_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "source": "ai",
    "kind": "keep_promise",
    "title": "Check this was done: Main aapko product ki details kal bhej dunga",
    "detail": "The team member said this would happen.",
    "priority": "medium",
    "status": "open",
-   "due_at": "2026-12-27T15:17:19.625928+00:00",
+   "due_at": "2026-12-28T06:20:13.044118+00:00",
    "overdue": false,
    "assigned_to": null,
    "assigned_name": null,
    "note": null,
    "closed_at": null,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "evidence": [
     {
      "ref": "M6",
@@ -1166,43 +1166,43 @@
  ],
  "produced_by": {
   "rubric": "Astrology consultation, version 1",
-  "rubric_id": "6dfc1f43-3f76-4abc-aea8-2b860b7278b5",
+  "rubric_id": "de2ff10b-3efe-464c-bea4-dc0afcb7c18b",
   "model": null,
-  "prompt_version": "2026.12.25-7",
+  "prompt_version": "2026.12.26-9",
   "knowledge": [
    {
-    "id": "7f321e25-b079-4d9d-900f-e71fb482b807",
-    "title": "Sample wearing guide",
-    "sample": true,
-    "version": 1
-   },
-   {
-    "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+    "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
     "title": "Sample gemstone catalogue",
     "sample": true,
     "version": 1
    },
    {
-    "id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
+    "id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
+    "title": "Sample wearing guide",
+    "sample": true,
+    "version": 1
+   },
+   {
+    "id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
     "title": "Sample store policies",
     "sample": true,
     "version": 1
    },
    {
-    "id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
+    "id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
     "title": "Sample approved claims",
     "sample": true,
     "version": 1
    }
   ],
-  "seconds": 0.1
+  "seconds": 0.2
  },
  "history": [
   {
    "revision": 1,
    "score": 76.9,
    "coverage": 65.0,
-   "created_at": "2026-12-25T15:17:19.544380+00:00",
+   "created_at": "2026-12-26T06:20:12.896080+00:00",
    "is_current": true,
    "rubric_version": 1
   }

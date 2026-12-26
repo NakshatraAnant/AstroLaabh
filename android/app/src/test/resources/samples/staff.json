@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+   "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
    "kind": "astrologer",
    "name": "Test astrologer",
    "team": "Test team",
@@ -12,7 +12,7 @@
    ]
   },
   {
-   "id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
+   "id": "5be1c6a1-734e-4cc4-8f94-5672b86df698",
    "kind": "employee",
    "name": "Test employee",
    "team": "Test team",
@@ -23,7 +23,7 @@
    ]
   },
   {
-   "id": "b5e05959-49c6-409c-9757-7326dd26392b",
+   "id": "4c78823f-2838-4755-b3a1-4e8f7a4d158a",
    "kind": "employee",
    "name": "Test employee2",
    "team": "Test team",

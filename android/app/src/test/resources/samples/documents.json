@@ -1,14 +1,14 @@
 {
  "items": [
   {
-   "id": "790db24b-1c39-482b-b9e2-a9b4062af140",
+   "id": "ee2e2842-9b34-405b-8944-a480cdfbba34",
    "title": "Sample approved claims",
    "category": "claims",
    "category_label": "Approved product claims",
    "is_sample": true,
    "approved": {
-    "id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
-    "document_id": "790db24b-1c39-482b-b9e2-a9b4062af140",
+    "id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
+    "document_id": "ee2e2842-9b34-405b-8944-a480cdfbba34",
     "version": 1,
     "status": "approved",
     "file_name": "sample_approved_claims.md",
@@ -21,12 +21,12 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.851974+00:00",
-    "created_at": "2026-12-25T15:17:15.766096+00:00"
+    "reviewed_at": "2026-12-26T06:20:09.279277+00:00",
+    "created_at": "2026-12-26T06:20:08.449074+00:00"
    },
    "latest": {
-    "id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
-    "document_id": "790db24b-1c39-482b-b9e2-a9b4062af140",
+    "id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
+    "document_id": "ee2e2842-9b34-405b-8944-a480cdfbba34",
     "version": 1,
     "status": "approved",
     "file_name": "sample_approved_claims.md",
@@ -39,20 +39,20 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.851974+00:00",
-    "created_at": "2026-12-25T15:17:15.766096+00:00"
+    "reviewed_at": "2026-12-26T06:20:09.279277+00:00",
+    "created_at": "2026-12-26T06:20:08.449074+00:00"
    },
    "versions": 1
   },
   {
-   "id": "384cbe42-5a81-406a-9277-b77f936e08e7",
+   "id": "36ec5d7e-1a04-4051-bf01-27d5da8d97ea",
    "title": "Sample gemstone catalogue",
    "category": "catalogue",
    "category_label": "Gemstone catalogue and prices",
    "is_sample": true,
    "approved": {
-    "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
-    "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
+    "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
+    "document_id": "36ec5d7e-1a04-4051-bf01-27d5da8d97ea",
     "version": 1,
     "status": "approved",
     "file_name": "sample_catalogue.csv",
@@ -65,12 +65,12 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
-    "created_at": "2026-12-25T15:17:14.795470+00:00"
+    "reviewed_at": "2026-12-26T06:20:07.629986+00:00",
+    "created_at": "2026-12-26T06:20:07.311258+00:00"
    },
    "latest": {
-    "id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
-    "document_id": "384cbe42-5a81-406a-9277-b77f936e08e7",
+    "id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
+    "document_id": "36ec5d7e-1a04-4051-bf01-27d5da8d97ea",
     "version": 1,
     "status": "approved",
     "file_name": "sample_catalogue.csv",
@@ -83,20 +83,20 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.164440+00:00",
-    "created_at": "2026-12-25T15:17:14.795470+00:00"
+    "reviewed_at": "2026-12-26T06:20:07.629986+00:00",
+    "created_at": "2026-12-26T06:20:07.311258+00:00"
    },
    "versions": 1
   },
   {
-   "id": "710c46d7-3468-42ed-955d-716d63f94774",
+   "id": "e3886fef-dc53-436c-926e-1712208113f6",
    "title": "Sample store policies",
    "category": "policy",
    "category_label": "Policies",
    "is_sample": true,
    "approved": {
-    "id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
-    "document_id": "710c46d7-3468-42ed-955d-716d63f94774",
+    "id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
+    "document_id": "e3886fef-dc53-436c-926e-1712208113f6",
     "version": 1,
     "status": "approved",
     "file_name": "sample_policies.txt",
@@ -109,12 +109,12 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.752720+00:00",
-    "created_at": "2026-12-25T15:17:15.672875+00:00"
+    "reviewed_at": "2026-12-26T06:20:08.432790+00:00",
+    "created_at": "2026-12-26T06:20:08.292474+00:00"
    },
    "latest": {
-    "id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
-    "document_id": "710c46d7-3468-42ed-955d-716d63f94774",
+    "id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
+    "document_id": "e3886fef-dc53-436c-926e-1712208113f6",
     "version": 1,
     "status": "approved",
     "file_name": "sample_policies.txt",
@@ -127,20 +127,20 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.752720+00:00",
-    "created_at": "2026-12-25T15:17:15.672875+00:00"
+    "reviewed_at": "2026-12-26T06:20:08.432790+00:00",
+    "created_at": "2026-12-26T06:20:08.292474+00:00"
    },
    "versions": 1
   },
   {
-   "id": "26e78fc4-6936-4545-902f-c852afe2cebd",
+   "id": "81507484-a176-4514-96e3-d8cccb9b584c",
    "title": "Sample wearing guide",
    "category": "wearing",
    "category_label": "Wearing instructions",
    "is_sample": true,
    "approved": {
-    "id": "7f321e25-b079-4d9d-900f-e71fb482b807",
-    "document_id": "26e78fc4-6936-4545-902f-c852afe2cebd",
+    "id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
+    "document_id": "81507484-a176-4514-96e3-d8cccb9b584c",
     "version": 1,
     "status": "approved",
     "file_name": "sample_wearing_guide.docx",
@@ -153,12 +153,12 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.664886+00:00",
-    "created_at": "2026-12-25T15:17:15.180157+00:00"
+    "reviewed_at": "2026-12-26T06:20:08.274646+00:00",
+    "created_at": "2026-12-26T06:20:07.641870+00:00"
    },
    "latest": {
-    "id": "7f321e25-b079-4d9d-900f-e71fb482b807",
-    "document_id": "26e78fc4-6936-4545-902f-c852afe2cebd",
+    "id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
+    "document_id": "81507484-a176-4514-96e3-d8cccb9b584c",
     "version": 1,
     "status": "approved",
     "file_name": "sample_wearing_guide.docx",
@@ -171,8 +171,8 @@
      "warnings": 0
     },
     "review_note": "Sample data, approved by the demo setup and not by an expert.",
-    "reviewed_at": "2026-12-25T15:17:15.664886+00:00",
-    "created_at": "2026-12-25T15:17:15.180157+00:00"
+    "reviewed_at": "2026-12-26T06:20:08.274646+00:00",
+    "created_at": "2026-12-26T06:20:07.641870+00:00"
    },
    "versions": 1
   }

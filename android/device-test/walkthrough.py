@@ -60,10 +60,21 @@ PAGES = [
         ("uncertainty", "A recording with unclear passages", "", "**Unclear speech.** Passages and voices that are not certain are marked."),
         ("uncertainty", "It is analysed only after", "speakers", "**Unknown voices.** The app asks before it analyses without them."),
     ]),
-    ("5. Rules, people and control", "What a manager or an administrator sees.", [
+    ("5. What management sees", "The complete sample data: 27 conversations that the server really read. 25 were analysed, and two wait for a person on purpose.", [
+        ("management", "The overview shows both averages", "dials", "**Overview.** One average for conversations, one for consultations, with the share of evidence behind them."),
+        ("management", "The overview shows both averages", "weeks", "**Trend.** The averages week by week."),
+        ("management", "The number of open flags", "risks", "**Risks.** Each number on the overview leads to the list behind it."),
+        ("management", "What is missed most often", "gaps", "**Gaps.** What is missed most often, and in which share of the conversations."),
+        ("management", "What is missed most often", "behind", "**Behind a gap.** Every bar opens the conversations it comes from, with advice."),
+        ("management", "Possible missed opportunities", "opportunities", "**Opportunities.** Only possible ones, and never with an amount of money."),
+        ("management", "Employees: in alphabetical order", "list", "**Employees.** In alphabetical order, not ranked, with an average only from enough conversations."),
+        ("management", "Employees: in alphabetical order", "coaching", "**Coaching.** Each suggestion says what it is based on."),
+        ("management", "An escalated risk keeps", "escalated", "**Escalated.** A reviewer passed this risk on and gave the reason."),
+    ]),
+    ("6. Rules, people and control", "What a manager or an administrator sees.", [
         ("office", "Save the changed rubric", "", "**Rubric.** A changed rubric becomes a new version. Older scores keep theirs."),
         ("office", "Measure the fixed rules", "", "**Quality tests.** The AI is measured on labelled cases, inside the app."),
-        ("office", "One conversation is not enough", "person", "**Fairness.** No average is shown from too few conversations."),
+        ("office", "One conversation is not enough", "person", "**Fairness.** Nobody gets an average from fewer than three conversations."),
         ("office", "Google Meet: the page says", "", "**Google Meet.** The page says what works today and what is still needed."),
         ("office", "Look at the state of the server", "", "**System.** All AI models run on this server."),
         ("office", "The audit history names", "audit", "**Audit.** Who did what and when, with a check that no entry was changed."),

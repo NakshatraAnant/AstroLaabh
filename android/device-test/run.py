@@ -6,6 +6,8 @@ Parts (each one starts from a fresh installation and can run alone):
   knowledge     a new reference: statements before and after its approval, and the decision of an expert
   uncertainty   blurred, incomplete, unclear and contradictory material
   office        rubrics and their versions, corrections, quality tests, Google Meet, accounts, settings, histories
+  management    the complete sample data, as in a live demonstration: averages, gaps, people, risks, summaries. It has to be on
+                the server before: python -m app.demo load
   trouble       wrong address and password, no network, killed app, sharing, rotation, server away, what stays on the phone
 
 Example, with a phone connected by USB and "USB debugging" switched on:
@@ -954,6 +956,10 @@ def office(a: App) -> None:
         note.append(p.wait(IN_ORDER).text)
         p.go("Meera Pillai")
         p.wait_any(["Average by parameter", re.compile("^One conversation|^Strengths$|^Seen once$")], 40)
+        lines = p.read()
+        if any(re.fullmatch(r"\d\.\d of 5", t) for t in lines):
+            raise Missing("An average is shown, although one conversation was scored")
+        note.append("Meera Pillai: " + next(t for t in lines if re.search(r"^\d+ conversations?, \d+ scored$", t)) + ", no average")
         p.bring("Average by parameter")
         a.journal.shot("person")
     with a.step("Google Meet: the page says what works and what is still needed") as note:
@@ -1022,6 +1028,124 @@ def office(a: App) -> None:
         a.journal.shot("audit")
 
 
+def management(a: App) -> None:
+    p = a.phone
+    a.begin()
+
+    def entries() -> int:
+        """How many entries the list on this page says it has, at its end. Long lists load their next part on the way."""
+        for _ in range(20):
+            end = p.bring(re.compile(r"^([\d,]+ entr(y|ies)|Loading more)$"), up=False).text
+            if end != "Loading more":
+                return int(re.match(r"[\d,]+", end)[0].replace(",", ""))
+            time.sleep(0.5)
+        raise Missing("The end of the list did not load")
+
+    def people(kind: str, known: list[str]) -> None:
+        a.more(kind)
+        p.wait(IN_ORDER, 40)
+        shown = [t for t in p.read() if t in known]
+        note.append(", ".join(shown))
+        if sorted(shown) != sorted(known) or shown != sorted(shown):
+            raise Missing(f"Expected all of {', '.join(sorted(known))} in alphabetical order")
+
+    with a.step("The overview shows both averages and what waits for a decision") as note:
+        a.tab("Home")
+        p.wait("Overview")
+        p.go("30 days")
+        p.wait("What to show")
+        p.go("All time")
+        p.go("Show results")
+        p.gone("What to show")
+        chats, talks = a.averages()
+        note += [f"conversations: {chats}", f"consultations: {talks}"]
+        if any(x.startswith("No overall score") for x in (chats, talks)):
+            raise Missing("One of the two averages is missing")
+        a.journal.shot("dials")
+        lines = p.read()
+        waiting = lines[lines.index("Needs attention") + 1:lines.index("Quality by week")]
+        note += [t for t in waiting if t[0].isdigit()]
+        note.append(next(t for t in lines if t.startswith("Average score by week")))
+        note += [f"{number} {name}" for number, name in zip(lines, lines[1:], strict=False) if name in ("WhatsApp chats", "Calls", "Consultations") and number.isdigit()]
+        p.bring("Quality by week")
+        a.journal.shot("weeks")
+    for one, title, link in (("open flag", "Risks", "open flags"), ("statement to verify", "Statements", "statements to verify"), ("follow-up waiting", "Follow-ups", "follow-ups waiting")):
+        with a.step(f"The number of {link} on the overview is the length of the list behind it") as note:
+            a.tab("Home")
+            p.wait("Overview")  # the Home tab leads back from the list opened before
+            p.top()
+            line = p.bring(re.compile(rf"^\d+ ({one}|{link})$"))
+            p.touch(line.above("clickable") or line)
+            p.wait("Actions", 30)
+            found = entries()
+            note.append(f"overview: {line.text}, list: {found}")
+            if found != int(line.text.split()[0]):
+                raise Missing("The two numbers differ")
+            p.top()
+            a.journal.shot(title.lower())
+    with a.step("What is missed most often, with the conversations behind it") as note:
+        a.more("Management analytics")
+        p.wait("What is missed most often", 40)
+        a.journal.shot("gaps")
+        p.go("Every customer question was answered.")
+        note.append(p.wait(re.compile("^Missing in "), 30).text)
+        p.wait("Conversations", 30)
+        a.journal.shot("behind")
+        p.back()
+        p.gone(re.compile("^Missing in "))
+    with a.step("What customers ask about, their objections and complaints") as note:
+        p.top()
+        p.go("Customers")
+        p.wait("What customers ask about", 40)
+        a.journal.shot("customers")
+        lines = p.read()
+        for title in ("Concerns and objections", "Complaints", "How customers sounded at the end"):
+            if title not in lines:
+                raise Missing(f"“{title}” is missing")
+        note.append("concerns, for example " + lines[lines.index("In the customers' own words.") + 1])
+    with a.step("Possible missed opportunities, without any invented revenue") as note:
+        p.top()
+        p.go("Opportunities")
+        p.wait("Possible missed opportunities", 40)
+        a.journal.shot("opportunities")
+        lines = p.read()
+        lines = lines[lines.index("Possible missed opportunities") + 1:]
+        note += lines[:8]
+        if any("₹" in t for t in lines):
+            raise Missing("An amount of money is shown, although no sales are known")
+    with a.step("Employees: in alphabetical order, with an average only from enough conversations") as note:
+        people("Employees", ["Arjun Nair", "Kabir Mehta", "Meera Pillai", "Riya Sharma"])
+        p.top()
+        a.journal.shot("list")
+        p.go("Kabir Mehta")
+        p.wait("Show the conversations", 40)
+        a.journal.shot("person")
+        note.append(p.wait(re.compile(r"^\d+ conversations?, \d+ scored$")).text)
+        p.bring("Coaching suggestions")
+        a.journal.shot("coaching")
+        lines = p.read()
+        note.append("coaching: " + lines[lines.index("Coaching suggestions") + 1])
+    with a.step("Astrologers: the same rules") as note:
+        people("Astrologers", ["Acharya Dev", "Jyotishi Kavita", "Pandit Nilesh"])
+        p.go("Pandit Nilesh")
+        p.wait("Show the conversations", 40)
+        note.append(p.wait(re.compile(r"^\d+ conversations?, \d+ scored$")).text)
+        a.journal.shot("person")
+    with a.step("Customer summaries: one waits, one was sent back, one is approved") as note:
+        a.more("Customer summaries")
+        for tab, title in (("To approve", "Consultation without a gemstone"), ("Sent back", "Consultation with a health promise"), ("Approved", "Career consultation, well explained")):
+            p.top()
+            p.go(tab)
+            p.wait(title, 30)
+            note.append(f"{tab}: {title}")
+    with a.step("An escalated risk keeps the reason a reviewer gave") as note:
+        a.tab("Actions")
+        p.go("Risks")
+        p.go("Escalated")
+        note.append(p.bring(re.compile("results must never be guaranteed")).text)
+        a.journal.shot("escalated")
+
+
 def trouble(a: App) -> None:
     p = a.phone
     with a.step("Install the finished app", vital=True) as note:
@@ -1063,12 +1187,28 @@ def trouble(a: App) -> None:
         shown = [t for t in ("Management analytics", "Employees", "Risks and interventions", "Accounts", "Audit history") if t in lines]
         if shown:
             raise Missing(f"An employee can open: {', '.join(shown)}")
-    with a.step("Without a network the app says so and keeps what is shown"):
+    with a.step("Without a network the app says so and keeps what is shown") as note:
+        document = re.compile("Sample gemstone catalogue")
         p.network(False)
         time.sleep(3)
         try:
             a.more("Knowledge base")
             p.wait(UNREACHABLE, 60)
+            p.network(True)
+            end = time.monotonic() + 90
+            while not p.look(document):  # the phone needs a moment to connect again
+                again = p.look("Try again", press=True)
+                if again:
+                    p.touch(again)
+                if time.monotonic() > end:
+                    raise Missing("With the network back, “Try again” did not load the page")
+                time.sleep(3)
+            note.append("with the network back, “Try again” loads the page")
+            p.network(False)
+            time.sleep(3)
+            p.swipe(down=False, share=0.6)  # pulls the page down, which loads it again
+            note.append(p.wait(UNREACHABLE, 60).text)
+            note.append("still there: " + p.wait(document, 10).text)
         except Missing:
             p.network(True)
             raise
@@ -1185,7 +1325,7 @@ def trouble(a: App) -> None:
         p.wait("Email", 60, field=True)
 
 
-PARTS = {f.__name__: f for f in (whatsapp, consultation, knowledge, uncertainty, office, trouble)}
+PARTS = {f.__name__: f for f in (whatsapp, consultation, knowledge, uncertainty, office, management, trouble)}
 
 
 def crashes(a: App) -> None:

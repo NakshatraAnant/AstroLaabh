@@ -1,7 +1,7 @@
 {
  "items": [
   {
-   "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+   "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
    "name": "Test astrologer",
    "kind": "astrologer",
    "team": "Test team",
@@ -10,11 +10,11 @@
    "average": 76.9,
    "coverage": 65.0,
    "with_high_risk": 1,
-   "enough_data": false,
-   "note": "1 of 3 scored conversations needed for a reliable average"
+   "enough_data": true,
+   "note": null
   },
   {
-   "id": "0c8f73d5-208f-4127-a50a-f214913d05cf",
+   "id": "5be1c6a1-734e-4cc4-8f94-5672b86df698",
    "name": "Test employee",
    "kind": "employee",
    "team": "Test team",
@@ -23,11 +23,11 @@
    "average": 64.0,
    "coverage": 50.0,
    "with_high_risk": 1,
-   "enough_data": false,
-   "note": "1 of 3 scored conversations needed for a reliable average"
+   "enough_data": true,
+   "note": null
   },
   {
-   "id": "b5e05959-49c6-409c-9757-7326dd26392b",
+   "id": "4c78823f-2838-4755-b3a1-4e8f7a4d158a",
    "name": "Test employee2",
    "kind": "employee",
    "team": "Test team",
@@ -37,10 +37,10 @@
    "coverage": null,
    "with_high_risk": 0,
    "enough_data": false,
-   "note": "0 of 3 scored conversations needed for a reliable average"
+   "note": "0 of 1 scored conversations needed for a reliable average"
   }
  ],
- "minimum_for_average": 3,
+ "minimum_for_average": 1,
  "teams": [
   "Test team"
  ],

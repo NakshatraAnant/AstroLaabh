@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-25T15:17:22.308870+00:00",
+ "generated_at": "2026-12-26T06:20:16.917792+00:00",
  "demo": false,
  "totals": {
   "analysed": 2,
@@ -16,14 +16,14 @@
    "coverage": 50.0,
    "scored": 1,
    "analysed": 1,
-   "enough_data": false
+   "enough_data": true
   },
   "consultations": {
    "average": 76.9,
    "coverage": 65.0,
    "scored": 1,
    "analysed": 1,
-   "enough_data": false
+   "enough_data": true
   },
   "coverage": 57.5
  },
@@ -31,6 +31,8 @@
   "conversations": 2,
   "high_risk": 2,
   "medium_risk": 2,
+  "high_risk_flags": 4,
+  "escalated_flags": 0,
   "unanswered_questions": 1,
   "partly_answered": 0,
   "pending_follow_ups": 8,
@@ -55,6 +57,32 @@
  ],
  "gaps": [
   {
+   "key": "all_answered",
+   "behaviour": "Every customer question was answered.",
+   "parameter": "Questions and objection handling",
+   "improve": "Go back and answer the open questions.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
+   ],
+   "share": 100
+  },
+  {
+   "key": "matches_reference",
+   "behaviour": "Checkable statements match the approved references.",
+   "parameter": "Domain and product knowledge",
+   "improve": "Correct the instruction using the approved reference.",
+   "observed": 1,
+   "missing": 0,
+   "partly": 1,
+   "conversation_ids": [
+    "36926f66-696a-45be-813e-b9cc78f7449a"
+   ],
+   "share": 100
+  },
+  {
    "key": "complete",
    "behaviour": "Gemstone instructions covered the finger, metal and day.",
    "parameter": "Practical instruction clarity",
@@ -63,7 +91,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
+    "36926f66-696a-45be-813e-b9cc78f7449a"
    ],
    "share": 100
   },
@@ -76,7 +104,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
    ],
    "share": 100
   },
@@ -89,33 +117,7 @@
    "missing": 1,
    "partly": 0,
    "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
-   ],
-   "share": 100
-  },
-  {
-   "key": "time_or_owner",
-   "behaviour": "Said when the next step will happen.",
-   "parameter": "Next steps and conversion guidance",
-   "improve": "Say who will act and by when.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
-   ],
-   "share": 100
-  },
-  {
-   "key": "all_answered",
-   "behaviour": "Every customer question was answered.",
-   "parameter": "Questions and objection handling",
-   "improve": "Go back and answer the open questions.",
-   "observed": 1,
-   "missing": 0,
-   "partly": 1,
-   "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
    ],
    "share": 100
   }

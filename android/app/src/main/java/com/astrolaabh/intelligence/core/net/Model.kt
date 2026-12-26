@@ -153,7 +153,7 @@ import kotlinx.serialization.json.JsonElement
 @Serializable data class Average(val average: Double? = null, val coverage: Double? = null, val scored: Int = 0, val analysed: Int = 0, @SerialName("enough_data") val enough: Boolean = false)
 @Serializable data class Averages(val conversations: Average = Average(), val consultations: Average = Average(), val coverage: Double? = null)
 @Serializable data class Attention(
-    val conversations: Int = 0, @SerialName("high_risk") val highRisk: Int = 0, @SerialName("medium_risk") val mediumRisk: Int = 0, @SerialName("unanswered_questions") val unanswered: Int = 0, @SerialName("partly_answered") val partly: Int = 0, @SerialName("pending_follow_ups") val followUps: Int = 0, @SerialName("overdue_follow_ups") val overdue: Int = 0,
+    val conversations: Int = 0, @SerialName("high_risk") val highRisk: Int = 0, @SerialName("high_risk_flags") val highRiskFlags: Int = 0, @SerialName("escalated_flags") val escalated: Int = 0, @SerialName("unanswered_questions") val unanswered: Int = 0, @SerialName("partly_answered") val partly: Int = 0, @SerialName("pending_follow_ups") val followUps: Int = 0, @SerialName("overdue_follow_ups") val overdue: Int = 0,
     @SerialName("statements_to_review") val statements: Int = 0, @SerialName("contradicted_statements") val contradicted: Int = 0, @SerialName("reports_to_approve") val approvals: Int = 0,
 )
 @Serializable data class Week(val week: String = "", val conversations: Int = 0, @SerialName("conversation_score") val conversationScore: Double? = null, @SerialName("consultation_score") val consultationScore: Double? = null)

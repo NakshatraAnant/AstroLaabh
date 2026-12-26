@@ -1,58 +1,6 @@
 {
  "items": [
   {
-   "key": "complete",
-   "behaviour": "Gemstone instructions covered the finger, metal and day.",
-   "parameter": "Practical instruction clarity",
-   "improve": "Cover the finger, metal and day for each gemstone.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
-   ],
-   "share": 100
-  },
-  {
-   "key": "made_it_easy",
-   "behaviour": "Told the customer how to go ahead.",
-   "parameter": "Next steps and conversion guidance",
-   "improve": "Tell the customer exactly how to go ahead.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
-   ],
-   "share": 100
-  },
-  {
-   "key": "clear_next_step",
-   "behaviour": "Stated a clear next step.",
-   "parameter": "Next steps and conversion guidance",
-   "improve": "End with one clear next step.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
-   ],
-   "share": 100
-  },
-  {
-   "key": "time_or_owner",
-   "behaviour": "Said when the next step will happen.",
-   "parameter": "Next steps and conversion guidance",
-   "improve": "Say who will act and by when.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
-   ],
-   "share": 100
-  },
-  {
    "key": "all_answered",
    "behaviour": "Every customer question was answered.",
    "parameter": "Questions and objection handling",
@@ -61,7 +9,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "21fea569-35c8-497c-9167-858237f04bb4"
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
    ],
    "share": 100
   },
@@ -74,7 +22,59 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
+    "36926f66-696a-45be-813e-b9cc78f7449a"
+   ],
+   "share": 100
+  },
+  {
+   "key": "complete",
+   "behaviour": "Gemstone instructions covered the finger, metal and day.",
+   "parameter": "Practical instruction clarity",
+   "improve": "Cover the finger, metal and day for each gemstone.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "36926f66-696a-45be-813e-b9cc78f7449a"
+   ],
+   "share": 100
+  },
+  {
+   "key": "made_it_easy",
+   "behaviour": "Told the customer how to go ahead.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "Tell the customer exactly how to go ahead.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
+   ],
+   "share": 100
+  },
+  {
+   "key": "clear_next_step",
+   "behaviour": "Stated a clear next step.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "End with one clear next step.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
+   ],
+   "share": 100
+  },
+  {
+   "key": "time_or_owner",
+   "behaviour": "Said when the next step will happen.",
+   "parameter": "Next steps and conversion guidance",
+   "improve": "Say who will act and by when.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "02656ba3-8f55-4a86-828e-0f20d81ceabb"
    ],
    "share": 100
   },
@@ -87,7 +87,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
+    "36926f66-696a-45be-813e-b9cc78f7449a"
    ],
    "share": 100
   }

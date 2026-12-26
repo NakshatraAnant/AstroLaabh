@@ -185,7 +185,7 @@ private fun Tabs(nav: NavHostController, current: Int) {
                     nav.navigate(tab.place) {
                         popUpTo(nav.graph.findStartDestination().id) { saveState = !on }
                         launchSingleTop = true
-                        restoreState = !on
+                        restoreState = !on && tab.place != HomePlace // lists opened from the overview lie on top of it, and restoring would bring them back
                     }
                 }.heightIn(min = 60.dp).padding(vertical = 8.dp),
                 Arrangement.spacedBy(3.dp, Alignment.CenterVertically), Alignment.CenterHorizontally,

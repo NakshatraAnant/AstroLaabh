@@ -1,12 +1,12 @@
 {
- "id": "6dfc1f43-3f76-4abc-aea8-2b860b7278b5",
+ "id": "de2ff10b-3efe-464c-bea4-dc0afcb7c18b",
  "key": "consultation",
  "version": 1,
  "name": "Astrology consultation",
  "status": "active",
  "change_note": "First version, from the assignment brief.",
- "created_at": "2026-12-25T15:17:14.077794+00:00",
- "activated_at": "2026-12-25T15:17:14.300117+00:00",
+ "created_at": "2026-12-26T06:20:06.700513+00:00",
+ "activated_at": "2026-12-26T06:20:06.964192+00:00",
  "parameters": [
   {
    "key": "requirement",

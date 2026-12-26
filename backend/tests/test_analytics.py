@@ -53,6 +53,12 @@ def test_dashboard_matches_the_stored_results(as_, team):
     assert sum(w["conversations"] for w in d["trend"]) == 3
 
 
+def test_what_is_missed_most_often_is_sorted_by_the_share_it_shows(as_, team):
+    gaps = as_("manager").get("/analytics/gaps?team=Figures team")["items"]
+    order = [(g["observed"] < 3, -g["share"]) for g in gaps]
+    assert len(gaps) > 3 and order == sorted(order), "shares of one or two conversations come last"
+
+
 def test_filters_narrow_the_figures(as_, team):
     get = as_("manager").get
     assert get("/analytics/dashboard?team=Figures team&type=support")["totals"]["analysed"] == 1
@@ -145,3 +151,12 @@ def test_customer_mood_is_counted_and_missing_moods_are_not_guessed(as_, team):
         first = s.scalar(select(m.Analysis).where(m.Analysis.conversation_id == uuid.UUID(ids[0]), m.Analysis.is_current))
         first.facts = {**first.facts, "sentiment": {"label": "unhappy", "confidence": 0.8, "basis": "inferred"}}
     assert as_("manager").get(f"/analytics/customers?staff_id={staff['id']}")["sentiment"] == {"unhappy": 1, "unclear": 2}
+
+
+def test_texts_that_wait_for_a_check_are_counted_however_old_they_are(as_, team):
+    c, w = as_("manager"), Worker("figures")
+    c.chat("05/01/26, 10:03 am - Customer 9: Price please\n05/01/26, 10:04 am - Fig: 500 rupees\n", type="sales", staff_id=team[0]["id"])
+    w.execute(w.claim()[0])
+    assert c.get(f"/conversations?status=needs_review&staff_id={team[0]['id']}")["total"] == 1
+    for period in ("", "&since=2026-11-01T00:00:00Z"):
+        assert c.get(f"/analytics/dashboard?team=Figures team{period}")["totals"]["to_check"] == 1

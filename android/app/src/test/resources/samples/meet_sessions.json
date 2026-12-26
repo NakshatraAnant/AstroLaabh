@@ -1,13 +1,13 @@
 {
  "items": [
   {
-   "id": "be888987-d623-4c64-887f-53c40cfd31dd",
+   "id": "b8fa3e8c-5591-4960-a79f-d3b0cf0d1bc9",
    "route": "uploaded_transcript",
    "route_label": "Uploaded transcript",
-   "created_at": "2026-12-25T15:17:18.586688+00:00",
+   "created_at": "2026-12-26T06:20:11.872890+00:00",
    "conversation": {
-    "id": "37e2413f-5377-46b7-add6-e661054513b7",
-    "title": "Consultation – Google Meet transcript, 25 Dec 2026",
+    "id": "36926f66-696a-45be-813e-b9cc78f7449a",
+    "title": "Consultation – Google Meet transcript, 26 Dec 2026",
     "channel": "meet_transcript",
     "channel_label": "Google Meet transcript",
     "type": "consultation",
@@ -15,14 +15,14 @@
     "status": "analysed",
     "is_demo": false,
     "staff": {
-     "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+     "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
      "name": "Test astrologer",
      "kind": "astrologer",
      "attribution": "suggested"
     },
     "customer": "Meera Test",
     "occurred_at": null,
-    "created_at": "2026-12-25T15:17:18.586688+00:00",
+    "created_at": "2026-12-26T06:20:11.872890+00:00",
     "score": 76.9,
     "coverage": 65.0,
     "needs_attention": true,

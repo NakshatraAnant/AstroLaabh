@@ -1,13 +1,13 @@
 {
  "items": [
   {
-   "id": "71c7d626-7225-4d46-a857-3c67cfa90f60",
+   "id": "d1a2f84b-6323-4038-b28e-cd937b434e0a",
    "status": "succeeded",
    "trigger": "Started by hand",
    "config": {
     "model": "llm-qwen3.5-2b",
-    "rules": "8de7a8957c0c",
-    "prompts": "2026.12.25-7",
+    "rules": "9e7326cf5d79",
+    "prompts": "2026.12.26-9",
     "rules_only": true,
     "speech_model": "hinglish-swift"
    },
@@ -62,10 +62,10 @@
     },
     "total": 68,
     "passed": 57,
-    "seconds": 0.1
+    "seconds": 0.3
    },
-   "started_at": "2026-12-25T15:17:20.678492+00:00",
-   "finished_at": "2026-12-25T15:17:21.051377+00:00",
+   "started_at": "2026-12-26T06:20:14.668120+00:00",
+   "finished_at": "2026-12-26T06:20:15.302738+00:00",
    "dataset": "development"
   }
  ],

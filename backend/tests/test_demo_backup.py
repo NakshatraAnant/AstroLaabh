@@ -20,6 +20,9 @@ from app.worker.runner import Worker
 
 from .conftest import SCHEMA
 
+DECIDED = {"wa01", "wa02", "wa06", "wa07", "wa08", "ca03", "ca06"}  # all samples without a sound file on which somebody decides
+LOADED = sorted(DECIDED | {"wa05", "wa15", "ca07"})
+
 
 @pytest.fixture(scope="module")
 def samples(http, knowledge):
@@ -39,7 +42,7 @@ def samples(http, knowledge):
 
     patch.setattr(demo.Phone, "wait", work)
     said: list[str] = []
-    loader = demo.Loader(http, get_settings().datasets_dir, {"wa01", "wa02", "wa05", "wa15", "ca03", "ca07"}, said.append)
+    loader = demo.Loader(http, get_settings().datasets_dir, set(LOADED), said.append)
     loader.run()
     yield loader, said
     patch.undo()
@@ -47,25 +50,40 @@ def samples(http, knowledge):
 
 def test_samples_are_loaded_and_marked(samples, as_):
     loader, said = samples
-    assert loader.failed == [] and set(loader.made) == {"wa01", "wa02", "wa05", "wa15", "ca03", "ca07"}, said
-    assert not [line for line in said if "skipped" in line]
+    assert loader.failed == [] and loader.skipped == [] and sorted(loader.made) == LOADED, said
     c = as_("manager")
     shown = c.get("/conversations?demo=true&limit=100")["items"]
-    assert len(shown) == 6 and all(x["is_demo"] and x["status"] == "analysed" for x in shown)
+    assert len(shown) == len(LOADED) and all(x["is_demo"] and x["status"] == "analysed" for x in shown)
     assert not [x for x in c.get("/conversations?limit=100")["items"] if x["id"] in loader.made.values()]
     names = {x["staff"]["name"] for x in shown}
     assert "Riya Sharma" in names and "Jyotishi Kavita" in names
     report = c.get(f"/conversations/{loader.made['ca03']}/customer-report")
     assert report["status"] == "in_review"
-    flagged = c.get(f"/conversations/{loader.made['wa02']}/analysis")["findings"]
-    assert [f for f in flagged if f["status"] == "escalated"]
+    assert c.get(f"/conversations/{loader.made['ca06']}/customer-report")["status"] == "rejected"
+    state = lambda name: {f["status"] for f in c.get(f"/conversations/{loader.made[name]}/analysis")["findings"]}  # noqa: E731
+    assert "escalated" in state("wa02") and "resolved" in state("wa07")
+    assert [x["conversation_id"] for x in c.get("/claims?state=decided&demo=true&limit=100")["items"]] == [loader.made["wa08"]]
+    assert [x["conversation_id"] for x in c.get("/follow-ups?demo=true&status=done&limit=100")["items"]] == [loader.made["wa06"]]
+
+
+def test_every_number_on_the_overview_is_the_length_of_the_list_behind_it(samples, as_):
+    """Somebody who opens "15 open flags" must find 15, however old they are."""
+    get = as_("manager").get
+    length = lambda path: get(f"{path}&demo=true&limit=1")["total"]  # noqa: E731
+    lists = {"conversations": length("/conversations?attention=true"), "high_risk_flags": length("/findings?category=risk&severity=high&status=open"), "escalated_flags": length("/findings?category=risk&status=escalated"),
+             "pending_follow_ups": length("/follow-ups?status=active"), "statements_to_review": length("/claims?state=to_review"), "contradicted_statements": length("/claims?state=contradicted"), "reports_to_approve": length("/customer-reports?status=in_review")}
+    assert all(lists.values()), lists
+    for period in ("", "&since=2026-12-01T00:00:00Z", "&since=2001-01-01T00:00:00Z&until=2001-02-01T00:00:00Z"):
+        shown = get(f"/analytics/dashboard?demo=true{period}")["attention"]
+        assert {k: shown[k] for k in lists} == lists, period or "all time"
+    assert shown["unanswered_questions"] == shown["partly_answered"] == 0, "questions belong to the period"
 
 
 def test_results_can_be_written_as_files(samples, http, tmp_path):
-    assert demo.export(http, get_settings().datasets_dir, tmp_path, lambda _: None) == 6
+    assert demo.export(http, get_settings().datasets_dir, tmp_path, lambda _: None) == len(LOADED)
     overview = (tmp_path / "README.md").read_text("utf-8")
     assert re.search(r"\| wa01 \|.* s \| \d+ s \| \[text", overview)  # how long reading and analysing took
-    assert "fixed rules only" in overview and all(f"| {n} |" in overview for n in ("wa01", "wa02", "wa05", "wa15", "ca03", "ca07"))
+    assert "fixed rules only" in overview and all(f"| {n} |" in overview for n in LOADED)
     for file in re.findall(r"\]\(([^)]+)\)", overview):
         assert (tmp_path / file).stat().st_size > 100, file
     assert (tmp_path / "wa02" / "internal-report.pdf").read_bytes().startswith(b"%PDF")
@@ -178,7 +196,7 @@ def test_old_backups_are_removed_only_when_asked(samples, tmp_path):
 
 
 def test_clearing_removes_samples_only(samples, as_, chat_of_a_real_customer):
-    assert demo.clear() == 6
+    assert demo.clear() == len(LOADED)
     c = as_("manager")
     assert c.get("/conversations?demo=true")["total"] == 0
     assert c.get(f"/conversations/{chat_of_a_real_customer}")["status"]

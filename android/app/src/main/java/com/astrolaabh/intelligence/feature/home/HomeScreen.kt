@@ -50,12 +50,13 @@ private fun Overview() {
     Page("Overview", refreshing = model.busy && model.value != null, refresh = model::reload, actions = { BellAction() }) {
         item { FilterRow(scope, change = change) }
         loaded(model) { d ->
-            if (d.outside != null) item { NothingInPeriod(scope, d.outside, change) } else if (d.totals.analysed == 0) item { Start(d, scope) } else overview(d, open)
+            if (d.outside != null) item { NothingInPeriod(scope, d.outside, change) } else if (d.totals.analysed == 0) item { Start(d, scope) } else overview(d, scope, open)
         }
     }
 }
 
-private fun LazyListScope.overview(d: Dashboard, open: (Place) -> Unit) {
+private fun LazyListScope.overview(d: Dashboard, scope: Scope, open: (Place) -> Unit) {
+    val lately = scope.days?.let { "the last ${PERIODS.named(it)}" }
     item(key = "quality") {
         Strip {
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
@@ -66,12 +67,18 @@ private fun LazyListScope.overview(d: Dashboard, open: (Place) -> Unit) {
         }
     }
     item(key = "decisions") {
-        Strip(title = "Needs attention", spacing = 6.dp) {
+        val note = when {
+            scope.narrowed -> "Open work from every day for this selection. The lists behind the numbers show everything."
+            lately != null -> "Open work from every day, not only from $lately."
+            else -> null
+        }
+        Strip(title = "Needs attention", note = note, spacing = 6.dp) {
             val a = d.attention
             val rows = listOf(
                 Waits(a.conversations, "conversation to look at", "conversations to look at", null, Icons.Chats, ConversationsPlace(attention = true)),
-                Waits(a.highRisk, "high-risk flag", "high-risk flags", if (a.mediumRisk > 0) "and ${a.mediumRisk} of medium risk" else null, Icons.Alert, ActionsPlace("flags", severity = "high")),
-                Waits(a.unanswered + a.partly, "question without a full answer", "questions without a full answer", if (a.unanswered > 0) "${a.unanswered} not answered at all" else null, Icons.Question, AnalyticsPlace("customers")),
+                Waits(a.highRisk, "high-risk conversation", "high-risk conversations", if (a.highRiskFlags > 0) count(a.highRiskFlags, "open flag") else null, Icons.Alert, ActionsPlace("flags", severity = "high", status = if (a.highRiskFlags > 0) null else "escalated")),
+                Waits(a.escalated, "escalated risk", "escalated risks", null, Icons.Alert, ActionsPlace("flags", status = "escalated")),
+                Waits(a.unanswered + a.partly, "question without a full answer", "questions without a full answer", listed(lately?.let { "in $it" }, if (a.unanswered > 0) "${a.unanswered} not answered at all" else null).ifEmpty { null }, Icons.Question, AnalyticsPlace("customers")),
                 Waits(a.statements, "statement to verify", "statements to verify", if (a.contradicted > 0) count(a.contradicted, "contradicts", "contradict") + " an approved reference" else null, Icons.Gem, ActionsPlace("statements")),
                 Waits(a.followUps, "follow-up waiting", "follow-ups waiting", if (a.overdue > 0) "${a.overdue} overdue" else null, Icons.Clock, ActionsPlace("follow-ups")),
                 Waits(a.approvals, "customer summary to approve", "customer summaries to approve", null, Icons.Document, ApprovalsPlace),
@@ -98,7 +105,7 @@ private fun LazyListScope.overview(d: Dashboard, open: (Place) -> Unit) {
         }
     }
     item(key = "totals") {
-        Strip(title = "Processed") {
+        Strip(title = "Analysed", note = lately?.let { "In $it. The lists show the older ones as well." }) {
             Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
                 Figure(d.totals.whatsapp.toString(), "WhatsApp chats", Modifier.weight(1f)) { open(ConversationsPlace("whatsapp")) }
                 Figure(d.totals.calls.toString(), "Calls", Modifier.weight(1f)) { open(ConversationsPlace("calls")) }

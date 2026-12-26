@@ -22,7 +22,7 @@ What was tested, how, with which result, and what was not tested. All figures co
 | The development PC: Windows 11, 8 GB, no graphics card | The same tests while building, and the Windows scripts |
 | Android emulators with Android 16, 9 and 8 | The signed app, used step by step like a person would |
 
-No phone made of glass and metal was used.
+No physical phone was used.
 
 **Blind** means here: the case and its expected answers were written first, and the finished program then saw it for the first time. Only such results say how the program does with new material. As soon as mistakes from a blind measurement are repaired, the set is no longer blind.
 

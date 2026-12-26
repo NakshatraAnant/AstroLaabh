@@ -2,21 +2,21 @@
  "items": [
   {
    "id": 26,
-   "at": "2026-12-25T15:17:21.240962+00:00",
+   "at": "2026-12-26T06:20:15.493409+00:00",
    "actor": "admin@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "6af249b7-547e-42d2-9696-c625ad1bf189",
+   "entity_id": "f751e8c7-532e-41cc-ad10-18f6935c88de",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 25,
-   "at": "2026-12-25T15:17:20.398536+00:00",
+   "at": "2026-12-26T06:20:14.410463+00:00",
    "actor": "manager@test.example",
    "action": "evaluation.started",
    "entity_type": "evaluation_run",
-   "entity_id": "71c7d626-7225-4d46-a857-3c67cfa90f60",
+   "entity_id": "d1a2f84b-6323-4038-b28e-cd937b434e0a",
    "ip": "testclient",
    "detail": {
     "dataset": "development",
@@ -25,47 +25,47 @@
   },
   {
    "id": 24,
-   "at": "2026-12-25T15:17:20.246147+00:00",
+   "at": "2026-12-26T06:20:14.080254+00:00",
    "actor": "manager@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "56749955-b371-4f42-b9bb-96a6dd3b38a0",
+   "entity_id": "6031febf-826b-4e29-af23-a27c39d3f1dc",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 23,
-   "at": "2026-12-25T15:17:19.951469+00:00",
+   "at": "2026-12-26T06:20:13.482720+00:00",
    "actor": "manager@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "56749955-b371-4f42-b9bb-96a6dd3b38a0",
+   "entity_id": "6031febf-826b-4e29-af23-a27c39d3f1dc",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 22,
-   "at": "2026-12-25T15:17:19.773056+00:00",
+   "at": "2026-12-26T06:20:13.277925+00:00",
    "actor": "system",
    "action": "conversation.analysed",
    "entity_type": "conversation",
-   "entity_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "entity_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ip": null,
    "detail": {
     "score": 76.9,
     "rubric": "consultation v1",
-    "prompts": "2026.12.25-7",
+    "prompts": "2026.12.26-9",
     "coverage": 65.0,
     "revision": 1
    }
   },
   {
    "id": 21,
-   "at": "2026-12-25T15:17:19.026386+00:00",
+   "at": "2026-12-26T06:20:12.377422+00:00",
    "actor": "astrologer@test.example",
    "action": "analysis.requested",
    "entity_type": "conversation",
-   "entity_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "entity_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ip": "testclient",
    "detail": {
     "unknown_speakers": 0
@@ -73,23 +73,23 @@
   },
   {
    "id": 20,
-   "at": "2026-12-25T15:17:18.963168+00:00",
+   "at": "2026-12-26T06:20:12.319547+00:00",
    "actor": "astrologer@test.example",
    "action": "speakers.confirmed",
    "entity_type": "conversation",
-   "entity_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "entity_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ip": "testclient",
    "detail": {
-    "staff": "4abf092e-5be6-4a49-b613-6f536a0dd8ef"
+    "staff": "2ca3fd81-a310-488d-a549-5d4c4dd4168a"
    }
   },
   {
    "id": 19,
-   "at": "2026-12-25T15:17:18.910399+00:00",
+   "at": "2026-12-26T06:20:12.269507+00:00",
    "actor": "system",
    "action": "conversation.transcript_imported",
    "entity_type": "conversation",
-   "entity_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "entity_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ip": null,
    "detail": {
     "passages": 7
@@ -97,11 +97,11 @@
   },
   {
    "id": 18,
-   "at": "2026-12-25T15:17:18.651911+00:00",
+   "at": "2026-12-26T06:20:11.936794+00:00",
    "actor": "astrologer@test.example",
    "action": "conversation.uploaded",
    "entity_type": "conversation",
-   "entity_id": "37e2413f-5377-46b7-add6-e661054513b7",
+   "entity_id": "36926f66-696a-45be-813e-b9cc78f7449a",
    "ip": "testclient",
    "detail": {
     "type": "consultation",
@@ -113,37 +113,37 @@
   },
   {
    "id": 17,
-   "at": "2026-12-25T15:17:18.505272+00:00",
+   "at": "2026-12-26T06:20:11.778811+00:00",
    "actor": "astrologer@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "3c95a30a-32fe-4f64-bcea-310f077c5e1b",
+   "entity_id": "3fb6c901-80a8-4826-b675-48d6da576f0d",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 16,
-   "at": "2026-12-25T15:17:18.343442+00:00",
+   "at": "2026-12-26T06:20:11.577868+00:00",
    "actor": "system",
    "action": "conversation.analysed",
    "entity_type": "conversation",
-   "entity_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "entity_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ip": null,
    "detail": {
     "score": 64.0,
     "rubric": "whatsapp v1",
-    "prompts": "2026.12.25-7",
+    "prompts": "2026.12.26-9",
     "coverage": 50.0,
     "revision": 1
    }
   },
   {
    "id": 15,
-   "at": "2026-12-25T15:17:17.839459+00:00",
+   "at": "2026-12-26T06:20:10.786367+00:00",
    "actor": "employee@test.example",
    "action": "analysis.requested",
    "entity_type": "conversation",
-   "entity_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "entity_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ip": "testclient",
    "detail": {
     "unknown_speakers": 0
@@ -151,43 +151,43 @@
   },
   {
    "id": 14,
-   "at": "2026-12-25T15:17:17.801813+00:00",
+   "at": "2026-12-26T06:20:10.753062+00:00",
    "actor": "employee@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "e0f8e4fa-ad95-416c-a94b-08c157d6eeb1",
+   "entity_id": "cd85d86a-7d4f-4299-ac3c-67e16363c455",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 13,
-   "at": "2026-12-25T15:17:17.559886+00:00",
+   "at": "2026-12-26T06:20:10.550472+00:00",
    "actor": "employee@test.example",
    "action": "speakers.confirmed",
    "entity_type": "conversation",
-   "entity_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "entity_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ip": "testclient",
    "detail": {
-    "staff": "0c8f73d5-208f-4127-a50a-f214913d05cf"
+    "staff": "5be1c6a1-734e-4cc4-8f94-5672b86df698"
    }
   },
   {
    "id": 12,
-   "at": "2026-12-25T15:17:17.510378+00:00",
+   "at": "2026-12-26T06:20:10.479308+00:00",
    "actor": "employee@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "e0f8e4fa-ad95-416c-a94b-08c157d6eeb1",
+   "entity_id": "cd85d86a-7d4f-4299-ac3c-67e16363c455",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 11,
-   "at": "2026-12-25T15:17:17.314190+00:00",
+   "at": "2026-12-26T06:20:10.231757+00:00",
    "actor": "system",
    "action": "conversation.extracted",
    "entity_type": "conversation",
-   "entity_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "entity_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ip": null,
    "detail": {
     "source": "whatsapp_export",
@@ -196,11 +196,11 @@
   },
   {
    "id": 10,
-   "at": "2026-12-25T15:17:16.844454+00:00",
+   "at": "2026-12-26T06:20:09.787078+00:00",
    "actor": "employee@test.example",
    "action": "conversation.uploaded",
    "entity_type": "conversation",
-   "entity_id": "21fea569-35c8-497c-9167-858237f04bb4",
+   "entity_id": "02656ba3-8f55-4a86-828e-0f20d81ceabb",
    "ip": "testclient",
    "detail": {
     "type": "sales",
@@ -212,21 +212,21 @@
   },
   {
    "id": 9,
-   "at": "2026-12-25T15:17:16.052603+00:00",
+   "at": "2026-12-26T06:20:09.578321+00:00",
    "actor": "employee@test.example",
    "action": "auth.login",
    "entity_type": "user",
-   "entity_id": "e0f8e4fa-ad95-416c-a94b-08c157d6eeb1",
+   "entity_id": "cd85d86a-7d4f-4299-ac3c-67e16363c455",
    "ip": "testclient",
    "detail": {}
   },
   {
    "id": 8,
-   "at": "2026-12-25T15:17:15.854205+00:00",
+   "at": "2026-12-26T06:20:09.279277+00:00",
    "actor": "system",
    "action": "knowledge.approved",
    "entity_type": "knowledge_version",
-   "entity_id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
+   "entity_id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
    "ip": null,
    "detail": {
     "by": "setup",
@@ -236,11 +236,11 @@
   },
   {
    "id": 7,
-   "at": "2026-12-25T15:17:15.845748+00:00",
+   "at": "2026-12-26T06:20:09.269847+00:00",
    "actor": "system",
    "action": "knowledge.extracted",
    "entity_type": "knowledge_version",
-   "entity_id": "30f3656d-81d1-4756-93fe-f04fe4858d05",
+   "entity_id": "ed0b0346-a429-44d9-bc21-7e458d99a7c4",
    "ip": null,
    "detail": {
     "facts": 13,
@@ -252,11 +252,11 @@
   },
   {
    "id": 6,
-   "at": "2026-12-25T15:17:15.760370+00:00",
+   "at": "2026-12-26T06:20:08.440712+00:00",
    "actor": "system",
    "action": "knowledge.approved",
    "entity_type": "knowledge_version",
-   "entity_id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
+   "entity_id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
    "ip": null,
    "detail": {
     "by": "setup",
@@ -266,11 +266,11 @@
   },
   {
    "id": 5,
-   "at": "2026-12-25T15:17:15.735656+00:00",
+   "at": "2026-12-26T06:20:08.423034+00:00",
    "actor": "system",
    "action": "knowledge.extracted",
    "entity_type": "knowledge_version",
-   "entity_id": "247277cc-86f3-4f42-beb7-a8aa80ece05b",
+   "entity_id": "e0da0bf2-dd25-4424-992b-3e28048f36cc",
    "ip": null,
    "detail": {
     "facts": 3,
@@ -282,11 +282,11 @@
   },
   {
    "id": 4,
-   "at": "2026-12-25T15:17:15.668647+00:00",
+   "at": "2026-12-26T06:20:08.283246+00:00",
    "actor": "system",
    "action": "knowledge.approved",
    "entity_type": "knowledge_version",
-   "entity_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+   "entity_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
    "ip": null,
    "detail": {
     "by": "setup",
@@ -296,11 +296,11 @@
   },
   {
    "id": 3,
-   "at": "2026-12-25T15:17:15.652669+00:00",
+   "at": "2026-12-26T06:20:08.262531+00:00",
    "actor": "system",
    "action": "knowledge.extracted",
    "entity_type": "knowledge_version",
-   "entity_id": "7f321e25-b079-4d9d-900f-e71fb482b807",
+   "entity_id": "53d57ee7-1239-4afe-933f-ad5f9edaf5b7",
    "ip": null,
    "detail": {
     "facts": 72,
@@ -312,11 +312,11 @@
   },
   {
    "id": 2,
-   "at": "2026-12-25T15:17:15.173010+00:00",
+   "at": "2026-12-26T06:20:07.635132+00:00",
    "actor": "system",
    "action": "knowledge.approved",
    "entity_type": "knowledge_version",
-   "entity_id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+   "entity_id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
    "ip": null,
    "detail": {
     "by": "setup",
@@ -326,11 +326,11 @@
   },
   {
    "id": 1,
-   "at": "2026-12-25T15:17:15.153295+00:00",
+   "at": "2026-12-26T06:20:07.614055+00:00",
    "actor": "system",
    "action": "knowledge.extracted",
    "entity_type": "knowledge_version",
-   "entity_id": "3bd1fb7e-701e-437c-bc32-8e974df14b1c",
+   "entity_id": "398a1e9b-8f95-4ad8-8e1a-becb434fa1d0",
    "ip": null,
    "detail": {
     "facts": 31,

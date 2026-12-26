@@ -62,6 +62,7 @@ If the same phone repeats step 3 because the answer was lost, it gets the conver
 - **Nobody chosen.** `staff` is always there. When nobody was identified, its `id` and `name` are `null` and `attribution` is `unknown`.
 - **Corrected scores.** A score that a reviewer changed carries `corrected: true`, the original in `ai_score`, and the reviewer's words in `correction_reason`.
 - **Open points of a customer summary.** A point in `clarifications` may carry `about: "gemstones"`. The summary then says “Not clear yet” instead of “None recommended”.
+- **Periods and open work.** `attention` in `/analytics/dashboard` counts open work of all days, so that each number equals the length of the list behind it. Only its two numbers about questions belong to the chosen period.
 - **Empty periods.** The management pages count the day on which a conversation took place. When the chosen period holds nothing but other days do, the answer carries `outside_period` with the number of those conversations and the newest day.
 - **Own corrections.** Rows of `GET /feedback` carry `own: true` when the signed-in person made the correction. Somebody else has to approve it as a test example.
 

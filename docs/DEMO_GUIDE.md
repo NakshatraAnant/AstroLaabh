@@ -89,7 +89,7 @@ With the sample data loaded, all these situations also exist as finished convers
 
 ## Management view
 
-With the sample data loaded: “Home” (what needs attention), “More”, then “Management analytics”, “Employees”, “Astrologers”, “Risks and interventions”. Names are in alphabetical order. An average appears only after enough conversations, so that nobody is judged by a single chat. The period at the top applies to all these pages. When it holds nothing, “Show all time” brings back older conversations.
+With the sample data loaded: “Home” (what needs attention), “More”, then “Management analytics”, “Employees”, “Astrologers”, “Risks and interventions”. Names are in alphabetical order. An average appears only after enough conversations, so that nobody is judged by a single chat. The period at the top applies to all these pages. Only the open work on “Home” is counted over all days, because it still needs somebody. When the period holds nothing, “Show all time” brings back older conversations.
 
 ## Questions that will come
 

@@ -1,13 +1,13 @@
 {
  "staff": {
-  "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+  "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
   "name": "Test astrologer",
   "kind": "astrologer",
   "team": "Test team",
   "is_demo": false
  },
  "summary": {
-  "id": "4abf092e-5be6-4a49-b613-6f536a0dd8ef",
+  "id": "2ca3fd81-a310-488d-a549-5d4c4dd4168a",
   "name": "Test astrologer",
   "kind": "astrologer",
   "team": "Test team",
@@ -16,8 +16,8 @@
   "average": 76.9,
   "coverage": 65.0,
   "with_high_risk": 1,
-  "enough_data": false,
-  "note": "1 of 3 scored conversations needed for a reliable average"
+  "enough_data": true,
+  "note": null
  },
  "parameters": [
   {
@@ -88,19 +88,6 @@
  "recurring_gaps": [],
  "single_gaps": [
   {
-   "key": "complete",
-   "behaviour": "Gemstone instructions covered the finger, metal and day.",
-   "parameter": "Practical instruction clarity",
-   "improve": "Cover the finger, metal and day for each gemstone.",
-   "observed": 1,
-   "missing": 1,
-   "partly": 0,
-   "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
-   ],
-   "share": 100
-  },
-  {
    "key": "matches_reference",
    "behaviour": "Checkable statements match the approved references.",
    "parameter": "Domain and product knowledge",
@@ -109,7 +96,20 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
+    "36926f66-696a-45be-813e-b9cc78f7449a"
+   ],
+   "share": 100
+  },
+  {
+   "key": "complete",
+   "behaviour": "Gemstone instructions covered the finger, metal and day.",
+   "parameter": "Practical instruction clarity",
+   "improve": "Cover the finger, metal and day for each gemstone.",
+   "observed": 1,
+   "missing": 1,
+   "partly": 0,
+   "conversation_ids": [
+    "36926f66-696a-45be-813e-b9cc78f7449a"
    ],
    "share": 100
   },
@@ -122,7 +122,7 @@
    "missing": 0,
    "partly": 1,
    "conversation_ids": [
-    "37e2413f-5377-46b7-add6-e661054513b7"
+    "36926f66-696a-45be-813e-b9cc78f7449a"
    ],
    "share": 100
   }
@@ -163,6 +163,6 @@
    "open": 1
   }
  ],
- "note": "Based on few conversations. Read the individual reports before drawing conclusions.",
+ "note": null,
  "outside_period": null
 }

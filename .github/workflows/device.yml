@@ -25,7 +25,7 @@ jobs:
   phone:
     name: Android ${{ matrix.android }}, ${{ matrix.part }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 80
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
@@ -35,6 +35,7 @@ jobs:
           - {android: "16", api: 36, target: google_apis, part: knowledge}
           - {android: "16", api: 36, target: google_apis, part: uncertainty}
           - {android: "16", api: 36, target: google_apis, part: office}
+          - {android: "16", api: 36, target: google_apis, part: management}
           - {android: "16", api: 36, target: google_apis, part: trouble}
           - {android: "9", api: 28, target: google_apis, part: whatsapp}
           - {android: "8", api: 26, target: default, part: whatsapp}
@@ -67,6 +68,10 @@ jobs:
           fi
           $COMPOSE exec -T api cat /srv/.runtime/first-logins.txt > "$RUNNER_TEMP/logins.txt"
           echo "SERVER_CODE=$($COMPOSE exec -T api python -m app.localenv certificate | tr -d '\r\n')" >> "$GITHUB_ENV"
+
+      - name: Load and analyse the complete sample data
+        if: matrix.part == 'management'
+        run: $COMPOSE exec -T api python -m app.demo load --server http://127.0.0.1:8000 2>&1 | tee "$RUNNER_TEMP/out/samples.log"
 
       - name: Install the app and work through it
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0

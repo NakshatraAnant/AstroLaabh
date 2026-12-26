@@ -86,27 +86,32 @@ def _too_few(f: Filter, scored: int) -> bool:
 
 def dashboard(s: Session, f: Filter) -> dict:
     ids = _current(f)
+    all_days = replace(f, since=None, until=None)  # what is still open needs somebody, however old it is
+    every = _current(all_days)
     rows = s.execute(select(m.Conversation.channel, m.Conversation.type, m.Analysis.overall_score, m.Analysis.evidence_coverage, m.Analysis.needs_attention).join(m.Analysis, and_(m.Analysis.conversation_id == m.Conversation.id, m.Analysis.is_current)).where(*_where(f))).all()
-    states = dict(s.execute(select(m.Conversation.status, func.count()).where(*_where(f)).group_by(m.Conversation.status)).all())
+    states = dict(s.execute(select(m.Conversation.status, func.count()).where(*_where(all_days)).group_by(m.Conversation.status)).all())
 
     def average(keep) -> dict:
         group = [r for r in rows if keep(r)]
         scores = [r.overall_score for r in group if r.overall_score is not None]
         return {"average": None if _too_few(f, len(scores)) else _mean(scores), "coverage": _mean([r.evidence_coverage for r in group if r.overall_score is not None]), "scored": len(scores), "analysed": len(group), "enough_data": len(scores) >= ENOUGH}
 
-    risks = dict(s.execute(select(m.Finding.severity, func.count(func.distinct(m.Finding.conversation_id))).where(m.Finding.analysis_id.in_(ids), m.Finding.category == "risk", m.Finding.status.in_(("open", "escalated"))).group_by(m.Finding.severity)).all())
+    look = s.scalar(select(func.count()).select_from(m.Analysis).where(m.Analysis.id.in_(every), m.Analysis.needs_attention))
+    at_risk = dict(s.execute(select(m.Finding.severity, func.count(func.distinct(m.Finding.conversation_id))).where(m.Finding.analysis_id.in_(every), m.Finding.category == "risk", m.Finding.status.in_(("open", "escalated"))).group_by(m.Finding.severity)).all())
+    flags, escalated = s.execute(select(func.count().filter(m.Finding.severity == "high", m.Finding.status == "open"), func.count().filter(m.Finding.status == "escalated")).where(m.Finding.analysis_id.in_(every), m.Finding.category == "risk")).one()
     questions = dict(s.execute(select(m.Question.status, func.count()).where(m.Question.analysis_id.in_(ids)).group_by(m.Question.status)).all())
-    active = and_(m.FollowUp.conversation_id.in_(select(m.Conversation.id).where(*_where(f))), m.FollowUp.status.in_(("open", "in_progress")))
+    active = and_(m.FollowUp.conversation_id.in_(select(m.Conversation.id).where(*_where(all_days))), m.FollowUp.status.in_(("open", "in_progress")))
     pending, overdue = s.execute(select(func.count(), func.count().filter(m.FollowUp.due_at < now())).where(active)).one()
-    review = s.scalar(select(func.count()).select_from(m.Claim).where(m.Claim.analysis_id.in_(ids), m.Claim.status.in_(("requires_expert_review", "not_verifiable")), m.Claim.expert_decision.is_(None)))
-    wrong = s.scalar(select(func.count()).select_from(m.Claim).where(m.Claim.analysis_id.in_(ids), m.Claim.status == "contradicted"))
-    waiting = s.scalar(select(func.count(func.distinct(m.CustomerReport.conversation_id))).join(m.Conversation, m.Conversation.id == m.CustomerReport.conversation_id).where(m.CustomerReport.status == "in_review", *_where(f)))
+    review = s.scalar(select(func.count()).select_from(m.Claim).where(m.Claim.analysis_id.in_(every), m.Claim.status.in_(("requires_expert_review", "not_verifiable")), m.Claim.expert_decision.is_(None)))
+    wrong = s.scalar(select(func.count()).select_from(m.Claim).where(m.Claim.analysis_id.in_(every), m.Claim.status == "contradicted"))
+    waiting = s.scalar(select(func.count(func.distinct(m.CustomerReport.conversation_id))).join(m.Conversation, m.Conversation.id == m.CustomerReport.conversation_id).where(m.CustomerReport.status == "in_review", *_where(all_days)))
     return {
         "generated_at": now().isoformat(), "demo": f.demo,
         "totals": {"analysed": len(rows), "whatsapp": sum(r.channel in WHATSAPP for r in rows), "calls": sum(r.channel in CALLS and r.type != "consultation" for r in rows), "consultations": sum(r.type == "consultation" for r in rows),
                    "to_check": states.get("needs_review", 0), "processing": states.get("extracting", 0) + states.get("analysing", 0), "failed": states.get("failed", 0)},
         "quality": {"conversations": average(lambda r: r.type != "consultation"), "consultations": average(lambda r: r.type == "consultation"), "coverage": _mean([r.evidence_coverage for r in rows])},
-        "attention": {"conversations": sum(r.needs_attention for r in rows), "high_risk": risks.get("high", 0), "medium_risk": risks.get("medium", 0), "unanswered_questions": questions.get("unanswered", 0), "partly_answered": questions.get("partly", 0), "pending_follow_ups": pending, "overdue_follow_ups": overdue,
+        # open work of all days; only the two numbers about questions belong to the period
+        "attention": {"conversations": look, "high_risk": at_risk.get("high", 0), "medium_risk": at_risk.get("medium", 0), "high_risk_flags": flags, "escalated_flags": escalated, "unanswered_questions": questions.get("unanswered", 0), "partly_answered": questions.get("partly", 0), "pending_follow_ups": pending, "overdue_follow_ups": overdue,
                       "statements_to_review": review, "contradicted_statements": wrong, "reports_to_approve": waiting},
         "trend": trend(s, f), "gaps": gaps(s, f)[:5], "parameters": parameters(s, f), "topics": topics(s, f)[:6], "outside_period": outside_period(s, f),
     }
@@ -135,7 +140,8 @@ def _behaviours(s: Session, f: Filter):
 
 
 def gaps(s: Session, f: Filter) -> list[dict]:
-    """Expected behaviours most often missing. Only counted where they could be observed and the material was good enough for a score."""
+    """Expected behaviours most often missing, as a share of the conversations where they could be observed and the material
+    was good enough for a score. A share of one or two conversations says little, so those come last."""
     seen: dict[tuple[str, str], dict] = {}
     for key, text, improve, parameter, verdict, count, ids in _behaviours(s, f):
         if verdict not in ("yes", "partly", "no"):
@@ -147,7 +153,7 @@ def gaps(s: Session, f: Filter) -> list[dict]:
             g["missing" if verdict == "no" else "partly"] += count
             g["conversation_ids"] += [str(i) for i in ids]
     out = [{**g, "conversation_ids": g["conversation_ids"][:20], "share": round(100 * (g["missing"] + g["partly"]) / g["observed"])} for g in seen.values() if g["missing"] + g["partly"]]
-    return sorted(out, key=lambda g: (-(g["missing"] + g["partly"] / 2), -g["share"]))
+    return sorted(out, key=lambda g: (g["observed"] < ENOUGH, -g["share"], -g["observed"]))
 
 
 def topics(s: Session, f: Filter) -> list[dict]:

@@ -41,7 +41,7 @@ CONSENT = "Sample data: invented people, computer voices."
 CHATS = [f"wa{n:02d}" for n in range(1, 17)]
 PICTURES = [
     ("Two screenshots of one chat", ["sc14", "sc15"], "sales", "Riya Sharma", "Rohan", 4),
-    ("Blurred screenshot, not checked yet", ["sc08"], "sales", None, None, 2),  # waits for a person on purpose
+    ("Blurred screenshot, not checked yet", ["sc07"], "sales", None, None, 2),  # waits for a person on purpose
 ]
 TALKS = [  # file, type, Google Meet, title, team member, customer, days ago
     ("au01", "consultation", False, "Career consultation, well explained", "Acharya Dev", "Anita", 20),
@@ -154,6 +154,7 @@ class Loader:
         self.staff = {p["name"]: p for p in self.as_("manager")("GET", "/staff?demo=true")["items"]}
         self.made: dict[str, str] = {}
         self.failed: list[str] = []
+        self.skipped: list[str] = []
 
     def as_(self, role: str) -> Phone:
         if role not in self.phones:
@@ -253,13 +254,14 @@ class Loader:
 
     def decisions(self) -> None:
         """A few finished cases, so that approvals, closed flags and corrections can be seen too."""
-        steps = [("au01", self._approved), ("ca03", self._submitted), ("ca06", self._sent_back), ("wa02", self._escalated), ("wa07", self._resolved), ("wa09", self._expert), ("wa01", self._corrected), ("wa06", self._done)]
+        steps = [("au01", self._approved), ("ca03", self._submitted), ("ca06", self._sent_back), ("wa02", self._escalated), ("wa07", self._resolved), ("wa08", self._expert), ("wa01", self._corrected), ("wa06", self._done)]
         for name, step in steps:
             if name in self.made:
                 try:
                     step(self.made[name])
                 except (Refused, StopIteration) as problem:
-                    self.say(f"  {name}: this decision was skipped ({problem or 'nothing suitable was found'})")
+                    self.skipped.append(name)
+                    self.say(f"  {name}: this decision was skipped ({str(problem) or 'nothing suitable was found'})")
 
     def _submit(self, conversation: str, who: Phone) -> dict:
         return who("POST", f"/customer-reports/{who('GET', f'/conversations/{conversation}/customer-report')['id']}/submit")
@@ -269,11 +271,11 @@ class Loader:
         self.as_("manager")("POST", f"/customer-reports/{report['id']}/approve", {"acknowledged": [c["id"] for c in report["checks"] if c["severity"] == "confirm"], "note": "Demonstration: compared with the recording."})
 
     def _submitted(self, conversation: str) -> None:
-        self._submit(conversation, self.as_("manager"))
+        self._submit(conversation, self.as_("reviewer"))
 
     def _sent_back(self, conversation: str) -> None:
-        report = self._submit(conversation, self.as_("manager"))
-        self.as_("reviewer")("POST", f"/customer-reports/{report['id']}/reject", {"note": "Demonstration: please leave out the promise about health before this goes to the customer."})
+        report = self._submit(conversation, self.as_("reviewer"))
+        self.as_("manager")("POST", f"/customer-reports/{report['id']}/reject", {"note": "Demonstration: please leave out the promise about health before this goes to the customer."})
 
     def _finding(self, conversation: str, *kinds: str) -> dict:
         found = self.as_("reviewer")("GET", f"/conversations/{conversation}/analysis")["findings"]
@@ -287,8 +289,8 @@ class Loader:
 
     def _expert(self, conversation: str) -> None:
         claims = self.as_("expert")("GET", "/claims?state=to_review&demo=true&limit=100")["items"]
-        claim = next(c for c in claims if c["conversation_id"] == conversation)
-        self.as_("expert")("PUT", f"/claims/{claim['id']}/decision", {"decision": "incorrect", "reason": "Demonstration: AstroLaabh does not make medical claims about its products."})
+        claim = next(c for c in claims if c["conversation_id"] == conversation and c["topic"] == "finger")
+        self.as_("expert")("PUT", f"/claims/{claim['id']}/decision", {"decision": "correct", "reason": "Demonstration: right for opal. The approved wearing guide should say so too."})
 
     def _corrected(self, conversation: str) -> None:
         card = self.as_("reviewer")("GET", f"/conversations/{conversation}/analysis")
