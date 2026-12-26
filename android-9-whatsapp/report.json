@@ -1,0 +1,268 @@
+{
+ "phone": "Google Android SDK built for x86_64, Android 9 (API 28)",
+ "emulator": true,
+ "facts": {
+  "file": "AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c",
+  "bytes": 3689213,
+  "version": "1.0.0",
+  "target": "API 36"
+ },
+ "passed": 26,
+ "failed": 0,
+ "interruptions": [],
+ "steps": [
+  {
+   "part": "whatsapp",
+   "step": "Copy the sample files to the phone",
+   "ok": true,
+   "seconds": 51.5,
+   "picture": "001-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Install the finished app",
+   "ok": true,
+   "seconds": 2.5,
+   "picture": "002-whatsapp.png",
+   "notes": [
+    "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Open it for the first time",
+   "ok": true,
+   "seconds": 2.8,
+   "picture": "003-whatsapp.png",
+   "notes": [
+    "visible after 1167 ms"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Connect to the server and compare the code of its certificate",
+   "ok": true,
+   "seconds": 11.4,
+   "picture": "004-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Sign in as manager",
+   "ok": true,
+   "seconds": 25.2,
+   "picture": "005-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Switch to the sample data",
+   "ok": true,
+   "seconds": 12.4,
+   "picture": "006-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Choose a WhatsApp screenshot from the phone",
+   "ok": true,
+   "seconds": 28.4,
+   "picture": "007-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Upload it. The server reads the picture",
+   "ok": true,
+   "seconds": 18.1,
+   "picture": "008-whatsapp.png",
+   "notes": [
+    "read after 4 s"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Compare the messages with the picture, side by side",
+   "ok": true,
+   "seconds": 23.5,
+   "picture": "009-whatsapp.png",
+   "notes": [
+    "6 of 6 messages were read correctly"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Correct one message by hand",
+   "ok": true,
+   "seconds": 15.8,
+   "picture": "010-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Confirm who wrote the messages on the right",
+   "ok": true,
+   "seconds": 14.6,
+   "picture": "011-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Analyse the conversation",
+   "ok": true,
+   "seconds": 62.5,
+   "picture": "012-whatsapp.png",
+   "notes": [
+    "analysed after 62 s"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Read the report card",
+   "ok": true,
+   "seconds": 63.7,
+   "picture": "013-whatsapp.png",
+   "notes": [
+    "Score 79 of 100, evidence for 85 percent of the rubric",
+    "Evidence for 85% of the rubric",
+    "model: Qwen/Qwen3.5-4B"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Open all six parameters with their reasons",
+   "ok": true,
+   "seconds": 84.5,
+   "picture": "014-whatsapp.png",
+   "notes": [
+    "Requirement understanding: Excellent, 5 of 5",
+    "Communication clarity and accuracy: Excellent, 5 of 5",
+    "Product knowledge: Excellent, 5 of 5",
+    "Questions and objection handling: Satisfactory, 3 of 5",
+    "Recommendation explanation: Insufficient context",
+    "Next steps and conversion guidance: Poor, 1 of 5"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "The question at the end, which has no reply in the picture, was found",
+   "ok": true,
+   "seconds": 47.9,
+   "picture": "015-whatsapp.png",
+   "notes": [
+    "“And how many days for delivery to Pune?”: Unclear",
+    "No reply follows this in the material provided. One may have been sent later.",
+    "risk: Last customer message has no reply"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Open the messages behind a finding",
+   "ok": true,
+   "seconds": 28.9,
+   "picture": "016-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Assign a follow-up to a colleague",
+   "ok": true,
+   "seconds": 63.9,
+   "picture": "017-whatsapp.png",
+   "notes": [
+    "The list of follow-ups shows the person"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "The dashboard counts exactly what was analysed",
+   "ok": true,
+   "seconds": 23.9,
+   "picture": "018-whatsapp.png",
+   "notes": [
+    "“Nothing in the last 30 days”, so “Show all time” was used",
+    "conversations: Score 79 of 100, evidence for 85 percent of the rubric; consultations: No overall score",
+    "WhatsApp chats: 1"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Look at the analytics and share them as a table",
+   "ok": true,
+   "seconds": 29.3,
+   "picture": "019-whatsapp.png",
+   "notes": [
+    "shares Export analytics"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Upload an exported chat",
+   "ok": true,
+   "seconds": 46.6,
+   "picture": "020-whatsapp.png",
+   "notes": [
+    "read after 1 s"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "The order of the chat is kept and the speakers are suggested",
+   "ok": true,
+   "seconds": 33.4,
+   "picture": "021-whatsapp.png",
+   "notes": [
+    "7 messages in the right order",
+    "Suggested: Team, 95% sure. The name matches a team member."
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Analyse it: a forbidden promise becomes a high risk",
+   "ok": true,
+   "seconds": 86.7,
+   "picture": "022-whatsapp.png",
+   "notes": [
+    "analysed after 72 s",
+    "Score 36 of 100, evidence for 100 percent of the rubric",
+    "High risk"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "Decide about the risk, with a reason",
+   "ok": true,
+   "seconds": 16.7,
+   "picture": "023-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Read the notifications",
+   "ok": true,
+   "seconds": 8.5,
+   "picture": "024-whatsapp.png",
+   "notes": []
+  },
+  {
+   "part": "whatsapp",
+   "step": "Choose a picture with Android's photo picker",
+   "ok": true,
+   "seconds": 20.9,
+   "picture": "025-whatsapp.png",
+   "notes": [
+    "chosen: sc13.png"
+   ]
+  },
+  {
+   "part": "whatsapp",
+   "step": "No crash and no freeze during this part",
+   "ok": true,
+   "seconds": 0.0,
+   "picture": "026-whatsapp.png",
+   "notes": []
+  }
+ ]
+}

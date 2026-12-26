@@ -1,0 +1,184 @@
+{
+ "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+ "emulator": true,
+ "facts": {
+  "file": "AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c",
+  "bytes": 3689213,
+  "version": "1.0.0",
+  "target": "API 36"
+ },
+ "passed": 16,
+ "failed": 0,
+ "interruptions": [],
+ "steps": [
+  {
+   "part": "uncertainty",
+   "step": "Copy the sample files to the phone",
+   "ok": true,
+   "seconds": 53.2,
+   "picture": "001-uncertainty.png",
+   "notes": []
+  },
+  {
+   "part": "uncertainty",
+   "step": "Install the finished app",
+   "ok": true,
+   "seconds": 3.0,
+   "picture": "002-uncertainty.png",
+   "notes": [
+    "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "Open it for the first time",
+   "ok": true,
+   "seconds": 4.6,
+   "picture": "003-uncertainty.png",
+   "notes": [
+    "visible after 1716 ms"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "Connect to the server and compare the code of its certificate",
+   "ok": true,
+   "seconds": 24.2,
+   "picture": "004-uncertainty.png",
+   "notes": []
+  },
+  {
+   "part": "uncertainty",
+   "step": "Sign in as manager",
+   "ok": true,
+   "seconds": 22.8,
+   "picture": "005-uncertainty.png",
+   "notes": []
+  },
+  {
+   "part": "uncertainty",
+   "step": "Switch to the sample data",
+   "ok": true,
+   "seconds": 17.3,
+   "picture": "006-uncertainty.png",
+   "notes": []
+  },
+  {
+   "part": "uncertainty",
+   "step": "A screenshot that nobody can read is refused, not guessed",
+   "ok": true,
+   "seconds": 50.5,
+   "picture": "007-uncertainty.png",
+   "notes": [
+    "This screenshot is too blurred to read. Upload the original screenshot instead of a forwarded or photographed copy."
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "A slightly blurred screenshot is read, with a warning to check it",
+   "ok": true,
+   "seconds": 63.8,
+   "picture": "008-uncertainty.png",
+   "notes": [
+    "read after 2 s",
+    "At least one screenshot is blurred or low quality. Check the extracted text carefully.",
+    "Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000."
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "A screenshot that ends in the middle: what is missing is marked, not invented",
+   "ok": true,
+   "seconds": 71.3,
+   "picture": "009-uncertainty.png",
+   "notes": [
+    "read after 2 s",
+    "The last message is cut off at the bottom, so later messages are missing.",
+    "Marks: Time not visible, Cut off at the bottom"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "A chat that has hardly begun gets no overall score",
+   "ok": true,
+   "seconds": 116.9,
+   "picture": "010-uncertainty.png",
+   "notes": [
+    "read after 2 s",
+    "analysed after 32 s",
+    "No overall score: only 15% of the rubric could be assessed and at least 40% is needed.",
+    "shown instead: Left out, counts for 20% when it can be seen, Too little context, Left out, counts for 15% when it can be seen"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "A product that no approved reference knows is left to an expert",
+   "ok": true,
+   "seconds": 130.5,
+   "picture": "011-uncertainty.png",
+   "notes": [
+    "read after 2 s",
+    "analysed after 50 s",
+    "first statement: Requires expert review"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "Contradictory instructions are shown, not smoothed over",
+   "ok": true,
+   "seconds": 338.4,
+   "picture": "012-uncertainty.png",
+   "notes": [
+    "read after 2 s",
+    "analysed after 88 s",
+    "Score 44 of 100, evidence for 100 percent of the rubric",
+    "Middle finger / Ring finger (said in different ways)"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "A recording with unclear passages and a third voice",
+   "ok": true,
+   "seconds": 135.6,
+   "picture": "013-uncertainty.png",
+   "notes": [
+    "read after 32 s",
+    "chips: All 8, Unclear 3, Speaker not certain 3"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "Nothing is analysed before somebody says who is from AstroLaabh",
+   "ok": true,
+   "seconds": 6.2,
+   "picture": "014-uncertainty.png",
+   "notes": [
+    "Say who is from AstroLaabh before starting the analysis."
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "It is analysed only after a person accepts the unknown speakers",
+   "ok": true,
+   "seconds": 166.8,
+   "picture": "015-uncertainty.png",
+   "notes": [
+    "Team: Speaker 1, customer: Speaker 2, the third voice stays open",
+    "The app says that some speakers are not known, and asks what to do",
+    "analysed after 57 s",
+    "No overall score, evidence for 0 percent of the rubric"
+   ]
+  },
+  {
+   "part": "uncertainty",
+   "step": "No crash and no freeze during this part",
+   "ok": true,
+   "seconds": 0.0,
+   "picture": "016-uncertainty.png",
+   "notes": [
+    "0 ends of the app, none by a crash or a freeze"
+   ]
+  }
+ ]
+}

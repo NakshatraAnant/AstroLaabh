@@ -1,0 +1,37 @@
+Google sdk_gphone64_x86_64, Android 16 (API 36), server 10.0.2.2:8443
+ok     35.7 s  knowledge: Copy the sample files to the phone
+ok      3.0 s  knowledge: Install the finished app
+              version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups
+ok      5.0 s  knowledge: Open it for the first time
+              visible after 2087 ms
+ok     25.6 s  knowledge: Connect to the server and compare the code of its certificate
+ok     36.3 s  knowledge: Sign in as manager
+ok     17.8 s  knowledge: Switch to the sample data
+ok    186.7 s  knowledge: Analyse a chat about opals while no reference knows opals
+              read after 2 s
+              analysed after 121 s
+ok    155.7 s  knowledge: Nothing is called right or wrong without a reference
+              “(?:Namaste Isha ji. )?Opal is worn .*set in silver…”: Not verifiable
+              “Wear the opal on a Sunday morning…”: Not verifiable
+              “Yes, all our opals come from Coober Pedy…”: Not verifiable
+ok     50.2 s  knowledge: Add a new wearing guide
+              status: Waiting for approval
+ok     63.0 s  knowledge: Compare what was read with the document, then approve it
+              Facts 11
+ok    197.3 s  knowledge: Analyse the chat again. The first result stays in the history
+              analysed after 112 s
+ok    199.5 s  knowledge: The right statement is verified and the wrong one is found
+              “(?:Namaste Isha ji. )?Opal is worn .*set in silver…”: Verified against approved source
+              “Wear the opal on a Sunday morning…”: Contradicted by available source
+              “Yes, all our opals come from Coober Pedy…”: Not verifiable
+ok     53.8 s  knowledge: Open the exact reference
+ok     37.5 s  knowledge: Search the approved references in plain language
+              New arrivals wearing guide, page 1, sample data
+ok     54.6 s  knowledge: Sign out, and sign in as the expert
+ok     63.2 s  knowledge: The expert decides about the contradicted statement
+              Expert: Incorrect
+ok      0.0 s  knowledge: No crash and no freeze during this part
+              0 ends of the app, none by a crash or a freeze
+::notice title=Google sdk_gphone64_x86_64%2C Android 16 (API 36)::17 of 17 steps passed
+
+17 of 17 steps passed. Results: /home/runner/work/_temp/out

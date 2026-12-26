@@ -1,0 +1,141 @@
+api-1    | 2026-12-26 13:49:02,685 INFO astro.api: API 1.0.0 started (testing)
+proxy-1  | {"level":"info","ts":1798292946.4332378,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1  | {"level":"info","ts":1798292946.433259,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":15084288000,"previous":9223372036854775807}
+proxy-1  | {"level":"info","ts":1798292946.433264,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1  | {"level":"warn","ts":1798292946.4332674,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1  | {"level":"info","ts":1798292946.433271,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1  | {"level":"warn","ts":1798292946.4332743,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1  | {"level":"info","ts":1798292946.4335263,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x307877d68000"}
+proxy-1  | {"level":"info","ts":1798292946.4336874,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1  | {"level":"info","ts":1798292946.4342213,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1  | {"level":"info","ts":1798292946.434336,"msg":"failed to sufficiently increase receive buffer size (was: 1024 kiB, wanted: 7168 kiB, got: 2048 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details."}
+proxy-1  | {"level":"info","ts":1798292946.4344535,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1  | {"level":"warn","ts":1798292946.4345326,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1  | {"level":"warn","ts":1798292946.4345458,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1  | {"level":"info","ts":1798292946.4345498,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1  | {"level":"info","ts":1798292946.4350712,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1  | {"level":"info","ts":1798292946.4351249,"msg":"serving initial configuration"}
+proxy-1  | {"level":"info","ts":1798292946.4363375,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1  | {"level":"info","ts":1798292946.4369295,"logger":"tls","msg":"finished cleaning storage units"}
+worker-1  | 2026-12-26 13:49:13,271 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-26 13:49:13,272 INFO astro.worker: worker d652d38f8ce2-1 started
+worker-1  | 2026-12-26 13:49:13,287 INFO astro.worker: job 265e9503-6e2e-405b-aacc-8ba3f9751b9e (evaluation_run) started
+worker-1  | 2026-12-26 13:49:14,313 INFO astro.worker: job 265e9503-6e2e-405b-aacc-8ba3f9751b9e (evaluation_run) finished after 1.0 s
+worker-1  | 2026-12-26 13:49:14,317 INFO astro.worker: job 1df39d7e-0be8-4b78-afc3-181df113832a (retention) started
+worker-1  | 2026-12-26 13:49:14,373 INFO astro.worker: job 1df39d7e-0be8-4b78-afc3-181df113832a (retention) finished after 0.1 s
+worker-1  | 2026-12-26 13:49:21,396 INFO astro.worker: job e672f0fa-365b-41ec-a302-5de229791891 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:49:21,487 INFO astro.worker: job e672f0fa-365b-41ec-a302-5de229791891 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:49:22,494 INFO astro.worker: job 5775c88b-0ba6-4941-8e87-7b3be62fba4a (analyse) started
+worker-1  | 2026-12-26 13:49:25,669 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+worker-1  | 2026-12-26 13:51:09,676 INFO astro.worker: job 5775c88b-0ba6-4941-8e87-7b3be62fba4a (analyse) finished after 107.2 s
+worker-1  | 2026-12-26 13:51:10,686 INFO astro.worker: job 851913ff-8cf8-4389-9b5b-5c81dc423b74 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:51:10,759 INFO astro.worker: job 851913ff-8cf8-4389-9b5b-5c81dc423b74 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:51:11,766 INFO astro.worker: job 36215c71-a2b3-46f3-a1bd-e96e5154f527 (analyse) started
+worker-1  | 2026-12-26 13:53:12,437 INFO astro.worker: job 36215c71-a2b3-46f3-a1bd-e96e5154f527 (analyse) finished after 120.7 s
+worker-1  | 2026-12-26 13:53:13,445 INFO astro.worker: job 1947fc7a-e49d-4f84-acee-f17bd67a3f76 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:53:13,515 INFO astro.worker: job 1947fc7a-e49d-4f84-acee-f17bd67a3f76 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:53:14,522 INFO astro.worker: job 1942f8e5-2ecd-45c6-aa03-9d228bb812f3 (analyse) started
+worker-1  | 2026-12-26 13:54:58,040 INFO astro.worker: job 1942f8e5-2ecd-45c6-aa03-9d228bb812f3 (analyse) finished after 103.5 s
+worker-1  | 2026-12-26 13:54:59,049 INFO astro.worker: job c0edd857-91b0-4373-a364-18fee9bcc306 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:54:59,111 INFO astro.worker: job c0edd857-91b0-4373-a364-18fee9bcc306 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:55:00,117 INFO astro.worker: job 37371211-c8c7-4b87-af98-ac991551b09b (analyse) started
+worker-1  | 2026-12-26 13:56:25,842 INFO astro.worker: job 37371211-c8c7-4b87-af98-ac991551b09b (analyse) finished after 85.7 s
+worker-1  | 2026-12-26 13:56:26,850 INFO astro.worker: job 3bc43caa-cd9f-4c44-a02a-a52e0330df94 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:56:26,917 INFO astro.worker: job 3bc43caa-cd9f-4c44-a02a-a52e0330df94 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:56:27,923 INFO astro.worker: job 2118f8a6-3483-4b60-ac2a-1cdffe7c3bee (analyse) started
+worker-1  | 2026-12-26 13:56:56,949 INFO astro.worker: job 2118f8a6-3483-4b60-ac2a-1cdffe7c3bee (analyse) finished after 29.0 s
+worker-1  | 2026-12-26 13:56:57,955 INFO astro.worker: job 128a793f-9c1a-42d7-ada2-2411674bae7e (extract_whatsapp) started
+worker-1  | 2026-12-26 13:56:58,026 INFO astro.worker: job 128a793f-9c1a-42d7-ada2-2411674bae7e (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:56:59,032 INFO astro.worker: job a230e8d0-b6ba-4649-b0f5-ab713a6e3f63 (analyse) started
+worker-1  | 2026-12-26 13:58:03,951 INFO astro.worker: job a230e8d0-b6ba-4649-b0f5-ab713a6e3f63 (analyse) finished after 64.9 s
+worker-1  | 2026-12-26 13:58:04,961 INFO astro.worker: job 3db485cf-6981-471f-9707-1ad10cf533aa (extract_whatsapp) started
+worker-1  | 2026-12-26 13:58:05,027 INFO astro.worker: job 3db485cf-6981-471f-9707-1ad10cf533aa (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 13:58:06,033 INFO astro.worker: job fffabe1f-7a7b-44b5-b77f-028e909b586b (analyse) started
+worker-1  | 2026-12-26 14:00:03,614 INFO astro.worker: job fffabe1f-7a7b-44b5-b77f-028e909b586b (analyse) finished after 117.6 s
+worker-1  | 2026-12-26 14:00:04,623 INFO astro.worker: job db6c0f01-6dc3-4899-82d5-a00dcfdbc8ab (extract_whatsapp) started
+worker-1  | 2026-12-26 14:00:04,687 INFO astro.worker: job db6c0f01-6dc3-4899-82d5-a00dcfdbc8ab (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:00:05,694 INFO astro.worker: job 888c6a2b-ffe4-427d-9f91-e4cf2237092a (analyse) started
+worker-1  | 2026-12-26 14:01:25,979 INFO astro.worker: job 888c6a2b-ffe4-427d-9f91-e4cf2237092a (analyse) finished after 80.3 s
+worker-1  | 2026-12-26 14:01:27,990 INFO astro.worker: job b702a47f-bb4a-46e8-9615-6ce1184a67d2 (extract_whatsapp) started
+worker-1  | 2026-12-26 14:01:28,057 INFO astro.worker: job b702a47f-bb4a-46e8-9615-6ce1184a67d2 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:01:29,064 INFO astro.worker: job 13532caf-639a-4a09-8986-9e8423b8914b (analyse) started
+worker-1  | 2026-12-26 14:02:49,967 INFO astro.worker: job 13532caf-639a-4a09-8986-9e8423b8914b (analyse) finished after 80.9 s
+worker-1  | 2026-12-26 14:02:50,976 INFO astro.worker: job 9ba743fc-edb1-4c6a-82d5-a0d1d5e02006 (extract_whatsapp) started
+worker-1  | 2026-12-26 14:02:51,041 INFO astro.worker: job 9ba743fc-edb1-4c6a-82d5-a0d1d5e02006 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:02:52,047 INFO astro.worker: job 67f5db75-297a-44c1-af66-536f19dbed78 (analyse) started
+worker-1  | 2026-12-26 14:03:52,309 INFO astro.worker: job 67f5db75-297a-44c1-af66-536f19dbed78 (analyse) finished after 60.3 s
+worker-1  | 2026-12-26 14:03:53,319 INFO astro.worker: job 94e0b8aa-8465-4841-ba60-c525ccdfc24b (extract_whatsapp) started
+worker-1  | 2026-12-26 14:03:53,386 INFO astro.worker: job 94e0b8aa-8465-4841-ba60-c525ccdfc24b (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:03:54,394 INFO astro.worker: job 28995f27-3c31-4ebd-a624-07b84434f523 (analyse) started
+worker-1  | 2026-12-26 14:05:09,372 INFO astro.worker: job 28995f27-3c31-4ebd-a624-07b84434f523 (analyse) finished after 75.0 s
+worker-1  | 2026-12-26 14:05:10,381 INFO astro.worker: job 2948530d-fa8e-4dda-9903-850b5ac4c82c (extract_whatsapp) started
+worker-1  | 2026-12-26 14:05:10,443 INFO astro.worker: job 2948530d-fa8e-4dda-9903-850b5ac4c82c (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:05:11,449 INFO astro.worker: job 4e1256f3-3eb9-43e8-b412-19f62da6c434 (analyse) started
+worker-1  | 2026-12-26 14:06:01,312 INFO astro.worker: job 4e1256f3-3eb9-43e8-b412-19f62da6c434 (analyse) finished after 49.9 s
+worker-1  | 2026-12-26 14:06:02,319 INFO astro.worker: job 3537b2e1-aa5b-4883-9860-2e2d4fb14b1c (extract_whatsapp) started
+worker-1  | 2026-12-26 14:06:02,398 INFO astro.worker: job 3537b2e1-aa5b-4883-9860-2e2d4fb14b1c (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:06:03,404 INFO astro.worker: job b1c3c36e-34a3-4da3-a8cb-bbe53f4fb2e8 (analyse) started
+worker-1  | 2026-12-26 14:07:03,671 INFO astro.worker: job b1c3c36e-34a3-4da3-a8cb-bbe53f4fb2e8 (analyse) finished after 60.3 s
+worker-1  | 2026-12-26 14:07:04,681 INFO astro.worker: job 5ea87d09-9ddb-4207-a0cf-2926a0b2d137 (extract_whatsapp) started
+worker-1  | 2026-12-26 14:07:04,745 INFO astro.worker: job 5ea87d09-9ddb-4207-a0cf-2926a0b2d137 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:07:05,752 INFO astro.worker: job 0a299227-0779-43ab-8fcd-d00a01e60a70 (analyse) started
+worker-1  | 2026-12-26 14:08:43,336 INFO astro.worker: job 0a299227-0779-43ab-8fcd-d00a01e60a70 (analyse) finished after 97.6 s
+worker-1  | 2026-12-26 14:08:44,344 INFO astro.worker: job a3fcbbea-a76b-44ef-ae22-7539cf44be77 (extract_whatsapp) started
+worker-1  | 2026-12-26 14:08:44,404 INFO astro.worker: job a3fcbbea-a76b-44ef-ae22-7539cf44be77 (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:08:45,411 INFO astro.worker: job 8766cc94-9970-48b1-a2d2-c9bf813198be (analyse) started
+worker-1  | 2026-12-26 14:10:21,548 INFO astro.worker: job 8766cc94-9970-48b1-a2d2-c9bf813198be (analyse) finished after 96.1 s
+worker-1  | 2026-12-26 14:10:22,557 INFO astro.worker: job 90a18a58-e5bf-4a6b-8264-2f9d9a0fed9f (extract_whatsapp) started
+worker-1  | 2026-12-26 14:10:22,623 INFO astro.worker: job 90a18a58-e5bf-4a6b-8264-2f9d9a0fed9f (extract_whatsapp) finished after 0.1 s
+worker-1  | 2026-12-26 14:10:23,630 INFO astro.worker: job d0c4c92e-af32-4f3b-acfb-472c168255d8 (analyse) started
+worker-1  | 2026-12-26 14:10:49,046 INFO astro.worker: job d0c4c92e-af32-4f3b-acfb-472c168255d8 (analyse) finished after 25.4 s
+worker-1  | 2026-12-26 14:10:51,055 INFO astro.worker: job 2fd1c582-b17b-47ea-a603-6e0415f6a6b3 (extract_whatsapp) started
+worker-1  | [0;93m2026-12-26 14:10:51.784916432 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 14:10:54,481 INFO astro.worker: job 2fd1c582-b17b-47ea-a603-6e0415f6a6b3 (extract_whatsapp) finished after 3.4 s
+worker-1  | 2026-12-26 14:10:55,487 INFO astro.worker: job 0e1375b9-ff38-428e-8a7e-3a5c8474ab27 (analyse) started
+worker-1  | 2026-12-26 14:12:10,802 INFO astro.worker: job 0e1375b9-ff38-428e-8a7e-3a5c8474ab27 (analyse) finished after 75.3 s
+worker-1  | 2026-12-26 14:12:11,811 INFO astro.worker: job 3c03baa4-6ba7-4086-9289-d39b630bd88e (extract_whatsapp) started
+worker-1  | 2026-12-26 14:12:13,357 INFO astro.worker: job 3c03baa4-6ba7-4086-9289-d39b630bd88e (extract_whatsapp) finished after 1.5 s
+worker-1  | 2026-12-26 14:12:14,363 INFO astro.worker: job b22c4aad-8add-4041-9f9c-92d01dba450b (transcribe) started
+worker-1  | [0;93m2026-12-26 14:12:16.359375206 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 14:13:49,532 INFO astro.worker: job b22c4aad-8add-4041-9f9c-92d01dba450b (transcribe) finished after 95.2 s
+worker-1  | 2026-12-26 14:13:51,543 INFO astro.worker: job bd944156-1d75-44b0-aa9a-0d589a7e174b (analyse) started
+worker-1  | 2026-12-26 14:16:15,085 INFO astro.worker: job bd944156-1d75-44b0-aa9a-0d589a7e174b (analyse) finished after 143.5 s
+worker-1  | 2026-12-26 14:16:16,094 INFO astro.worker: job df102133-08f2-42d7-8df7-cb23b285a7f3 (import_transcript) started
+worker-1  | 2026-12-26 14:16:16,180 INFO astro.worker: job df102133-08f2-42d7-8df7-cb23b285a7f3 (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 14:16:17,187 INFO astro.worker: job ceddd637-0f3e-4b99-9cb4-34a99627f7a3 (analyse) started
+worker-1  | 2026-12-26 14:18:39,698 INFO astro.worker: job ceddd637-0f3e-4b99-9cb4-34a99627f7a3 (analyse) finished after 142.5 s
+worker-1  | 2026-12-26 14:18:40,707 INFO astro.worker: job f9faceb7-515b-4f7e-9785-178ac391bbbe (import_transcript) started
+worker-1  | 2026-12-26 14:18:40,796 INFO astro.worker: job f9faceb7-515b-4f7e-9785-178ac391bbbe (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 14:18:41,803 INFO astro.worker: job 01eb678d-b650-4e1a-9ac8-dc9725c2c115 (analyse) started
+worker-1  | 2026-12-26 14:20:51,401 INFO astro.worker: job 01eb678d-b650-4e1a-9ac8-dc9725c2c115 (analyse) finished after 129.6 s
+worker-1  | 2026-12-26 14:20:52,411 INFO astro.worker: job ad554adf-e558-43e9-86ce-a637c6e028d1 (transcribe) started
+worker-1  | [0;93m2026-12-26 14:20:54.381152250 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 14:22:05,107 INFO astro.worker: job ad554adf-e558-43e9-86ce-a637c6e028d1 (transcribe) finished after 72.7 s
+worker-1  | 2026-12-26 14:22:06,116 INFO astro.worker: job 96143582-9ba0-4f06-8faa-2e7468074aeb (analyse) started
+worker-1  | 2026-12-26 14:23:53,118 INFO astro.worker: job 96143582-9ba0-4f06-8faa-2e7468074aeb (analyse) finished after 107.0 s
+worker-1  | 2026-12-26 14:23:54,128 INFO astro.worker: job 65adf732-28a5-4f25-b434-bf1032fa012a (import_transcript) started
+worker-1  | 2026-12-26 14:23:54,224 INFO astro.worker: job 65adf732-28a5-4f25-b434-bf1032fa012a (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 14:23:55,232 INFO astro.worker: job ae12fcbd-9d5e-44d5-b2e3-5b8dfca2f3d3 (analyse) started
+worker-1  | 2026-12-26 14:26:05,520 INFO astro.worker: job ae12fcbd-9d5e-44d5-b2e3-5b8dfca2f3d3 (analyse) finished after 130.3 s
+worker-1  | 2026-12-26 14:26:06,529 INFO astro.worker: job 1049e180-68e2-43ac-b9ff-0caf21341644 (import_transcript) started
+worker-1  | 2026-12-26 14:26:06,619 INFO astro.worker: job 1049e180-68e2-43ac-b9ff-0caf21341644 (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 14:26:07,626 INFO astro.worker: job 933512e3-4c04-480d-9f87-e6acc93249b8 (analyse) started
+worker-1  | 2026-12-26 14:27:48,074 INFO astro.worker: job 933512e3-4c04-480d-9f87-e6acc93249b8 (analyse) finished after 100.4 s
+worker-1  | 2026-12-26 14:27:50,085 INFO astro.worker: job e8d4291b-59d8-405e-9130-5c5583e38b48 (transcribe) started
+worker-1  | [0;93m2026-12-26 14:27:51.850322650 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 14:28:24,759 INFO astro.worker: job e8d4291b-59d8-405e-9130-5c5583e38b48 (transcribe) finished after 34.7 s
+worker-1  | 2026-12-26 14:28:25,765 INFO astro.worker: job 4d93ea7c-c773-4309-9543-8a0ed03459d9 (analyse) started
+worker-1  | 2026-12-26 14:29:44,331 INFO astro.worker: job 4d93ea7c-c773-4309-9543-8a0ed03459d9 (analyse) finished after 78.6 s
+worker-1  | 2026-12-26 14:29:45,340 INFO astro.worker: job cf02a96c-6373-4e81-ae7f-9b8e934a4ecb (import_transcript) started
+worker-1  | 2026-12-26 14:29:45,419 INFO astro.worker: job cf02a96c-6373-4e81-ae7f-9b8e934a4ecb (import_transcript) finished after 0.1 s
+worker-1  | 2026-12-26 14:29:46,425 INFO astro.worker: job f1a88ac8-d9de-4d01-af05-287f68795809 (analyse) started
+worker-1  | 2026-12-26 14:30:45,891 INFO astro.worker: job f1a88ac8-d9de-4d01-af05-287f68795809 (analyse) finished after 59.5 s
+worker-1  | 2026-12-26 14:30:46,900 INFO astro.worker: job 2fe43687-6f47-45a8-b7eb-553fadf90ef7 (transcribe) started
+worker-1  | [0;93m2026-12-26 14:30:48.652708813 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+worker-1  | 2026-12-26 14:31:39,826 INFO astro.worker: job 2fe43687-6f47-45a8-b7eb-553fadf90ef7 (transcribe) finished after 52.9 s
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+f4f083fbbc03   astrolaabh-testing-proxy-1    0.00%     13.55MiB / 15.61GiB   0.08%     351kB / 179kB     0B / 16.4kB       9
+8df4de59111a   astrolaabh-testing-api-1      0.10%     107.4MiB / 15.61GiB   0.67%     11.9MB / 5.37MB   2.31MB / 3.75MB   6
+15d43e87a840   astrolaabh-testing-backup-1   0.00%     1.27MiB / 15.61GiB    0.01%     1.01MB / 42.4kB   0B / 209kB        2
+d652d38f8ce2   astrolaabh-testing-worker-1   0.20%     203.7MiB / 15.61GiB   1.27%     7.14MB / 5MB      205kB / 9.27MB    13
+0fb2b53d1635   astrolaabh-testing-db-1       0.45%     49.34MiB / 15.61GiB   0.31%     10.3MB / 20MB     1.37MB / 112MB    10

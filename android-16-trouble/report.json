@@ -1,0 +1,188 @@
+{
+ "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+ "emulator": true,
+ "facts": {
+  "file": "AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c",
+  "bytes": 3689213,
+  "version": "1.0.0",
+  "target": "API 36",
+  "cold_start_ms": [
+   1225,
+   1375,
+   1378,
+   1381,
+   1434
+  ],
+  "memory_mb": 32
+ },
+ "passed": 17,
+ "failed": 0,
+ "interruptions": [],
+ "steps": [
+  {
+   "part": "trouble",
+   "step": "Copy the sample files to the phone",
+   "ok": true,
+   "seconds": 27.0,
+   "picture": "001-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "Install the finished app",
+   "ok": true,
+   "seconds": 7.8,
+   "picture": "002-trouble.png",
+   "notes": [
+    "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "Addresses that lead nowhere are explained",
+   "ok": true,
+   "seconds": 35.6,
+   "picture": "003-trouble.png",
+   "notes": [
+    "not a server: Enter an address such as astro.example.com or 192.168.1.20:8443.",
+    "10.0.2.2:9: The server cannot be reached. Check your internet connection and try again."
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "A certificate with another code is not accepted",
+   "ok": true,
+   "seconds": 17.4,
+   "picture": "004-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "A wrong password is refused, with the on-screen keyboard open",
+   "ok": true,
+   "seconds": 44.2,
+   "picture": "005-trouble.png",
+   "notes": [
+    "the on-screen keyboard is open"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "An employee sees the own work, but no scores and no management pages",
+   "ok": true,
+   "seconds": 57.8,
+   "picture": "006-trouble.png",
+   "notes": [
+    "Hello, Riya"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "Without a network the app says so and keeps what is shown",
+   "ok": true,
+   "seconds": 35.6,
+   "picture": "007-trouble.png",
+   "notes": [
+    "with the network back, “Try again” loads the page",
+    "open connections before the loss: 1, after it: 0",
+    "The server cannot be reached. Check your internet connection and try again.",
+    "2 s after pull 1",
+    "still there: Sample gemstone catalogue"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "An upload waits without a network, survives the end of the app and then goes on",
+   "ok": true,
+   "seconds": 67.4,
+   "picture": "008-trouble.png",
+   "notes": [
+    "without a network: Waiting for a connection. It goes on by itself.",
+    "read after 2 s"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "The same file again is noticed",
+   "ok": true,
+   "seconds": 33.7,
+   "picture": "009-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "Share a chat from another app, as people do from WhatsApp",
+   "ok": true,
+   "seconds": 39.4,
+   "picture": "010-trouble.png",
+   "notes": [
+    "offered as “Analyse in AstroLaabh”"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "Turning the phone keeps what was typed",
+   "ok": true,
+   "seconds": 50.7,
+   "picture": "011-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "Large text and the dark appearance",
+   "ok": true,
+   "seconds": 31.6,
+   "picture": "012-trouble.png",
+   "notes": [
+    "every entry can still be reached"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "The server is away for a while, and the app comes back by itself",
+   "ok": true,
+   "seconds": 18.2,
+   "picture": "013-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "Start time and memory",
+   "ok": true,
+   "seconds": 24.5,
+   "picture": "014-trouble.png",
+   "notes": [
+    "five cold starts: middle 1378 ms, longest 1434 ms. Memory: 32 MB (emulator)"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "What stays on the phone: no readable token, no password, no copies of uploads",
+   "ok": true,
+   "seconds": 5.6,
+   "picture": "015-trouble.png",
+   "notes": [
+    "9 files looked at"
+   ]
+  },
+  {
+   "part": "trouble",
+   "step": "After signing out nothing opens without the password",
+   "ok": true,
+   "seconds": 25.6,
+   "picture": "016-trouble.png",
+   "notes": []
+  },
+  {
+   "part": "trouble",
+   "step": "No crash and no freeze during this part",
+   "ok": true,
+   "seconds": 0.0,
+   "picture": "017-trouble.png",
+   "notes": [
+    "16 ends of the app, none by a crash or a freeze"
+   ]
+  }
+ ]
+}

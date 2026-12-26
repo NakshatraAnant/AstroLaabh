@@ -1,0 +1,255 @@
+{
+ "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+ "emulator": true,
+ "facts": {
+  "file": "AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c",
+  "bytes": 3689213,
+  "version": "1.0.0",
+  "target": "API 36"
+ },
+ "passed": 23,
+ "failed": 0,
+ "interruptions": [],
+ "steps": [
+  {
+   "part": "office",
+   "step": "Copy the sample files to the phone",
+   "ok": true,
+   "seconds": 30.7,
+   "picture": "001-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "Install the finished app",
+   "ok": true,
+   "seconds": 1.8,
+   "picture": "002-office.png",
+   "notes": [
+    "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Open it for the first time",
+   "ok": true,
+   "seconds": 4.3,
+   "picture": "003-office.png",
+   "notes": [
+    "visible after 1438 ms"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Connect to the server and compare the code of its certificate",
+   "ok": true,
+   "seconds": 28.2,
+   "picture": "004-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "Sign in as manager",
+   "ok": true,
+   "seconds": 25.3,
+   "picture": "005-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "Switch to the sample data",
+   "ok": true,
+   "seconds": 17.1,
+   "picture": "006-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "Weights that do not add up to 100% cannot be saved",
+   "ok": true,
+   "seconds": 47.5,
+   "picture": "007-office.png",
+   "notes": [
+    "Weights add up to 105%, they must add up to 100%"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Save the changed rubric as version 2 and put it into use",
+   "ok": true,
+   "seconds": 45.5,
+   "picture": "008-office.png",
+   "notes": [
+    "saved as: Draft",
+    "afterwards: In use"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "A new analysis uses version 2",
+   "ok": true,
+   "seconds": 238.8,
+   "picture": "009-office.png",
+   "notes": [
+    "read after 2 s",
+    "analysed after 105 s",
+    "Score 88 of 100, evidence for 100 percent of the rubric",
+    "WhatsApp conversation, version 2"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "A reviewer corrects one score and gives a reason",
+   "ok": true,
+   "seconds": 84.5,
+   "picture": "010-office.png",
+   "notes": [
+    "A reviewer changed this score. The AI had given 5. Reason: Clear, but one answer was very long"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Nobody can approve the own correction as an example for later tests",
+   "ok": true,
+   "seconds": 15.7,
+   "picture": "011-office.png",
+   "notes": [
+    "This is your own correction. Someone else has to approve it before it is used as an example."
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Measure the fixed rules on the labelled cases",
+   "ok": true,
+   "seconds": 71.7,
+   "picture": "012-office.png",
+   "notes": [
+    "Finished, 837 of 972 right, rules only, automatic, no test run yet",
+    "Claims 50 of 51",
+    "Evidence 72 of 72",
+    "Remedies 38 of 38",
+    "Questions 49 of 76",
+    "Behaviours 141 of 229",
+    "Flags found 32 of 36",
+    "False alarms 99 of 99",
+    "Limits shown 2 of 2",
+    "Faithful text 16 of 16",
+    "Overall score 22 of 36",
+    "Left out fairly 6 of 6"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "One conversation is not enough for an average of a person",
+   "ok": true,
+   "seconds": 43.2,
+   "picture": "013-office.png",
+   "notes": [
+    "“Nothing in the last 30 days”, so “Show all time” was used",
+    "In alphabetical order, not ranked. An average needs at least 3 scored conversations.",
+    "Meera Pillai: 1 conversation, 1 scored, no average"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Google Meet: the page says what works and what is still needed",
+   "ok": true,
+   "seconds": 25.9,
+   "picture": "014-office.png",
+   "notes": [
+    "Upload a Meet recording or transcript",
+    "Works now with any Google account.",
+    "Import finished meetings from Google",
+    "Needs a Google Cloud project and a Workspace plan that includes recording or transcripts.",
+    "Capture a running meeting",
+    "Not available. Google is closing its live interface, the Meet Media API, on 15 January 2027. Use the recording or transcript instead."
+   ]
+  },
+  {
+   "part": "office",
+   "step": "The administrator must choose an own password at the first sign-in",
+   "ok": true,
+   "seconds": 67.0,
+   "picture": "015-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "A second person approves the correction as an example for later tests",
+   "ok": true,
+   "seconds": 22.9,
+   "picture": "016-office.png",
+   "notes": [
+    "approved: Clear, but one answer was very long"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Add an account. Its temporary password is shown once",
+   "ok": true,
+   "seconds": 44.2,
+   "picture": "017-office.png",
+   "notes": [
+    "asha.verma@example.com, Quality reviewer"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Block that account",
+   "ok": true,
+   "seconds": 9.3,
+   "picture": "018-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "Change how long conversations are kept",
+   "ok": true,
+   "seconds": 59.3,
+   "picture": "019-office.png",
+   "notes": [
+    "Enter a whole number from 7 to 3650."
+   ]
+  },
+  {
+   "part": "office",
+   "step": "Look at the state of the server and its AI models",
+   "ok": true,
+   "seconds": 35.1,
+   "picture": "020-office.png",
+   "notes": [
+    "PP-OCR, this server",
+    "multilingual-e5-small, this server"
+   ]
+  },
+  {
+   "part": "office",
+   "step": "The history of the server's work",
+   "ok": true,
+   "seconds": 20.0,
+   "picture": "021-office.png",
+   "notes": []
+  },
+  {
+   "part": "office",
+   "step": "The audit history names every step, and nothing in it was changed",
+   "ok": true,
+   "seconds": 25.0,
+   "picture": "022-office.png",
+   "notes": [
+    "31 entries checked. None was changed or removed."
+   ]
+  },
+  {
+   "part": "office",
+   "step": "No crash and no freeze during this part",
+   "ok": true,
+   "seconds": 0.0,
+   "picture": "023-office.png",
+   "notes": [
+    "0 ends of the app, none by a crash or a freeze"
+   ]
+  }
+ ]
+}

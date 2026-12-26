@@ -1,0 +1,126 @@
+ db Pulling 
+ proxy Pulling 
+ 95e67d9a68c4 Already exists 
+ 0347c1bf629e Already exists 
+ 1ad96e3d26bb Already exists 
+ dac87e3a267d Already exists 
+ 3bf7f1cb790c Already exists 
+ d80ce70e3038 Already exists 
+ fb4ee8d51eaf Already exists 
+ 46f3d694b4cd Already exists 
+ 457ef333867d Already exists 
+ 7180a4f6598d Already exists 
+ c00221385dfd Already exists 
+ bae90a3284fe Already exists 
+ 2189c7097eed Already exists 
+ 881fc932939e Pulling fs layer 
+ c4d6974dbf71 Pulling fs layer 
+ e3a802d3a0a9 Pulling fs layer 
+ 5000c332a1cc Pulling fs layer 
+ 4f4fb700ef54 Pulling fs layer 
+ 5000c332a1cc Waiting 
+ 4f4fb700ef54 Waiting 
+ db Pulled 
+ c4d6974dbf71 Downloading [>                                                  ]  32.17kB/2.799MB
+ e3a802d3a0a9 Downloading [=======================>                           ]  3.501kB/7.501kB
+ e3a802d3a0a9 Downloading [==================================================>]  7.501kB/7.501kB
+ e3a802d3a0a9 Verifying Checksum 
+ e3a802d3a0a9 Download complete 
+ 881fc932939e Downloading [>                                                  ]  48.55kB/3.854MB
+ c4d6974dbf71 Verifying Checksum 
+ c4d6974dbf71 Download complete 
+ 881fc932939e Verifying Checksum 
+ 881fc932939e Download complete 
+ 881fc932939e Extracting [>                                                  ]  65.54kB/3.854MB
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Extracting [==================================================>]  3.854MB/3.854MB
+ 881fc932939e Pull complete 
+ c4d6974dbf71 Extracting [>                                                  ]  32.77kB/2.799MB
+ 5000c332a1cc Downloading [>                                                  ]    196kB/18.13MB
+ c4d6974dbf71 Extracting [==================================================>]  2.799MB/2.799MB
+ 4f4fb700ef54 Downloading [==================================================>]      32B/32B
+ 4f4fb700ef54 Download complete 
+ 5000c332a1cc Verifying Checksum 
+ 5000c332a1cc Download complete 
+ c4d6974dbf71 Pull complete 
+ e3a802d3a0a9 Extracting [==================================================>]  7.501kB/7.501kB
+ e3a802d3a0a9 Extracting [==================================================>]  7.501kB/7.501kB
+ e3a802d3a0a9 Pull complete 
+ 5000c332a1cc Extracting [>                                                  ]  196.6kB/18.13MB
+ 5000c332a1cc Extracting [==============================>                    ]  11.01MB/18.13MB
+ 5000c332a1cc Extracting [==================================================>]  18.13MB/18.13MB
+ 5000c332a1cc Pull complete 
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Extracting [==================================================>]      32B/32B
+ 4f4fb700ef54 Pull complete 
+ proxy Pulled 
+ Network astrolaabh-testing_inside  Creating
+ Network astrolaabh-testing_inside  Created
+ Network astrolaabh-testing_outside  Creating
+ Network astrolaabh-testing_outside  Created
+ Volume "astrolaabh-testing_files"  Creating
+ Volume "astrolaabh-testing_files"  Created
+ Volume "astrolaabh-testing_models"  Creating
+ Volume "astrolaabh-testing_models"  Created
+ Volume "astrolaabh-testing_backups"  Creating
+ Volume "astrolaabh-testing_backups"  Created
+ Volume "astrolaabh-testing_certificates"  Creating
+ Volume "astrolaabh-testing_certificates"  Created
+ Volume "astrolaabh-testing_database"  Creating
+ Volume "astrolaabh-testing_database"  Created
+ Volume "astrolaabh-testing_runtime"  Creating
+ Volume "astrolaabh-testing_runtime"  Created
+ Container astrolaabh-testing-models-1  Creating
+ Container astrolaabh-testing-db-1  Creating
+ Container astrolaabh-testing-models-1  Created
+ Container astrolaabh-testing-db-1  Created
+ Container astrolaabh-testing-prepare-1  Creating
+ Container astrolaabh-testing-prepare-1  Created
+ Container astrolaabh-testing-backup-1  Creating
+ Container astrolaabh-testing-api-1  Creating
+ Container astrolaabh-testing-worker-1  Creating
+ Container astrolaabh-testing-api-1  Created
+ Container astrolaabh-testing-worker-1  Created
+ Container astrolaabh-testing-proxy-1  Creating
+ Container astrolaabh-testing-backup-1  Created
+ Container astrolaabh-testing-proxy-1  Created
+ Container astrolaabh-testing-models-1  Starting
+ Container astrolaabh-testing-db-1  Starting
+ Container astrolaabh-testing-db-1  Started
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-models-1  Started
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-prepare-1  Starting
+ Container astrolaabh-testing-prepare-1  Started
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-api-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-backup-1  Starting
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-worker-1  Starting
+ Container astrolaabh-testing-backup-1  Started
+ Container astrolaabh-testing-worker-1  Started
+ Container astrolaabh-testing-api-1  Started
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-api-1  Healthy
+ Container astrolaabh-testing-proxy-1  Starting
+ Container astrolaabh-testing-proxy-1  Started
+ Container astrolaabh-testing-db-1  Waiting
+ Container astrolaabh-testing-prepare-1  Waiting
+ Container astrolaabh-testing-models-1  Waiting
+ Container astrolaabh-testing-api-1  Waiting
+ Container astrolaabh-testing-worker-1  Waiting
+ Container astrolaabh-testing-backup-1  Waiting
+ Container astrolaabh-testing-proxy-1  Waiting
+ Container astrolaabh-testing-proxy-1  Healthy
+ Container astrolaabh-testing-worker-1  Healthy
+ Container astrolaabh-testing-models-1  Exited
+ Container astrolaabh-testing-db-1  Healthy
+ Container astrolaabh-testing-prepare-1  Exited
+ Container astrolaabh-testing-backup-1  Healthy
+ Container astrolaabh-testing-api-1  Healthy

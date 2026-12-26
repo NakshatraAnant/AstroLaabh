@@ -1,0 +1,179 @@
+{
+ "phone": "Google sdk_gphone64_x86_64, Android 16 (API 36)",
+ "emulator": true,
+ "facts": {
+  "file": "AstroLaabh-Intelligence-1.0.0.apk",
+  "sha256": "7af00f2ba5b1164b489f9c77dd066fbf612b89d2e2d5e0d008be0ff536d7b97c",
+  "bytes": 3689213,
+  "version": "1.0.0",
+  "target": "API 36"
+ },
+ "passed": 17,
+ "failed": 0,
+ "interruptions": [],
+ "steps": [
+  {
+   "part": "knowledge",
+   "step": "Copy the sample files to the phone",
+   "ok": true,
+   "seconds": 35.7,
+   "picture": "001-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "Install the finished app",
+   "ok": true,
+   "seconds": 3.0,
+   "picture": "002-knowledge.png",
+   "notes": [
+    "version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Open it for the first time",
+   "ok": true,
+   "seconds": 5.0,
+   "picture": "003-knowledge.png",
+   "notes": [
+    "visible after 2087 ms"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Connect to the server and compare the code of its certificate",
+   "ok": true,
+   "seconds": 25.6,
+   "picture": "004-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "Sign in as manager",
+   "ok": true,
+   "seconds": 36.3,
+   "picture": "005-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "Switch to the sample data",
+   "ok": true,
+   "seconds": 17.8,
+   "picture": "006-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "Analyse a chat about opals while no reference knows opals",
+   "ok": true,
+   "seconds": 186.7,
+   "picture": "007-knowledge.png",
+   "notes": [
+    "read after 2 s",
+    "analysed after 121 s"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Nothing is called right or wrong without a reference",
+   "ok": true,
+   "seconds": 155.7,
+   "picture": "008-knowledge.png",
+   "notes": [
+    "“(?:Namaste Isha ji. )?Opal is worn .*set in silver…”: Not verifiable",
+    "“Wear the opal on a Sunday morning…”: Not verifiable",
+    "“Yes, all our opals come from Coober Pedy…”: Not verifiable"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Add a new wearing guide",
+   "ok": true,
+   "seconds": 50.2,
+   "picture": "009-knowledge.png",
+   "notes": [
+    "status: Waiting for approval"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Compare what was read with the document, then approve it",
+   "ok": true,
+   "seconds": 63.0,
+   "picture": "010-knowledge.png",
+   "notes": [
+    "Facts 11"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Analyse the chat again. The first result stays in the history",
+   "ok": true,
+   "seconds": 197.3,
+   "picture": "011-knowledge.png",
+   "notes": [
+    "analysed after 112 s"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "The right statement is verified and the wrong one is found",
+   "ok": true,
+   "seconds": 199.5,
+   "picture": "012-knowledge.png",
+   "notes": [
+    "“(?:Namaste Isha ji. )?Opal is worn .*set in silver…”: Verified against approved source",
+    "“Wear the opal on a Sunday morning…”: Contradicted by available source",
+    "“Yes, all our opals come from Coober Pedy…”: Not verifiable"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Open the exact reference",
+   "ok": true,
+   "seconds": 53.8,
+   "picture": "013-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "Search the approved references in plain language",
+   "ok": true,
+   "seconds": 37.5,
+   "picture": "014-knowledge.png",
+   "notes": [
+    "New arrivals wearing guide, page 1, sample data"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "Sign out, and sign in as the expert",
+   "ok": true,
+   "seconds": 54.6,
+   "picture": "015-knowledge.png",
+   "notes": []
+  },
+  {
+   "part": "knowledge",
+   "step": "The expert decides about the contradicted statement",
+   "ok": true,
+   "seconds": 63.2,
+   "picture": "016-knowledge.png",
+   "notes": [
+    "Expert: Incorrect"
+   ]
+  },
+  {
+   "part": "knowledge",
+   "step": "No crash and no freeze during this part",
+   "ok": true,
+   "seconds": 0.0,
+   "picture": "017-knowledge.png",
+   "notes": [
+    "0 ends of the app, none by a crash or a freeze"
+   ]
+  }
+ ]
+}

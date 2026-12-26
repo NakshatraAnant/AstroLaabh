@@ -1,0 +1,48 @@
+Google sdk_gphone64_x86_64, Android 16 (API 36), server 10.0.2.2:8443
+ok     53.2 s  uncertainty: Copy the sample files to the phone
+ok      3.0 s  uncertainty: Install the finished app
+              version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups
+ok      4.6 s  uncertainty: Open it for the first time
+              visible after 1716 ms
+ok     24.2 s  uncertainty: Connect to the server and compare the code of its certificate
+ok     22.8 s  uncertainty: Sign in as manager
+ok     17.3 s  uncertainty: Switch to the sample data
+ok     50.5 s  uncertainty: A screenshot that nobody can read is refused, not guessed
+              This screenshot is too blurred to read. Upload the original screenshot instead of a forwarded or photographed copy.
+ok     63.8 s  uncertainty: A slightly blurred screenshot is read, with a warning to check it
+              read after 2 s
+              At least one screenshot is blurred or low quality. Check the extracted text carefully.
+              Hello, I want to buy a yellow sapphire for my wife. Our budget is around 30,000.
+ok     71.3 s  uncertainty: A screenshot that ends in the middle: what is missing is marked, not invented
+              read after 2 s
+              The last message is cut off at the bottom, so later messages are missing.
+              Marks: Time not visible, Cut off at the bottom
+ok    116.9 s  uncertainty: A chat that has hardly begun gets no overall score
+              read after 2 s
+              analysed after 32 s
+              No overall score: only 15% of the rubric could be assessed and at least 40% is needed.
+              shown instead: Left out, counts for 20% when it can be seen, Too little context, Left out, counts for 15% when it can be seen
+ok    130.5 s  uncertainty: A product that no approved reference knows is left to an expert
+              read after 2 s
+              analysed after 50 s
+              first statement: Requires expert review
+ok    338.4 s  uncertainty: Contradictory instructions are shown, not smoothed over
+              read after 2 s
+              analysed after 88 s
+              Score 44 of 100, evidence for 100 percent of the rubric
+              Middle finger / Ring finger (said in different ways)
+ok    135.6 s  uncertainty: A recording with unclear passages and a third voice
+              read after 32 s
+              chips: All 8, Unclear 3, Speaker not certain 3
+ok      6.2 s  uncertainty: Nothing is analysed before somebody says who is from AstroLaabh
+              Say who is from AstroLaabh before starting the analysis.
+ok    166.8 s  uncertainty: It is analysed only after a person accepts the unknown speakers
+              Team: Speaker 1, customer: Speaker 2, the third voice stays open
+              The app says that some speakers are not known, and asks what to do
+              analysed after 57 s
+              No overall score, evidence for 0 percent of the rubric
+ok      0.0 s  uncertainty: No crash and no freeze during this part
+              0 ends of the app, none by a crash or a freeze
+::notice title=Google sdk_gphone64_x86_64%2C Android 16 (API 36)::16 of 16 steps passed
+
+16 of 16 steps passed. Results: /home/runner/work/_temp/out

@@ -1,0 +1,59 @@
+unknown Android SDK built for x86_64, Android 8.0.0 (API 26), server 10.0.2.2:8443
+ok      2.1 s  whatsapp: Copy the sample files to the phone
+ok      2.5 s  whatsapp: Install the finished app
+              version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups
+ok      2.7 s  whatsapp: Open it for the first time
+              visible after 1070 ms
+ok     11.5 s  whatsapp: Connect to the server and compare the code of its certificate
+ok     14.3 s  whatsapp: Sign in as manager
+ok     12.3 s  whatsapp: Switch to the sample data
+ok     27.3 s  whatsapp: Choose a WhatsApp screenshot from the phone
+ok     16.4 s  whatsapp: Upload it. The server reads the picture
+              read after 3 s
+ok     21.8 s  whatsapp: Compare the messages with the picture, side by side
+              6 of 6 messages were read correctly
+ok     14.4 s  whatsapp: Correct one message by hand
+ok     13.4 s  whatsapp: Confirm who wrote the messages on the right
+ok    119.0 s  whatsapp: Analyse the conversation
+              analysed after 119 s
+ok     61.2 s  whatsapp: Read the report card
+              Score 79 of 100, evidence for 85 percent of the rubric
+              Evidence for 85% of the rubric
+              model: Qwen/Qwen3.5-4B
+ok     86.1 s  whatsapp: Open all six parameters with their reasons
+              Requirement understanding: Excellent, 5 of 5
+              Communication clarity and accuracy: Excellent, 5 of 5
+              Product knowledge: Excellent, 5 of 5
+              Questions and objection handling: Satisfactory, 3 of 5
+              Recommendation explanation: Insufficient context
+              Next steps and conversion guidance: Poor, 1 of 5
+ok     49.2 s  whatsapp: The question at the end, which has no reply in the picture, was found
+              “And how many days for delivery to Pune?”: Unclear
+              No reply follows this in the material provided. One may have been sent later.
+              risk: Last customer message has no reply
+ok     26.3 s  whatsapp: Open the messages behind a finding
+ok     60.5 s  whatsapp: Assign a follow-up to a colleague
+              The list of follow-ups shows the person
+ok     25.2 s  whatsapp: The dashboard counts exactly what was analysed
+              “Nothing in the last 30 days”, so “Show all time” was used
+              conversations: Score 79 of 100, evidence for 85 percent of the rubric; consultations: No overall score
+              WhatsApp chats: 1
+ok     29.3 s  whatsapp: Look at the analytics and share them as a table
+              shares nothing: this phone has no app for such a file, and Android says so
+ok     50.4 s  whatsapp: Upload an exported chat
+              read after 1 s
+ok     32.6 s  whatsapp: The order of the chat is kept and the speakers are suggested
+              7 messages in the right order
+              Suggested: Team, 95% sure. The name matches a team member.
+ok    190.6 s  whatsapp: Analyse it: a forbidden promise becomes a high risk
+              analysed after 176 s
+              Score 36 of 100, evidence for 100 percent of the rubric
+              High risk
+ok     16.4 s  whatsapp: Decide about the risk, with a reason
+ok      8.7 s  whatsapp: Read the notifications
+ok     21.7 s  whatsapp: Choose a picture with Android's photo picker
+              chosen: sc13.png
+ok      0.0 s  whatsapp: No crash and no freeze during this part
+::notice title=unknown Android SDK built for x86_64%2C Android 8.0.0 (API 26)::26 of 26 steps passed
+
+26 of 26 steps passed. Results: /home/runner/work/_temp/out

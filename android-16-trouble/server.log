@@ -1,0 +1,39 @@
+api-1  | 2026-12-26 13:49:08,459 INFO astro.api: API 1.0.0 started (testing)
+api-1  | 2026-12-26 13:58:30,598 INFO astro.api: API 1.0.0 started (testing)
+worker-1  | 2026-12-26 13:49:08,496 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-26 13:49:08,497 INFO astro.worker: worker 3061de8bd5b5-1 started
+worker-1  | 2026-12-26 13:49:08,509 INFO astro.worker: job 0fe98b0c-e6bb-4d6c-bfc3-997db9ab59fb (evaluation_run) started
+worker-1  | 2026-12-26 13:49:09,234 INFO astro.worker: job 0fe98b0c-e6bb-4d6c-bfc3-997db9ab59fb (evaluation_run) finished after 0.7 s
+worker-1  | 2026-12-26 13:49:09,237 INFO astro.worker: job a00cd777-1fd0-48e8-b220-2ddc2fb67834 (retention) started
+worker-1  | 2026-12-26 13:49:09,294 INFO astro.worker: job a00cd777-1fd0-48e8-b220-2ddc2fb67834 (retention) finished after 0.1 s
+worker-1  | 2026-12-26 13:55:26,401 INFO astro.worker: job f7ada840-e888-4130-8336-599cb06d7544 (extract_whatsapp) started
+worker-1  | 2026-12-26 13:55:26,514 INFO astro.worker: job f7ada840-e888-4130-8336-599cb06d7544 (extract_whatsapp) finished after 0.1 s
+proxy-1   | {"level":"info","ts":1798292952.5818489,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1   | {"level":"info","ts":1798292952.5818744,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":14817849753,"previous":9223372036854775807}
+proxy-1   | {"level":"info","ts":1798292952.581878,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1   | {"level":"warn","ts":1798292952.5818806,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1   | {"level":"info","ts":1798292952.581882,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1   | {"level":"warn","ts":1798292952.5818853,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1   | {"level":"info","ts":1798292952.5823128,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1   | {"level":"info","ts":1798292952.5827973,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1   | {"level":"info","ts":1798292952.582927,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"warn","ts":1798292952.5829651,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"warn","ts":1798292952.5829682,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"info","ts":1798292952.5829747,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"info","ts":1798292952.583178,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xbd4e3351180"}
+proxy-1   | {"level":"info","ts":1798292952.583424,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1   | {"level":"info","ts":1798292952.5834339,"msg":"serving initial configuration"}
+proxy-1   | {"level":"info","ts":1798292952.583764,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1   | {"level":"info","ts":1798292952.5840771,"logger":"tls","msg":"finished cleaning storage units"}
+proxy-1   | {"level":"error","ts":1798293502.6328979,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"POST","host":"10.0.2.2:8443","uri":"/api/v1/auth/refresh","headers":{"Content-Length":["84"],"Accept-Encoding":["gzip"],"User-Agent":["okhttp/5.5.1"],"Content-Type":["application/json; charset=utf-8"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.003253358,"status":502,"err_id":"u4g3n2nj7","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+proxy-1   | {"level":"error","ts":1798293502.6619463,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"10.0.2.2:8443","uri":"/api/v1/auth/me","headers":{"Accept-Encoding":["gzip"],"User-Agent":["okhttp/5.5.1"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.00723154,"status":502,"err_id":"b3thcfuqg","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+proxy-1   | {"level":"error","ts":1798293504.7586958,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"POST","host":"10.0.2.2:8443","uri":"/api/v1/auth/refresh","headers":{"Content-Type":["application/json; charset=utf-8"],"Content-Length":["84"],"Accept-Encoding":["gzip"],"User-Agent":["okhttp/5.5.1"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.003040495,"status":502,"err_id":"xx8fya4gk","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+proxy-1   | {"level":"error","ts":1798293504.7661436,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"10.0.2.2:8443","uri":"/api/v1/auth/me","headers":{"Accept-Encoding":["gzip"],"User-Agent":["okhttp/5.5.1"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.001666774,"status":502,"err_id":"h3y6ki884","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+proxy-1   | {"level":"error","ts":1798293508.7798367,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"POST","host":"10.0.2.2:8443","uri":"/api/v1/auth/refresh","headers":{"Content-Length":["84"],"Accept-Encoding":["gzip"],"User-Agent":["okhttp/5.5.1"],"Content-Type":["application/json; charset=utf-8"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.002462733,"status":502,"err_id":"kvdhqg79e","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+proxy-1   | {"level":"error","ts":1798293508.7831957,"logger":"http.log.error","msg":"dial tcp: lookup api on 127.0.0.11:53: server misbehaving","request":{"remote_ip":"172.18.0.1","remote_port":"42562","client_ip":"172.18.0.1","proto":"HTTP/2.0","method":"GET","host":"10.0.2.2:8443","uri":"/api/v1/auth/me","headers":{"User-Agent":["okhttp/5.5.1"],"Accept-Encoding":["gzip"]},"tls":{"resumed":false,"version":772,"cipher_suite":4865,"proto":"h2","server_name":"","ech":false}},"duration":0.001390782,"status":502,"err_id":"bu7vz3x46","err_trace":"reverseproxy.statusError (reverseproxy.go:1776)"}
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O        PIDS
+9c61d3eb156e   astrolaabh-testing-proxy-1    0.00%     15.61MiB / 15.33GiB   0.10%     139kB / 140kB     0B / 24.6kB      9
+211dd0d6f2c6   astrolaabh-testing-backup-1   0.00%     1.285MiB / 15.33GiB   0.01%     1MB / 42.2kB      0B / 360kB       2
+9b65d591a2fb   astrolaabh-testing-api-1      0.18%     99.85MiB / 15.33GiB   0.64%     205kB / 226kB     205kB / 0B       5
+3061de8bd5b5   astrolaabh-testing-worker-1   0.17%     100.2MiB / 15.33GiB   0.64%     2.95MB / 2.61MB   221kB / 12.3kB   8
+1bac231b64ef   astrolaabh-testing-db-1       0.07%     48.67MiB / 15.33GiB   0.31%     3.3MB / 4.4MB     2.47MB / 129MB   11

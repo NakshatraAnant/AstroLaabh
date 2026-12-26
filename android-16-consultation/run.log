@@ -1,0 +1,57 @@
+Google sdk_gphone64_x86_64, Android 16 (API 36), server 10.0.2.2:8443
+ok     37.9 s  consultation: Copy the sample files to the phone
+ok      2.6 s  consultation: Install the finished app
+              version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups
+ok      5.2 s  consultation: Open it for the first time
+              visible after 1724 ms
+ok     23.9 s  consultation: Connect to the server and compare the code of its certificate
+ok     33.3 s  consultation: Sign in as manager
+ok     18.5 s  consultation: Switch to the sample data
+ok     74.6 s  consultation: Choose a recording. Without consent it cannot be uploaded
+ok    130.4 s  consultation: Upload it. The server writes the transcript
+              read after 115 s
+              the recording is 129 s long
+ok     41.6 s  consultation: Read the transcript: times, speakers and unclear passages
+              20 of 20 spoken passages are found, 20 different times are shown
+              chips: All 20, Unclear 1
+ok     37.3 s  consultation: Listen to the recording
+              stopped at 0:06 of 2:08
+ok     65.9 s  consultation: Correct the mantra, which the server cannot know
+              heard: Chant on brn brhaspatiya nama, one hundred and eight times on Thursdays. You can also donate chana dal on Thursdays as it is linked with Jupiter.
+ok     53.6 s  consultation: Confirm which voice belongs to the astrologer
+              Speaker 1 is the astrologer
+ok    211.2 s  consultation: Analyse the consultation
+              analysed after 209 s
+              Score 97 of 100, evidence for 100 percent of the rubric
+ok     81.9 s  consultation: Open all seven parameters with their reasons
+              Understanding customer concerns: Excellent, 5 of 5
+              Communication and explanation: Excellent, 5 of 5
+              Domain and product knowledge: Excellent, 5 of 5
+              Recommendation reasoning: Good, 4 of 5
+              Customer questions handling: Excellent, 5 of 5
+              Practical instruction clarity: Excellent, 5 of 5
+              Next steps and follow-up: Excellent, 5 of 5
+ok    115.5 s  consultation: The recommendation, its reason and the wearing instructions are found
+              Yellow sapphire: Recommended
+              reason: “It is the stone of Jupiter and your Jupiter needs strength for career matters”
+ok      7.5 s  consultation: Open the passage behind it, with the recording
+ok    203.0 s  consultation: Read the internal management report
+              8 required sections, the score and the passages are there
+              shares Internal report Career consultation with Anita.pdf
+ok     36.2 s  consultation: Write the separate summary for the customer
+              sections: Observations shared by the astrologer, Recommended gemstones, Mantras and rituals, Other remedies, Next steps
+ok     39.5 s  consultation: Edit the summary
+ok     20.7 s  consultation: Submit it, check the open points and approve it
+              0 points ticked by hand
+ok     24.2 s  consultation: Copy the text. It holds nothing internal
+              1508 characters, with the edited sentence and without internal words
+ok     57.4 s  consultation: Share and open the approved PDF
+              shares Consultation summary.pdf
+              opened in com.google.android.apps.docs
+ok     21.4 s  consultation: The astrologer appears in the overview of astrologers
+              In alphabetical order, not ranked. An average needs at least 3 scored conversations.
+ok      0.0 s  consultation: No crash and no freeze during this part
+              0 ends of the app, none by a crash or a freeze
+::notice title=Google sdk_gphone64_x86_64%2C Android 16 (API 36)::24 of 24 steps passed
+
+24 of 24 steps passed. Results: /home/runner/work/_temp/out

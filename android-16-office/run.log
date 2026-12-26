@@ -1,0 +1,66 @@
+Google sdk_gphone64_x86_64, Android 16 (API 36), server 10.0.2.2:8443
+ok     30.7 s  office: Copy the sample files to the phone
+ok      1.8 s  office: Install the finished app
+              version 1.0.0, SHA-256 7af00f2ba5b1164b…, cannot be debugged, not part of backups
+ok      4.3 s  office: Open it for the first time
+              visible after 1438 ms
+ok     28.2 s  office: Connect to the server and compare the code of its certificate
+ok     25.3 s  office: Sign in as manager
+ok     17.1 s  office: Switch to the sample data
+ok     47.5 s  office: Weights that do not add up to 100% cannot be saved
+              Weights add up to 105%, they must add up to 100%
+ok     45.5 s  office: Save the changed rubric as version 2 and put it into use
+              saved as: Draft
+              afterwards: In use
+ok    238.8 s  office: A new analysis uses version 2
+              read after 2 s
+              analysed after 105 s
+              Score 88 of 100, evidence for 100 percent of the rubric
+              WhatsApp conversation, version 2
+ok     84.5 s  office: A reviewer corrects one score and gives a reason
+              A reviewer changed this score. The AI had given 5. Reason: Clear, but one answer was very long
+ok     15.7 s  office: Nobody can approve the own correction as an example for later tests
+              This is your own correction. Someone else has to approve it before it is used as an example.
+ok     71.7 s  office: Measure the fixed rules on the labelled cases
+              Finished, 837 of 972 right, rules only, automatic, no test run yet
+              Claims 50 of 51
+              Evidence 72 of 72
+              Remedies 38 of 38
+              Questions 49 of 76
+              Behaviours 141 of 229
+              Flags found 32 of 36
+              False alarms 99 of 99
+              Limits shown 2 of 2
+              Faithful text 16 of 16
+              Overall score 22 of 36
+              Left out fairly 6 of 6
+ok     43.2 s  office: One conversation is not enough for an average of a person
+              “Nothing in the last 30 days”, so “Show all time” was used
+              In alphabetical order, not ranked. An average needs at least 3 scored conversations.
+              Meera Pillai: 1 conversation, 1 scored, no average
+ok     25.9 s  office: Google Meet: the page says what works and what is still needed
+              Upload a Meet recording or transcript
+              Works now with any Google account.
+              Import finished meetings from Google
+              Needs a Google Cloud project and a Workspace plan that includes recording or transcripts.
+              Capture a running meeting
+              Not available. Google is closing its live interface, the Meet Media API, on 15 January 2027. Use the recording or transcript instead.
+ok     67.0 s  office: The administrator must choose an own password at the first sign-in
+ok     22.9 s  office: A second person approves the correction as an example for later tests
+              approved: Clear, but one answer was very long
+ok     44.2 s  office: Add an account. Its temporary password is shown once
+              asha.verma@example.com, Quality reviewer
+ok      9.3 s  office: Block that account
+ok     59.3 s  office: Change how long conversations are kept
+              Enter a whole number from 7 to 3650.
+ok     35.1 s  office: Look at the state of the server and its AI models
+              PP-OCR, this server
+              multilingual-e5-small, this server
+ok     20.0 s  office: The history of the server's work
+ok     25.0 s  office: The audit history names every step, and nothing in it was changed
+              31 entries checked. None was changed or removed.
+ok      0.0 s  office: No crash and no freeze during this part
+              0 ends of the app, none by a crash or a freeze
+::notice title=Google sdk_gphone64_x86_64%2C Android 16 (API 36)::23 of 23 steps passed
+
+23 of 23 steps passed. Results: /home/runner/work/_temp/out
