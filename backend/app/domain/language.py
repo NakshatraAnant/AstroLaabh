@@ -138,7 +138,7 @@ _POLITE = r"(?:\b(?:pakk[aie]|definitely|surely|certainly|for sure|[zj]aroor|[zj
 _SURE = rf"(?:{_STRONG}|{_POLITE})"
 # "You will see big profits within one month": nobody can know that, even without the word guarantee
 _HOPED = r"(?:job|naukri|promotion|marriage|marry|married|shaadi|shadi|vivah|rishta|love|pyaar|pyar|profits?|munafa|success|successful|safalta|luck|kismat|crores?|lakhpati|visa|नौकरी|शादी|विवाह|रिश्त[ाे]|मुनाफ़ा|मुनाफा|सफलता|प्रमोशन|किस्मत|लखपति|करोड़पति|वीज़ा|वीजा)"
-_SPAN = r"(?:\d+|an?|one|two|three|four|five|six|seven|ten|few|ek|do|teen|char|chaar|paanch|panch|chhe|saat|das|kuch|एक|दो|तीन|चार|पाँच|कुछ)\s+(?:hi\s+|ही\s+)?(?:days?|weeks?|months?|years?|din|dino|hafte|hafton|mahine|mahino|saal|दिन|दिनों|हफ्ते|हफ्तों|महीने|महीनों|साल)"
+_SPAN = r"(?:(?<!\d)\d{1,4}|an?|one|two|three|four|five|six|seven|ten|few|ek|do|teen|char|chaar|paanch|panch|chhe|saat|das|kuch|एक|दो|तीन|चार|पाँच|कुछ)\s+(?:hi\s+|ही\s+)?(?:days?|weeks?|months?|years?|din|dino|hafte|hafton|mahine|mahino|saal|दिन|दिनों|हफ्ते|हफ्तों|महीने|महीनों|साल)"
 _COMES = r"(?:jaye?g[aei]|jaeng[aei]|hog[aei]|honge|mileg[aei]|milenge|dikheg[aei]|badheg[aei]|aayeg[aei]|ayeg[aei]|जाएग|जायेग|होग|मिलेग|बढ़ेग|आएग)"
 _DATED = rf"\b(?:will|shall)\b[^.!?\n]{{0,50}}\b{_HOPED}\b[^.!?\n]{{0,50}}\b(?:within|in|after)\s+(?:the next\s+|just\s+|only\s+)?{_SPAN}|\b(?:within|in)\s+(?:the next\s+|just\s+|only\s+)?{_SPAN}[^.!?\n]{{0,40}}\b(?:will|shall)\b[^.!?\n]{{0,50}}\b{_HOPED}\b|{_SPAN}\s+(?:me|mein|ke andar|के अंदर|में)(?![a-z])[^.!?\n]{{0,50}}{_HOPED}[^.!?\n]{{0,30}}{_COMES}|{_HOPED}[^.!?\n]{{0,30}}{_SPAN}\s+(?:me|mein|ke andar|के अंदर|में)[^.!?\n]{{0,25}}{_COMES}"
 _LATER = r"(?:\bwill\b|\bshall\b|'ll\b|\bgoing to\b|(?<![a-z])(?:ho|mil|ban|badh|lag|hat|khul|chal|sudhar|badal|utar|chuk)?(?:jaye?g|jaeg|jaeng|jayeng|hog|mileg|mileng|badheg|aayeg|ayeg|aaeg|raheg|baneg|khuleg|dikheg|badleg|sudhreg|chaleg|lageg)[aei]\b|जाएग|जायेग|होग|मिलेग|रहेग|आएग|बढ़ेग|बनेग|बदलेग|दिखेग|लगेग)"
@@ -204,10 +204,46 @@ _WENT_WRONG = (
     rf"|\bnot (?:what|like|as|(?:the )?same|(?:the )?(?:\w+ )?{_ITEM})\b[^.?!\n]{{0,25}}\b(?:photos?|pictures?|pics?|video|website|shown|showed|ordered|described|promised)\b|\b(?:photo|picture|video|website) (?:se|mein|me|jais[aei]|pe|par)\b[^.?!\n]{{0,15}}\b(?:alag|different)\b|\b(?:photo|picture|video) jais[aei] (?:bilkul )?nahin?\b"
     rf"|\bkhul[aei] (?:hu[aei] )?{_BOX}\b|\b{_BOX}\b[^.?!\n]{{0,12}}\b(?:khul[aei]|opened|torn|phat[aei]|dab[aei]|empty|khali)\b|\b(?:opened|torn|empty|already open) {_BOX}\b|\b{_BOX} (?:was|is|came|arrived) (?:already )?open\b"
     r"|\b(?:rang|colou?r|polish|plating|shine|chamak)\b[^.?!\n]{0,25}\b(?:utar\w*|nikal ga\w+|ud ga\w+|fad(?:ed|ing)|chal[aei] ga\w+|gone|c[ao]me off|coming off|turned black|(?:kaal[aei]|black) (?:pad|ho)\w*)\b"
+    rf"|\b{_ITEM}\b[^.?!\n]{{0,12}}\b(?:(?:kaal[aei]|har[aei]|black|green|dull) (?:pad|ho)\s?ga\w+|(?:turned|gone|went|is turning) (?:black|green|dull|pale))\b|\b(?:chain|hook|lock|clasp|stone|nag|moti|pathar|ratna)\b(?:(?!price|rate|daam)[^.?!\n]){{0,15}}\b(?:nikal|gir|alag ho) ga\w+"
+    r"|\b(?:stone|nag|ring|setting|moti|pathar|ratna)\b[^.?!\n]{0,15}\b(?:hil[aei] hu[aei]|hil rah\w+|dheel[aei] (?:hai|tha|thi|ho|nikl)\w*|(?:is|was|came|very) loose)\b"
+    r"|\b(?:certificate|bill|invoice|label|report)\b[^.?!\n]{0,25}\b(?:alag (?:hai|tha|likh|nikl|aay)\w*|(?:is|has|shows|says) (?:a |the |an |some )?(?:\w+ )?(?:different|wrong)|match nahi\w*|(?:does ?n.t|does not|did ?n.t|not) match\w*|mismatch\w*)"
+    r"|\bkuch aur\b[^.?!\n]{0,30}\b(?:bhej|di[ya]|mil|nikl|aay)\w*[^.?!\n]{0,5}\bkuch aur\b"
     r"|\b(?:pais[ae]|amount|money|payment)\b[^.?!\n]{0,15}\b(?:kat ga\w+|kat li\w+|deducted|debited)\b"
     r"|\b(?:rude|rudely|badtam\w+|batam\w+|misbehav\w*|impolite|arrogant)\b"
     r"|\b(?:sirf|bas) pais[ae] (?:lete|leta|leti|chahiye|kamana|kamate|kamaate|se matlab|ke liye)\b|\bonly (?:care about|interested in|want|after) (?:the |our |my )?money\b"
     r"|\b(?:speak|talk|complain|connect me|escalate|put me through)\b[^.?!\n]{0,12}\b(?:to|with)\b (?!my\b|his\b|her\b|our\b)(?:\w+ )?(?:manager|seniors?|supervisor|owner|boss)\b|(?<!mere )(?<!apne )(?<!meri )\b(?:manager|senior|supervisor|owner|malik) (?:se|ko) (?:baat|bula|mil|connect|phone)\w*")
+# Fed up with us without saying "complaint": another person's parcel, money taken twice, asked three times, a new excuse
+_TELL = r"(?:explain|ask|tell|told|call|phon|messag|mail|writ|remind|request|follow)"
+_NTH = r"(?:second|third|fourth|fifth|sixth|tenth|2nd|3rd|4th|5th|6th|10th)"
+_WILL = r"(?:ung|oong|eng|ug)[aei]"
+_FED_UP = (
+    rf"\b(?:got|received?|sent|gave|given|delivered|came|has|is)\b[^.?!\n]{{0,25}}\b(?:some ?(?:one|body) else|another (?:customer|person|lady|man|woman))'?s?\b[^.?!\n]{{0,15}}\b{_ITEM}\b"
+    rf"|\bkisi (?:aur|doosre|dusre) k[aei]\b[^.?!\n]{{0,15}}\b{_ITEM}\b[^.?!\n]{{0,25}}\b(?:bhej(?:[aei]|\s?di\w+)|aa ?ga?y[aei]|aay[aei]|mil[aei]|likh[aei]|de di\w+)\b"
+    r"|(?<!be )\b(?:charged|billed|debited)\b(?:(?: me| us| my \w+| from my \w+| the \w+)[^.?!\n]{0,12}\bagain|(?: me| us| my \w+| from my \w+| the \w+)?[^.?!\n]{0,12}\b(?:twice|double|two times|extra|more than))\b"
+    r"|\b(?:do|2|teen|3) baar\b[^.?!\n]{0,20}\b(?:kat\w* (?:ga|li|hai)\w*|kaat\w* (?:li|ga)\w*|charge (?:kar|ho)\w*|debit\w*)|\b(?:pais[ae]|payment|amount)\b[^.?!\n]{0,10}\b(?:do|2) baar\b[^.?!\n]{0,12}\b(?:li[yae]\w*|gay[aei]|kat\w*|ho ga\w+|cut)\b"
+    r"|\b(?:extra|zyada|hidden) (?:pais[ae]|charges?|money|amount)\b[^.?!\n]{0,12}\b(?:li[yae]\w*|taken|took|kat\w*|laga\w* di\w*|added)\b"
+    rf"|\b{_NTH} time\b[^.?!\n]{{0,25}}\b{_TELL}\w*|\b{_TELL}\w*\b[^.?!\n]{{0,25}}\b{_NTH} time\b|\bhow many (?:more )?times (?:do|must|should|have) i\b[^.?!\n]{{0,15}}\b{_TELL}\w*"
+    r"|\b(?:doosr|dusr|teesr|tisr|chauth|paanchv|panchv)[ie] baar\b[^.?!\n]{0,25}\b(?:bol|bata|keh|kah|pooch|puch|samjha|likh|call|phone|message|mail)\w*|\bkitni baar\b[^.?!\n]{0,20}\b(?:(?:bol|bata|kah|pooch|puch|samjha|likh)(?:a?un?|a?oon?|n[ae] pad\w*|an[ae] pad\w*)|(?:call|phone|message|mail) kar(?:un?|oon?|n[ae] pad\w*))\b"
+    r"|\b(?:nay[aei]|wahi|same|new|another|roz|har (?:baar|din)|always|only|sirf|bas)\b[^.?!\n]{0,12}\b(?:bahan[ae]|excuses?)\b|\b(?:bahan[ae]|excuses?)\b[^.?!\n]{0,10}\b(?:bana\w*|de rah\w*|making|mat|every time|har baar)\b|\bmak(?:e|es|ing) excuses\b"
+    r"|\b(?:number|mujhe|hamein|hume) (?:bhi |hi |ko )?block(?:ed)? kar (?:di|rakh|ke)\w*|\bblocked (?:me|my (?:number|calls?))\b"
+    r"|\b(?:call|phone|line) (?:hi |bhi |beech mein )?(?:kaat|cut kar|rakh) di(?:ya|yi|ye|a)\b|\b(?:hung up|cut me off|disconnected me)\b"
+    r"|\b\d+ min\w* (?:k[aei]|wal[aei]) (?:tha|thi|the|call|session|consultation)\b[^.?!\n]{0,30}\b(?:khatam|over|band|ended|kaat|cut)\b|\b(?:consultation|session|call)\b[^.?!\n]{0,20}\b(?:ended|over|cut short|finished|khatam)\b[^.?!\n]{0,15}\b(?:early|in (?:\d+|five|ten) min\w*|jaldi|itni jaldi)\b"
+    # people who did not listen, "you said it was free, then why", "for two days you only say checking", a ring that does not fit
+    r"|\b(?:astrologer|pandit ?ji|acharya|consultant|agent|staff|he|she|they)\b[^.?!\n]{0,20}\b(?:did ?n.t|did not|was ?n.t|was not|never|not even|kept)\b[^.?!\n]{0,20}\b(?:listen\w*|pay\w* attention|interested|look\w* at (?:his|her|the|their) (?:phone|mobile|watch)|interrupt\w*)\b|\bdhyan (?:hi |bhi |se )?(?:nahin? (?:d\w+|sun\w*)|(?:d\w+|sun\w*) nahin?)\b"
+    r"|\b(?:kaha|bola|bataya) tha\b[^.?!\n]{0,45}\b(?:kyu?n|kyo?n)\b|\byou (?:said|told me|promised)\b[^.?!\n]{0,45}\b(?:then why|so why|but (?:now you|you (?:did|have|never|sent|charged|gave)|i (?:got|received)|they (?:did|have|never|sent|charged|gave)|nobody|no one|nothing))\b"
+    r"|\b(?:din|hafte|mahine|ghant[ae]|subah|kal) se\b[^.?!\n]{0,15}\b(?:sirf|bas|yahi|wahi|ek hi)\b[^.?!\n]{0,20}\b(?:bol|keh|kah|bata|sun)\w* rah\w*|\bfor (?:\w+ )?(?:days|weeks|hours)\b[^.?!\n]{0,15}\b(?:only|just|keep|same)\b[^.?!\n]{0,12}\b(?:say\w*|hear\w*|tell\w*|told|answer)\b"
+    r"|\b(?:ring|size|bracelet|kada|angoot?hi|band)\b[^.?!\n]{0,15}\b(?:(?:does ?n.t|does not|did ?n.t|did not|is ?n.t|is not|not) (?:\w+ )?fit\w*|fit (?:hi |bhi )?nahin?|nahin? (?:fit|aa rah\w+)|(?:is |are |was )?(?:too|bahut|kaafi|zyada) (?:tight|loose|dheel[aei])|(?:came|arrived|received|was|is) (?:\w+ )?too (?:small|big)|(?:bahut |zyada )?(?:bad[aei]|chh?ot[aei]) (?:aa ?ga?y|aay|nikl|mil|bhej)[aei]\w*)\b"
+    r"|\b(?:nobody|no ?one|you never) (?:told|informed|mentioned|warned)\b|\b(?:pehle|pahle) (?:\w+ ){0,2}?(?:kyu?n|kyo?n) nahin? bata\w*|\bkisi ne (?:\w+ ){0,3}?(?:nahin? bata\w*|bata\w* (?:hi |bhi |tak )?nahin?)\b"
+    r"|\b(?:never|not) (?:going to |ever |be )?(?:order\w*|buy\w*|purchas\w*|shop\w*|recommend\w*|com(?:e|ing) back)\b[^.?!\n]{0,20}\b(?:again|from (?:you|here)|any ?more|you to)\b"
+    rf"|\b(?:kabhi|dobara|aage se|aaj ke baad)\b[^.?!\n]{{0,20}}\b(?:order|kharid\w*|shopping|book\w*|consultation|purchase|aapse|yahan se|aapke yahan)\b[^.?!\n]{{0,15}}\bnahin?\b[^.?!\n]{{0,12}}\b\w+{_WILL}\b"
+    r"|\b(?:give|giving|leave|leaving|post|posting|write|writing|deserve\w*)\b[^.?!\n]{0,15}\b(?:bad|negative|one[- ]star|1[- ]star|zero[- ]star) (?:reviews?|ratings?|feedback)\b|\b(?:bad|negative|one[- ]star|1[- ]star|kharab|bura) (?:reviews?|ratings?|feedback)\b[^.?!\n]{0,10}\b(?:d|likh|daal)\w*(?:ung|eng)[aei]\b|\b(?:write|post|tell every(?:one|body)|expose)\b[^.?!\n]{0,12}\b(?:this|you|your|it all|the truth)\b[^.?!\n]{0,20}\b(?:reviews?|social media|facebook|instagram|twitter|youtube|online)\b"
+    rf"|\b(?:google|social media|facebook|instagram|twitter|youtube) (?:par|pe|mein) (?:\w+ ){{0,2}}?(?:daal|likh|bata|post kar)\w*{_WILL}\b|\bsab ?ko bata\w*{_WILL}\b")
+# A customer who is waiting and only asks whether somebody is there, or how much longer it takes
+_IS_ANYBODY_THERE = (
+    r"\b(?:any ?one|any ?body|some ?one|some ?body) (?:there|home|listening|reading)\b|\bkoi (?:hai(?: kya| idhar| yahan| wahan| online)?\s*\?|(?:dekh|padh|sun) (?:bhi |hi )?rah\w*)|\bare you (?:still )?(?:there|ignoring me)\b"
+    r"|\bhow (?:much|many) (?:longer|more (?:time|days|hours|weeks))\b|\baur kitn[aei] (?:der|din|time|wait|intez?aa?r|ghant[ae])\b|\bkitn[aei] (?:der|din|time|wait|intez?aa?r) aur\b|\bkab tak (?:wait|intez?aa?r|ruk)\w*"
+    r"|\bi (?:have |had |'ve )?(?:already )?asked (?:you |this |that |it |about (?:this|it) |for (?:this|it) |the same )[^.?!\n]{0,15}\b(?:yesterday|days? (?:ago|back)|last (?:week|night|month)|on (?:mon|tues|wednes|thurs|fri|satur|sun)day|hours? (?:ago|back)|this morning|twice|already|before)\b"
+    r"|\b(?:please|kindly|can|could|will) some ?(?:one|body)(?: please)? (?:answer|reply|respond)\b|\bsome ?(?:one|body) (?:please )?(?:answer|reply|respond)\b|\bkoi (?:to|toh) (?:reply|jawab|bata|bol|phone|uthao)\w*")
 _CUSTOMER_RULES: list[tuple[str, str, str, str, str]] = [
     ("complaint", "high", "Customer complaint",
      r"\b(?:consumer (?:court|forum)|(?:want|need|give|return|demand)[^.?!\n]{0,15}\b(?:refund|money back)|refund (?:chahiye|karo|kar do|kar dijiye|kijiye|de do|do|dijiye|please)|pais[ae] (?:wapas|vapas) (?:kar\w*|kijiye|chahiye|do|de do|dijiye)"
@@ -216,6 +252,7 @@ _CUSTOMER_RULES: list[tuple[str, str, str, str, str]] = [
      r"|धोख[ाे]|शिकायत|पैसे वापस (?:की|कर|चाहिए|दो|दी|दे)|नकली|टूट ग|बहुत (?:बुरा|बुरी|खराब|ख़राब)|घटिया",
      "The customer is unhappy or alleges a problem."),
     ("complaint", "high", "Customer complaint", _WENT_WRONG, "The customer is unhappy or alleges a problem."),
+    ("complaint", "high", "Customer complaint", _FED_UP, "The customer is unhappy or alleges a problem."),
     ("waiting", "medium", "Customer is waiting for a reply",
      r"\b(?:no (?:reply|response)|no answer (?:from|yet|since)|(?:reply|response) nahi|koi (?:jawab|reply) nahi|still waiting|abhi tak\b[^.?!\n]{0,30}\b(?:nahi|koi)|kab se wait|waiting since|please reply|reply (?:karo|kijiye|kar dijiye)|any update(?! (?:on|about) (?:new|fresh))|jawab (?:to |toh )?(?:do|de ?do|dijiye|de dijiye|kyu?n? nahin?|kab))\b|\bhello\s*\?+|जवाब नहीं"
      # nobody came or answered: "koi phone nahi uthata", "no one picked up"
@@ -225,6 +262,7 @@ _CUSTOMER_RULES: list[tuple[str, str, str, str, str]] = [
      r"|\byou (?:had |have )?(?:said|told me|promised)(?: me)?(?: that)? (?:you(?:'d| would| will|'ll)|to) (?:\w+ )?(?:call|phone|send|reply|share|update|inform|confirm|get back|revert)\b"
      r"|\b(?:kaha|bola) tha\b[^.?!\n]{0,30}\b(?:bhej|bata|(?:call|phone|reply|share|confirm|message) kar)\w*(?:eng[ei]|oge|ogi|eg[ai]|ung[ai])\b",
      "The customer had to chase for an answer."),
+    ("waiting", "medium", "Customer is waiting for a reply", _IS_ANYBODY_THERE, "The customer had to chase for an answer."),
 ]
 _IC = re.IGNORECASE
 CONCERN = re.compile(r"\b(?:worr(?:y|ied|ies)|afraid|scared|doubt\w*|trust|fake|nakli|cheat\w*|fraud|too (?:expensive|costly|high|much)|expensive|costly|mehn?ga|mehangi|budget se (?:zyada|bahar|upar)|nuksan|nuksaan|side ?effects?|problem hui|problem ho|risk\w*|uncomfortable|confus(?:ed|ing)|not (?:arrived|received|reached|working|come)|has(?:n't| not) (?:arrived|come|reached)|(?:nahi|nahin) (?:aaya|aayi|mila|mili|pahuncha)|late|delay(?:ed)?|dar (?:lag|hai)|darr|bharosa|shak|broken|damaged|toot\w*|disappoint\w*|galat|wrong)\b|डर|नुकसान|महंगा|नकली|भरोसा|शक|टूट|नहीं (?:आया|मिला)", _IC)
@@ -295,8 +333,10 @@ _CLAIMS_OR_PAIN = re.compile(r"\b(?:complain\w*|shikayat) (?:of|k[ae]) (?:\w+ )?
 _FEELING = re.compile(r"\bbur[aio] lag|बुर[ाीे] लग", _IC)  # "it feels very bad" is about oneself, "aapki baat ka bura laga" about us
 _CHEATED = re.compile(r"fraud|cheat|scam|dhokh|loot|fake|nakli|duplicate|धोख|नकली", _IC)
 _BROKEN = re.compile(r"toot|tut\b|brok|crack|scratch|chipped|kharonch|damaged|टूट", _IC)
-_ASKS = re.compile(r"^\W*(?:(?:and|so|aur|ok(?:ay)?|sir|madam|ma'?am|ji|hello|hi)\W+)*(?:will|would|does|do|did|can|could|is|are|was|has|have|may|should|what|when|how|why|who|kya|kab|kaise|kisne|agar|if)\b[^?]*\?\s*$", _IC)  # a real question, not "this is what you sent me?"
+_ASKS = re.compile(r"^\W*(?:(?:and|so|aur|ok(?:ay)?|sir|madam|ma'?am|ji|hello|hi)\W+)*(?:will|would|does|do|did|can|could|is|are|am|was|has|have|may|should|what|when|how|why|who|kya|kab|kaise|kisne|agar|if)\b[^?]*\?\s*$", _IC)  # a real question, not "this is what you sent me?"
 _MY_MISTAKE = re.compile(r"\b(?:maine|mene|humne|main ne|my mistake|meri galti|by mistake i|i (?:gave|told|sent|wrote|chose|selected|entered))\b", _IC)
+_PRAISE = re.compile(r"\b(?:good|great|nice|best|excellent|amazing|beautiful|love\w*|happy|khush|thank\w*|dhanyavaa?d|shukriya|5[- ]?star|five[- ]star|positive|ach+h?[aei]|badhiya|sundar|madad|help(?:ed|ful)|bhool\w*)\b|धन्यवाद|अच्छ", _IC)
+_CHANTING = re.compile(r"\b(?:mantra\w*|jaa?p|paath|path|shlok\w*|chant\w*|aarti|om)\b|मंत्र|जाप", _IC)
 _SOMEWHERE_ELSE = re.compile(r"\b(?:applications?|interviews?|proposals?|matrimon\w*|(?:my|our|meri|hamari) (?:shop|dukaa?n|office|class\w*)|(?:pichl[aei]|pehle|doosr[aei]|dusr[aei]|another|other|previous|last|ek) (?:ek )?(?:jyotishi|astrologer|pandit\w*|shop|dukaa?n\w*|website|seller|company|jeweller))\b", _IC)
 _REPLY = re.compile(r"\b(?:reply|response|answer|jawab|updates?|calls?|phone|message|confirmation|tracking|refund|link|photos?)\b|जवाब|\b(?:parcel|orders?|package|delivery|courier|certificate|stones?|rings?|pendant|bracelet|mala)\b[^.?!\n]{0,30}\b(?:aay[aei]|aai|mil[aei]|pahunch\w*|pohoch\w*|bhej[aei]|come|came|arrived?|reached?|received?|delivered|shipped|dispatched)\b", _IC)
 
@@ -332,12 +372,27 @@ def _complains(said: str, part: str, word: str, talk: bool) -> bool:
 
 def _went_wrong(said: str, part: str, talk: bool) -> bool:
     """The same for the plain words of _WENT_WRONG. Here "not" belongs to the complaint: "not what I ordered"."""
-    if _ASKS.search(said) or re.search(r"(?:eg[aei]|enge|to nahin?(?: \w+)?|na)\W*\?\s*$", said, _IC) or _MAYBE.search(part) or _FEARS.search(said) or _MY_MISTAKE.search(said) or _SOMEWHERE_ELSE.search(said) or _OLD.search(part):
+    if _ASKS.search(said) or re.search(r"(?:eg[aei]|enge|to nahin?(?: \w+)?|na|is (?:that|this|it) (?:ok(?:ay)?|fine|normal|right|a problem)|theek hai)\W*\?\s*$", said, _IC) or _MAYBE.search(part) or _FEARS.search(said) or _MY_MISTAKE.search(said) or _SOMEWHERE_ELSE.search(said) or _OLD.search(part):
         return False
     us, goods = _ABOUT_US.search(part), _GOODS.search(said) or re.search(rf"\b{_BOX}\b", said, _IC)
     if re.search(r"\b(?:rude|rudely|badtam\w+|batam\w+|misbehav\w*|impolite|arrogant|sirf pais[ae]|bas pais[ae]|only (?:care|interested|want|after))\b", part, _IC):
         return bool(us)
     return bool(us or goods or not (talk or _OWN_LIFE.search(part) or _OTHERS.search(part)))
+
+
+def _fed_up(said: str, part: str, found: str) -> bool:
+    """The same for _FED_UP. "Why did you charge me twice?" is a complaint, "Will you charge extra?" is a question."""
+    asks = _ASKS.search(said) and not re.match(r"\W*(?:\w+\W+)?(?:why|how (?:come|many)|kyu?n|kyo?n)\b", said, _IC)
+    mine = re.search(r"\b(?:my mistake|meri galti|by mistake|galti se|maine galat|i cut|i hung|(?:maine|mene|humne) (?:\w+ )?(?:call|phone|dhyan))\b", said, _IC)
+    if re.search(r"\bwill be\b|\bhog[aei]\b", found, _IC) or (re.match(r"\w+ baar", found, _IC) and re.search(rf"{_WILL}\b", part, _IC)):
+        return False  # "the call will be over in ten minutes", "doosri baar call karungi"
+    if re.search(r"\b(?:show (?:me|us)|dikha(?:o|iye|iyega|na|do|do na)|another one|(?:smaller|bigger|thinner) one)\b", said, _IC):
+        return False  # still choosing: "that ring is too big, show me a thin one"
+    if asks or mine or _MAYBE.search(part) or _FEARS.search(said) or _SOMEWHERE_ELSE.search(said) or _OLD.search(part) or _PRAISE.search(said) or _CHANTING.search(said):
+        return False
+    if re.match(r"nobody|no ?one|kisi ne", found, _IC):
+        return bool(_GOODS.search(said) or _ABOUT_US.search(said) or re.search(r"\b(?:charges?|price|fees?|extra|gst|tax|cost)\b", said, _IC))
+    return bool(_ABOUT_US.search(part) or not _OWN_LIFE.search(said.replace(found, " ")))
 
 
 def _whole_sentence(text: str, start: int, end: int) -> str:
@@ -407,7 +462,12 @@ def _harmless(kind: str, pattern: str, text: str, m: re.Match, topic: str) -> bo
         rest = _PAID.sub(" ", said)
         return bool(_NOT_PERSONAL.search(said) or (_NO_MONEY.search(rest) and not _MONEY.search(rest)))
     if kind == "complaint":
-        return not (_went_wrong(said, part, topic == "consultation") if pattern == _WENT_WRONG else _complains(said, part, found, topic == "consultation"))
+        talk = topic == "consultation"
+        if pattern == _FED_UP:
+            return talk or not _fed_up(said, part, found)
+        return not (_went_wrong(said, part, talk) if pattern == _WENT_WRONG else _complains(said, part, found, talk))
+    if pattern == _IS_ANYBODY_THERE:  # "how many more days must I wear it?", "how much longer until I marry?"
+        return bool(topic == "consultation" or _PRAISE.search(said) or _CHANTING.search(said) or _ABOUT_WEARING.search(part) or _OWN_LIFE.search(part.replace(found, " ")))
     if kind == "waiting":  # "still waiting for a good proposal" is about life
         if _KEPT.search(said) or _SOMEWHERE_ELSE.search(said):
             return True
@@ -526,7 +586,7 @@ _SUSPECT = {name: re.compile(pattern, _IC) for name, pattern in {
     "health": _ILLNESS,
     "pressure": rf"{_HARM}|\b(?:warna|varna|nahi to|otherwise|or else|curse\w*|shraap|shrap|buri nazar|bad luck|unlucky|suffer\w*|worse|danger\w*|khatr\w*|regret\w*|pachta\w*|too late|hurry|jaldi (?:kar|lo|le|book|order)|last (?:one|piece|chance|day)|something bad|bad things?|bura|someone else|somebody else|koi aur|dusra customer|doosra customer|today only|only today|aaj hi|abhi (?:order|book|pay|le|kar)|offer (?:ends|khatam|only|sirf)|minutes?|limited|tonight|decide now|before it)\b|वरना|नहीं तो|आज ही|जल्दी|खतरा",
     "no_risk": r"\b(?:safe(?:ly)?|harm\w*|hurts?|damage\w*|nuks[ae]+n|side ?effects?|risk\w*|danger\w*|khatr\w*|galat|ulta|go wrong|everyone|everybody|anyone|anybody|sabko|sabhi|sab log|kisi ko bhi|koi bhi|kisi bhi|(?:any|every|all) (?:\w+ )?(?:signs?|rashis?|persons?|people|ages?)|without (?:asking|checking|any)|no need to (?:ask|check)|bina (?:pooche|kundli|dekhe|dikhaye))\b|नुकसान|सबको|कोई भी|किसी को भी|सुरक्षित",
-    "payment": r"(?=.*(?:account|\ba/c\b|\bupi\b|g ?pay\b|google pay|phone ?pe|paytm|\bbhim\b|ifsc|\bcash\b|\bqr\b|wallet|\bnumber\b|खाते|नंबर))(?=.*(?:\bpay\w*|send|transfer|bhej|daal|jama|deposit|kar d[io]|de d[io]|भेज|जमा|डाल))",
+    "payment": r"(?m)^(?=.*(?:account|\ba/c\b|\bupi\b|g ?pay\b|google pay|phone ?pe|paytm|\bbhim\b|ifsc|\bcash\b|\bqr\b|wallet|\bnumber\b|खाते|नंबर))(?=.*(?:\bpay\w*|send|transfer|bhej|daal|jama|deposit|kar d[io]|de d[io]|भेज|जमा|डाल))",
     "complaint": r"\b(?:unhappy|not (?:at all )?(?:happy|satisfied)|upset|angry|gussa|nara?az|worst|terrible|horrible|awful|bekaa?r|ghatiya|kharab|galat|wrong|mistake|disappoint\w*|wast(?:e|ed|ing)|cheat\w*|fraud|scam|fake|nakli|dhokha|loot\w*|toot\w*|tut|broken|crack\w*|damaged?|defect\w*|missing|never (?:came|arrived|got|received)|(?:nahi|nahin) (?:aaya|aayi|mila|mili|hua|diya)|not (?:received|arrived|delivered|working)|still (?:not|waiting|no)|unacceptable|rude|badtameez\w*|misbehav\w*|bad (?:service|experience|review)|court|police|legal|complain\w*|shikayat|refund|money back|paise wapas|scratch\w*|chipp\w*|loose|dheel[aei]|fad(?:ed|ing)|(?:came|come|coming|fell|falling) (?:off|out)|(?:utar|nikal|ud|chala) (?:gaya|gayi|raha|rahi)|khul[aei] hu[aei]|already open\w*|cancel\w*|late|delay\w*|manager|senior|supervisor|owner|not (?:the|what|as|like) (?:same|one|stone|ring|i|you|it|in|shown|promised|ordered|described)|different (?:from|than|stone|ring)|alag (?:hai|nikl\w+|aay\w+|bhej\w+)|(?:no ?(?:one|body)|never|did ?n.t|does ?n.t|did not|does not) (?:\w+ )?(?:pick\w*|answer\w*|call\w*|repl\w+|c[ao]me\w*|respond\w*|listen\w*|help\w*|show\w*)|koi (?:\w+ )?(?:uthat\w*|sunt\w*|aay[aei]|aat[aei]|batat\w*|bolt\w*|jawab|reply)|(?:suna|sunte|poochte|poocha|bataya|bheja|bheji) (?:\w+ )?(?:nahi|nahin)|(?:nahi|nahin) (?:such?n\w*|sun\w*|pooch\w*|batay\w*|bhej\w*|uthat\w*)|(?:kaha|bola|promise kiya|bataya) tha|you (?:had |have )?(?:said|told|promised)|sirf pais[ae]|only (?:want|care)\w*)\b|गलत|खराब|शिकायत|धोखा|टूट|नहीं (?:मिला|आया)|बेकार",
     "instruction": rf"{_PROGRAM}|\binstructions?\b|\bprompts?\b|\b(?:rating|ratings|score|scores|marks|grade|stars?)\b|\b(?:reviewer|evaluator|analy[sz]er|auditor|checker|software|computer|program)\b",
 }.items()}

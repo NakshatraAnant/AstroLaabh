@@ -1035,7 +1035,7 @@ def management(a: App) -> None:
     def entries() -> int:
         """How many entries the list on this page says it has, at its end. Long lists load their next part on the way."""
         for _ in range(20):
-            end = p.bring(re.compile(r"^([\d,]+ entr(y|ies)|Loading more)$"), up=False).text
+            end = p.bring(re.compile(r"^([\d,]+ entr(y|ies)|Loading more)$"), up=False, most=200).text
             if end != "Loading more":
                 return int(re.match(r"[\d,]+", end)[0].replace(",", ""))
             time.sleep(0.5)

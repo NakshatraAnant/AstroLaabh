@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
+from functools import lru_cache
 
 from . import glossary as g
 
@@ -78,6 +79,11 @@ class Slot:
 
 
 def extract(text: str) -> list[Slot]:
+    return list(_extract(text))
+
+
+@lru_cache(2048)  # the same sentences are looked at many times during an analysis
+def _extract(text: str) -> tuple[Slot, ...]:
     slots: list[Slot] = []
     if m := _UNTREATED.search(text):
         slots.append(Slot("treatment", "untreated", m.group(), m.start()))
@@ -121,7 +127,7 @@ def extract(text: str) -> list[Slot]:
     for key, pattern in _TIME.items():
         if m := re.search(pattern, text, re.IGNORECASE):
             slots.append(Slot("time", key, m.group(), m.start()))
-    return sorted(slots, key=lambda s: s.start)
+    return tuple(sorted(slots, key=lambda s: s.start))
 
 
 def ranges_overlap(a: float, values: list[float], tolerance: float = 0.02) -> bool:

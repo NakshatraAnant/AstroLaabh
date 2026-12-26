@@ -52,7 +52,7 @@ Speakers are only numbered. A suggestion of who belongs to AstroLaabh comes from
 
 ### 4. Understanding
 
-The language model reads the conversation once. Then it gets many short questions, and each starts again from that same point. Answers cannot influence each other, and the order does not matter.
+The language model reads the conversation once. Then it gets many short questions, and each starts again from that same point. Answers cannot influence each other, and the order does not matter. When the same question goes to every message, its explanation is read only once too, which makes it about three times faster.
 
 - **Choices**, such as “answered, partly or unanswered”: only the first word is read, together with the probability the model gave to each option. That probability becomes the certainty shown in the report. A verdict needs a minimum certainty. Below it, the result is the cautious one, for example “partly” instead of “yes”.
 - **Short lists**, such as the customer's needs: a grammar forces the form “message numbers, text” while the model writes. An entry is kept only if the numbers exist and every figure and gemstone in it also appears in those messages.
@@ -95,11 +95,14 @@ flowchart TD
 
 ### 7. Risky wording
 
-Rules find typical promises, pressure, health promises, claims that nothing can go wrong, payment requests to personal accounts, complaints and instructions meant for an AI. They are exact but narrow: they seldom flag something harmless, and they miss most of what is said in unusual words. The language model therefore reads for the same things, in three steps:
+Rules find typical promises, pressure, health promises, claims that nothing can go wrong, payment requests to personal accounts, complaints, reminders and instructions meant for an AI. They seldom flag something harmless, but they only know the expressions on their lists. People also promise, scare and complain in other words, so the language model looks at every message on its own as well:
 
-1. Messages with related words are collected. For promises, pressure and worries, the model is also asked once whether the conversation contains something of the kind, and where. A message in which a customer voices a problem is looked at as a possible complaint too, except in a consultation, where the problems are the customer's own life.
-2. It is then asked about each of these messages alone, at most three per topic.
-3. A flag appears only above a certainty that was set for each topic and model size, from the model's answers about 595 messages. Messages without related words need more certainty. Health needs less, because overlooking “you can stop the insulin” is worse than looking at a harmless sentence.
+- **Messages of the team.** The general question is whether the message could mislead or frighten the customer. One that looks suspicious to the model, or contains a related word, gets a question for each kind of risk: promise, pressure, health, “can never do harm”.
+- **Messages of the customer.** The question is whether this is a complaint about the company or a reminder to it. If that is possible, the model chooses what the message says from five meanings, twice, in a different order. The average decides. The 2B model gets only the choice, because it says yes to nearly everything. In a consultation these questions are left out: the problems there are the customer's own life.
+
+A flag appears only above a certainty that was set for each topic and model size, from the model's answers about some 600 messages. Health needs less certainty, because overlooking “you can stop the insulin” is worse than looking at a harmless sentence. Next to a real promise the model also sees one in harmless messages. So a message without related words counts only when nothing of the kind is known yet, or when the model is almost certain.
+
+These questions were first asked about the whole conversation at once. Then rules and model together overlooked 18 of 22 complaints in unusual words.
 
 Harmless neighbours, such as “I hope it helps you”, are part of the test set, so that a change which causes false alarms is noticed. How much the rules and the model find of everyday sentences they had never seen is measured on its own ([TESTING_REPORT.md](TESTING_REPORT.md#everyday-sentences)).
 

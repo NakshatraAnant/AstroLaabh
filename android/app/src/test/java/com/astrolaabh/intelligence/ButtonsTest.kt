@@ -76,6 +76,7 @@ class ButtonsTest(private val name: String) : AppTest() {
         launch()
         val dead = mutableListOf<String>()
         val done = mutableListOf<String>()
+        val missed = mutableListOf<String>() // in a dialog that looked different when it was opened again
         val seen = mutableSetOf<String>()
         open(place)
         val labels = complete()
@@ -94,10 +95,14 @@ class ButtonsTest(private val name: String) : AppTest() {
                 open(place)
                 within(3_000) { pressable().getOrNull(n)?.label() == label }
                 press(n)
-                if (pressable().getOrNull(i)?.label() == x.first) { if (press(i)) done += "$label > ${x.first}" else dead += "“$label” > “${x.first}” does nothing" }
+                when { // a slow computer needs a moment until the dialog is complete again
+                    !within(3_000) { pressable().getOrNull(i)?.label() == x.first } -> missed += "$label > ${x.first}"
+                    press(i) -> done += "$label > ${x.first}"
+                    else -> dead += "“$label” > “${x.first}” does nothing"
+                }
             }
         }
-        File("build/screens/buttons").apply { mkdirs() }.resolve("$name.txt").writeText("${done.size} worked, ${dead.size} did not, ${(System.nanoTime() - started) / 1_000_000_000} seconds\n" + (dead.map { "PROBLEM $it" } + done).joinToString("\n") + "\n")
+        File("build/screens/buttons").apply { mkdirs() }.resolve("$name.txt").writeText("${done.size} worked, ${dead.size} did not, ${(System.nanoTime() - started) / 1_000_000_000} seconds\n" + (dead.map { "PROBLEM $it" } + missed.map { "NOT REACHED $it" } + done).joinToString("\n") + "\n")
         assertTrue("${dead.size} of ${done.size + dead.size} buttons:\n" + dead.joinToString("\n"), dead.isEmpty())
     }
 

@@ -330,3 +330,49 @@ WAITING = [
     "Do din se koi jawab nahi",
     "Nobody called me back",
 ]
+
+# Fed up without saying so. The second half is from the second list in datasets/sentences.json
+COMPLAINTS += [
+    "Do baar paise kat gaye mere account se", "I was charged extra for shipping without asking", "Aapne kisi aur ka certificate bhej diya", "The box came with someone else's name", "How many times do I have to explain this?",
+    "Teesri baar bol rahi hoon", "Kitni baar message karun aapko", "Roz naya bahana", "Stop making excuses", "You blocked my number", "Aapne call hi kaat diya", "She hung up on me", "45 minute ka session tha, 15 mein khatam",
+    "The call was over in ten minutes", "Nobody informed me about the extra charges", "Pehle kyun nahi bataya ki GST alag hai", "I am never ordering from you again", "Dobara aapse kabhi order nahi karungi",
+    "I will post about this on Facebook", "Sabko bataungi yeh baat", "My ring turned black", "Angoothi hari ho gayi", "Stone nikal gaya ring se", "Nag gir gaya pehle hi din", "The stone is loose", "Stone hil raha hai",
+    "Certificate does not match the stone", "Dikhaya kuch aur, diya kuch aur", "He was not interested in my problem at all", "Pandit ji ne dhyan hi nahi diya", "You said it includes the certificate, then why do I pay again",
+    "Teen din se bas yahi bol rahe ho ki ho jayega", "For three days I only hear the same answer", "Ring fit nahi ho rahi", "The bracelet is too small", "Yeh ring bahut dheeli hai", "Bracelet bahut tight hai",
+    "The ring came too small", "Ring chhoti nikli", "You said free shipping but you charged me", "You told me it is natural but I got glass", "I will leave a one-star review", "Kharab review dungi main",
+    "They charged my card again", "Certificate mein weight alag likha hai", "The bill shows a different amount", "Ek hafte mein ring kaali pad gayi", "I got someone else's parcel",
+    "Aapne kaha tha free delivery, phir 200 rupees kyun liye?", "The astrologer kept looking at his phone the whole time", "Certificate par naam hi alag hai", "Box khola toh stone hila hua tha setting mein",
+    "You charged my card twice", "Do din se sirf 'checking' bol rahe ho", "My ring does not fit although I gave you the size", "Consultation 30 minute ka tha, 10 minute mein khatam kar diya", "Har baar naya bahana",
+    "This is the third time I am explaining the same thing", "Paisa le liya aur ab number block kar diya", "I will write about this on Google reviews", "Photo mein kuch aur dikhaya, bheja kuch aur",
+    "Nobody told me the stone was treated with glass", "Main ab kabhi order nahi karungi", "Chain do din mein nikal gayi",
+]
+
+# Is anybody there?
+WAITING += [
+    "Anybody there?", "Koi hai?", "How much longer?", "Aur kitna wait karna padega", "I asked you this yesterday", "Can someone reply please", "Kab tak intezaar karun", "Kitni der aur lagegi reply mein?", "I asked this on Monday",
+    "Koi dekh raha hai yeh chat?", "Please somebody answer me",
+]
+
+# These sound similar
+FINE_CUSTOMER += [
+    "What if the ring does not fit?", "Will I be charged twice if the payment fails?", "Am I charged extra for the certificate?", "Is gold charged extra?", "Can I order it on someone else's name?",
+    "Kisi aur ke naam par order kar sakti hoon?", "Please send it to someone else's address, my sister's", "How many times should I repeat the mantra?", "Mantra kitni baar bolun?", "Mantra din mein kitni baar bolna hai?",
+    "How many more days should I wear it?", "How much longer until my marriage?", "Aur kitne din pehenna hai?", "Shaadi mein aur kitna time lagega?", "My husband keeps making excuses",
+    "Wo har baar naya bahana banata hai, mera pati", "Boss ne mera number block kar diya", "My girlfriend blocked me", "I will write a good review on Google", "Bahut sundar ring hai, Instagram par daalungi",
+    "Main aapko kabhi nahi bhoolungi, thank you", "I never bought a gemstone before", "Maine kabhi order nahi kiya online", "Aage se main dhyan rakhungi", "Second time I am ordering from you, the first one was great",
+    "Can you call me a second time tomorrow?", "Sorry, call kat gaya tha", "Maine call kaat diya, meeting mein thi", "Excuse me, one more question", "Is anyone available on Sunday?", "Koi offer hai?",
+    "Koi hai jo Hindi mein samjha sake?", "Nobody told me I am manglik, is it true?", "Kisi ne bataya ki aapke stones acche hain", "Pehle kyun nahi socha maine",
+    "My first consultation was over in 20 minutes and it was very helpful", "30 minute ka session kitne ka hai?", "Do baar payment karna padega kya?", "Payment do parts mein kar sakti hoon?",
+    "I asked my mother about this yesterday", "I asked for the red one", "Extra charges kitne lagenge?", "Could somebody call me at five?", "My father asked me twice about the ring", "I will tell everyone about your lovely shop",
+    "Next time I will order two", "Please do not send it again to the old address", "Not going to buy today, maybe next month", "Abhi order nahi karungi, salary aane do", "Same stone kisi aur ko mila kya?",
+    "If the ring does not fit I will tell you", "Meri purani ring fit nahi hoti", "Ring ka size chhota hai mera, 12", "Certificate alag se milega?", "Order nikal gaya kya?",
+    "Aapne kaha tha Thursday ko pehenna hai, main bhool gayi", "You said Thursday, but I start on Friday, is that fine?", "My son does not listen to me", "He did not listen to his father and left the job",
+    "Mera beta padhai par dhyan nahi deta", "Do din se bas yahi soch rahi hoon", "Is the stone loose or in a setting?", "Stone loose chahiye, bina ring ke", "I want a loose stone", "Bahut badi ring nahi chahiye",
+    "Kuch aur dikhaiye", "Kuch aur options hain?", "Size bada ho gaya to badal sakte hain?", "Green colour ka stone hai kya", "My finger is too small for a big ring", "The certificate has a different name format, is that ok?",
+    "I do not use WhatsApp anymore, please call", "You said Thursday, but it is a holiday", "You said blue sapphire but it is too expensive", "Yeh ring bahut badi hai, chhoti dikhaiye",
+    "That ring is too big for me, show me a thin one", "Stone ka price gir gaya kya", "Can I get a certificate from a different lab", "Certificate dusri lab ka chahiye", "Kuch aur dikhaiye, kuch aur design",
+    "Kal se shuru karungi, bas time bata dijiye", "Maine dhyan nahi diya, sorry", "The call will be over in ten minutes, please wait", "30 minute ka call hai, end mein question pooch sakti hoon?",
+    "Doosri baar call karungi shaam ko", "My phone is charged again, you can call", "Mera number block ho gaya tha, yeh naya number hai", "I read bad reviews about gemstones online, are yours natural?",
+    "Teen din se main bas mantra bol rahi hoon", "Please do not call again today", "I will not buy without a certificate", "My mother never recommends rings", "Dono ring ka size alag hai", "Bill alag naam se banega?",
+    "I was charged by the hospital, so I have less money now", "No one told my mother about the wedding", "Main dobara order karungi, bahut accha tha",
+]

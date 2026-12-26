@@ -24,7 +24,7 @@ from ..core.db import session_scope
 from ..core.security import now
 from ..domain import rubrics, scoring
 from . import consultation, llm, prompts, speakers, verification
-from .extraction import Extraction, ExtractionError
+from .extraction import Extraction, ExtractionError, divide_long
 from .prompts import Line
 
 log = logging.getLogger("astro.pipeline")
@@ -56,6 +56,7 @@ def known_staff(s: Session, demo: bool = False) -> dict[str, str]:
 
 def save_extraction(s: Session, conversation: m.Conversation, found: Extraction, media: list[m.Media]) -> None:
     """Replaces the extracted messages. The uploaded file itself is never changed."""
+    divide_long(found, get_settings().max_messages)
     s.execute(delete(m.Utterance).where(m.Utterance.conversation_id == conversation.id))
     guesses = speakers.suggest(found.items, known_staff(s, conversation.is_demo))
     placed = any(i.role in ("team", "customer") for i in found.items)

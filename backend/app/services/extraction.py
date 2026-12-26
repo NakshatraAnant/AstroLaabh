@@ -2,11 +2,16 @@
 from __future__ import annotations
 
 import io
+import re
 import zipfile
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 
+from ..domain.wording import many
+
 MAX_UNZIPPED = 60 * 1024 * 1024
+LONGEST = 3000  # characters in one message
+MOST_TEXT = 400_000  # characters in one conversation
 
 
 class ExtractionError(Exception):
@@ -44,6 +49,31 @@ class Extraction:
 
     def note(self, code: str, message: str, severity: str = "info") -> None:
         self.quality.setdefault("notes", []).append({"code": code, "message": message, "severity": severity})
+
+
+def divide_long(found: Extraction, most: int) -> None:
+    """Divides a message as long as a letter, or a transcript without paragraphs, so that each part can be read, quoted and
+    answered on its own. Refuses what no computer would finish in a reasonable time."""
+    size = sum(len(i.text) for i in found.items)
+    if size > MOST_TEXT:
+        raise ExtractionError("too_much_text", f"This conversation has {size:,} characters; the limit is {MOST_TEXT:,}. Upload a shorter period or split the file.")
+    long = sum(len(i.text) > LONGEST for i in found.items)
+    if not long:
+        return
+    found.items = [replace(i, text=part, flags=list(i.flags), meta=dict(i.meta)) for i in found.items for part in _parts(i.text)]
+    if len(found.items) > most:
+        raise ExtractionError("too_many_messages", f"This conversation has {len(found.items)} messages after its longest ones were divided; the limit is {most}. Split the file.")
+    found.note("long_messages_divided", f"{many(long, 'very long message was', 'very long messages were')} divided into parts of up to {LONGEST:,} characters. Nothing was left out.")
+
+
+def _parts(text: str) -> list[str]:
+    parts = []
+    while len(text) > LONGEST:
+        ends = (max((m.end() for m in re.finditer(sign, text[:LONGEST])), default=0) for sign in (r"\n", r"[.!?।]\s", r"\s"))
+        cut = next((end for end in ends if end > LONGEST // 2), LONGEST)
+        parts.append(text[:cut].strip())
+        text = text[cut:].strip()
+    return [*parts, text] if text or not parts else parts
 
 
 def check_office_file(data: bytes) -> None:

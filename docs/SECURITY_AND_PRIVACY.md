@@ -13,7 +13,7 @@ The platform handles private conversations, voices and birth details. This docum
 | Encrypted files | AES-256-GCM. Changed, swapped or shortened files are detected when they are read. | Built, tested |
 | Secrets | Only on the server, in a settings file or environment variables. The app contains no keys. Logs and answers never show them. | Built |
 | Request limits | Per person and per address, stricter for sign-in and uploads | Built, tested |
-| Checks on uploads | Size limits, real file type read from the content, limits for unpacked archives and image dimensions, safe file names | Built, tested |
+| Checks on uploads | Size limits, real file type read from the content, limits for unpacked archives, image dimensions and the length of a conversation, safe file names | Built, tested |
 | Virus scanning | Every upload passes a ClamAV server when `ASTRO_CLAMAV_HOST` is set. If it cannot be reached, uploads are refused. | Built, tested with a simulated scanner, not switched on by default |
 | Audit history | Each entry holds the hash of the one before. PostgreSQL refuses changes. Can be checked in the app. | Built, tested |
 | Access log | Who called what and when, with ids only. No message text, search words or tokens. | Built |

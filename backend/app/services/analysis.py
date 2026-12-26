@@ -25,6 +25,7 @@ from .verification import ClaimDraft, ClaimResult, Fact, KnowledgeBase
 log = logging.getLogger("astro.analysis")
 Progress = Callable[[int, str], None]
 WINDOW_TOKENS = 5200
+PATIENCE = 600  # so many more, to wait for the customer to speak
 NEAREST = 6  # references looked at for one statement
 ANSWERED_FROM, UNANSWERED_BELOW = 0.60, 0.50  # average of both wordings, where a partial answer counts half
 MOST_PARTS = 4  # a message with more open questions than this is judged as a whole
@@ -151,15 +152,22 @@ def analyse(lines: list[Line], kind: str, rubric: dict, base: KnowledgeBase, *, 
 # ---------------------------------------------------------------- input handling
 
 def _windows(lines: list[Line]) -> list[list[Line]]:
-    """Splits very long conversations at speaker changes, repeating a few lines so context carries over."""
+    """Splits very long conversations where the customer speaks, repeating a few lines so context carries over. In a long speech
+    of one person that place never comes, so then it splits between two messages."""
     if sum(len(l.text) for l in lines) < WINDOW_TOKENS:  # a token is never shorter than one character
         return [lines]
     out, current, size = [], [], 0
     for line in lines:
         cost = count_tokens(line.text) + 8
-        if current and size + cost > WINDOW_TOKENS and line.role == "customer":
+        if current and size + cost > WINDOW_TOKENS + (0 if line.role == "customer" else PATIENCE):
             out.append(current)
-            current = current[-4:]
+            again, size = [], 0
+            for before in reversed(current[-4:]):
+                size += count_tokens(before.text) + 8
+                if size > WINDOW_TOKENS // 4:
+                    break
+                again.insert(0, before)
+            current = again
             size = sum(count_tokens(l.text) + 8 for l in current)
         current.append(line)
         size += cost

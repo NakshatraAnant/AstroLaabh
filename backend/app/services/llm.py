@@ -170,7 +170,8 @@ class Chat:
     """Many short questions about one conversation.
 
     The conversation is read once. Each question then starts again from that point, so answers do not influence
-    each other and the order of questions does not matter.
+    each other and the order of questions does not matter. The same holds for an explanation that several questions
+    in a row share.
     """
 
     def __init__(self, system: str, opening: str, model_file: str | None = None):
@@ -183,7 +184,7 @@ class Chat:
         if not self._read and not get_settings().llm_url:
             self._send(base, {"max_tokens": 1})  # leaves a reusable checkpoint right after the conversation
             self._read = True
-        messages = [*base, {"role": "assistant", "content": READY}, {"role": "user", "content": task.prompt}]
+        messages = base + [turn for text in (task.intro, task.prompt) if text for turn in ({"role": "assistant", "content": READY}, {"role": "user", "content": text})]
         last: LlmError | None = None
         for attempt in range(3):
             try:

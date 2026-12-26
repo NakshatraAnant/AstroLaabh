@@ -18,6 +18,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 | “Today” and “Yesterday” | Are not turned into dates |
 | Photos of a screen, unusual themes, stylised fonts | Not tested. Drawn screenshots with light, dark and WhatsApp's usual colours were |
 | Voice notes, pictures and documents inside a chat | Are listed as media. Their content is not analysed. A voice note can be uploaded as a recording |
+| Length | 1,500 messages and 400,000 characters per conversation. One message of more than 3,000 characters is divided into parts, and a note says so |
 | Emojis | Are not read from screenshots. The message is marked “Emoji not read”, so that a person can add it. Exports keep them |
 
 ## Recordings

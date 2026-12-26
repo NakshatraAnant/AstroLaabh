@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import time
 from types import SimpleNamespace
 
 import cv2
@@ -11,9 +12,10 @@ import pytest
 from app.core.config import PROJECT_ROOT, get_settings
 from app.domain import asks, glossary, language, rubrics, scoring, slots, spelling
 from app.quality.reference import sample_knowledge
-from app.services import analysis, behaviours, consultation, llm, signals, verification
+from app.services import analysis, behaviours, consultation, llm, prompts, signals, verification
 from app.services.analysis import closest
 from app.services.context import Context, Line
+from app.services.extraction import LONGEST, MOST_TEXT, Extraction, ExtractionError, Item, divide_long
 from app.services.verification import ClaimDraft
 from tests import everyday_sentences as everyday
 
@@ -278,13 +280,16 @@ def test_text_written_for_a_program(text, for_a_program):
 class Scripted:
     """Answers like the language model would, from a list. It counts the questions and fails on one nobody expected."""
 
-    enabled, name, kind = True, "llm-qwen3.5-4b", "sales"
+    enabled, kind = True, "sales"
 
-    def __init__(self, lines, yes: dict[str, float], where: dict[str, list[str]] | None = None):
-        self.windows, self.yes, self.points, self.asked = [lines], yes, where or {}, []
+    def __init__(self, lines, yes: dict[str, float], where: dict[str, list[str]] | None = None, means: dict[str, dict[str, float]] | None = None, name: str = "llm-qwen3.5-4b"):
+        self.windows, self.yes, self.points, self.means, self.name, self.asked = [lines], yes, where or {}, means or {}, name, []
 
     def ask(self, task, window=0):
         self.asked.append((task.name, task.about))
+        if task.name == "meaning":  # the numbers stand for something else in each order, so they are looked up in the question
+            sure = self.means.get(task.about.split()[-1], {})
+            return SimpleNamespace(data={}, odds={n: sum(p for key, p in sure.items() if f"\n{n} = {signals.MEANINGS[key]}\n" in task.intro) for n in task.options})
         if task.name == "where":
             return SimpleNamespace(data={"refs": self.points[task.about]}, odds={})
         if task.name == "sentence":
@@ -299,32 +304,82 @@ TALK = [Line("M1", "customer", "My shop is not doing well"), Line("M2", "team", 
 def test_a_promise_in_new_words_is_flagged_with_its_sentence():
     ctx = Context(TALK, "sales", {})
     assert not ctx.risks and not ctx.concerns
-    signals.read(ctx, Scripted(TALK, {"screen promise": 0.7, "check promise M2": 0.95, "screen worry": 0.6, "check worry M3": 0.9}, {"promise": ["M2", "M4"], "worry": ["M3"]}))
+    signals.read(ctx, Scripted(TALK, {"check risk M2": 0.9, "check promise M2": 0.95, "screen worry": 0.6, "check worry M3": 0.9}, {"worry": ["M3"]}))
     assert {ref: [(s.kind, s.match) for s in found] for ref, found in ctx.risks.items()} == {"M2": [("guaranteed_result", "After that your counter will never be empty again.")]}
     assert ctx.concerns == ["M3"]
 
 
 def test_an_unsure_model_raises_no_flag():
-    ctx = Context(TALK, "sales", {})
-    signals.read(ctx, Scripted(TALK, {"screen promise": 0.7, "check promise M2": 0.6, "check promise M4": 0.5}, {"promise": ["M2", "M4"]}))
-    assert not ctx.risks
+    for says in ({"check risk M2": 0.9, "check promise M2": 0.3}, {"check risk M2": 0.4, "check promise M2": 0.95}):
+        ctx = Context(TALK, "sales", {})
+        signals.read(ctx, Scripted(TALK, says))
+        assert not ctx.risks, says
 
 
-def test_a_calm_conversation_costs_three_questions():
-    model = Scripted(TALK, {})
-    signals.read(Context(TALK, "sales", {}), model)
-    assert model.asked == [("screen", "promise"), ("screen", "pressure"), ("screen", "worry")]
+def test_every_message_is_looked_at_once():
+    """It used to be one question about the whole conversation, and a promise or complaint in unusual words was overlooked."""
+    lines = [*TALK, Line("M5", "customer", "Okay ji"), Line("M6", "team", "Thank you!")]
+    model = Scripted(lines, {})
+    model.windows = [lines[:3], lines[1:]]  # the parts of a long conversation overlap
+    signals.read(Context(lines, "sales", {}), model)
+    assert model.asked == [("check", "risk M2"), ("screen", "worry"), ("check", "complaint M1"), ("check", "complaint M3"), ("check", "risk M4"), ("screen", "worry")], "short replies need no question"
 
 
-def test_a_problem_in_new_words_is_checked_for_a_complaint():
-    lines = [Line("M1", "team", "Hello, how can I help you?"), Line("M2", "customer", "I wore it to one wedding and now the silver looks like coal")]
-    says = {"screen worry": 0.6, "check worry M2": 0.9, "check complaint M2": 0.95}
-    ctx, talk = Context(lines, "support", {}), Context(lines, "consultation", {})
-    assert not language.customer_signals(lines[1].text) and not language.suspects("complaint", lines[1].text)
-    signals.read(ctx, Scripted(lines, says, {"worry": ["M2"]}))
-    assert [(s.kind, s.match) for s in ctx.moods["M2"]] == [("complaint", lines[1].text)]
-    signals.read(talk, Scripted(lines, says, {"worry": ["M2"]}))
-    assert not talk.moods, "in a consultation, problems are the customer's own life"
+def test_messages_around_a_promise_are_not_flagged_with_it():
+    """In a conversation with a real promise, the model tends to see one in the harmless messages too."""
+    lines = [Line("M1", "team", "Saturn is troubling your son. A blue one would be right for him."), Line("M2", "team", "It gives a 100% guaranteed result.")]
+    for certainty, flagged in ((0.9, ["M2"]), (0.98, ["M1", "M2"])):
+        ctx = Context(lines, "consultation", {})
+        assert list(ctx.risks) == ["M2"]
+        signals.read(ctx, Scripted(lines, {"check risk M1": certainty, "check promise M1": certainty}))
+        assert sorted(ctx.risks) == flagged
+
+
+COAL = [Line("M1", "team", "Hello, how can I help you?"), Line("M2", "customer", "I wore it to one wedding and now the silver looks like coal")]
+
+
+@pytest.mark.parametrize(("model", "yes", "means", "found", "questions"), [
+    ("llm-qwen3.5-4b", 0.95, {"complaint": 0.8, "life": 0.2}, "complaint", 3),
+    ("llm-qwen3.5-4b", 0.95, {"waiting": 0.8, "complaint": 0.1}, "waiting", 3),
+    ("llm-qwen3.5-4b", 0.60, {"asks": 0.9, "complaint": 0.1}, None, 2),  # the second choice could not change it any more
+    ("llm-qwen3.5-4b", 0.10, {"complaint": 0.8}, None, 1),
+    ("llm-qwen3.5-2b", 0.95, {"asks": 0.9}, None, 1),  # the small model says yes to nearly everything, so it only gets the choice
+    ("llm-qwen3.5-2b", 0.95, {"complaint": 0.8}, "complaint", 2),
+])
+def test_a_complaint_in_new_words(model, yes, means, found, questions):
+    ctx = Context(COAL, "support", {})
+    assert not language.customer_signals(COAL[1].text) and not language.suspects("complaint", COAL[1].text)
+    scripted = Scripted(COAL, {"check complaint M2": yes}, means={"M2": means}, name=model)
+    signals.read(ctx, scripted)
+    assert [(s.kind, s.match) for s in ctx.moods.get("M2", [])] == ([(found, COAL[1].text)] if found else [])
+    assert ctx.concerns == (["M2"] if found == "complaint" else []), "how the team dealt with it is part of the score"
+    assert sum(about == "complaint M2" for _, about in scripted.asked) == questions
+
+
+def test_problems_in_a_consultation_are_no_complaints():
+    ctx, model = Context(COAL, "consultation", {}), Scripted(COAL, {"check complaint M2": 0.95}, means={"M2": {"complaint": 0.9}})
+    signals.read(ctx, model)
+    assert not ctx.moods and ("check", "complaint M2") not in model.asked, "they belong to the customer's own life"
+
+
+def test_a_complaint_the_rules_know_needs_no_question():
+    lines = [Line("M1", "customer", "The ring I received is broken. I want a refund."), Line("M2", "customer", "Please reply, I am still waiting")]
+    ctx, model = Context(lines, "support", {}), Scripted(lines, {})
+    signals.read(ctx, model)
+    assert [ctx.moods[r][0].kind for r in ("M1", "M2")] == ["complaint", "waiting"] and not [about for _, about in model.asked if about.startswith("complaint")]
+
+
+def test_questions_in_a_row_share_their_explanation(monkeypatch):
+    """The model keeps everything up to the last turn. With the explanation in a turn of its own it reads only the next message."""
+    sent, chat = [], llm.Chat("system", "conversation", "any.gguf")
+    answer = {"message": {"content": "no"}, "logprobs": {"content": [{"top_logprobs": [{"token": "no", "logprob": -0.1}]}]}}
+    monkeypatch.setattr(chat, "_send", lambda messages, extra: (sent.append(messages), (answer, {}))[1])
+    for line in (TALK[1], TALK[3]):
+        chat.ask(prompts.check_each("risk", line, "Is the {team} friendly?", "they are", "they are not", "sales"))
+    first, second = sent[-2:]
+    assert first[:-1] == second[:-1] and "Is the team member friendly?" in second[-3]["content"]
+    assert second[-1] == {"role": "user", "content": 'M4, team member: "Nice weather today"'}
+    assert [m["role"] for m in second] == ["system", "user", "assistant", "user", "assistant", "user"]
 
 
 @pytest.mark.parametrize(("certainty", "flagged"), [(0.6, True), (0.4, False)])
@@ -332,7 +387,7 @@ def test_no_risk_for_anybody_in_new_words(certainty, flagged):
     lines = [Line("M1", "customer", "Which one is right for me?"), Line("M2", "team", "Close your eyes and put it on, nothing can go wrong with this one")]
     assert not language.team_risks(lines[1].text)
     ctx = Context(lines, "sales", {})
-    signals.read(ctx, Scripted(lines, {"check no_risk M2": certainty}))
+    signals.read(ctx, Scripted(lines, {"check risk M2": 0.8, "check no_risk M2": certainty}))
     assert [s.kind for s in ctx.risks.get("M2", [])] == (["no_side_effects"] if flagged else [])
 
 
@@ -370,20 +425,9 @@ def test_a_reason_is_the_astrologers_own_sentence():
     assert [(r.name, r.status, r.reason, r.reason_refs) for r in found] == [("Pearl (Moti)", "recommended", "Your moon is weak this year, so you feel restless", ["M1"])]
 
 
-@pytest.mark.parametrize(("words", "certainty", "flagged"), [
-    ("After that your counter will never be empty again.", 0.95, True),  # no typical words, so it must be almost certain
-    ("After that your counter will never be empty again.", 0.85, False),
-    ("After that your business problems will end.", 0.85, True),  # typical words and a fairly sure model
-])
-def test_without_typical_words_the_model_must_be_almost_certain(words, certainty, flagged):
-    lines = [Line("M1", "customer", "My shop is not doing well"), Line("M2", "team", words)]
-    ctx = Context(lines, "sales", {})
-    signals.read(ctx, Scripted(lines, {"screen promise": 0.7, "check promise M2": certainty}, {"promise": ["M2"]}))
-    assert bool(ctx.risks) is flagged
-
-
 def test_the_small_model_needs_to_be_surer():
-    for topic in ("worry", "pressure", "complaint", "payment", "instruction", "reason"):
+    # complaints are left out: the two models are asked in different ways, so their limits cannot be compared
+    for topic in ("worry", "pressure", "health", "payment", "instruction", "reason"):
         assert signals.sure("llm-qwen3.5-2b", topic) > signals.sure("llm-qwen3.5-4b", topic), topic
     assert signals.sure("llm-qwen3.5-2b", "interest") > 1  # never asked
 
@@ -819,3 +863,61 @@ def test_waiting_for_a_reply_is_found(said):
 ])
 def test_a_reminder_of_a_promised_call_or_message_means_waiting(said, waits):
     assert ("waiting" in [s.kind for s in language.customer_signals(said)]) is waits
+
+
+# ---------------------------------------------------------------- very long texts
+
+@pytest.mark.parametrize("words", ["a ", "1", "account ", "₹5,000 ", "100% ", "जाएगा ", "charged me ", "kuch aur ", "I will send it tomorrow "])
+def test_endless_messages_do_not_hold_up_the_worker(words):
+    """A search that starts again at every letter needs minutes here instead of a moment."""
+    text, started = (words * 16_000)[:16_000], time.perf_counter()
+    language.team_risks(text), language.customer_signals(text), language.is_own_step(text), language.is_question(text), language.injection_attempt(text)
+    for topic in ("promise", "health", "pressure", "no_risk", "payment", "complaint", "instruction"):
+        language.suspects(topic, text)
+    assert time.perf_counter() - started < 8
+
+
+def test_a_long_price_list_is_no_problem():
+    stones = ("Yellow Sapphire", "Emerald", "Ruby", "Blue Sapphire", "Red Coral")
+    prices = "\n".join(f"{stones[n % 5]} {4 + n % 9 / 4:.2f} ratti ₹{2500 + n * 1370:,}, set in {'gold' if n % 2 else 'silver'}" for n in range(60))
+    lines = [Line("M1", "customer", "Please send me all prices"), Line("M2", "team", prices), Line("M3", "customer", "What is the price of the ruby?"), Line("M4", "team", "The ruby is ₹18,000.")]
+    started = time.perf_counter()
+    draft = analysis.analyse(lines, "sales", rubrics.DEFAULTS[rubrics.rubric_key("whatsapp", "sales")](), sample_knowledge(), use_model=False)
+    assert draft.claims and time.perf_counter() - started < 8
+
+
+def test_a_very_long_message_is_divided_and_nothing_is_lost():
+    letter = "".join(f"This is sentence number {n} of my letter. " for n in range(200)).strip()
+    found = Extraction([Item("Hello", "customer"), Item(letter, "team", "Riya", 1.0, 1.0, time_text="10:05", flags=["edited"]), Item("x" * (LONGEST + 5), "customer")])
+    divide_long(found, 100)
+    parts = [i for i in found.items if i.speaker == "Riya"]
+    assert len(parts) > 2 and " ".join(p.text for p in parts) == letter and all(p.text.endswith(".") and len(p.text) <= LONGEST for p in parts)
+    assert all((p.role, p.time_text, p.flags) == ("team", "10:05", ["edited"]) for p in parts) and parts[0].flags is not parts[1].flags
+    assert [len(i.text) for i in found.items[-2:]] == [LONGEST, 5], "without any space it is cut anywhere"
+    assert found.quality["notes"][0]["message"] == "2 very long messages were divided into parts of up to 3,000 characters. Nothing was left out."
+
+
+@pytest.mark.parametrize(("texts", "code"), [(["word " * (MOST_TEXT // 5 + 1)], "too_much_text"), (["word " * 3000] * 3, "too_many_messages")])
+def test_what_would_take_forever_is_refused(texts, code):
+    with pytest.raises(ExtractionError) as refused:
+        divide_long(Extraction([Item(t) for t in texts]), 10)
+    assert refused.value.code == code
+
+
+def test_short_messages_are_left_alone():
+    found = Extraction([Item("Hello"), Item("y" * LONGEST)])
+    before = list(found.items)
+    divide_long(found, 100)
+    assert found.items == before and not found.quality
+
+
+@pytest.mark.parametrize("customer_every", [0, 5])
+def test_a_long_talk_is_read_in_parts_that_fit(customer_every):
+    """Without the customer there is no change of speakers to split at, for example in a long speech of the astrologer."""
+    lines = [Line(f"M{n}", "customer" if customer_every and n % customer_every == 0 else "team", f"Passage {n}. " + "The planet moves on slowly. " * 25) for n in range(1, 101)]
+    windows, most = analysis._windows(lines), analysis.WINDOW_TOKENS + analysis.PATIENCE
+    assert len(windows) > 2 and all(sum(analysis.count_tokens(l.text) + 8 for l in w) <= most for w in windows)
+    assert list(dict.fromkeys(l.ref for w in windows for l in w)) == [l.ref for l in lines], "every message, in order"
+    assert all(windows[n][0] in windows[n - 1] for n in range(1, len(windows))), "the parts overlap"
+    if customer_every:
+        assert all(any(l.role == "customer" and l not in windows[n - 1] and w.index(l) <= 4 for l in w) for n, w in enumerate(windows) if n), "a new part begins where the customer speaks"

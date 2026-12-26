@@ -84,6 +84,7 @@ _VOWELS = [("aa", "a"), ("ee", "i"), ("ii", "i"), ("oo", "u"), ("uu", "u"), ("ph
 _WORD = re.compile(r"[a-z0-9']+|[\u0900-\u097f]+", re.IGNORECASE)
 
 
+@lru_cache(4096)
 def fold(word: str) -> str:
     """Rough sound of a Roman-script word. Devanagari words are only normalised."""
     word = unicodedata.normalize("NFC", word.lower()).replace("\u2019", "'")
@@ -108,6 +109,11 @@ _NO_NAMES = frozenset(("soon", "gi"))  # written almost like "Sun" and "GII"; "g
 
 def find(kind: str, text: str) -> list[tuple[str, int, int]]:
     """All (canonical key, start, end) mentions. Longer phrases win, so 'white sapphire' is not read as something else."""
+    return list(_find(kind, text))
+
+
+@lru_cache(2048)  # the same sentences are looked at many times during an analysis
+def _find(kind: str, text: str) -> tuple[tuple[str, int, int], ...]:
     words = tokens(text)
     index = _index(kind)
     longest = max(len(k) for k in index)
@@ -125,7 +131,7 @@ def find(kind: str, text: str) -> list[tuple[str, int, int]]:
                 i += n - 1
                 break
         i += 1
-    return hits
+    return tuple(hits)
 
 
 def keys(kind: str, text: str) -> list[str]:

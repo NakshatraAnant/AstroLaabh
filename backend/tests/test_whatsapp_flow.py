@@ -49,6 +49,15 @@ def test_upload_is_read_and_waits_for_a_person(as_, chat):
     assert seen["staff"]["name"] == "Test employee"  # from the uploader's own staff record
 
 
+def test_a_message_as_long_as_a_letter_is_divided(as_, worker):
+    letter = " ".join(f"This is sentence number {n} of my letter." for n in range(200))
+    c = as_("employee").chat(CHAT + f"12/11/26, 10:12 am - Aarav Test: {letter}\n")["conversation"]["id"]
+    assert worker() == ["succeeded"]
+    parts = [x for x in as_("employee").get(f"/conversations/{c}/messages")["items"] if "sentence number" in x["text"]]
+    assert len(parts) == 3 and " ".join(x["text"] for x in parts) == letter and len({x["sent_at"] for x in parts}) == 1
+    assert "1 very long message was divided" in json.dumps(as_("employee").get(f"/conversations/{c}"))
+
+
 def test_analysis_needs_confirmed_speakers(as_, worker):
     c = as_("employee").chat("12/11/26, 10:03 am - One: hello\n12/11/26, 10:04 am - Two: hi\n12/11/26, 10:05 am - Three: ok\n")
     worker()

@@ -16,7 +16,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 
-PROMPT_VERSION = "2026.12.26-9"
+PROMPT_VERSION = "2026.12.26-10"
 READY = "Ready."
 
 
@@ -42,6 +42,7 @@ class Task:
     parse: Callable[[str], dict]
     options: tuple[str, ...] = ()  # set when the answer starts with one of these choices
     about: str = ""  # which message or behaviour this is about
+    intro: str = ""  # an explanation that many questions in a row share: the model reads it once, then only the prompt
 
 
 def names(kind: str) -> tuple[str, str]:
@@ -178,9 +179,9 @@ def mood() -> Task:
 ANSWERED = ("answered", "partly", "unanswered")
 
 
-def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "") -> Task:
+def _pick(name: str, prompt: str, options: tuple[str, ...], about: str = "", intro: str = "") -> Task:
     """One word out of a few. Only the first token is read, with the odds the model gave each word."""
-    return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options, about)
+    return Task(name, prompt, "root ::= " + " | ".join(f'"{o}"' for o in options), 1, lambda raw: {"answer": raw}, options, about, intro)
 
 
 def question(line: Line, asked: str, replies: list[Line], missing: list[str], kind: str) -> tuple[Task, Task]:
@@ -223,16 +224,33 @@ def where(topic: str, ask: str, refs: list[str], kind: str) -> Task:
     return Task("where", prompt, grammar, 20, lambda raw: {"refs": raw.replace(" ", "").split(",")}, (), topic)
 
 
+def _shown(line: Line, kind: str) -> str:
+    team, customer = names(kind)
+    return f'{line.ref}, {({"team": team, "customer": customer}).get(line.role, "unknown speaker")}: "{plain(line.text)[:420]}"'
+
+
+def _yes_no(ask: str, yes: str, no: str, kind: str) -> str:
+    return f"{ask}\nyes = {yes}\nno = {no}\nAnswer with one word: yes or no.".format(team=names(kind)[0])
+
+
 def check_message(topic: str, line: Line, ask: str, yes: str, no: str, kind: str) -> Task:
     """One yes/no question about one message. Its certainty decides whether a flag is raised."""
-    team, customer = names(kind)
-    who = {"team": team, "customer": customer}.get(line.role, "unknown speaker")
-    fill = lambda text: text.format(team=team)  # noqa: E731
-    return _pick("check", f"""{line.ref}, {who}: "{plain(line.text)[:420]}"
-{fill(ask)}
-yes = {fill(yes)}
-no = {fill(no)}
-Answer with one word: yes or no.""", YES_NO, f"{topic} {line.ref}")
+    return _pick("check", f"{_shown(line, kind)}\n{_yes_no(ask, yes, no, kind)}", YES_NO, f"{topic} {line.ref}")
+
+
+EACH = "I show you single messages of this conversation, one after the other. The question about each of them is the same."
+
+
+def check_each(topic: str, line: Line, ask: str, yes: str, no: str, kind: str) -> Task:
+    """The same yes/no question about every message. The model reads the explanation only once, which makes it three times faster."""
+    return _pick("check", _shown(line, kind), YES_NO, f"{topic} {line.ref}", f"{EACH}\n{_yes_no(ask, yes, no, kind)}")
+
+
+def meaning(topic: str, line: Line, meanings: list[str], kind: str) -> Task:
+    """What a message says, as a choice from a short list. How sure the model is of each one counts, not only the best one."""
+    listed = "\n".join(f"{n} = {text}" for n, text in enumerate(meanings, 1))
+    return _pick("meaning", _shown(line, kind), tuple(str(n) for n in range(1, len(meanings) + 1)), f"{topic} {line.ref}",
+                 f"{EACH}\nWhat does the message say?\n{listed}\nAnswer with one number.")
 
 
 def which_sentence(topic: str, line: Line, what: str, sentences: list[str], kind: str) -> Task:
