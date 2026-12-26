@@ -17,6 +17,7 @@ Four demonstrations, about 25 minutes in total. Everything shown is made up: peo
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\demo.ps1 -Only wa01,wa02,wa16,sc14,au01,ca02,ca05,ca07
    ```
+   If loading was stopped or a sample failed, for example because memory was short, run the same command again. It adds what is missing and repeats what failed.
 3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc07.png`, `sc09.png` and `sc13.png` from `datasets/screenshots`, `wa02.txt`, `wa08.txt` and `wa16.txt` from `datasets/whatsapp`, `au01.mp3` and `au05.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
 4. Install the app ([ANDROID_INSTALLATION_GUIDE.md](ANDROID_INSTALLATION_GUIDE.md)), enter the server's address and compare the code of its certificate.
 5. Sign in as `demo.manager@example.com`. The password is in `.runtime\first-logins.txt`.

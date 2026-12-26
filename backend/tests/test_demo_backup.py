@@ -93,10 +93,33 @@ def test_results_can_be_written_as_files(samples, http, tmp_path):
     assert not (tmp_path / "ca03" / "customer-summary.pdf").exists() and not (tmp_path / "wa01" / "customer-summary-draft.txt").exists()
 
 
-def test_a_second_run_adds_nothing(samples, http):
-    again = demo.Loader(http, get_settings().datasets_dir, {"wa01", "ca03"}, lambda text: None)
-    again.run()
-    assert again.made == {}
+def test_a_second_run_adds_only_what_is_missing(samples, http, as_, monkeypatch, tmp_path):
+    """Loading takes hours on a small computer. A sample whose analysis failed once stayed without a result for good, and so did the decisions when somebody stopped the loading."""
+    def load(*names):
+        loader = demo.Loader(http, get_settings().datasets_dir, set(names), lambda text: None)
+        loader.run()
+        return loader
+
+    def there(name):
+        title = json.loads((get_settings().datasets_dir / "whatsapp" / f"{name}.json").read_text("utf-8"))["title"]
+        return [x for x in c.get("/conversations?demo=true&limit=100")["items"] if x["title"] == title]
+
+    c = as_("manager")
+    assert load("wa01", "ca03").made == {}
+    for name in ("wa02", "wa05"):
+        c.post(f"/conversations/{there(name)[0]['id']}/delete", {"reason": "The test starts without it"}, 204)
+    with monkeypatch.context() as patch:
+        patch.setattr(get_settings(), "language_model", True)
+        patch.setattr(get_settings(), "models_dir", tmp_path)  # no model in there
+        assert load("wa02").failed == ["wa02"] and [x["status"] for x in there("wa02")] == ["needs_review"]
+    with monkeypatch.context() as patch:
+        chat = demo.Loader.chat
+        patch.setattr(demo.Loader, "chat", lambda self, name, label: chat(self, name, label) if name == "wa02" else (_ for _ in ()).throw(KeyboardInterrupt))
+        with pytest.raises(KeyboardInterrupt):
+            load("wa02", "wa05")
+    assert [x["status"] for x in there("wa02")] == ["analysed"], "the failed one was repeated and is there once"
+    assert "escalated" in {f["status"] for f in c.get(f"/conversations/{there('wa02')[0]['id']}/analysis")["findings"]}, "decided at once, not at the end"
+    assert sorted(load("wa02", "wa05").made) == ["wa05"]
 
 
 def test_the_loader_signs_out_even_after_an_hour(samples, http):

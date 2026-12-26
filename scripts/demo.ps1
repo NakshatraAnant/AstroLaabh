@@ -1,5 +1,6 @@
 <#
   Loads or removes the sample conversations. Start the server first with scripts\start.ps1 -Demo
+  Safe to stop and to run again: it adds what is missing and repeats what failed.
   Usage: powershell -ExecutionPolicy Bypass -File scripts\demo.ps1 [-Clear] [-Only wa02,ca01]
 #>
 param([switch]$Clear, [string]$Only, [int]$Port = 8443)

@@ -155,6 +155,8 @@ class Loader:
         self.made: dict[str, str] = {}
         self.failed: list[str] = []
         self.skipped: list[str] = []
+        self.there: dict[str, list[dict]] = {}
+        self.complete = 0  # samples that an earlier run has loaded
 
     def as_(self, role: str) -> Phone:
         if role not in self.phones:
@@ -164,29 +166,47 @@ class Loader:
     def wanted(self, name: str) -> bool:
         return name not in ONLY_WHEN_NAMED if self.only is None else name in self.only
 
-    def already(self) -> set[str]:
-        """Titles of the samples that are there, so that a second run only adds what is missing."""
-        titles, offset = set(), 0
+    def already(self) -> dict[str, list[dict]]:
+        """The samples that are there, by title, so that a second run only adds what is missing."""
+        there, offset = {}, 0
         while True:
             found = self.as_("manager")("GET", f"/conversations?demo=true&limit=100&offset={offset}")
-            titles |= {c["title"] for c in found["items"]}
+            for c in found["items"]:
+                there.setdefault(c["title"], []).append(c)
             offset += 100
             if offset >= found["total"]:
-                return titles
+                return there
+
+    def missing(self, name: str, title: str, analysed: bool = True) -> bool:
+        """Whether this run has to load a sample. What an earlier run could not finish is removed, so that it is there only once."""
+        if not self.wanted(name):
+            return False
+        who, unfinished = self.as_("manager"), []
+        for c in self.there.get(title, []):
+            if c["job"]:  # the server has gone on with it after somebody stopped the loading
+                with suppress(Refused):
+                    who.wait(c["job"])
+                c = who("GET", f"/conversations/{c['id']}")
+            if c["status"] == "analysed" or (c["status"] == "needs_review" and not analysed):
+                self.complete += 1
+                return False
+            unfinished.append(c["id"])
+        for conversation in unfinished:
+            who("POST", f"/conversations/{conversation}/delete", {"reason": "Sample data: an earlier run could not finish it, so it is loaded again"})
+        return True
 
     def run(self) -> None:
-        there = self.already()
+        self.there = self.already()
         for name in CHATS:
             label = json.loads((self.folder / "whatsapp" / f"{name}.json").read_text("utf-8"))
-            if self.wanted(name) and label["title"] not in there:
+            if self.missing(name, label["title"]):
                 self.one(name, label["title"], lambda n=name, x=label: self.chat(n, x))
         for title, pictures, kind, person, customer, days in PICTURES:
-            if self.wanted(pictures[0]) and title not in there and (self.folder / "screenshots").is_dir():
+            if (self.folder / "screenshots").is_dir() and self.missing(pictures[0], title, person is not None):
                 self.one(pictures[0], title, lambda t=title, p=pictures, k=kind, s=person, c=customer, d=days: self.pictures(t, p, k, s, c, d))
         for name, kind, meet, title, person, customer, days in TALKS:
-            if self.wanted(name) and title not in there:
+            if self.missing(name, title, person is not None):
                 self.one(name, title, lambda n=name, k=kind, g=meet, t=title, s=person, c=customer, d=days: self.talk(n, k, g, t, s, c, d))
-        self.decisions()
 
     def one(self, name: str, title: str, work) -> None:
         started = time.monotonic()
@@ -196,6 +216,8 @@ class Loader:
         except Refused as problem:
             self.failed.append(name)
             self.say(f"  {name}  {title}: {problem}")
+            return
+        self.decide(name)
 
     def create(self, who: Phone, files: list[tuple[str, bytes]], **details) -> str:
         made = who("POST", "/conversations", {"upload_ids": [who.upload(n, d) for n, d in files], "is_demo": True, "allow_duplicate": True, **{k: v for k, v in details.items() if v is not None}})
@@ -252,16 +274,15 @@ class Loader:
 
     # ------------------------------------------------------------ what people decide
 
-    def decisions(self) -> None:
-        """A few finished cases, so that approvals, closed flags and corrections can be seen too."""
-        steps = [("au01", self._approved), ("ca03", self._submitted), ("ca06", self._sent_back), ("wa02", self._escalated), ("wa07", self._resolved), ("wa08", self._expert), ("wa01", self._corrected), ("wa06", self._done)]
-        for name, step in steps:
-            if name in self.made:
-                try:
-                    step(self.made[name])
-                except (Refused, StopIteration) as problem:
-                    self.skipped.append(name)
-                    self.say(f"  {name}: this decision was skipped ({str(problem) or 'nothing suitable was found'})")
+    def decide(self, name: str) -> None:
+        """Finishes a few cases, so that approvals, closed flags and corrections can be seen too. Each at once: somebody may stop the loading before its end."""
+        steps = {"au01": self._approved, "ca03": self._submitted, "ca06": self._sent_back, "wa02": self._escalated, "wa07": self._resolved, "wa08": self._expert, "wa01": self._corrected, "wa06": self._done}
+        if name in steps:
+            try:
+                steps[name](self.made[name])
+            except (Refused, StopIteration) as problem:
+                self.skipped.append(name)
+                self.say(f"  {name}: this decision was skipped ({str(problem) or 'nothing suitable was found'})")
 
     def _submit(self, conversation: str, who: Phone) -> dict:
         return who("POST", f"/customer-reports/{who('GET', f'/conversations/{conversation}/customer-report')['id']}/submit")
@@ -424,7 +445,8 @@ def main() -> None:
         loader = Loader(http, Path(get_settings().datasets_dir), set(args.only.split(",")) if args.only else None, lambda text: print(text, flush=True))
         loader.run()
         loader.close()
-    print(f"{many(len(loader.made), 'sample conversation', 'sample conversations')} loaded" + (f", {len(loader.failed)} failed: {', '.join(loader.failed)}" if loader.failed else ""))
+    print(f"{many(len(loader.made), 'sample conversation', 'sample conversations')} loaded" + (f", already there: {loader.complete}" if loader.complete else "")
+          + (f", {len(loader.failed)} failed: {', '.join(loader.failed)}. Run the same command again to repeat what failed." if loader.failed else ""))
 
 
 if __name__ == "__main__":
