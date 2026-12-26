@@ -96,7 +96,7 @@ class ButtonsTest(private val name: String) : AppTest() {
                 within(3_000) { pressable().getOrNull(n)?.label() == label }
                 press(n)
                 when { // a slow computer needs a moment until the dialog is complete again
-                    !within(3_000) { pressable().getOrNull(i)?.label() == x.first } -> missed += "$label > ${x.first}"
+                    !within(10_000) { pressable().getOrNull(i)?.label() == x.first } -> missed += "$label > ${x.first}"
                     press(i) -> done += "$label > ${x.first}"
                     else -> dead += "“$label” > “${x.first}” does nothing"
                 }

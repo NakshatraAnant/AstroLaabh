@@ -8,6 +8,10 @@ import com.astrolaabh.intelligence.core.net.Failure
 import com.astrolaabh.intelligence.core.net.Http
 import com.astrolaabh.intelligence.core.net.Scope
 import com.astrolaabh.intelligence.core.net.UnknownCertificate
+import java.io.IOException
+import java.net.NoRouteToHostException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -20,6 +24,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import mockwebserver3.SocketEffect
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -112,6 +117,31 @@ class NetworkTest {
         val gone = TestServer(::sampleReply).also { it.close() }
         val e = failure { Api(Http(testStore(folder.root, scope, gone.saved()))).me() }
         assertEquals(Failure.OFFLINE, e.code); assertTrue(e.temporary)
+    }
+
+    @Test fun aServerThatWasNeverReachedIsNotCalledSlow() {
+        val seen = mapOf(
+            "failed to connect to /10.0.2.2 (port 8443) from /10.0.2.15 (port 41234) after 12000ms" to Failure.OFFLINE, // Android
+            "Connect timed out" to Failure.OFFLINE, // Java
+            "timeout" to "timeout", // connected, and then no answer
+            "Read timed out" to "timeout",
+        )
+        seen.forEach { (words, code) -> assertEquals(words, code, Http.explain(SocketTimeoutException(words)).code) }
+        assertEquals(Http.explain(UnknownHostException("server.example")).message, Http.explain(NoRouteToHostException("Host unreachable")).message)
+    }
+
+    /** With the phone's network gone, the same broken request has another reason, and the person can do something about it. */
+    @Test fun withoutANetworkTheReasonIsTheNetwork() = runBlocking {
+        val broken = answer(sample("me")).newBuilder().onResponseBody(SocketEffect.CloseStream(2)).build() // ends in the middle of the answer
+        TestServer { _, path -> if (path == "auth/refresh") answer(tokens("a", "b")) else broken }.use { server ->
+            val store = testStore(folder.root, scope, server.saved())
+            assertEquals("The connection was interrupted. Try again.", failure { Api(Http(store)).me() }.message)
+            val e = failure { Api(Http(store) { false }).me() }
+            assertEquals("The server cannot be reached. Check your internet connection and try again.", e.message)
+            assertTrue(e.temporary)
+        }
+        assertEquals(Failure.OFFLINE, Http.explain(SocketTimeoutException("timeout"), online = false).code)
+        assertEquals("a changed certificate is always shown", "unknown_certificate", Http.explain(IOException(UnknownCertificate("AA", true)), online = false).code)
     }
 
     @Test fun signingOutRemovesTheKeyEvenWhenOffline() = runBlocking {

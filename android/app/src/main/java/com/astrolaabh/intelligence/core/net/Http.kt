@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import com.astrolaabh.intelligence.core.data.Store
 import java.io.IOException
 import java.net.ConnectException
+import java.net.NoRouteToHostException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import java.security.KeyStore
@@ -86,8 +87,8 @@ private class ServerTrust(private val accepted: () -> String?) : X509TrustManage
     override fun getAcceptedIssuers(): Array<X509Certificate> = system.acceptedIssuers
 }
 
-/** One HTTPS client for data, uploads, pictures and sound. Adds the sign-in and renews it when it has expired. */
-class Http(private val store: Store) {
+/** One HTTPS client for data, uploads, pictures and sound. Adds the sign-in and renews it when it has expired. [online] says whether the phone has a network at all. */
+class Http(private val store: Store, private val online: () -> Boolean = { true }) {
     private val lock = Any()
 
     @Volatile private var access: String? = null
@@ -174,7 +175,7 @@ class Http(private val store: Store) {
         } catch (e: Failure) {
             throw e
         } catch (e: IOException) {
-            throw explain(e)
+            throw explain(e, online())
         } catch (e: SerializationException) {
             throw Failure("unexpected_answer", "The server's answer could not be read. The app and the server may have different versions.", cause = e)
         }
@@ -205,23 +206,28 @@ class Http(private val store: Store) {
         } catch (e: Failure) {
             throw e
         } catch (e: IOException) {
-            throw explain(e)
+            throw explain(e, online())
         }
     }
 
     companion object {
+        /** No connection was made. When this takes too long, only the words tell it apart from a slow answer: "failed to connect to … after 12000ms". */
+        private fun IOException.neverConnected() = this is UnknownHostException || this is ConnectException || this is NoRouteToHostException ||
+            this is SocketTimeoutException && message.orEmpty().contains("connect", ignoreCase = true)
+
         /** The problem, what caused it, and what happened at the server's other addresses: a name can stand for several, and the first may not answer. */
         private fun everything(e: Throwable): Sequence<Throwable> = generateSequence(e) { it.cause }.take(20).flatMap { sequenceOf(it) + it.suppressed.asSequence().flatMap(::everything) }
 
-        fun explain(e: IOException): Failure {
+        fun explain(e: IOException, online: Boolean = true): Failure {
             everything(e).filterIsInstance<UnknownCertificate>().firstOrNull()?.let {
                 return Failure("unknown_certificate", if (it.changed) "The server now shows a different certificate. Do not continue unless your administrator changed it." else "This server uses its own certificate. Confirm it once.", cause = it)
             }
-            return when (e) {
-                is Failure -> e
-                is UnknownHostException, is ConnectException -> Failure(Failure.OFFLINE, "The server cannot be reached. Check your internet connection and try again.", cause = e)
-                is SocketTimeoutException -> Failure("timeout", "The server took too long to answer. Try again.", cause = e)
-                is SSLException -> Failure("insecure", "A secure connection to the server could not be made.", cause = e)
+            return when {
+                e is Failure -> e
+                // When the network disappears, a request can end in many ways. The person needs to know only one reason.
+                !online || e.neverConnected() -> Failure(Failure.OFFLINE, "The server cannot be reached. Check your internet connection and try again.", cause = e)
+                e is SocketTimeoutException -> Failure("timeout", "The server took too long to answer. Try again.", cause = e)
+                e is SSLException -> Failure("insecure", "A secure connection to the server could not be made.", cause = e)
                 else -> Failure(Failure.OFFLINE, "The connection was interrupted. Try again.", cause = e)
             }
         }

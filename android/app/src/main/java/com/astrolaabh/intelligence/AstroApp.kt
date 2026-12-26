@@ -2,6 +2,7 @@ package com.astrolaabh.intelligence
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
 import com.astrolaabh.intelligence.core.data.Session
 import com.astrolaabh.intelligence.core.data.Store
 import com.astrolaabh.intelligence.core.net.Api
@@ -17,7 +18,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 /** The long-lived objects of the app, created once and passed to the screens. */
 class Parts(context: Context, val scope: CoroutineScope, val store: Store, val uploads: Uploads = Uploads(context)) {
-    val api = Api(Http(store))
+    private val networks = context.getSystemService(ConnectivityManager::class.java)
+    val api = Api(Http(store) { runCatching { networks.activeNetwork != null }.getOrDefault(true) }) // some phones refuse to tell
     val sender = Sender(api, uploads)
 
     /** The days that the management pages look back, or null for everything. */
