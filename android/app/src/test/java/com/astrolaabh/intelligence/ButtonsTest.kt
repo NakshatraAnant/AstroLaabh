@@ -64,11 +64,11 @@ class ButtonsTest(private val name: String) : AppTest() {
         false
     }
 
-    /** Some buttons appear only after their part of the page has arrived. */
-    private fun complete(): List<Pair<String, Boolean>> {
+    /** Some buttons appear only after their part of the page, or the rest of a dialog, has arrived. */
+    private fun complete(): List<SemanticsNode> {
         var last = emptyList<String>()
         within(5_000) { Thread.sleep(120); pressable().map { it.label() }.let { now -> (now == last && now.isNotEmpty()).also { last = now } } }
-        return pressable().map { it.label() to (it.can() && !it.bar()) }
+        return pressable()
     }
 
     @Test fun everyButtonDoesSomething() {
@@ -79,7 +79,7 @@ class ButtonsTest(private val name: String) : AppTest() {
         val missed = mutableListOf<String>() // in a dialog that looked different when it was opened again
         val seen = mutableSetOf<String>()
         open(place)
-        val labels = complete()
+        val labels = complete().map { it.label() to (it.can() && !it.bar()) }
         var clean = true // the page is as it was when it was opened
         labels.forEachIndexed { n, (label, can) ->
             if (!can || !seen.add(kind(label))) return@forEachIndexed // the same button in the next row of a list
@@ -90,15 +90,16 @@ class ButtonsTest(private val name: String) : AppTest() {
             if (press(n)) done += label else dead += "“$label” does nothing"
             if (roots() <= pages) return@forEachIndexed
             // a dialog or a menu opened: press everything in it as well
-            pressable().map { it.label() to it.can() }.withIndex().filter { (_, x) -> x.second && labels.none { it.first == x.first } }.forEach { (i, x) ->
-                if (!seen.add("${kind(label)} > ${kind(x.first)}")) return@forEach
+            complete().filter { it.can() }.map { it.label() }.filter { inside -> labels.none { it.first == inside } }.forEach { inside ->
+                if (!seen.add("${kind(label)} > ${kind(inside)}")) return@forEach
+                val where = { pressable().indexOfFirst { it.label() == inside } }
                 open(place)
                 within(3_000) { pressable().getOrNull(n)?.label() == label }
                 press(n)
                 when { // a slow computer needs a moment until the dialog is complete again
-                    !within(10_000) { pressable().getOrNull(i)?.label() == x.first } -> missed += "$label > ${x.first}"
-                    press(i) -> done += "$label > ${x.first}"
-                    else -> dead += "“$label” > “${x.first}” does nothing"
+                    !within(10_000) { where() >= 0 } -> missed += "$label > $inside"
+                    press(where()) -> done += "$label > $inside"
+                    else -> dead += "“$label” > “$inside” does nothing"
                 }
             }
         }
