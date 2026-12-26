@@ -1239,32 +1239,19 @@ def trouble(a: App) -> None:
         p.wait("Sent after a break", 40)
     with a.step("Share a chat from another app, as people do from WhatsApp") as note:
         manager = next(x for x in ("com.google.android.documentsui", "com.android.documentsui") if f"package:{x}" in p.shell("pm list packages documentsui").split())
-
-        def share() -> bool:
-            p.shell(f"am start -n {manager}/com.android.documentsui.files.FilesActivity")
-            time.sleep(3)
-            if not p.look("1 selected"):
-                if not p.look("wa02.txt"):
-                    p.downloads()
-                p.touch(p.bring("wa02.txt"), hold=True)
-                time.sleep(1)
-            p.tap("Share")
-            time.sleep(2)
-            node = p.bring(re.compile("^(Analyse in )?AstroLaabh"), up=False)  # the first row holds the apps that were used most
-            note.append(f"offered as “{node.text or node.desc}”")
-            a.journal.shot("share-list")
-            time.sleep(1.5)  # nobody presses while the list is still moving, and Android mixes up the two apps then
-            p.touch(node)
-            end = time.monotonic() + 20
-            while time.monotonic() < end:
-                if p.look("Add an exported chat"):
-                    return True
-                time.sleep(1)
-            return p.front == APP
-
-        if not share():  # seen once: Android opened the app, and half a second later the file manager was in front again
-            note.append("Android had put the file manager back in front, so the file was shared a second time")
-            share()
+        p.shell(f"am start -n {manager}/com.android.documentsui.files.FilesActivity")
+        time.sleep(3)
+        if not p.look("wa02.txt"):
+            p.downloads()
+        p.touch(p.bring("wa02.txt"), hold=True)
+        time.sleep(1)
+        p.tap("Share")
+        time.sleep(2)
+        node = p.bring(re.compile("^(Analyse in )?AstroLaabh"), up=False)  # the first row holds the apps that were used most
+        note.append(f"offered as “{node.text or node.desc}”")
+        a.journal.shot("share-list")
+        x, y = node.middle
+        p.shell(f"input tap {x} {y - 110}")  # on the picture, as a person does. The words below it can lie so low that Android takes the touch for the gesture that leads home
         p.wait("Add an exported chat", 40)
         p.wait("wa02.txt", 20)
         a.home()

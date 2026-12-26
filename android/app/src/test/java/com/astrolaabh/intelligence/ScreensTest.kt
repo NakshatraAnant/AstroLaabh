@@ -370,7 +370,7 @@ class ScreensTest : AppTest() {
         assertTrue(texts().toString(), within(15_000) { rule.onAllNodes(hasContentDescription("Original page")).fetchSemanticsNodes().isNotEmpty() })
     }
 
-    /** Android reports that the network is gone. The page that is waiting says so now, and not after a minute. */
+    /** Android reports that the network is gone, and can still name it as the active one at this moment. The page that is waiting says so now, and not after a minute. */
     @Test fun aLostNetworkIsSaidAtOnce() {
         val answer = CountDownLatch(1)
         val attempts = AtomicInteger()
@@ -381,9 +381,7 @@ class ScreensTest : AppTest() {
         launch()
         scenario!!.onActivity { it.open(KnowledgePlace) }
         rule.waitUntil(15_000) { attempts.get() == 1 }
-        val phone = shadowOf(app.getSystemService(ConnectivityManager::class.java))
-        phone.setActiveNetworkInfo(null)
-        phone.networkCallbacks.toList().forEach { it.onLost(ShadowNetwork.newInstance(1)) }
+        shadowOf(app.getSystemService(ConnectivityManager::class.java)).networkCallbacks.toList().forEach { it.onLost(ShadowNetwork.newInstance(1)) }
         assertTrue(texts().toString(), within(10_000) { "Try again" in texts() })
         answer.countDown()
     }

@@ -61,7 +61,7 @@ What the product cannot do, does badly, or has not been tested with. Figures are
 ## App
 
 - The texts of the app are in English only. Conversations can be in Hindi or Hinglish.
-- It needs a connection. There is no offline reading.
+- It needs a connection. There is no offline reading. If a connection dies without Android noticing it, for example in a lift, a page can wait up to a minute before it says so.
 - Filters on the overview, such as a team, change its numbers. The lists behind the numbers show everything, and the page says so.
 - Android 8 or newer. There is no iPhone version.
 - It was tested on Android emulators and not on a physical phone.

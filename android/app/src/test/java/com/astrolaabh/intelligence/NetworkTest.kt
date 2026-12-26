@@ -24,7 +24,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
 import mockwebserver3.SocketEffect
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -182,16 +181,14 @@ class NetworkTest {
             if (path == "analytics/dashboard" && attempts.incrementAndGet() == 1) { arrived.countDown(); release.await(20, TimeUnit.SECONDS) }
             sampleReply(request, path)
         }.use { server ->
-            var online = true
-            val http = Http(testStore(folder.root, scope, server.saved())) { online }
+            val http = Http(testStore(folder.root, scope, server.saved())) // it says that there is a network, as Android still does at this moment
+            Api(http).me() // the connection has worked before
             val page = scope.async { runCatching { Api(http).dashboard(Scope()) } }
             assertTrue(arrived.await(10, TimeUnit.SECONDS))
-            http.networkGone()
-            assertNull("a loss that is over does not disturb anybody", withTimeoutOrNull(700) { page.await() })
             val start = System.nanoTime()
-            online = false
             http.networkGone()
-            page.await() // here the server can still be reached, so the request may go out again and succeed
+            page.await().getOrThrow() // the server can still be reached here, as after a change to another network, and the request goes out again
+            assertEquals(2, attempts.get())
             assertTrue("waited ${(System.nanoTime() - start) / 1_000_000} ms", System.nanoTime() - start < 5_000_000_000L)
             Api(http).me() // and the next one does not use the dead connection either
             assertTrue("waited ${(System.nanoTime() - start) / 1_000_000} ms", System.nanoTime() - start < 8_000_000_000L)

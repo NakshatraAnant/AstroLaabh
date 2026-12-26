@@ -93,7 +93,7 @@ Jobs are rows in the database. A worker takes the next one with `FOR UPDATE SKIP
 
 | Situation | Behaviour |
 |---|---|
-| The phone loses its connection | The upload continues where it stopped, also after a restart of the phone |
+| The phone loses its connection | A page says so within seconds and keeps what it shows. The upload continues where it stopped, also after a restart of the phone |
 | The server is not reachable | The app says so, keeps what is on the screen and offers to try again |
 | The worker is not running | The app shows that work is waiting and that the worker is not answering |
 | A model file is missing | The job fails with a clear message. No other model or outside service is used instead. |

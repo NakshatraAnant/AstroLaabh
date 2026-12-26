@@ -117,10 +117,11 @@ class Http(private val store: Store, private val online: () -> Boolean = { true 
 
     private val connections = Connections()
 
-    /** An open connection does not notice that its network is gone. A request would wait on it for a minute, and only then tell the person. */
-    fun networkGone() {
-        if (!online()) connections.end() // an app that was asleep can hear of a loss when it has a new network already
-    }
+    /**
+     * An open connection does not notice that its network is gone. A request would wait on it for a minute, and only then tell the person.
+     * [online] is not asked: at this moment Android can still name the lost network as the active one. With a new network, the request goes out again by itself.
+     */
+    fun networkGone() = connections.end()
 
     private val standard = OkHttpClient().hostnameVerifier
     private val verifier = HostnameVerifier { host, session ->

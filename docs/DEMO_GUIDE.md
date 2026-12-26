@@ -2,21 +2,27 @@
 
 Four demonstrations, about 25 minutes in total. Everything shown is made up: people, products, prices and voices. The results are not. The server really reads the files and analyses them while you watch.
 
-## Preparation, about 30 minutes before
+## Preparation, the day before
 
 1. Start the server with sample data. On a Windows PC:
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Demo
    ```
    On a server with Docker, see [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md#3-a-test-server-with-sample-data).
-2. Load the sample conversations, so that the dashboard has something to show. This takes a while, because each one is really analysed:
+2. Load the sample conversations, so that the dashboard has something to show. Each one is really analysed. That takes about 40 minutes on a computer with 4 processors, and several hours on an older PC with 8 GB of memory. The results stay when the server is stopped and started again:
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts\demo.ps1
+   ```
+   If there is no time for this, eight of them take 5 to 10 minutes on 4 processors:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\demo.ps1 -Only wa01,wa02,wa16,sc14,au01,ca02,ca05,ca07
    ```
 3. Copy these files to the phone's Downloads folder: `sc01.png`, `sc07.png`, `sc09.png` and `sc13.png` from `datasets/screenshots`, `wa02.txt`, `wa08.txt` and `wa16.txt` from `datasets/whatsapp`, `au01.mp3` and `au05.mp3` from `datasets/audio`, `ca02.vtt` from `datasets/calls`, `sample_new_arrivals_guide.pdf` from `datasets/knowledge`, and `opal_chat.txt` from `android/device-test/files`.
 4. Install the app ([ANDROID_INSTALLATION_GUIDE.md](ANDROID_INSTALLATION_GUIDE.md)), enter the server's address and compare the code of its certificate.
 5. Sign in as `demo.manager@example.com`. The password is in `.runtime\first-logins.txt`.
 6. On “More”, switch on “Show sample data”. A banner stays visible, so nobody takes the figures for real ones.
+
+On the day itself, only step 1 is needed again. It prints the address of the PC. If that has changed, sign out in the app, choose “Use another server” and enter the new one.
 
 **How long things take.** In the tests, on computers with 4 processors and the large models, the analysis of a chat took one to three minutes. The two-minute consultation took one to two minutes to transcribe, and one to three and a half to analyse. On an older PC with 8 GB of memory it takes longer, and transcribing a recording takes up to three times its length. For a short demonstration, upload the recording of demo 2 first and begin with demo 1.
 
