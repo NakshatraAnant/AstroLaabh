@@ -1,0 +1,19 @@
+film,start,end,seconds,step,test_passed,filmed
+management.mp4,00:00:00.580,00:01:09.378,68.8,Copy the sample files to the phone,yes,yes
+management.mp4,00:01:09.707,00:01:15.101,5.4,Install the finished app,yes,yes
+management.mp4,00:01:15.101,00:01:22.717,7.6,Open it for the first time,yes,yes
+management.mp4,00:01:22.717,00:01:48.825,26.1,Connect to the server and compare the code of its certificate,yes,yes
+management.mp4,00:01:48.825,00:02:18.380,29.6,Sign in as manager,yes,yes
+management.mp4,00:02:18.380,00:02:38.440,20.1,Switch to the sample data,yes,yes
+management.mp4,00:02:38.440,00:03:58.380,79.9,The overview shows both averages and what waits for a decision,yes,yes
+management.mp4,00:03:58.380,00:06:23.292,144.9,The number of open flags on the overview is the length of the list behind it,yes,yes
+management.mp4,00:06:23.293,00:08:01.062,97.8,The number of statements to verify on the overview is the length of the list behind it,yes,yes
+management.mp4,00:08:01.062,00:14:07.322,366.3,The number of follow-ups waiting on the overview is the length of the list behind it,yes,yes
+management.mp4,00:14:07.322,00:14:47.129,39.8,"What is missed most often, with the conversations behind it",yes,yes
+management.mp4,00:14:47.129,00:15:31.372,44.2,"What customers ask about, their objections and complaints",yes,yes
+management.mp4,00:15:31.372,00:16:03.603,32.2,"Possible missed opportunities, without any invented revenue",yes,yes
+management.mp4,00:16:03.603,00:17:28.892,85.3,"Employees: in alphabetical order, with an average only from enough conversations",yes,yes
+management.mp4,00:17:28.892,00:18:01.475,32.6,Astrologers: the same rules,yes,yes
+management.mp4,00:18:01.475,00:18:43.083,41.6,"Customer summaries: one waits, one was sent back, one is approved",yes,yes
+management.mp4,00:18:43.083,00:18:59.002,15.9,An escalated risk keeps the reason a reviewer gave,yes,yes
+management.mp4,00:18:59.002,00:19:01.218,2.2,No crash and no freeze during this part,yes,yes

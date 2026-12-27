@@ -1,0 +1,18 @@
+film,start,end,seconds,step,test_passed,filmed
+knowledge.mp4,00:00:00.266,00:00:37.227,37.0,Copy the sample files to the phone,yes,yes
+knowledge.mp4,00:00:37.443,00:00:43.123,5.7,Install the finished app,yes,yes
+knowledge.mp4,00:00:43.123,00:00:51.034,7.9,Open it for the first time,yes,yes
+knowledge.mp4,00:00:51.034,00:01:25.497,34.5,Connect to the server and compare the code of its certificate,yes,yes
+knowledge.mp4,00:01:25.498,00:01:58.645,33.1,Sign in as manager,yes,yes
+knowledge.mp4,00:01:58.645,00:02:18.836,20.2,Switch to the sample data,yes,yes
+knowledge.mp4,00:02:18.836,00:05:14.201,175.4,Analyse a chat about opals while no reference knows opals,yes,yes
+knowledge.mp4,00:05:14.201,00:08:01.939,167.7,Nothing is called right or wrong without a reference,yes,yes
+knowledge.mp4,00:08:01.939,00:09:01.338,59.4,Add a new wearing guide,yes,yes
+knowledge.mp4,00:09:01.338,00:10:09.125,67.8,"Compare what was read with the document, then approve it",yes,yes
+knowledge.mp4,00:10:09.125,00:13:08.135,179.0,Analyse the chat again. The first result stays in the history,yes,yes
+knowledge.mp4,00:13:08.135,00:16:31.243,203.1,The right statement is verified and the wrong one is found,yes,yes
+knowledge.mp4,00:16:31.243,00:17:31.684,60.4,Open the exact reference,yes,yes
+knowledge.mp4,00:17:31.684,00:18:12.684,41.0,Search the approved references in plain language,yes,yes
+knowledge.mp4,00:18:12.684,00:19:15.125,62.4,"Sign out, and sign in as the expert",yes,yes
+knowledge.mp4,00:19:15.125,00:20:23.773,68.6,The expert decides about the contradicted statement,yes,yes
+knowledge.mp4,00:20:23.773,00:20:25.974,2.2,No crash and no freeze during this part,yes,yes

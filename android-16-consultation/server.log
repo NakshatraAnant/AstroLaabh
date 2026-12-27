@@ -1,0 +1,35 @@
+worker-1  | 2026-12-27 05:02:32,109 INFO astro.worker: quality tests queued: no test run yet
+worker-1  | 2026-12-27 05:02:32,110 INFO astro.worker: worker df8424f5e5ec-1 started
+worker-1  | 2026-12-27 05:02:32,123 INFO astro.worker: job eecd79e4-8d21-4f60-9786-418623dc132d (evaluation_run) started
+worker-1  | 2026-12-27 05:02:32,828 INFO astro.worker: job eecd79e4-8d21-4f60-9786-418623dc132d (evaluation_run) finished after 0.7 s
+worker-1  | 2026-12-27 05:02:32,831 INFO astro.worker: job 8da9fd16-6010-4556-80cb-9026253a8cfe (retention) started
+worker-1  | 2026-12-27 05:02:32,882 INFO astro.worker: job 8da9fd16-6010-4556-80cb-9026253a8cfe (retention) finished after 0.1 s
+worker-1  | 2026-12-27 05:07:52,917 INFO astro.worker: job 4c3f8f20-e85d-468a-af78-e6697ca7d3de (transcribe) started
+worker-1  | 2026-12-27 05:08:46,358 INFO astro.worker: job 4c3f8f20-e85d-468a-af78-e6697ca7d3de (transcribe) finished after 53.4 s
+worker-1  | 2026-12-27 05:12:36,134 INFO astro.worker: job a44980b2-2ebc-4e96-a519-794a83df89c9 (analyse) started
+worker-1  | 2026-12-27 05:12:43,360 INFO astro.llm: language model ready: llm/Qwen3.5-4B-Q4_K_M.gguf
+proxy-1   | {"level":"info","ts":1798347734.5767953,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+proxy-1   | {"level":"info","ts":1798347734.5768158,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":14817849753,"previous":9223372036854775807}
+proxy-1   | {"level":"info","ts":1798347734.576819,"msg":"using config from file","file":"/etc/caddy/Caddyfile"}
+proxy-1   | {"level":"warn","ts":1798347734.5768209,"msg":"Unnecessary header_up X-Forwarded-For: the reverse proxy's default behavior is to pass headers to the upstream"}
+proxy-1   | {"level":"info","ts":1798347734.576822,"msg":"adapted config to JSON","adapter":"caddyfile"}
+proxy-1   | {"level":"warn","ts":1798347734.5768259,"logger":"admin","msg":"admin endpoint disabled"}
+proxy-1   | {"level":"info","ts":1798347734.5770404,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0x34f080323b00"}
+proxy-1   | {"level":"info","ts":1798347734.5771916,"logger":"http.auto_https","msg":"enabling automatic HTTP->HTTPS redirects","server_name":"srv0"}
+proxy-1   | {"level":"info","ts":1798347734.5775769,"logger":"http","msg":"enabling HTTP/3 listener","addr":":443"}
+proxy-1   | {"level":"info","ts":1798347734.5777156,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"warn","ts":1798347734.5777662,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":80"}
+worker-1  | 2026-12-27 05:14:50,328 INFO astro.worker: job a44980b2-2ebc-4e96-a519-794a83df89c9 (analyse) finished after 134.2 s
+api-1     | 2026-12-27 05:02:10,423 INFO astro.api: API 1.0.0 started (testing)
+proxy-1   | {"level":"warn","ts":1798347734.5777876,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":80"}
+proxy-1   | {"level":"info","ts":1798347734.5777903,"logger":"http.log","msg":"server running","name":"remaining_auto_https_redirects","protocols":["h1","h2","h3"]}
+proxy-1   | {"level":"info","ts":1798347734.577957,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/data/caddy"}
+proxy-1   | {"level":"info","ts":1798347734.578059,"msg":"autosaved config (load with --resume flag)","file":"/config/caddy/autosave.json"}
+proxy-1   | {"level":"info","ts":1798347734.578065,"msg":"serving initial configuration"}
+proxy-1   | {"level":"info","ts":1798347734.5782988,"logger":"tls","msg":"finished cleaning storage units"}
+CONTAINER ID   NAME                          CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+1a3b478d5e40   astrolaabh-testing-proxy-1    0.00%     10.09MiB / 15.33GiB   0.06%     3.74MB / 2.98MB   0B / 24.6kB       9
+329a521ad731   astrolaabh-testing-api-1      0.17%     114.5MiB / 15.33GiB   0.73%     3.76MB / 3.57MB   4.62MB / 1.21MB   5
+df8424f5e5ec   astrolaabh-testing-worker-1   0.17%     2.645GiB / 15.33GiB   17.25%    4.18MB / 3.43MB   5.46GB / 4.25MB   9
+ea7577829503   astrolaabh-testing-backup-1   0.00%     1.277MiB / 15.33GiB   0.01%     1.01MB / 42.5kB   0B / 360kB        2
+cb8e84c7c0ae   astrolaabh-testing-db-1       0.06%     54.43MiB / 15.33GiB   0.35%     4.43MB / 8.05MB   3.17MB / 170MB    11

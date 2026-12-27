@@ -1,0 +1,24 @@
+film,start,end,seconds,step,test_passed,filmed
+office.mp4,00:00:00.887,00:00:44.738,43.9,Copy the sample files to the phone,yes,yes
+office.mp4,00:00:44.970,00:00:52.161,7.2,Install the finished app,yes,yes
+office.mp4,00:00:52.161,00:01:00.702,8.5,Open it for the first time,yes,yes
+office.mp4,00:01:00.702,00:01:27.564,26.9,Connect to the server and compare the code of its certificate,yes,yes
+office.mp4,00:01:27.565,00:02:09.477,41.9,Sign in as manager,yes,yes
+office.mp4,00:02:09.477,00:02:29.629,20.2,Switch to the sample data,yes,yes
+office.mp4,00:02:29.629,00:03:24.346,54.7,Weights that do not add up to 100% cannot be saved,yes,yes
+office.mp4,00:03:24.346,00:04:19.479,55.1,Save the changed rubric as version 2 and put it into use,yes,yes
+office.mp4,00:04:19.479,00:09:57.122,337.6,A new analysis uses version 2,yes,yes
+office.mp4,00:09:57.122,00:11:31.923,94.8,A reviewer corrects one score and gives a reason,yes,yes
+office.mp4,00:11:31.923,00:11:50.044,18.1,Nobody can approve the own correction as an example for later tests,yes,yes
+office.mp4,00:11:50.044,00:13:08.280,78.2,Measure the fixed rules on the labelled cases,yes,yes
+office.mp4,00:13:08.280,00:13:54.718,46.4,One conversation is not enough for an average of a person,yes,yes
+office.mp4,00:13:54.718,00:14:23.817,29.1,Google Meet: the page says what works and what is still needed,yes,yes
+office.mp4,00:14:23.817,00:15:40.501,76.7,The administrator must choose an own password at the first sign-in,yes,yes
+office.mp4,00:15:40.501,00:16:06.085,25.6,A second person approves the correction as an example for later tests,yes,yes
+office.mp4,00:16:06.085,00:16:59.063,53.0,Add an account. Its temporary password is shown once,yes,yes
+office.mp4,00:16:59.063,00:17:08.786,9.7,Block that account,yes,yes
+office.mp4,00:17:08.786,00:18:13.245,64.5,Change how long conversations are kept,yes,yes
+office.mp4,00:18:13.245,00:18:54.689,41.4,Look at the state of the server and its AI models,yes,yes
+office.mp4,00:18:54.690,00:19:19.953,25.3,The history of the server's work,yes,yes
+office.mp4,00:19:19.953,00:19:45.289,25.3,"The audit history names every step, and nothing in it was changed",yes,yes
+office.mp4,00:19:45.289,00:19:47.495,2.2,No crash and no freeze during this part,yes,yes
