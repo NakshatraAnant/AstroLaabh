@@ -48,7 +48,7 @@ No conversation is sent to an outside AI service. More: [system architecture](do
 
 ## Watch it
 
-https://github.com/user-attachments/assets/675f6499-887e-42d5-a346-ce732a718de0
+https://github.com/user-attachments/assets/c7e7cfeb-0c79-41e8-acac-0a91e23361bc
 
 *The executive preview, 66 seconds, with sound. All people, conversations and voices are made up.*
 
