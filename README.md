@@ -55,6 +55,7 @@ https://github.com/user-attachments/assets/c7e7cfeb-0c79-41e8-acac-0a91e23361bc
 | More | What it shows |
 |---|---|
 | [Product demonstration, 14 minutes](docs/DEMONSTRATION_FILM.md) | The complete work with the app, in nine chapters that play in the browser |
+| [Both films on Google Drive](https://drive.google.com/drive/folders/1AqYo1R6HRnoq4vBZrNK3OUHDzr4mx6fE?usp=sharing) | The same films as files in full size |
 | [Walkthrough in pictures](docs/WALKTHROUGH.md) | 49 screens of the signed app, taken by the phone test |
 | [Sample reports](docs/samples/README.md) | Nine conversations with the reports the server made of them |
 | [Video evidence index](docs/VIDEO_EVIDENCE_INDEX.md) | Which minute of the films proves what |
@@ -112,7 +113,7 @@ Open: no second factor, no test by outside experts, virus scanner off by default
 
 - It has never seen a real conversation, and it makes mistakes that sound convincing. People have to check.
 - WhatsApp chats are uploaded. A live connection is [designed](docs/SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later), not built.
-- The import from Google Meet was tested against a copy of Google's interface, not with a real account. Live capture is not possible any more from 15 January 2027.
+- It does not record a running Google Meet. The fallback of the assignment is shown: an uploaded recording or transcript. The import of finished meetings was tested against a copy of Google's interface only ([what was shown, and what is missing](docs/SYSTEM_ARCHITECTURE.md#google-meet)).
 - It never judges astrology. It compares statements with documents that AstroLaabh has approved.
 - Scores are for coaching. They should have no consequences before they were measured with real conversations.
 
