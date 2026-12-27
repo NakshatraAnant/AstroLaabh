@@ -35,12 +35,12 @@ On the day itself, only step 1 is needed again. It prints the address of the PC.
 | 2 | “The team's phone”, choose Riya Sharma as team member, “Upload” | Who owns the phone is asked, not assumed |
 | 3 | “Open the conversation”, “Check the text”, “Show the original” | Text and picture can be compared side by side |
 | 4 | Tap a message, change it, “Save correction” | The first reading is kept, and the message is marked as checked by a person |
-| 5 | “Confirm speakers” | Nothing is analysed before a person has confirmed this |
+| 5 | “Confirm speakers” | The analysis waits until a person starts it. An unknown speaker stops it |
 | 6 | “Start the analysis” | The progress names each step |
 | 7 | The dial at the top | The inner scale is the score, the outer ring shows for how much of the rubric there was evidence |
 | 8 | Tap any parameter | Score, reason, what was looked for, and what would have been better |
 | 9 | Tap a message number such as “M4” | Every finding leads to the message it came from |
-| 10 | “Customer questions” | “And how many days for delivery to Pune?” was never answered |
+| 10 | “Customer questions” | “And how many days for delivery to Pune?” has no reply in the picture. The app says “Unclear”, because an answer may have been sent later |
 | 11 | “Recommended follow-ups”, “Edit”, assign it to a person | It then appears on “Actions” |
 | 12 | “Home” and “More”, “Management analytics” | The figures come from the analysed conversations only |
 
@@ -105,7 +105,8 @@ With the sample data loaded: “Home” (what needs attention), “More”, then
 | Is it live from WhatsApp? | No. Screenshots and exports are uploaded. The official way to connect a number is described in [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later) |
 | Does it record Google Meet? | No. Google is closing the interface for that. Finished recordings and transcripts can be imported, which needs a Google Workspace account, or uploaded as files. The import has not been tested with a real Google account |
 | Does data go to OpenAI or Google? | No. All models run on this server |
-| How often is it wrong? | [TESTING_REPORT.md](TESTING_REPORT.md) has the figures, including the bad ones |
+| How often is it wrong? | On first contact 8 of 43 questions were judged differently from the label, and 4 of 16 risky messages were missed. In 4 of 14 customer drafts a person had to correct a statement. [TESTING_REPORT.md](TESTING_REPORT.md) has all figures |
+| Can the summary go to the customer without reading it? | No. The app demands an approval, and the approval is needed: the automatic check finds figures and stones that nobody said, but not a lost condition |
 | Was the AI trained on our data? | No. Approved corrections are collected, so that this becomes possible later |
 
 ## Afterwards

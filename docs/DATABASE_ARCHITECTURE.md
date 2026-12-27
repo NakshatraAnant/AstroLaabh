@@ -60,6 +60,48 @@ Row-level security covers conversations and everything that belongs to one: file
 
 `audit_logs` can only be added to. A trigger refuses changes and deletions, also for the owner of the tables. Each entry contains the hash of the one before it, so a gap or a change can be found with “Check the history” in the app or `GET /audit/verify`.
 
+## States
+
+| What | States | Who moves it on |
+|---|---|---|
+| Conversation | `extracting` → `needs_review` → `analysing` → `analysed`, or `failed` | Worker. From `needs_review` only a person |
+| Job | `queued` → `running` → `succeeded`, `failed` or `cancelled` | Worker. A person can cancel or repeat |
+| Parameter | `assessed`, `insufficient_context`, `not_observable`, `requires_verification` | Analysis, reviewer |
+| Statement | `verified`, `supported`, `contradicted`, `requires_expert_review`, `not_verifiable`, `insufficient_context` | Analysis, expert |
+| Risk | `open`, `resolved`, `dismissed`, `escalated`, always with a reason | Manager, reviewer |
+| Follow-up | `open`, `in_progress`, `done`, `dismissed` | The person it was given to |
+| Customer summary | `draft` → `in_review` → `approved`, or `rejected` and back | Editor submits, manager or expert approves |
+| Document version | waits for approval → `approved`, or rejected, replaced, archived | Manager or expert |
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> draft: analysis of a consultation
+    draft --> in_review: submit, blocked by internal words
+    in_review --> approved: every open point confirmed
+    in_review --> rejected: with a reason
+    rejected --> in_review: after editing
+    approved --> draft: reopened as a new version
+    approved --> [*]: PDF and text can be shared
+```
+
+An approval stores who approved, when, which points were confirmed, and the SHA-256 of exactly this text.
+
+## Life of the data
+
+| Moment | What happens |
+|---|---|
+| Upload | The file is checked, encrypted and stored. The database keeps its key, size and checksum. A second upload of the same file is noticed |
+| Reading | Messages get a number that never changes. The first reading stays beside every correction |
+| Analysis | A new revision. Earlier ones stay |
+| Decisions | Stored with person, time and reason, and written into the audit history |
+| Use | Quality tests keep message numbers and results, never wording |
+| End of the storage time (365 days unless changed, 7 to 3,650 possible) | The worker deletes files, messages, results, summaries and tasks |
+| Deletion by a person | The same at once, with a reason |
+| Afterwards | The audit history keeps that a conversation was deleted, by whom and why, without its content. Copies in backups disappear when these backups are removed, after 14 days with the standard setting |
+
+Deletion was tested automatically (`test_delete_removes_everything_but_the_audit_entry`, `test_expired_conversations_are_deleted_with_their_files`) and seen in the [live walk](results/server-walk.json): afterwards the stored file was gone and the conversation answered 404.
+
 ## Migrations
 
 | Number | Content |

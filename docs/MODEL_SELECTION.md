@@ -18,7 +18,7 @@ Several small special models are used instead of one large one. Each can be repl
 
 ### Understanding conversations
 
-19 conversations that nobody had used for tuning. GitHub computers with 4 processors and no graphics card.
+19 conversations that nobody had used for tuning, measured with version `6dc0632`. Counted is the agreement with labels that the author of the conversations wrote, not with the judgement of a person. GitHub computers with 4 processors and no graphics card.
 
 | Criterion | Fixed rules only | Qwen3.5-2B | **Qwen3.5-4B** |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Several small special models are used instead of one large one. Each can be repl
 | Comparing statements with approved text (12) | not possible | 8 | **12** |
 | Hindi, English, Hinglish | wording lists | all three | all three |
 | Structured answers | – | enforced by a grammar | enforced by a grammar |
-| Time per conversation, middle / longest | below 1 s | 20 / 31 s | 42 / 124 s |
+| Time per conversation, middle / longest (delivered version, 55 conversations) | below 1 s | 20 / 34 s | 51 / 192 s |
 | Size of the model | – | 1.3 GB | 2.7 GB |
 | Licence | – | Apache-2.0 | Apache-2.0 |
 
@@ -48,9 +48,9 @@ Made-up recordings with computer voices, in Hinglish, Hindi and English. Measure
 | **Six unseen recordings, first measurement:** wrong words | 60.4% | 26.7% | **20.4%** |
 | Wrong words, when different spellings of the same word count as right | 36.2% | 19.1% | **12.7%** |
 | Important details kept: stones, weights, days, prices (40) | 60% | 70% | **85%** |
-| **The same six after the repairs:** wrong words | 54.1% | 20.0% | **14.0%** |
-| Different spellings count as right | 29.0% | 12.1% | **6.5%** |
-| Important details kept (40) | 70% | 85% | **90%** |
+| **The same six after the repairs:** wrong words | 54.1% | 19.2% | **15.1%** |
+| Different spellings count as right | 29.0% | 11.4% | **7.2%** |
+| Important details kept (40) | 70% | 90% | **90%** |
 | Clear passages wrongly marked as unclear | 1.8% | 1.8% | **0%** |
 | **One unseen consultation of 20.5 minutes:** wrong words | not tested | 10.1% | **6.6%** |
 | Different spellings count as right | not tested | 6.5% | **3.5%** |

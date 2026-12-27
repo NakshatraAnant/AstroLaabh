@@ -12,7 +12,17 @@ There are three environments. They use the same code and the same database chang
 | Certificate | Its own, compared once in the app | Its own, compared once in the app | Let's Encrypt, for a domain name |
 | API description page | `/api/docs` | `/api/docs` | Switched off |
 
-**What was really tested** is listed in [TESTING_REPORT.md](TESTING_REPORT.md). In short: the Windows scripts for starting, stopping, sample data and backups were used on the development PC, and the container setup is built, started, used, backed up and restored by an automatic check on GitHub. No production server exists yet, because that needs a hosting account and a domain name of AstroLaabh. The graphics card option has never run, because no such card was available.
+**What was really tested**
+
+| Part of this guide | State |
+|---|---|
+| [3. Test server with sample data](#3-a-test-server-with-sample-data): secrets, start, sample data, analysis, backup, recovery | Verified at every push ([T5](TESTING_REPORT.md#t5-containers-and-recovery)) |
+| [4. On a Windows PC](#4-on-a-windows-pc) | Verified at every push without AI models, completely with version `91ee22c` ([T6](TESTING_REPORT.md#t6-a-fresh-windows-computer)) |
+| [5. Android app](#5-the-android-app): release build | Verified at every push |
+| [2. Production in containers](#2-production-in-containers): the same containers with a public domain and certificate | Implemented, not fully verified. No production server exists, because that needs a hosting account and a domain name of AstroLaabh |
+| Virus scanner, several workers | Implemented, not fully verified |
+| Graphics card | Implemented, never run |
+| Google Meet import | Simulated |
 
 ## 1. What the server needs
 
@@ -32,12 +42,18 @@ Recordings take about 1 MB per minute as MP3 and about 10 MB per minute as WAV. 
 ```mermaid
 flowchart LR
   phone[Android app] -- HTTPS 443 --> proxy[proxy: Caddy]
-  subgraph inside [Private network, no way out]
+  subgraph server [The server]
     proxy --> api[api]
-    api --> db[(db: PostgreSQL 16)]
-    worker[worker: speech, OCR, language model] --> db
-    backup[backup, daily] --> db
+    worker[worker: speech, OCR, language model]
+    subgraph inside [Closed network, no way out]
+      db[(db: PostgreSQL 16)]
+      backup[backup, daily] --> db
+    end
+    api --> db
+    worker --> db
   end
+  api -. "only for Google Meet, if connected" .-> google[Google]
+  worker -. "only for Google Meet, if connected" .-> google
   api --- files[(encrypted files)]
   worker --- files
   worker --- models[(AI models)]
@@ -67,6 +83,7 @@ flowchart LR
 ### What protects this setup
 
 - Only the proxy can be reached from outside. The database has no open port and sits in a network without a way out.
+- **Not closed:** the API and the worker can reach the internet, because the import from Google Meet needs it. Without Meet, block their outgoing connections in the firewall, or remove the network `outside` from the worker in `compose.yml`.
 - The API and the worker use the database login `astro_app`, which owns nothing: it cannot change tables, skip row-level security or edit audit entries. The owner's login is given only to `prepare` and `backup`.
 - All own containers run as an ordinary user, with a read-only file system and without special rights.
 - Base images are pinned to exact versions, Python packages and models to checksums.

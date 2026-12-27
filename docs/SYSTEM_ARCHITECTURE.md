@@ -1,5 +1,16 @@
 # System architecture
 
+The technical architecture of AstroLaabh Intelligence 1.0.0. For the AI in detail see [AI_ARCHITECTURE.md](AI_ARCHITECTURE.md), for the data [DATABASE_ARCHITECTURE.md](DATABASE_ARCHITECTURE.md), for the reasons [ARCHITECTURE_DECISIONS.md](ARCHITECTURE_DECISIONS.md).
+
+| Size of the system | |
+|---|---|
+| Android app | about 7,100 lines of Kotlin, one module, 48 pages tested |
+| Server and worker | about 15,800 lines of Python |
+| Interface | 95 endpoints under `/api/v1`, plus `/health` and `/ready` |
+| Database | 37 tables, 4 migrations |
+| AI models | 11 open models to choose from. The large set takes about 4.3 GB of disk, all on the own server |
+| Tests | 1,224 for the server, 193 steps with the signed app |
+
 ## In one paragraph
 
 A native Android app talks over HTTPS to one server that AstroLaabh runs itself. The server stores files encrypted, reads chats and recordings, checks statements against approved references, scores conversations and prepares reports. All AI models run on that server. Nothing is sent to an outside AI service. People correct what was read, review what was found and approve what a customer receives.
@@ -45,6 +56,22 @@ flowchart LR
 | Files | AES-256-GCM in a folder | Original screenshots, chats, recordings and documents |
 | Language model | llama.cpp server | Started by the worker when needed, reachable only from the same computer |
 
+### Parts of the server
+
+| Part | Folder | Task |
+|---|---|---|
+| Interface | `app/api` | One file per area: sign-in, uploads, conversations, analysis, customer reports, analytics, knowledge, Google Meet, quality tests, administration |
+| Core | `app/core` | Settings, database sessions with the scope of the person, permissions, tokens, encrypted storage, audit history, request limits |
+| Reading | `app/services`: `whatsapp_export`, `whatsapp_screenshot`, `ocr`, `audio`, `speech`, `transcript_files`, `speakers` | Turns files into numbered messages with speaker, time and marks |
+| Judging | `app/services`: `analysis`, `behaviours`, `signals`, `verification`, `consultation`, `context`, `llm`, `prompts` | Turns messages into findings, scores and drafts |
+| Knowledge | `app/services`: `ingest`, `retrieval` | Reads documents, keeps approved facts, finds passages |
+| Results | `app/services`: `reports`, `pdf`, `analytics` | Reports, PDF files, figures for management |
+| Rules of the subject | `app/domain` | Rubrics, stones, planets, Hindi numbers, wording of promises and complaints |
+| Worker | `app/worker` | Takes jobs, watches over them, starts models and stops them |
+| Quality | `app/quality` | Measures the analysis against labelled samples |
+
+The analysis does not know where a conversation came from. A screenshot, an export, a recording, a transcript and a Google Meet all end as the same list of messages. That is why both tasks of the assignment share one reporting workflow.
+
 ## The way of a conversation
 
 ```mermaid
@@ -64,6 +91,23 @@ flowchart TD
 ```
 
 The six-sided boxes are the points where the process waits for a person. The app does not send anything to customers. It creates an approved file or text that a person shares.
+
+## How a finding gets its evidence
+
+```mermaid
+flowchart LR
+    m["Messages M1, M2, …<br/>stored once, numbers never change"] --> r["Rules<br/>price, day, promise, question"]
+    m --> q["Language model<br/>one short question at a time,<br/>answers with a message number"]
+    r --> f["Finding<br/>verdict and message numbers"]
+    q --> f
+    k["Approved references"] --> f
+    f --> s["Score<br/>calculated from the verdicts"]
+    f --> e["Report<br/>quotes copied from the stored text"]
+    e --> p{{"A person opens the message,<br/>corrects or decides"}}
+    p --> h["Correction stored beside<br/>the original finding"]
+```
+
+A quote is always a copy of the stored text, never something a model wrote. A number that does not exist cannot get into a report. Whether the right message was named is another question: in a review of nine reports, 10 of 124 links did not support their finding ([T10](TESTING_REPORT.md#t10-does-the-evidence-support-the-finding)).
 
 ## Division of work: observe, verify, calculate, approve
 
@@ -103,6 +147,61 @@ Jobs are rows in the database. A worker takes the next one with `FOR UPDATE SKIP
 ## App structure
 
 One module with clear layers. `core/net` holds the server connection and data types, `core/data` the sign-in and settings, `core/work` uploads and notices, `core/ui` the design system, and `feature/*` one package per area. A screen asks `Loading` for its data, which keeps earlier results visible while it refreshes. There is no local copy of customer data. The app keeps only settings, the encrypted refresh token and files that are waiting to be uploaded.
+
+## On the server
+
+```mermaid
+flowchart TB
+    phone["Phones"] -- "HTTPS 443" --> proxy
+    subgraph host["One server, Docker Compose"]
+        proxy["proxy<br/>Caddy, certificate"]
+        subgraph app["Can reach the internet"]
+            api["api"]
+            worker["worker<br/>starts the language model as a process of its own"]
+        end
+        subgraph closed["Closed network"]
+            db[("db<br/>PostgreSQL 16")]
+            backup["backup<br/>daily, encrypted, keeps 14"]
+        end
+        prepare["prepare<br/>migrations, once at the start"]
+        models["models<br/>download with checksums, once"]
+        clam["clamav<br/>optional"]
+        files[("Encrypted files")]
+    end
+    proxy --> api
+    api --> db
+    worker --> db
+    backup --> db
+    prepare --> db
+    api --- files
+    worker --- files
+    api -.-> clam
+```
+
+All own containers run as an ordinary user, with a read-only file system and without special rights. Base images, packages and models are pinned to checksums.
+
+## Layers of protection
+
+| Layer | What it does |
+|---|---|
+| Transport | HTTPS only. A self-made certificate is compared once by its fingerprint |
+| Sign-in | Argon2id, short access tokens, refresh tokens that work once, lockout |
+| Permissions | 21 rights in six roles, checked at every call |
+| Database | Checks every row again. The login of the server cannot change tables or the audit history |
+| Files | AES-256-GCM, file by file |
+| Uploads | Real type, size, unpacked size and dimensions are checked before anything is opened |
+| AI | Uploaded text is data. Models have no tools, no network and no access to other data |
+| People | Nothing reaches a customer without an approval |
+
+## When more is needed
+
+| Step | When | What changes |
+|---|---|---|
+| Larger server | The queue is not empty in the morning | Nothing in the program |
+| Second worker | The same, with 5 GB of memory to spare | `--scale worker=2`. Implemented, not fully verified: tested with two workers in the automatic tests, not on a server |
+| Graphics card | From about 250 chats and 25 consultations a day | `compose.gpu.yml`. Implemented, not verified: never run |
+| Several servers | When one server is no longer safe enough | Files into object storage, database as a service. Proposed |
+| More than some ten thousand passages of knowledge | | `pgvector` instead of the comparison in memory. Proposed |
 
 ## Environments
 

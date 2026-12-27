@@ -11,14 +11,14 @@ The decisions that shape the system, in the order in which they matter. Each one
 ### 2. Everything runs on AstroLaabh's own server
 
 **Situation.** Conversations contain birth details, health and money worries.
-**Decision.** No commercial AI service, and no hidden way out: if a model is missing, the job fails and says so. Containers of the worker and the database have no route to the internet.
-**Consequence.** Smaller models than the largest services offer. No costs per request. Google Meet import needs a deliberate exception.
+**Decision.** No commercial AI service, and no hidden fallback to one: if a model is missing, the job fails and says so. The database sits in a network without a way out. The API and the worker can reach the internet, because the Google Meet import needs it.
+**Consequence.** Smaller models than the largest services offer. No costs per request. That no conversation leaves the server is ensured by the code, which contacts only Google, and only after Meet was connected. The usage reports that one library sends to its maker are switched off. The network does not enforce it. A firewall should ([security review](SECURITY_REVIEW.md)).
 
 ### 3. A person checks the text before it is analysed
 
 **Situation.** A wrong speaker or a misread price would make everything after it wrong.
-**Decision.** After reading or transcribing, the process stops until a person has confirmed the speakers. Uncertain passages are marked. Unknown speakers can be accepted, and then the report says what it cannot show.
-**Consequence.** One more step for each conversation, and results that people can trust.
+**Decision.** After reading or transcribing, the process stops until a person starts the analysis. Uncertain passages are marked. With an unknown speaker the start is refused until somebody says who it was, or accepts knowingly that it stays unknown, and then the report says what it cannot show.
+**Consequence.** One more step for each conversation. **A gap remains:** when the reader could suggest a speaker for every message, the server does not demand a separate confirmation ([D7](KNOWN_LIMITATIONS.md#open-defects)).
 
 ### 4. What was not visible is not a fault
 
@@ -60,8 +60,8 @@ The decisions that shape the system, in the order in which they matter. Each one
 
 ### 11. The customer summary is assembled, not written
 
-**Decision.** Names, reasons and instructions come from the transcript. A last check compares every number and gemstone with the source. Whatever is missing there has to be confirmed or removed by the person who approves, and internal wording blocks the approval. Internal scores are not part of the data the summary is built from.
-**Consequence.** The text is plainer than a freely written one. People can improve the wording, and the check runs again.
+**Decision.** Names, reasons and instructions come from the transcript. One sentence, why the customer came, is written by the language model. A last check compares every number and gemstone with the source. Whatever is missing there has to be confirmed or removed by the person who approves, and internal wording blocks the approval. Internal scores are not part of the data the summary is built from.
+**Consequence.** The text is plainer than a freely written one, and no invented stone, weight or price was found in it. The check does not understand meaning, so a lost condition or a wrong overview is only noticed by the person who approves ([T11](TESTING_REPORT.md#t11-customer-summaries)).
 
 ### 12. The phone holds as little as possible
 

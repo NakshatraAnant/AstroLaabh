@@ -1,6 +1,6 @@
 # Walkthrough in pictures
 These pictures were taken automatically during the phone test: the signed app on Android 16, connected to a server that really read and analysed the files. People, products, prices and voices are made up, as the banner in the app says. Click a picture to enlarge it.
-To try it yourself, follow the [demo guide](DEMO_GUIDE.md).
+To try it yourself, follow the [demo guide](DEMO_GUIDE.md). Each workflow step by step: [workflows](WORKFLOWS.md).
 
 ## 1. From a WhatsApp screenshot to a scored report
 
