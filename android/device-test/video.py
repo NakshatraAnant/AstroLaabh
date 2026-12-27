@@ -19,36 +19,52 @@ HOLD = 2.0  # seconds that the result of a step stays on the screen
 LENGTH = 170  # screenrecord stops after 180 seconds, so the next film starts before
 
 
+def ask(*command: str, seconds: float = 60) -> str | None:
+    """What adb answers, or nothing while the phone cannot be reached."""
+    try:
+        done = subprocess.run(["adb", *command], capture_output=True, timeout=seconds, text=True)
+    except subprocess.TimeoutExpired:
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
 class Camera(threading.Thread):
+    """One film after the other. Each runs on the phone by itself, so a broken connection does not end it, and is copied before anything else goes on."""
+
     def __init__(self, folder: Path):
         super().__init__(daemon=True)
-        self.folder, self.films, self.ending, self.now = folder, [], threading.Event(), None
+        self.folder, self.films, self.ending, self.copies = folder, [], threading.Event(), []
         folder.mkdir(parents=True, exist_ok=True)
 
     def run(self) -> None:
         while not self.ending.is_set():
             name = f"{len(self.films) + 1:03d}.mp4"
             film = {"file": name, "start": time.time()}
-            self.now = subprocess.Popen(["adb", "shell", f"screenrecord --bit-rate 6000000 --time-limit {LENGTH} /data/local/tmp/{name}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            self.now.wait()
+            ask("shell", f"setsid nohup screenrecord --bit-rate 6000000 --time-limit {LENGTH} /data/local/tmp/{name} > /dev/null 2>&1 < /dev/null &")
+            time.sleep(1)
+            while time.time() - film["start"] < LENGTH + 60 and ask("shell", "pidof screenrecord || echo none") != "none":
+                time.sleep(0.4)
             film["end"] = time.time()
             self.films.append(film)
-            threading.Thread(target=self.fetch, args=(name,)).start()  # the next film does not wait for the copy
-            if film["end"] - film["start"] < 2:
-                time.sleep(2)
+            copy = threading.Thread(target=self.fetch, args=(name,), daemon=False)  # a thread started here would otherwise end with the program
+            self.copies.append(copy)
+            copy.start()
 
     def fetch(self, name: str) -> None:
-        time.sleep(4)
-        subprocess.run(["adb", "pull", f"/data/local/tmp/{name}", str(self.folder / name)], capture_output=True, timeout=170)
-        subprocess.run(["adb", "shell", f"rm -f /data/local/tmp/{name}"], capture_output=True, timeout=60)
+        for _ in range(8):
+            time.sleep(2)
+            ask("pull", f"/data/local/tmp/{name}", str(self.folder / name), seconds=170)
+            size = ask("shell", f"stat -c %s /data/local/tmp/{name}")
+            if size and (self.folder / name).is_file() and str((self.folder / name).stat().st_size) == size:
+                ask("shell", f"rm -f /data/local/tmp/{name}")
+                return
+        print(f"::warning::The film {name} could not be copied", flush=True)
 
     def finish(self) -> None:
         self.ending.set()
         self.join(LENGTH + 90)  # the last film runs to its own end: one that is interrupted cannot be read
-        time.sleep(3)
-        for t in threading.enumerate():
-            if t is not threading.current_thread() and not t.daemon:
-                t.join(180)
+        for copy in self.copies:
+            copy.join(400)
 
 
 out = Path(sys.argv[sys.argv.index("--out") + 1])

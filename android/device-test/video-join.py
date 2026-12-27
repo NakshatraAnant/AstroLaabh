@@ -25,7 +25,8 @@ films, ready = [f for f in found["films"] if readable(f)], []
 if not films:
     raise SystemExit("No film was recorded")
 finish = max(s["end"] for s in found["steps"])
-if len(films) != len(found["films"]) or films[-1]["end"] < finish:
+lost = [f for f in found["films"] if f not in films]  # the last picture before stays for as long as these would have lasted
+if films[-1]["end"] < finish:
     print(f"::error title={name}::{len(films)} of {len(found['films'])} films can be read, and the last one ends {films[-1]['end'] - finish:.0f} s after the last step")
     raise SystemExit(1)
 films[-1]["end"] = min(films[-1]["end"], finish + 1)
@@ -50,9 +51,9 @@ def clock(seconds: float) -> str:
 
 with (out / f"{name}-timeline.csv").open("w", newline="", encoding="utf-8") as fh:
     table = csv.writer(fh)
-    table.writerow(["film", "start", "end", "seconds", "step", "test_passed"])
+    table.writerow(["film", "start", "end", "seconds", "step", "test_passed", "filmed"])
     for s in found["steps"]:
-        table.writerow([f"{name}.mp4", clock(s["start"] - began), clock(s["end"] - began), f"{s['end'] - s['start']:.1f}", s["step"], "yes" if s.get("ok") else "NO"])
+        table.writerow([f"{name}.mp4", clock(s["start"] - began), clock(s["end"] - began), f"{s['end'] - s['start']:.1f}", s["step"], "yes" if s.get("ok") else "NO", "NOT COMPLETELY" if any(f["start"] < s["end"] and f["end"] > s["start"] for f in lost) else "yes"])
 for f in [*(out / "segments").glob("*"), out / "list.txt", out / "segments.json"]:
     f.unlink()
 (out / "segments").rmdir()
