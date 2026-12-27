@@ -372,7 +372,7 @@ class Speakers(Body):
 
 @router.put("/conversations/{conversation_id}/speakers")
 def set_speakers(conversation_id: uuid.UUID, body: Speakers, user: User, s: Db) -> dict:
-    """A person confirms who is who. Analysis relies on this, never on the automatic suggestion alone."""
+    """A person confirms who is who. Without this the analysis uses the suggested speakers, and is refused only when one is unknown."""
     user.need("conversations.edit")
     c = editable(s, conversation_id)
     rows = pipeline.utterances(s, c.id)
