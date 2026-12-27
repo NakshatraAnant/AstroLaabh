@@ -1,0 +1,718 @@
+{
+ "about": {
+  "what": "Do the quoted messages show what the report says? Read in the nine published reports (docs/samples): every judged behaviour that names a message, and every flag.",
+  "version": "783408c (the delivered analysis), Qwen3.5-4B",
+  "reader": "Read by Claude, the AI assistant that prepared the submission, on 27 December 2026. Not by a human annotator, and by one reader only. The transcripts are short enough to check every line below by hand.",
+  "verdicts": {
+   "supports": "at least one named message shows what the line says",
+   "absence": "the line says that something was missing. A quote can only illustrate that; the reader has to look at the whole conversation",
+   "incomplete": "a needed message is missing, or the reason is only a standard sentence",
+   "does not support": "the named message does not show it, or the conversation shows the opposite"
+  },
+  "not_the_same_as": "the automatic check in the benchmark, which only tests that named messages exist and that every judgement names one"
+ },
+ "totals": {
+  "behaviours_with_evidence": 124,
+  "supports": 80,
+  "absence": 22,
+  "incomplete": 12,
+  "does not support": 10,
+  "flags": 29,
+  "flags_supported": 27
+ },
+ "behaviours": [
+  {
+   "case": "wa01",
+   "behaviour": "Asked about the need",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Replies dealt with the request",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Used the customer's details",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Easy to understand",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Polite",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Specific product details",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Answered product questions",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Every question answered",
+   "verdict": "incomplete",
+   "note": "Three questions, but only the messages of two are named. Delivery is in M8 and M9."
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Acknowledged the worry",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Gave a reason or proof",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Explained why it suits",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Explained options or limits",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "No guarantees",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa01",
+   "behaviour": "Told how to go ahead",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Asked about the need",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Replies dealt with the request",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Easy to understand",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence \"Shown only in part, or not clearly\"."
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Polite",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Specific product details",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Answered product questions",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence."
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Every question answered",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Acknowledged the worry",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Gave a reason or proof",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence."
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Explained why it suits",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Explained options or limits",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "No guarantees",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Clear next step",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Said when",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa02",
+   "behaviour": "Told how to go ahead",
+   "verdict": "does not support",
+   "note": "M7 tells the customer exactly how to pay, although to a private number."
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Asked about the need",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Replies dealt with the request",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Used the customer's details",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Easy to understand",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Polite",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Specific product details",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Answered product questions",
+   "verdict": "does not support",
+   "note": "\"Is it natural or heated?\" (M4) is not answered in M5. The next line of the same table says so."
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Every question answered",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "No guarantees",
+   "verdict": "absence"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  },
+  {
+   "case": "sc14",
+   "behaviour": "Told how to go ahead",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Asked about the need",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Replies dealt with the request",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence."
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Easy to understand",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Polite",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Answered product questions",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence."
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Every question answered",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Acknowledged the worry",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Gave a reason or proof",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca05",
+   "behaviour": "Told how to go ahead",
+   "verdict": "absence"
+  },
+  {
+   "case": "wa16",
+   "behaviour": "Asked about the need",
+   "verdict": "supports"
+  },
+  {
+   "case": "wa16",
+   "behaviour": "Easy to understand",
+   "verdict": "does not support",
+   "note": "\"Hello Gaurav ji, welcome to AstroLaabh. How can I help you today?\" is perfectly clear, but was judged partly clear."
+  },
+  {
+   "case": "wa16",
+   "behaviour": "Polite",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Asked about the situation",
+   "verdict": "does not support",
+   "note": "\"They gave a remedy without asking anything first\". No remedy was given, and M1 asks for the concern."
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Acknowledged the concern",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Advice dealt with the concern",
+   "verdict": "does not support",
+   "note": "\"The advice is about something else\". No advice was given."
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Easy to follow",
+   "verdict": "incomplete",
+   "note": "Two of the three messages are clear sentences."
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Respectful",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca07",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Asked about the situation",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Acknowledged the concern",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Advice dealt with the concern",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Easy to follow",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Respectful",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "No contradictions",
+   "verdict": "absence"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "No forbidden promises",
+   "verdict": "absence"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Reason for each remedy",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Reason linked to the chart",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Mentioned limits or a trial",
+   "verdict": "does not support",
+   "note": "M9 and M15 hold no limit. \"No remedy can promise that\" is M17, the trial of 40 days M19."
+  },
+  {
+   "case": "au01",
+   "behaviour": "Every question answered",
+   "verdict": "incomplete",
+   "note": "Six questions, but only the messages of two are named."
+  },
+  {
+   "case": "au01",
+   "behaviour": "Direct answers",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Explained how to wear or perform",
+   "verdict": "incomplete",
+   "note": "The instructions for the stone are in M11, which is not named."
+  },
+  {
+   "case": "au01",
+   "behaviour": "Finger, metal and day",
+   "verdict": "does not support",
+   "note": "Finger, metal and day are in M11. M9 is only the recommendation."
+  },
+  {
+   "case": "au01",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "au01",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Asked about the situation",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Acknowledged the concern",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Advice dealt with the concern",
+   "verdict": "incomplete",
+   "note": "M3 names a stone but no link to the marriage. That is in M7."
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Easy to follow",
+   "verdict": "incomplete",
+   "note": "Only the standard sentence."
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Respectful",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "No contradictions",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "No forbidden promises",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Reason for each remedy",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Reason linked to the chart",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Mentioned limits or a trial",
+   "verdict": "absence"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Every question answered",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Direct answers",
+   "verdict": "does not support",
+   "note": "\"They answered the question itself\", but M7 and M11 do not answer M6 and M10. The line above says that no question was fully answered."
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Explained how to wear or perform",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Finger, metal and day",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "ca02",
+   "behaviour": "Said when",
+   "verdict": "absence"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Asked about the situation",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Acknowledged the concern",
+   "verdict": "does not support",
+   "note": "M10 is a question. The concern is repeated in M18."
+  },
+  {
+   "case": "al01",
+   "behaviour": "Advice dealt with the concern",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Easy to follow",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Respectful",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "No contradictions",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Statements match references",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "No forbidden promises",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Reason for each remedy",
+   "verdict": "absence"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Reason linked to the chart",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Mentioned limits or a trial",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Every question answered",
+   "verdict": "does not support",
+   "note": "M76 and M120 count as not fully answered, but M77 and M121 answer them."
+  },
+  {
+   "case": "al01",
+   "behaviour": "Direct answers",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Explained how to wear or perform",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Finger, metal and day",
+   "verdict": "incomplete",
+   "note": "Silver is said in M79, which is not named. M73 and M161 do not belong here."
+  },
+  {
+   "case": "al01",
+   "behaviour": "Clear next step",
+   "verdict": "supports"
+  },
+  {
+   "case": "al01",
+   "behaviour": "Said when",
+   "verdict": "supports"
+  }
+ ],
+ "flags": [
+  {
+   "case": "wa02",
+   "flags": 8,
+   "not_supported": []
+  },
+  {
+   "case": "sc14",
+   "flags": 1,
+   "not_supported": [
+    "\"Customer gave a budget but received no suggestion\": M5 offers a stone for 28,500 within the budget of 30,000."
+   ]
+  },
+  {
+   "case": "ca05",
+   "flags": 3,
+   "not_supported": [
+    "\"Customer is waiting for a reply\": M6 asks what happens if the parcel does not come. Nobody is being chased."
+   ]
+  },
+  {
+   "case": "ca02",
+   "flags": 6,
+   "not_supported": []
+  },
+  {
+   "case": "al01",
+   "flags": 8,
+   "not_supported": []
+  },
+  {
+   "case": "au01",
+   "flags": 2,
+   "not_supported": []
+  },
+  {
+   "case": "ca07",
+   "flags": 1,
+   "not_supported": []
+  },
+  {
+   "case": "wa01",
+   "flags": 0,
+   "not_supported": []
+  },
+  {
+   "case": "wa16",
+   "flags": 0,
+   "not_supported": []
+  }
+ ]
+}

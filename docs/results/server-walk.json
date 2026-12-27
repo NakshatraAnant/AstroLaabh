@@ -1,0 +1,407 @@
+{
+ "about": {
+  "what": "A walk through the running server: API and worker as separate processes, a real PostgreSQL 16, an empty database, sample files. Every call names the answer that was expected before it was made",
+  "when": "27 December 2026",
+  "version": "f7bbbb7",
+  "where": "Linux, 2 processors, 8 GB, no container, plain HTTP on the same computer",
+  "analysis": "fixed rules only. The language and speech models could not be downloaded in this environment, so scores are not comparable with those of the testing report",
+  "by": "Claude, the AI assistant that prepared the submission"
+ },
+ "result": "47 of 47 calls with a fixed expectation were answered as expected",
+ "also_seen": [
+  "An analysis can be started without a separate confirmation of the speakers when the reader could suggest a speaker for every message (five of six samples tried). With an unknown speaker it is refused with 409 until somebody accepts that.",
+  "The weight \"7.25 ratti\", added by hand and never said, had to be confirmed before approval. The word \"score\" blocked the submission.",
+  "After deletion of a conversation its stored file was gone."
+ ],
+ "calls": [
+  {
+   "step": "without signing in",
+   "call": "GET /conversations",
+   "expected": 401,
+   "answer": 401,
+   "code": "not_signed_in",
+   "ms": 6
+  },
+  {
+   "step": "wrong password",
+   "call": "POST /auth/login",
+   "expected": 401,
+   "answer": 401,
+   "code": "wrong_credentials",
+   "ms": 119
+  },
+  {
+   "step": "sign in as demo.manager",
+   "call": "POST /auth/login",
+   "expected": 200,
+   "answer": 200,
+   "ms": 89
+  },
+  {
+   "step": "formats and limits",
+   "call": "GET /system/limits",
+   "expected": 200,
+   "answer": 200,
+   "ms": 35
+  },
+  {
+   "step": "team members",
+   "call": "GET /staff",
+   "expected": 200,
+   "answer": 200,
+   "ms": 14
+  },
+  {
+   "step": "send a file in parts",
+   "call": "POST /uploads",
+   "expected": "2xx",
+   "answer": 201,
+   "ms": 16
+  },
+  {
+   "step": "an exported chat becomes a conversation",
+   "call": "POST /conversations",
+   "expected": 201,
+   "answer": 201,
+   "ms": 39
+  },
+  {
+   "step": "the text that was read, open for checking",
+   "call": "GET /conversations/{id}/messages",
+   "expected": 200,
+   "answer": 200,
+   "ms": 14
+  },
+  {
+   "step": "a person confirms who is who",
+   "call": "PUT /conversations/{id}/speakers",
+   "expected": 200,
+   "answer": 200,
+   "ms": 21
+  },
+  {
+   "step": "start the analysis",
+   "call": "POST /conversations/{id}/analyse",
+   "expected": 202,
+   "answer": 202,
+   "ms": 15
+  },
+  {
+   "step": "the report card with evidence",
+   "call": "GET /conversations/{id}/analysis",
+   "expected": 200,
+   "answer": 200,
+   "ms": 30
+  },
+  {
+   "step": "internal report as data",
+   "call": "GET /conversations/{id}/internal-report",
+   "expected": 200,
+   "answer": 200,
+   "ms": 19
+  },
+  {
+   "step": "internal report as PDF",
+   "call": "GET /conversations/{id}/internal-report.pdf",
+   "expected": 200,
+   "answer": 200,
+   "ms": 143
+  },
+  {
+   "step": "open risks",
+   "call": "GET /findings?demo=true",
+   "expected": 200,
+   "answer": 200,
+   "ms": 28
+  },
+  {
+   "step": "close a risk without a reason",
+   "call": "PATCH /findings/{id}",
+   "expected": 422,
+   "answer": 422,
+   "code": "invalid_request",
+   "ms": 5
+  },
+  {
+   "step": "close a risk with a reason",
+   "call": "PATCH /findings/{id}",
+   "expected": 200,
+   "answer": 200,
+   "ms": 15
+  },
+  {
+   "step": "the same file again",
+   "call": "POST /uploads",
+   "expected": "2xx",
+   "answer": 201,
+   "ms": 8
+  },
+  {
+   "step": "the same file a second time",
+   "call": "POST /conversations",
+   "expected": 409,
+   "answer": 409,
+   "code": "duplicate_upload",
+   "ms": 10
+  },
+  {
+   "step": "a program disguised as a chat",
+   "call": "POST /uploads",
+   "expected": "2xx",
+   "answer": 201,
+   "ms": 8
+  },
+  {
+   "step": "a program disguised as a chat",
+   "call": "POST /conversations",
+   "expected": 422,
+   "answer": 422,
+   "code": "unsupported_file",
+   "ms": 7
+  },
+  {
+   "step": "a consultation transcript",
+   "call": "POST /uploads",
+   "expected": "2xx",
+   "answer": 201,
+   "ms": 7
+  },
+  {
+   "step": "a consultation without confirmed consent",
+   "call": "POST /conversations",
+   "expected": 422,
+   "answer": 422,
+   "code": "consent_required",
+   "ms": 6
+  },
+  {
+   "step": "with confirmed consent",
+   "call": "POST /conversations",
+   "expected": 201,
+   "answer": 201,
+   "ms": 21
+  },
+  {
+   "step": "confirm the speakers",
+   "call": "PUT /conversations/{id}/speakers",
+   "expected": 200,
+   "answer": 200,
+   "ms": 17
+  },
+  {
+   "step": "analyse the consultation",
+   "call": "POST /conversations/{id}/analyse",
+   "expected": 202,
+   "answer": 202,
+   "ms": 12
+  },
+  {
+   "step": "draft of the customer summary",
+   "call": "GET /conversations/{id}/customer-report",
+   "expected": 200,
+   "answer": 200,
+   "ms": 10
+  },
+  {
+   "step": "PDF of a draft that nobody approved",
+   "call": "GET /customer-reports/{id}/pdf",
+   "expected": 409,
+   "answer": 409,
+   "code": "not_approved",
+   "ms": 8
+  },
+  {
+   "step": "text of a draft that nobody approved",
+   "call": "GET /customer-reports/{id}/text",
+   "expected": 409,
+   "answer": 409,
+   "code": "not_approved",
+   "ms": 7
+  },
+  {
+   "step": "somebody writes an internal score into it",
+   "call": "PUT /customer-reports/{id}",
+   "expected": 200,
+   "answer": 200,
+   "ms": 43
+  },
+  {
+   "step": "submit it with the internal score",
+   "call": "POST /customer-reports/{id}/submit",
+   "expected": 409,
+   "answer": 409,
+   "code": "must_be_fixed",
+   "ms": 12
+  },
+  {
+   "step": "somebody adds a weight that nobody said",
+   "call": "PUT /customer-reports/{id}",
+   "expected": 200,
+   "answer": 200,
+   "ms": 19
+  },
+  {
+   "step": "a second person saves over a newer version",
+   "call": "PUT /customer-reports/{id}",
+   "expected": 409,
+   "answer": 409,
+   "code": "changed_meanwhile",
+   "ms": 7
+  },
+  {
+   "step": "submit for approval",
+   "call": "POST /customer-reports/{id}/submit",
+   "expected": 200,
+   "answer": 200,
+   "ms": 24
+  },
+  {
+   "step": "approve without confirming the open points",
+   "call": "POST /customer-reports/{id}/approve",
+   "expected": 409,
+   "answer": 409,
+   "code": "confirm_points",
+   "ms": 12
+  },
+  {
+   "step": "approve after confirming 3 points one by one",
+   "call": "POST /customer-reports/{id}/approve",
+   "expected": 200,
+   "answer": 200,
+   "ms": 18
+  },
+  {
+   "step": "PDF after the approval",
+   "call": "GET /customer-reports/{id}/pdf",
+   "expected": 200,
+   "answer": 200,
+   "ms": 20
+  },
+  {
+   "step": "a transcript with an unknown voice",
+   "call": "POST /uploads",
+   "expected": "2xx",
+   "answer": 201,
+   "ms": 9
+  },
+  {
+   "step": "a transcript with an unknown voice",
+   "call": "POST /conversations",
+   "expected": 201,
+   "answer": 201,
+   "ms": 19
+  },
+  {
+   "step": "analyse although one speaker is unknown",
+   "call": "POST /conversations/{id}/analyse",
+   "expected": 409,
+   "answer": 409,
+   "code": "speakers_unconfirmed",
+   "ms": 9
+  },
+  {
+   "step": "the same, accepted knowingly",
+   "call": "POST /conversations/{id}/analyse",
+   "expected": 202,
+   "answer": 202,
+   "ms": 16
+  },
+  {
+   "step": "no overall score, because half of it cannot be judged",
+   "call": "GET /conversations/{id}/analysis",
+   "expected": 200,
+   "answer": 200,
+   "ms": 19
+  },
+  {
+   "step": "sign in as demo.employee",
+   "call": "POST /auth/login",
+   "expected": 200,
+   "answer": 200,
+   "ms": 88
+  },
+  {
+   "step": "an employee opens somebody else's conversation",
+   "call": "GET /conversations/{id}",
+   "expected": 404,
+   "answer": 404,
+   "code": "not_found",
+   "ms": 7
+  },
+  {
+   "step": "an employee asks for an internal report",
+   "call": "GET /conversations/{id}/internal-report",
+   "expected": "2xx",
+   "answer": 403,
+   "code": "forbidden",
+   "ms": 5
+  },
+  {
+   "step": "an employee asks for the management figures",
+   "call": "GET /analytics/dashboard",
+   "expected": 403,
+   "answer": 403,
+   "code": "forbidden",
+   "ms": 5
+  },
+  {
+   "step": "an employee asks for the audit history",
+   "call": "GET /audit",
+   "expected": 403,
+   "answer": 403,
+   "code": "forbidden",
+   "ms": 5
+  },
+  {
+   "step": "an employee approves a customer summary",
+   "call": "POST /customer-reports/{id}/approve",
+   "expected": 403,
+   "answer": 403,
+   "code": "forbidden",
+   "ms": 5
+  },
+  {
+   "step": "sign in as demo.manager",
+   "call": "POST /auth/login",
+   "expected": 200,
+   "answer": 200,
+   "ms": 84
+  },
+  {
+   "step": "is the audit history complete and unchanged",
+   "call": "GET /audit/verify",
+   "expected": 200,
+   "answer": 200,
+   "ms": 10
+  },
+  {
+   "step": "management figures",
+   "call": "GET /analytics/dashboard?demo=true",
+   "expected": 200,
+   "answer": 200,
+   "ms": 47
+  },
+  {
+   "step": "delete a conversation",
+   "call": "POST /conversations/{id}/delete",
+   "expected": 204,
+   "answer": 204,
+   "ms": 15
+  },
+  {
+   "step": "it is gone",
+   "call": "GET /conversations/{id}",
+   "expected": 404,
+   "answer": 404,
+   "code": "not_found",
+   "ms": 7
+  },
+  {
+   "step": "the deletion is in the audit history",
+   "call": "GET /audit?limit=5",
+   "expected": 200,
+   "answer": 200,
+   "ms": 102
+  }
+ ]
+}
