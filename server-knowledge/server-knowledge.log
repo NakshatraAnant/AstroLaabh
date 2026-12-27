@@ -1,0 +1,11 @@
+..................................                                       [100%]
+============================= slowest 8 durations ==============================
+25.59s setup    tests/test_demo_backup.py::test_samples_are_loaded_and_marked
+10.96s call     tests/test_demo_backup.py::test_a_second_run_adds_only_what_is_missing
+2.86s call     tests/test_knowledge.py::test_a_scanned_page_is_read_and_marked
+1.55s call     tests/test_demo_backup.py::test_results_can_be_written_as_files
+0.88s setup    tests/test_knowledge.py::test_document_is_unused_until_approved
+0.77s call     tests/test_worker.py::test_temporary_problem_is_tried_again_then_reported
+0.75s call     tests/test_google_meet.py::test_transcript_import_keeps_names_and_exact_times
+0.70s call     tests/test_knowledge.py::test_unapproved_claim_goes_to_an_expert_and_back
+34 passed in 54.41s
