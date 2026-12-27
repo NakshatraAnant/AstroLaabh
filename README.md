@@ -54,9 +54,10 @@ https://github.com/user-attachments/assets/c7e7cfeb-0c79-41e8-acac-0a91e23361bc
 
 | More | What it shows |
 |---|---|
+| [Product demonstration, 14 minutes](docs/DEMONSTRATION_FILM.md) | The complete work with the app, in nine chapters that play in the browser |
 | [Walkthrough in pictures](docs/WALKTHROUGH.md) | 49 screens of the signed app, taken by the phone test |
 | [Sample reports](docs/samples/README.md) | Nine conversations with the reports the server made of them |
-| Product demonstration, 14 minutes | Part of the submission folder. What each minute shows: [video evidence index](docs/VIDEO_EVIDENCE_INDEX.md) |
+| [Video evidence index](docs/VIDEO_EVIDENCE_INDEX.md) | Which minute of the films proves what |
 
 ## Try it
 
