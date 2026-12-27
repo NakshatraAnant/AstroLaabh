@@ -6,7 +6,7 @@
 
 | Works today | Tested | Not claimed |
 |---|---|---|
-| Signed Android app, own server, own AI models, from the upload to the approved PDF | 1,224 server tests, 193 of 193 steps with the signed app, AI measured on 55 labelled conversations | No real conversation was ever used. No live WhatsApp or Meet connection. No permanent server |
+| Signed Android app, own server, own AI models, from the upload to the approved PDF | 1,225 server tests, 193 of 193 steps with the signed app, AI measured on 55 labelled conversations | No real conversation was ever used. No live WhatsApp or Meet connection. No permanent server |
 
 [Executive summary (PDF, 5 pages)](docs/AstroLaabh_Executive_Submission.pdf) · [Pictures](docs/WALKTHROUGH.md) · [Test results](docs/TESTING_REPORT.md) · [All documents](docs/README.md)
 
@@ -31,25 +31,11 @@ What it does when it does not know: refuses unreadable pictures, asks about unkn
 
 ## How it works
 
-```mermaid
-flowchart LR
-    a["Chat, call,<br/>consultation"] --> b["Read<br/>OCR, speech"] --> c{{"Person checks<br/>text and speakers"}} --> d["Judge<br/>rules and<br/>short questions<br/>to a language model"] --> e["Compare with<br/>approved documents"] --> f["Score<br/>arithmetic"] --> g["Internal report<br/>with quotes"]
-    e --> h["Customer draft"] --> i{{"Person approves"}} --> j["PDF"]
-```
+![Seven steps. Read text, speakers and times. A person checks text and speakers. Ask: rules, then short questions to the model. Compare with approved documents. Score from the verdicts. Report with quotes copied from the text. A person approves what a customer gets.](docs/pictures/from-file-to-finding.png)
 
 **Models observe, rules verify, arithmetic scores, people approve.** No model gives a score or decides whether a statement is true.
 
-```mermaid
-flowchart LR
-    app["Android app<br/>Kotlin, Compose"] -- HTTPS --> api["API<br/>FastAPI"]
-    subgraph server["One server, run by AstroLaabh"]
-        api --> db[("PostgreSQL 16<br/>data, queue, audit")]
-        api --> files[("Encrypted files")]
-        worker["Worker"] --> db
-        worker --> files
-        worker --> ai["AI models<br/>Qwen3.5, Whisper-Hindi2Hinglish,<br/>PP-OCR, CAM++, e5"]
-    end
-```
+![Architecture. The Android app talks to one server run by AstroLaabh over HTTPS. On the server: proxy, API with 95 endpoints, daily encrypted backup, PostgreSQL 16 with data, job queue, access rules and audit history, encrypted files, and a worker that runs all AI models one after the other. The Google Meet import was tested against a copy only. WhatsApp Business is designed, not built.](docs/pictures/architecture.png)
 
 | Layer | Technology |
 |---|---|
@@ -62,11 +48,15 @@ No conversation is sent to an outside AI service. More: [system architecture](do
 
 ## Watch it
 
-| | |
+https://github.com/user-attachments/assets/675f6499-887e-42d5-a346-ce732a718de0
+
+*The executive preview, 66 seconds, with sound. All people, conversations and voices are made up.*
+
+| More | What it shows |
 |---|---|
 | [Walkthrough in pictures](docs/WALKTHROUGH.md) | 49 screens of the signed app, taken by the phone test |
 | [Sample reports](docs/samples/README.md) | Nine conversations with the reports the server made of them |
-| Executive preview (1:06) and product demonstration (14:05) | Part of the submission folder. What each minute shows: [video evidence index](docs/VIDEO_EVIDENCE_INDEX.md) |
+| Product demonstration, 14 minutes | Part of the submission folder. What each minute shows: [video evidence index](docs/VIDEO_EVIDENCE_INDEX.md) |
 
 ## Try it
 
@@ -86,7 +76,7 @@ The first line installs Python, PostgreSQL and the models into the folder `.tool
 
 ## How well it works
 
-The software: 1,224 of 1,224 server tests, 193 of 193 steps with the signed app on Android 16, 9 and 8, a backup restored completely on an empty server.
+The software: 1,225 of 1,225 server tests, 193 of 193 steps with the signed app on Android 16, 9 and 8, a backup restored completely on an empty server.
 
 The judgement, measured once on 19 conversations that the program had never seen (large model):
 
