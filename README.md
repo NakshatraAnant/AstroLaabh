@@ -68,7 +68,7 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -Demo
 powershell -ExecutionPolicy Bypass -File scripts\demo.ps1 -Only wa02,ca02
 ```
 
-The first line installs Python, PostgreSQL and the models into the folder `.toolchain`, and nothing outside this project. If the PC does not have Microsoft's C++ runtime, it stops at once and names the download. The second starts the server and prints its address and the code of its certificate. The third analyses two sample conversations. These steps run on a fresh Windows computer at every push, without the AI models.
+The first line installs Python, PostgreSQL and the AI models into the folders `.toolchain` and `models`, and nothing outside this project. If the PC does not have Microsoft's C++ runtime, it stops at once and names the download. The second starts the server and prints its address and the code of its certificate. The third analyses two sample conversations. These steps run on a fresh Windows computer at every push, without the AI models.
 
 **On a server with Docker:** `cd deploy && ./start-testing.sh` starts a test server with sample data. Production is described in the [deployment guide](docs/DEPLOYMENT_GUIDE.md).
 
