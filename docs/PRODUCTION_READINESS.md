@@ -22,7 +22,7 @@ An assessment of AstroLaabh Intelligence 1.0.0 on 27 December 2026, by the AI as
 | Quality of the judgement | Measured on 55 made-up conversations, with published errors | Real conversations, human reviewers, a new unseen set for the delivered version | **Not proven** |
 | Customer summaries | Approval cannot be skipped, figures are compared | A check of the meaning (D1) | Ready with a person |
 | App | Signed, tested on three Android versions, errors explained in plain words | Physical phones, a crash report, a Play Store entry | Ready for a pilot |
-| Server | 1,224 tests, containers without special rights, fixed versions | Load test | Ready for a pilot |
+| Server | 1,225 tests, containers without special rights, fixed versions | Load test | Ready for a pilot |
 | Data | Encrypted files and backups, rules in the database, storage time, deletion | Encrypted disk, change of the storage key | Ready for a pilot |
 | Security | Rights, lockout, upload checks, audit history | Second factor, outside test, virus scanner on, outgoing connections closed | **Gaps** |
 | Law | Consent is demanded and stored | Legal check of notice, consent and storage time. India's data protection rules apply in full from mid-May 2027 | **Open** |

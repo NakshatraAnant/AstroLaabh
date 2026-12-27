@@ -26,21 +26,17 @@ No model says whether something is **true**. A model can only say that an approv
 ## The whole pipeline
 
 ```mermaid
-flowchart LR
-    subgraph read["Read"]
-        o["PP-OCR<br/>screenshots"]
-        a["Whisper-Hindi2Hinglish<br/>recordings"]
-        d["pyannote, CAM++<br/>voices"]
-        x["Parsers<br/>exports, transcripts"]
-    end
-    read --> n["Numbered messages<br/>with speaker, time, marks"]
-    n --> h{{"Person checks"}}
-    h --> c["Context<br/>whole conversation, or<br/>overlapping parts"]
-    c --> r["Rules"]
-    c --> l["Qwen3.5<br/>short questions"]
-    kb["Approved documents<br/>e5-small + word search"] --> v["Verification"]
-    r --> v
+flowchart TB
+    o["PP-OCR<br/>screenshots"] --> n
+    a["Whisper-Hindi2Hinglish<br/>recordings"] --> n
+    d["pyannote, CAM++<br/>voices"] --> n
+    x["Parsers<br/>exports, transcripts"] --> n
+    n["Numbered messages<br/>with speaker, time and marks"] --> h{{"Person checks"}}
+    h --> r["Rules"]
+    h --> l["Qwen3.5, short questions<br/>about the whole conversation<br/>or overlapping parts"]
+    r --> v["Verification"]
     l --> v
+    kb["Approved documents<br/>e5-small and word search"] --> v
     v --> s["Verdicts → score"]
     s --> i["Internal report"]
     s --> u["Customer draft"]
@@ -111,16 +107,16 @@ The model is asked twice, in different words and with the answers in the opposit
 
 ```mermaid
 flowchart TD
-    said["Statement by a team member"] --> kind{"Can it be compared exactly?<br/>price, origin, finger, metal, day, delivery"}
-    kind -- yes --> fact{"Approved fact found?"}
-    kind -- no --> text{"Approved passage found?"}
+    said["Statement by a team member"] --> kind("Can it be compared exactly?<br/>price, origin, finger, metal, day, delivery")
+    kind -- yes --> fact("Approved fact found?")
+    kind -- no --> text("Approved passage found?")
     fact -- "same" --> v["Verified"]
     fact -- "different" --> c["Contradicted"]
     fact -- "no" --> text
-    text -- "4B model: supports" --> same{"Same numbers and planets?"}
+    text -- "4B model: supports" --> same("Same numbers and planets?")
     same -- yes --> s["Supported"]
     text -- "4B model: contradicts" --> c
-    same -- no --> open{"About astrology or effects?"}
+    same -- no --> open("About astrology or effects?")
     text -- "undecided, or no passage" --> open
     open -- yes --> r["Requires expert review"]
     open -- no --> n["Not verifiable"]

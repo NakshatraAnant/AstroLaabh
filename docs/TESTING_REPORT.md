@@ -14,7 +14,7 @@ What was tested, how, with which result, and what was not tested.
 
 | Question | Answer | Status |
 |---|---|---|
-| Does the software work as built? | Yes. 1,224 server tests, 193 of 193 steps with the signed app on three Android versions, and the complete container setup with a recovery on an empty server passed | Verified |
+| Does the software work as built? | Yes. 1,225 server tests, 193 of 193 steps with the signed app on three Android versions, and the complete container setup with a recovery on an empty server passed | Verified |
 | Does it understand conversations? | Mostly. On 19 conversations it had never seen: 35 of 43 customer questions, 72 of 84 behaviours, 16 of 17 expected warnings and 12 of 15 overall scores as labelled | Verified on made-up data |
 | Is every finding backed by the right message? | Not always. In nine published reports, 80 of 124 judged behaviours quote a message that shows the finding, 22 state that something was missing, 12 name incomplete evidence, and 10 quote a message that does not support it. 27 of 29 risk flags are supported | Verified by reading |
 | Is the customer summary faithful? | It invents no gemstone, weight, price or mantra in the 14 drafts that were read. But 4 of the 14 contained a statement that a person had to correct. The approval step is necessary, not a formality | Verified by reading |
@@ -23,7 +23,7 @@ What was tested, how, with which result, and what was not tested.
 | Is it safe to operate? | Access rules, encryption, upload checks, audit history and approval are tested. No outside security test, no second factor | Partly verified ([review](SECURITY_REVIEW.md)) |
 | **How well does it work with real customers?** | **Unknown. No real conversation was ever used** | **Not measured** |
 
-**Passing tests is not the same as being right.** The 1,224 server tests show that the program does what it was written to do. Only the evaluation against labelled conversations says how often its judgement is right, and only a pilot with real conversations can say how useful it is to AstroLaabh.
+**Passing tests is not the same as being right.** The 1,225 server tests show that the program does what it was written to do. Only the evaluation against labelled conversations says how often its judgement is right, and only a pilot with real conversations can say how useful it is to AstroLaabh.
 
 ### Words used for the state of something
 
@@ -59,7 +59,7 @@ What was tested, how, with which result, and what was not tested.
 | Security | Rights, lockout, tokens, uploads, packages, secrets ([T18](#t18-security)) | passed; one open package finding | Partly verified |
 | Performance | Time per step on 4 processors ([T16](#t16-how-long-it-takes)) | 51 s per conversation, middle value | Verified; no load test |
 | Failure and recovery | Killed worker, lost network, missing model, empty server ([T3](#t3-signed-app-on-android), [T5](#t5-containers-and-recovery)) | passed | Verified |
-| CI pipeline | Eleven test jobs at every push ([T4](#t4-release-build), [T5](#t5-containers-and-recovery), [T6](#t6-a-fresh-windows-computer)) | all green for `f7bbbb7` | Verified |
+| CI pipeline | Eleven test jobs at every push ([T4](#t4-release-build), [T5](#t5-containers-and-recovery), [T6](#t6-a-fresh-windows-computer)) | all green for the submitted state, [run 52118734083](https://github.com/NakshatraAnant/AstroLaabh/actions/runs/52118734083) | Verified |
 | Compatibility | Android 16, 9 and 8; Windows and Linux servers | passed | Verified on emulators |
 
 ## Test records
@@ -72,14 +72,14 @@ Each record names the aim, the place, what went in, what was expected, what happ
 |---|---|
 | Aim | Every rule, calculation, permission and workflow of the server does what it should |
 | Environment | GitHub: Linux, 4 processors, Python 3.12, PostgreSQL 16. Repeated on 27 December on another Linux computer with 2 processors |
-| Input | 1,224 automatic tests, for example `test_score_without_context_is_left_out_of_the_total`, `test_database_itself_hides_other_peoples_rows`, `test_interrupted_job_is_picked_up_by_another_worker` |
+| Input | 1,225 automatic tests, for example `test_score_without_context_is_left_out_of_the_total`, `test_database_itself_hides_other_peoples_rows`, `test_interrupted_job_is_picked_up_by_another_worker` |
 | Expected | All pass |
-| Actual | GitHub: 1,224 of 1,224 passed. Repeated: 1,221 passed, 2 skipped because no speech model was installed, 1 failed because the text recognition model could not be downloaded on that computer |
+| Actual | GitHub: 1,225 of 1,225 passed. Repeated: 1,222 passed, 2 skipped because no speech model was installed, 1 failed because the text recognition model could not be downloaded on that computer |
 | Status | Verified |
-| Evidence | [Run 51969110244](https://github.com/NakshatraAnant/AstroLaabh/actions/runs/51969110244). Command: `python -m pytest` in `backend` |
-| Limits | They check the program against its own specification. They say nothing about the quality of the AI's judgement. Newer runs show 1,225, because one test was added with a small repair ([F12](SECURITY_REVIEW.md#findings)) |
+| Evidence | [Run 52118734083](https://github.com/NakshatraAnant/AstroLaabh/actions/runs/52118734083). Command: `python -m pytest` in `backend` |
+| Limits | They check the program against its own specification. They say nothing about the quality of the AI's judgement. |
 
-What the tests cover: rules, scoring and wording of reports (987), reading recordings (83), uploads (32), conversations and consultations (40), rights and sign-in (27), knowledge, Google Meet, analytics, background work, backup, app contract and package lists (55).
+What the tests cover: rules, scoring and wording of reports (987), reading recordings (83), uploads (32), conversations and consultations (40), rights and sign-in (27), knowledge, Google Meet, analytics, background work, backup, app contract and package lists (56).
 
 ### T2 App tests without a phone
 
@@ -412,7 +412,7 @@ The files are in [results/long-consultation-first-time](results/long-consultatio
 
 | Claim | How it was checked | Outcome |
 |---|---|---|
-| Server tests | Repeated on another computer | 1,221 passed, 2 skipped, 1 not possible there |
+| Server tests | Repeated on another computer | 1,222 passed, 2 skipped, 1 not possible there |
 | Benchmark without a language model | Repeated | The same result in every area |
 | All totals of T8 and T9 | Recounted from the raw files | Match |
 | Word error rates | Recalculated with other software (jiwer) | Match exactly |

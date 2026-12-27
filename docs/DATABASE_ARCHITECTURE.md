@@ -6,16 +6,24 @@ PostgreSQL 16 holds everything except the uploaded files. Those are stored encry
 
 ```mermaid
 erDiagram
+    direction LR
     roles ||--o{ users : "has"
     roles }o--o{ permissions : "role_permissions"
-    staff |o--o{ users : "may sign in as"
-    staff |o--o{ conversations : "took part in"
+    staff |o--o{ users : "signs in as"
     users ||--o{ conversations : "uploaded"
+    staff |o--o{ conversations : "took part in"
     conversations ||--o{ conversation_media : "original files"
-    conversations ||--o{ utterances : "messages or passages"
-    conversations ||--o| transcripts : "how it was transcribed"
-    conversations ||--o{ processing_jobs : "background work"
+    conversations ||--o{ utterances : "messages"
+    conversations ||--o| transcripts : "made by"
+    conversations ||--o{ processing_jobs : "work"
     conversations ||--o{ analyses : "revisions"
+```
+
+One analysis and what hangs on it:
+
+```mermaid
+erDiagram
+    direction LR
     rubric_versions ||--o{ analyses : "scored with"
     model_versions |o--o{ analyses : "made with"
     analyses ||--o{ evaluation_scores : "one per parameter"
@@ -24,15 +32,22 @@ erDiagram
     analyses ||--o{ risk_flags : "raised"
     analyses ||--o{ evidence_references : "points to messages"
     utterances ||--o{ evidence_references : "is quoted by"
-    product_claims ||--o{ verification_results : "checked against"
-    knowledge_versions |o--o{ verification_results : "reference"
     conversations ||--o{ follow_up_actions : "leads to"
     conversations ||--o{ customer_reports : "summary for the customer"
     customer_reports ||--o{ report_approvals : "steps"
+```
+
+Approved knowledge and quality tests:
+
+```mermaid
+erDiagram
+    direction LR
     knowledge_documents ||--o{ knowledge_versions : "versions"
     knowledge_versions ||--o{ knowledge_chunks : "searchable passages"
     knowledge_versions ||--o{ product_catalogue : "products"
     knowledge_versions ||--o{ approved_facts : "checkable statements"
+    knowledge_versions |o--o{ verification_results : "reference"
+    product_claims ||--o{ verification_results : "checked against"
     evaluation_datasets ||--o{ evaluation_runs : "test runs"
 ```
 
@@ -75,7 +90,6 @@ Row-level security covers conversations and everything that belongs to one: file
 
 ```mermaid
 stateDiagram-v2
-    direction LR
     [*] --> draft: analysis of a consultation
     draft --> in_review: submit, blocked by internal words
     in_review --> approved: every open point confirmed

@@ -9,7 +9,7 @@ The technical architecture of AstroLaabh Intelligence 1.0.0. For the AI in detai
 | Interface | 95 endpoints under `/api/v1`, plus `/health` and `/ready` |
 | Database | 37 tables, 4 migrations |
 | AI models | 11 open models to choose from. The large set takes about 4.3 GB of disk, all on the own server |
-| Tests | 1,224 for the server, 193 steps with the signed app |
+| Tests | 1,225 for the server, 193 steps with the signed app |
 
 ## In one paragraph
 
@@ -95,7 +95,7 @@ The six-sided boxes are the points where the process waits for a person. The app
 ## How a finding gets its evidence
 
 ```mermaid
-flowchart LR
+flowchart TB
     m["Messages M1, M2, …<br/>stored once, numbers never change"] --> r["Rules<br/>price, day, promise, question"]
     m --> q["Language model<br/>one short question at a time,<br/>answers with a message number"]
     r --> f["Finding<br/>verdict and message numbers"]

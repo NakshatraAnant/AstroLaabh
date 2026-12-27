@@ -7,7 +7,7 @@ Which part of which film shows what. Both films were watched completely on 27 De
 | Executive preview | 1:06 | The idea in one minute |
 | Product demonstration | 14:05 | The complete work with the app, in nine chapters, with subtitles |
 
-**What was filmed.** The signed Android app on an Android 16 emulator, used by the program of the [phone test](TESTING_REPORT.md#t3-signed-app-on-android), connected to its own server with the real AI models. People, conversations, products, prices and voices are made up. The narrator is a computer voice. Graphics that explain something are marked “Explanatory graphic”. The films are not part of the repository, because of their size.
+**What was filmed.** The signed Android app on an Android 16 emulator, used by the program of the [phone test](TESTING_REPORT.md#t3-signed-app-on-android), connected to its own server with the real AI models. People, conversations, products, prices and voices are made up. The narrator is a computer voice. Graphics that explain something are marked “Explanatory graphic”. The films are too large for the repository. A smaller copy of the executive preview (1280 × 720) plays in the [README](../README.md#watch-it).
 
 ## Correction of 27 December 2026
 

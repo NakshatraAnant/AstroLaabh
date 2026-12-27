@@ -40,24 +40,24 @@ Recordings take about 1 MB per minute as MP3 and about 10 MB per minute as WAV. 
 ## 2. Production in containers
 
 ```mermaid
-flowchart LR
-  phone[Android app] -- HTTPS 443 --> proxy[proxy: Caddy]
-  subgraph server [The server]
-    proxy --> api[api]
-    worker[worker: speech, OCR, language model]
-    subgraph inside [Closed network, no way out]
-      db[(db: PostgreSQL 16)]
-      backup[backup, daily] --> db
+flowchart TB
+    phone["Android app"] -- "HTTPS 443" --> proxy
+    subgraph server["The server"]
+        proxy["proxy: Caddy"] --> api["api"]
+        worker["worker<br/>speech, OCR, language model"]
+        api --> db
+        worker --> db
+        api --- files[("Encrypted files")]
+        worker --- files
+        worker --- models[("AI models")]
+        subgraph inside["Closed network, no way out"]
+            db[("db: PostgreSQL 16")]
+            backup["backup, daily"] --> db
+        end
+        backup --- backups[("Backups")]
     end
-    api --> db
-    worker --> db
-  end
-  api -. "only for Google Meet, if connected" .-> google[Google]
-  worker -. "only for Google Meet, if connected" .-> google
-  api --- files[(encrypted files)]
-  worker --- files
-  worker --- models[(AI models)]
-  backup --- backups[(backups)]
+    api -. "only for Google Meet, if connected" .-> google["Google"]
+    worker -. "the same" .-> google
 ```
 
 1. Point a domain name, for example `intelligence.example.com`, to the server.
