@@ -90,7 +90,7 @@ flowchart TD
     decide --> examples["Approved corrections become test examples"]
 ```
 
-The six-sided boxes are the points where the process waits for a person. The app does not send anything to customers. It creates an approved file or text that a person shares.
+The six-sided boxes are the points where the process waits for a person. Who is speaking has to be confirmed only when a speaker is unknown ([D7](KNOWN_LIMITATIONS.md#open-defects)). The app does not send anything to customers. It creates an approved file or text that a person shares.
 
 ## How a finding gets its evidence
 

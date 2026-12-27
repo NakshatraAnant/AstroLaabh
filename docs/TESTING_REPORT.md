@@ -4,7 +4,7 @@ What was tested, how, with which result, and what was not tested.
 
 | | |
 |---|---|
-| Product | AstroLaabh Intelligence 1.0.0, commit `f7bbbb7`. The only later change to the program is the repair [F12](SECURITY_REVIEW.md#findings) |
+| Product | AstroLaabh Intelligence 1.0.0, commit `f7bbbb7`. The only later change to what the program does is the repair [F12](SECURITY_REVIEW.md#findings) |
 | Measured | 25 and 26 December 2026, by the project's own tests on GitHub |
 | Checked again | 27 December 2026: results recounted from the raw files, tests repeated, texts read ([what was repeated](#what-was-checked-again-on-27-december)) |
 | Data | Made up throughout: conversations, screenshots, voices, products and prices |
@@ -321,7 +321,7 @@ Typical mistakes: “saran” for Saturn, “sharp” for shop, chants, and weig
 | Evidence | The same files |
 | Limits | People who talk at the same time are not separated: the passage goes to one of them. Without the number of speakers, the short recordings gave 89.5% |
 
-Voices are only numbered. Who belongs to AstroLaabh is a suggestion from the wording, and a person confirms it.
+Voices are only numbered. Who belongs to AstroLaabh is a suggestion from the wording, and a person should confirm it ([D7](KNOWN_LIMITATIONS.md#open-defects)).
 
 ### T14 Screenshots
 

@@ -52,6 +52,6 @@ Start with the row that fits your question. Documents marked with ★ are enough
 | Proposed | Designed, not built |
 | Not implemented | Nothing exists |
 
-T1 to T18 are test records in the [testing report](TESTING_REPORT.md#test-records). D1 to D13 are [open defects](KNOWN_LIMITATIONS.md#open-defects). F1 to F11 are findings of the [security review](SECURITY_REVIEW.md#findings).
+T1 to T18 are test records in the [testing report](TESTING_REPORT.md#test-records). D1 to D13 are [open defects](KNOWN_LIMITATIONS.md#open-defects). F1 to F12 are findings of the [security review](SECURITY_REVIEW.md#findings).
 
 Some lists are written by a program from the code (endpoints, tables, settings, rubrics, models, licences, test cases). They stand between two marker lines, and a test fails when they are out of date: `python -m app.reference` in `backend` writes them again.

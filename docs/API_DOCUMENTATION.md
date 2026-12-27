@@ -242,7 +242,7 @@ The permission column shows what a call requires. “Signed in” means that eve
 | `GET` | `/conversations/{conversation_id}/messages` | The messages or transcript passages, with uncertain places marked and suggestions for who is who. | signed in |
 | `GET` | `/media/{media_id}` | The original file. Supports ranges, so a recording can be played from any point. | signed in |
 | `PATCH` | `/conversations/{conversation_id}/messages` | Corrections made while checking an extraction. The extracted original stays stored next to each change. | `conversations.edit` |
-| `PUT` | `/conversations/{conversation_id}/speakers` | A person confirms who is who. Analysis relies on this, never on the automatic suggestion alone. | `conversations.edit` |
+| `PUT` | `/conversations/{conversation_id}/speakers` | A person confirms who is who. Without this the analysis uses the suggested speakers, and is refused only when one is unknown. | `conversations.edit` |
 | `PATCH` | `/conversations/{conversation_id}` | Changes the title, type, customer, date or team member. | `conversations.edit` |
 | `POST` | `/conversations/{conversation_id}/analyse` | Queues the analysis. Refuses to guess: speakers must be confirmed, or accepted as unknown. | `conversations.analyse` or `conversations.upload` |
 | `POST` | `/conversations/{conversation_id}/retry` | Repeats the last step after a failure. | `conversations.upload` |

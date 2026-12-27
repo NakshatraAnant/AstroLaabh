@@ -84,7 +84,7 @@ The parser reads Android and iPhone exports, with 12 or 24-hour times and Indian
 6. Speech that still produced no words is listed as “[unclear speech]” with its time.
 7. Hindi in Latin letters is brought into the spelling people use in chats. The original wording is kept beside it.
 
-Speakers are only numbered. A suggestion of who belongs to AstroLaabh comes from the wording, and a person confirms it before anything is analysed.
+Speakers are only numbered. A suggestion of who belongs to AstroLaabh comes from the wording, and a person should confirm it. The server insists on that only when a speaker is unknown ([D7](KNOWN_LIMITATIONS.md#open-defects)).
 
 ### 4. Understanding
 

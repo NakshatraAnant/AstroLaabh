@@ -74,7 +74,7 @@ Made-up recordings with computer voices, in Hinglish, Hindi and English. Measure
 | Needs | 35 MB | PyTorch and a signed-in download |
 | Deployment | same runtime as the other models | PyTorch as an extra framework |
 
-**Decision.** The small combination. The number of speakers is asked on upload, and a person confirms who is who. Real calls with people talking at the same time will be harder than the test recordings.
+**Decision.** The small combination. The number of speakers is asked on upload, and a person is asked to confirm who is who. Real calls with people talking at the same time will be harder than the test recordings.
 
 ### Reading screenshots
 
