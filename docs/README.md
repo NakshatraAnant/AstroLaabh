@@ -9,7 +9,7 @@ Start with the row that fits your question. Documents marked with ★ are enough
 | What is it, in five pages? ★ | [Executive submission (PDF)](AstroLaabh_Executive_Submission.pdf) |
 | Why does it matter for the business? | [Executive overview](EXECUTIVE_OVERVIEW.md) |
 | Is every requirement met, and how is that proved? ★ | [Requirement traceability](REQUIREMENT_TRACEABILITY.md) |
-| What does it look like? ★ | [Walkthrough in pictures](WALKTHROUGH.md), [video evidence index](VIDEO_EVIDENCE_INDEX.md), [presentation](AstroLaabh-Intelligence-Presentation.pdf) |
+| What does it look like? ★ | [Product demonstration (film)](DEMONSTRATION_FILM.md), [walkthrough in pictures](WALKTHROUGH.md), [video evidence index](VIDEO_EVIDENCE_INDEX.md), [presentation](AstroLaabh-Intelligence-Presentation.pdf) |
 | What does it produce? | [Reports of nine samples](samples/README.md) |
 | How well does it work? ★ | [Testing and evaluation report](TESTING_REPORT.md), [raw results](results/README.md) |
 | How was that measured? | [Evaluation method](AI_EVALUATION_METHODOLOGY.md), [edge cases](EDGE_CASES.md) |
