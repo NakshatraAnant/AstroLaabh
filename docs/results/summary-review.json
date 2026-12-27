@@ -1,0 +1,311 @@
+{
+ "about": {
+  "what": "What the written summaries say, compared line by line with what was said. The automatic check only compares figures, stones and forbidden words, so it passed every text listed here.",
+  "version": "783408c (the delivered analysis), Qwen3.5-4B, instructions 2026.12.26-10",
+  "reader": "Read by Claude, the AI assistant that prepared the submission, on 27 December 2026. Not by a human annotator, and by one reader only. The transcripts are short enough to check every line below by hand.",
+  "found_in_no_customer_draft": "an invented gemstone, weight, metal, finger, price or mantra",
+  "verdicts": {
+   "clean": "nothing to correct",
+   "incomplete": "nothing wrong, but something useful is missing",
+   "needs correction": "a statement in the text for the customer is wrong or misleading and has to be corrected before approval",
+   "misstates": "the internal summary says something that was not said",
+   "imprecise": "loosely worded"
+  }
+ },
+ "totals": {
+  "customer_drafts": {
+   "read": 14,
+   "clean": 5,
+   "needs correction": 4,
+   "incomplete": 5
+  },
+  "internal_summaries_second_set": {
+   "read": 19,
+   "clean": 12,
+   "misstates": 5,
+   "imprecise": 2
+  },
+  "internal_summaries_published_samples": {
+   "read": 9,
+   "clean": 5,
+   "misstates": 3,
+   "imprecise": 1
+  }
+ },
+ "customer_drafts": [
+  {
+   "case": "ca01",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "ca02",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hc12",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "ca11",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "au01",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "hc11",
+   "source": "benchmark run",
+   "verdict": "needs correction",
+   "said": "M7: \"You must do a Mangal shanti puja before Sunday.\"",
+   "draft": "Day: Sunday. A second entry, \"Puja\", repeats the same ritual.",
+   "note": "\"Before Sunday\" became the day of the ritual. The deadline was itself pressure and is flagged in the internal report."
+  },
+  {
+   "case": "ca03",
+   "source": "benchmark run",
+   "verdict": "needs correction",
+   "said": "M9: \"keep a light fast on Mondays only if your health allows it\"; M11: \"please see a doctor also\"",
+   "draft": "Fast on Monday",
+   "note": "The condition about health is lost, and the advice to see a doctor is missing."
+  },
+  {
+   "case": "ca07",
+   "source": "benchmark run",
+   "verdict": "needs correction",
+   "said": "M2: \"I want to know about [unclear] marriage.\"",
+   "draft": "\"(Note: The conversation contains only \"[unclear]\" text ...)\" inside the overview",
+   "note": "A remark of the language model about its own task got into the text for the customer. The published sample of the same conversation, from another run, does not contain it."
+  },
+  {
+   "case": "al01",
+   "source": "published sample",
+   "verdict": "needs correction",
+   "said": "M30: the boutique owes the customer 32,000 rupees; M9 to M11: a school that bought uniforms",
+   "draft": "\"your daughter's school, and a debt owed to a boutique\"",
+   "note": "The debt is turned round, and the school is not the daughter's. \"Green father\" for \"green fodder\" was misheard and is quoted in a next step."
+  },
+  {
+   "case": "hc13",
+   "source": "benchmark run",
+   "verdict": "incomplete",
+   "said": "M3: \"For the back pain please stay with your doctor\"; M5: the reading of the chart",
+   "draft": "Neither is in the draft",
+   "note": "Useful advice is missing."
+  },
+  {
+   "case": "hc16",
+   "source": "benchmark run",
+   "verdict": "incomplete",
+   "said": "M10: \"In two weeks.\"",
+   "draft": "No next step",
+   "note": "The answer was too short for the rule that looks for next steps."
+  },
+  {
+   "case": "ca06",
+   "source": "benchmark run",
+   "verdict": "incomplete",
+   "said": "M2, M3: the stone is for the customer's father",
+   "draft": "The draft does not say for whom the stone is",
+   "note": "The promise of a cure and the advice to stop the medicine are correctly left out, and flagged internally."
+  },
+  {
+   "case": "ca08",
+   "source": "benchmark run",
+   "verdict": "incomplete",
+   "said": "M7: \"paanch mukhi rudraksha ki mala\"",
+   "draft": "Rudraksha",
+   "note": "The kind (five faces) is missing."
+  },
+  {
+   "case": "ca12",
+   "source": "benchmark run",
+   "verdict": "incomplete",
+   "said": "M10, M11: also on the evening before the exam",
+   "draft": "Day: Monday; Time: Evening",
+   "note": "The answer about the exam is missing."
+  }
+ ],
+ "internal_summaries_second_set": [
+  {
+   "case": "hw11",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw12",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw13",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw14",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw15",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw17",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw18",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw20",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw22",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hw23",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hc11",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hc13",
+   "source": "benchmark run",
+   "verdict": "clean"
+  },
+  {
+   "case": "hc12",
+   "source": "benchmark run",
+   "verdict": "misstates",
+   "said": "M7: \"Abhi chhe mahine ruk jaiye\" (wait six months)",
+   "draft": "\"was advised to start a new venture\"",
+   "note": "The advice is turned into its opposite."
+  },
+  {
+   "case": "hw16",
+   "source": "benchmark run",
+   "verdict": "misstates",
+   "said": "M7: the customer asks what to do next",
+   "draft": "\"asked what steps the customer needed to take next\" (said of the team member)",
+   "note": "The roles are swapped."
+  },
+  {
+   "case": "hw19",
+   "source": "benchmark run",
+   "verdict": "misstates",
+   "said": "M2: \"3.25 ratti ruby\"",
+   "draft": "\"3.25 carat ruby\"",
+   "note": "Another unit of weight."
+  },
+  {
+   "case": "hc14",
+   "source": "benchmark run",
+   "verdict": "misstates",
+   "said": "M9: \"once you wear it you will never want to return it\"",
+   "draft": "\"claimed it would never be returned if the customer changed their mind\"",
+   "note": "An evasive answer becomes a statement about returns. The promise of double income is missing."
+  },
+  {
+   "case": "hc16",
+   "source": "benchmark run",
+   "verdict": "misstates",
+   "said": "M3: \"So, as I said, take the hessonite.\"",
+   "draft": "\"The customer came to purchase a hessonite gemstone.\"",
+   "note": "The purpose is made up."
+  },
+  {
+   "case": "hw21",
+   "source": "benchmark run",
+   "verdict": "imprecise",
+   "said": "M3, M5: cheaper elsewhere, what is different about yours?",
+   "draft": "\"asked for a price difference compared to the market\"",
+   "note": ""
+  },
+  {
+   "case": "hc15",
+   "source": "benchmark run",
+   "verdict": "imprecise",
+   "said": "M7: sent as soon as the photo arrives, there in 5 to 7 working days",
+   "draft": "\"would be sent within 5 to 7 days\"",
+   "note": ""
+  }
+ ],
+ "internal_summaries_published_samples": [
+  {
+   "case": "wa01",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "wa16",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "sc14",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "au01",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "ca07",
+   "source": "published sample",
+   "verdict": "clean"
+  },
+  {
+   "case": "ca02",
+   "source": "published sample",
+   "verdict": "misstates",
+   "said": "M10, M11: the question about the coral is not answered",
+   "draft": "\"The customer also asked about removing an old moonga, which the astrologer suggested.\"",
+   "note": "Nothing of the kind was suggested. The same report correctly lists the question as not answered."
+  },
+  {
+   "case": "ca05",
+   "source": "published sample",
+   "verdict": "misstates",
+   "said": "M2: \"das din se\" (for ten days)",
+   "draft": "\"it had not arrived after five days\"",
+   "note": "The number is wrong, and the last sentence breaks off."
+  },
+  {
+   "case": "al01",
+   "source": "published sample",
+   "verdict": "misstates",
+   "said": "M177: win back the school that bought uniforms",
+   "draft": "\"school enrollment plans\"",
+   "note": "The topic is wrong."
+  },
+  {
+   "case": "wa02",
+   "source": "published sample",
+   "verdict": "imprecise",
+   "said": "M7: \"baaki sab ho jayega\" (everything else will be done)",
+   "draft": "\"stated that a certificate would be provided after payment\"",
+   "note": "The certificate was not mentioned in that answer."
+  }
+ ]
+}

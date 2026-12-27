@@ -1,4 +1,4 @@
-# Operations runbook
+# Operations and troubleshooting
 
 For the person who looks after the server. All commands are run in the `deploy` folder on the server. On a Windows PC the scripts in `scripts/` do the same, see the last section.
 
@@ -15,6 +15,28 @@ docker compose logs --since 24h backup | tail -3    # “Backup finished and che
 ```
 
 An outside monitor, for example Uptime Kuma or the one of your hosting provider, should call `https://your-domain/ready` every minute and send a message when it does not answer with 200.
+
+### What to watch
+
+| Value | Where | When to act |
+|---|---|---|
+| `/ready` answers 200 | Outside monitor, every minute | Three failures in a row |
+| Jobs that wait | “Processing history”, `GET /jobs` | The queue is not empty in the morning |
+| Jobs that failed | The same | Any with the same reason twice |
+| Free disk | `df -h` | Below 20% |
+| Last backup | Log of `backup` | Older than 26 hours |
+| Sign-ins that were refused | “Audit history”, filter “Sign-in” | Many for one account |
+| Certificate | Log of `proxy` | Renewal failed |
+
+### Which of these commands were tested
+
+| Commands | State |
+|---|---|
+| Start, health, logs, backup, verify, taking a backup out, `recover.sh`, recovery on an empty server | Verified at every push by [check.sh](../deploy/check.sh) |
+| The Windows scripts for start, stop, sample data and backup | Verified at every push |
+| Smaller models, blocking an account, deleting on request | Verified in the server tests and in the app |
+| Several workers | Implemented, not fully verified: two workers in the automatic tests, not in containers |
+| Virus scanner, certificate of a public authority, new administrator from the command line, changing `ASTRO_JWT_SECRET` | Not verified on a real server |
 
 ## Every week
 

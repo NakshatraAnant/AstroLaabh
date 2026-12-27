@@ -2,7 +2,7 @@
 
 What is handed over, what must be kept safe, and what AstroLaabh has to do before real customers' conversations go in. Tick the boxes on the way.
 
-The acceptance criteria of the brief, each with its evidence, are in [REQUIREMENT_TRACEABILITY.md](REQUIREMENT_TRACEABILITY.md#owners-brief-acceptance-criteria).
+The acceptance criteria of the brief, each with its evidence, are in [REQUIREMENT_TRACEABILITY.md](REQUIREMENT_TRACEABILITY.md#owners-brief-acceptance-criteria). What has to be true before the first real conversation and before daily use is in [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
 
 ## What is handed over
 
@@ -16,8 +16,8 @@ The acceptance criteria of the brief, each with its evidence, are in [REQUIREMEN
 | Installation on a Windows PC, for trying it out | `scripts/` | `scripts\check.ps1` in a fresh copy of the project |
 | Sample data with expected answers | `datasets/` | [datasets/README.md](../datasets/README.md) |
 | Measured results, and reports of the samples | `docs/results/`, `docs/samples/` | [TESTING_REPORT.md](TESTING_REPORT.md) |
-| Presentation, 20 slides | [AstroLaabh-Intelligence-Presentation.pdf](AstroLaabh-Intelligence-Presentation.pdf) | Every figure in it is also in the documents |
-| Documents | `docs/` | The list is in the [README](../README.md#documents). Without a phone at hand, start with the [walkthrough in pictures](WALKTHROUGH.md) |
+| Executive submission, 5 pages, and presentation, 20 slides | [Submission](AstroLaabh_Executive_Submission.pdf), [presentation](AstroLaabh-Intelligence-Presentation.pdf) | Every figure in them is also in the documents |
+| Documents | `docs/` | The list is in the [index](README.md). Without a phone at hand, start with the [walkthrough in pictures](WALKTHROUGH.md) |
 
 ## What is not in the project, and must be kept safe
 
@@ -45,7 +45,9 @@ These things exist once. Nobody can make them again.
 - [ ] `./new-secrets.sh` and `docker compose up -d --build --wait` finished, `server.env` saved elsewhere
 - [ ] First administrator signed in, file with the first password deleted
 - [ ] More, System state: database, worker and all models work
-- [ ] Virus scanner switched on, if the server has 2 GB of memory to spare
+- [ ] Virus scanner switched on and tried with the EICAR test file. It needs 2 GB of memory
+- [ ] Outgoing connections of the server closed, or limited to Google ([F5](SECURITY_REVIEW.md#findings))
+- [ ] Open defects D1, D3, D7 and D8 repaired and measured again ([list](KNOWN_LIMITATIONS.md#open-defects))
 - [ ] Own catalogue, wearing guide, claims policy and customer policy uploaded and approved. Until then every statement about products needs an expert
 - [ ] Employees, astrologers and accounts created, each with the smallest suitable role
 - [ ] One backup made, copied elsewhere, and restored once on another machine ([steps](OPERATIONS_RUNBOOK.md#going-back-to-a-backup))

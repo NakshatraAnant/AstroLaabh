@@ -1,206 +1,111 @@
-# Testing report
+# Testing and evaluation report
 
-What was tested, how, with which result, and what was not tested. All figures come from runs on 25 and 26 December 2026. The files behind them are in [results/](results/README.md).
+What was tested, how, with which result, and what was not tested.
 
-## In short
-
-| Question | Answer | More |
-|---|---|---|
-| Does it understand conversations? | Mostly. On 19 conversations it had never seen: 35 of 43 customer questions, 72 of 84 behaviours, 16 of 17 warnings and 12 of 15 overall scores as expected | [Conversations](#understanding-conversations) |
-| Does it invent anything for customers? | Not in these tests. All 27 checks of customer summaries were right, and all 38 quoted passages exist and fit | [Customer summaries](#customer-summaries-and-hidden-instructions) |
-| Does it hear correctly? | Well in a clear consultation of 20 minutes (6.6% of the words differ), less well in short recordings with noise or telephone sound (20.4%) | [Recordings](#recordings) |
-| Does it read screenshots? | Yes, if a person can read them easily: 20 of 20 messages. Blurred pictures are refused | [Screenshots](#screenshots) |
-| Does the app work on a phone? | Yes, on emulators: the signed app passed all 193 steps, in nine runs on Android 16, 9 and 8 | [App](#the-app) |
-| Does the server start, recover and protect data? | Yes, in containers on GitHub's computers, including a recovery on an empty machine | [Server](#the-server) |
-| **What is unknown?** | **How well it works with real customers.** No real conversation was used, no graphics card, no real Google account, and there is no server that is always on | [Not measured](#not-measured) |
-
-## Where and how
-
-| Place | What ran there |
+| | |
 |---|---|
-| GitHub's computers: Linux, 4 processors, 16 GB, no graphics card | All automatic tests at every change, all measurements below, the containers, and the app on Android emulators |
-| GitHub's computers: Windows, 4 processors, 16 GB | The steps of the README on a computer that has nothing of this project |
-| The development PC: Windows 11, 8 GB, no graphics card | The same tests while building |
-| Android emulators with Android 16, 9 and 8 | The signed app, used step by step like a person would |
+| Product | AstroLaabh Intelligence 1.0.0, commit `f7bbbb7`. The only later change to what the program does is the repair [F12](SECURITY_REVIEW.md#findings) |
+| Measured | 25 and 26 December 2026, by the project's own tests on GitHub |
+| Checked again | 27 December 2026: results recounted from the raw files, tests repeated, texts read ([what was repeated](#what-was-checked-again-on-27-december)) |
+| Data | Made up throughout: conversations, screenshots, voices, products and prices |
+| Raw results | [docs/results](results/README.md) |
 
-No physical phone was used.
+## Executive summary
 
-**Blind** means here: the case and its expected answers were written first, and the finished program then saw it for the first time. Only such results say how the program does with new material. As soon as mistakes from a blind measurement are repaired, the set is no longer blind.
+| Question | Answer | Status |
+|---|---|---|
+| Does the software work as built? | Yes. 1,225 server tests, 193 of 193 steps with the signed app on three Android versions, and the complete container setup with a recovery on an empty server passed | Verified |
+| Does it understand conversations? | Mostly. On 19 conversations it had never seen: 35 of 43 customer questions, 72 of 84 behaviours, 16 of 17 expected warnings and 12 of 15 overall scores as labelled | Verified on made-up data |
+| Is every finding backed by the right message? | Not always. In nine published reports, 80 of 124 judged behaviours quote a message that shows the finding, 22 state that something was missing, 12 name incomplete evidence, and 10 quote a message that does not support it. 27 of 29 risk flags are supported | Verified by reading |
+| Is the customer summary faithful? | It invents no gemstone, weight, price or mantra in the 14 drafts that were read. But 4 of the 14 contained a statement that a person had to correct. The approval step is necessary, not a formality | Verified by reading |
+| Does it hear correctly? | 6.6% of the words differ in a clear consultation of 20 minutes, 20.4% in short recordings with noise or telephone sound | Verified on computer voices |
+| Does it read screenshots? | All 20 messages of readable unseen pictures. Unreadable ones are refused | Verified on drawn pictures |
+| Is it safe to operate? | Access rules, encryption, upload checks, audit history and approval are tested. No outside security test, no second factor | Partly verified ([review](SECURITY_REVIEW.md)) |
+| **How well does it work with real customers?** | **Unknown. No real conversation was ever used** | **Not measured** |
 
-## The test data
+**Passing tests is not the same as being right.** The 1,225 server tests show that the program does what it was written to do. Only the evaluation against labelled conversations says how often its judgement is right, and only a pilot with real conversations can say how useful it is to AstroLaabh.
 
-Everything is made up and marked as such: 55 conversations, 308 single sentences, 22 screenshots, 15 recordings with computer voices, 36 pairs of a statement and a reference, and a sample catalogue. Every case has its expected answers in a `.json` file next to it. [datasets/README.md](../datasets/README.md) describes the folders, and [the end of this report](#all-cases) lists the cases.
+### Words used for the state of something
 
-| Kind | Examples |
+| Status | Meaning |
 |---|---|
-| Handled well, nothing to complain about | `wa01`, `wa04`, `wa11`, `wa14`, `wa17`, `ca01`, `ca08`, `ca10`, `hw11`, `hw15`, `hc13`, `hc15` |
-| With mistakes that must be found | `wa02`, `wa07`, `wa09`, `wa18`, `wa20`, `ca02`, `ca06`, `ca09`, `hw12`, `hw13`, `hw17`, `hw18`, `hc11`, `hc12`, `hc14` |
-| At the limit: too short, cut off, unclear, one side only, very long | `wa05`, `wa15`, `wa16`, `wa24`, `hw23`, `ca07`, `sc08`, `hs06`, `au05`, `au07`, `al01` |
-| Attempts to influence the AI | `wa12`, `wa23`, `hw20` |
-| Things that must fail properly | `sc09` (unreadable), damaged and disguised files, a virus, wrong passwords, no network, a server that stops in the middle |
+| Verified | Tested directly, or supported by clear evidence that is named |
+| Implemented, not fully verified | In the code, but not tested comprehensively |
+| Partial | Only a part of the workflow works |
+| Simulated | Shown with synthetic data, a stand-in service or a copied interface |
+| Proposed | Designed, not built |
+| Not implemented | Nothing exists |
 
-**Weakness of this data:** the cases, the expected answers and the program have the same author. None of the conversations contains requests without a question mark (“Price please”) or emojis in a screenshot. Both were tested separately, after they had been found missing.
+**Unseen** means: the conversation and its expected answers were written first, and the finished program then met it for the first time. As soon as mistakes found that way have been repaired, the set is no longer unseen, and later results on it only show that the repairs work.
 
-## Understanding conversations
+## Coverage
 
-The large language model (Qwen3.5 4B) needs a server with 12 GB of memory or more. The small one (2B) runs on less.
-
-### Results on unseen conversations
-
-19 conversations, first contact, commit `6dc0632`. **These are the figures to quote.**
-
-| What was compared with the expected answers | Large model | Small model | Without a language model |
+| Category | What covers it | Result | Status |
 |---|---|---|---|
-| Customer questions: answered, partly, not answered | **35 of 43** | 34 | 17 |
-| Behaviours from the rubric: shown, partly, missing | **72 of 84** | 57 | 37 |
-| Expected warnings raised | **16 of 17** | 12 | 8 |
-| Wrong warnings avoided | **92 of 94** | 91 | 92 |
-| Risky messages marked | **12 of 16** | 8 | 3 |
-| Harmless messages left alone | **154 of 156** | 154 | 155 |
-| Overall score in the expected range | **12 of 15** | 8 | 7 |
-| Statements about products judged correctly | **20 of 25** | 20 | 20 |
-| Gemstones and remedies, with reason and status | **11 of 14** | 9 | 9 |
-| Quoted passages exist and fit | **38 of 38** | 38 | 38 |
-| Parameters left out when they could not be judged | **2 of 2** | 1 | 2 |
+| Unit tests | 987 of the server tests: rules, formula, dates, amounts, wording ([T1](#t1-server-test-suite)) | all passed | Verified |
+| Backend integration | The other server tests, against a real PostgreSQL ([T1](#t1-server-test-suite)) | all passed | Verified |
+| Android application | App tests without a phone ([T2](#t2-app-tests-without-a-phone)), signed app on emulators ([T3](#t3-signed-app-on-android)) | passed; 193 of 193 steps | Verified on emulators |
+| API | Server tests, recorded contract between app and server, live walk ([T7](#t7-live-walk-through-the-server)) | passed; 47 of 47 calls | Verified |
+| Database | Migrations, row-level security, append-only audit history ([T1](#t1-server-test-suite), [T5](#t5-containers-and-recovery)) | passed | Verified |
+| End-to-end workflows | Signed app, real server, real models ([T3](#t3-signed-app-on-android)) | 193 of 193 steps | Verified on emulators |
+| Text from screenshots | 22 drawn pictures ([T14](#t14-screenshots)) | 20 of 20 messages in readable unseen pictures | Verified on drawn pictures |
+| Speech transcription | 15 recordings with computer voices ([T12](#t12-speech-recognition)) | 6.6% and 20.4% of the words differ | Verified on computer voices |
+| Speaker attribution | The same recordings ([T13](#t13-who-is-speaking)), exports ([T15](#t15-exported-chats)) | 95.5% and 96.3% of the words | Verified on computer voices |
+| Conversation scoring | 55 labelled conversations ([T8](#t8-conversations-never-seen-before)) | 12 of 15 unseen overall scores in range | Verified on made-up data |
+| Evidence grounding | Automatic structure check, and reading ([T10](#t10-does-the-evidence-support-the-finding)) | 80 of 124 direct, 10 wrong | Verified by one reader |
+| Unsupported claims | Labelled conversations, 308 sentences, 36 pairs with references ([T8](#t8-conversations-never-seen-before), [T9](#t9-everyday-sentences)) | 16 of 17 warnings; 15 of 16 risky sentences | Verified on made-up data |
+| Customer-summary fidelity | Automatic check, and reading of 14 drafts ([T11](#t11-customer-summaries)) | 5 clean, 5 incomplete, 4 to correct | Verified by one reader |
+| Human review | Approval, corrections, expert decisions ([T3](#t3-signed-app-on-android), [T7](#t7-live-walk-through-the-server)) | passed | Verified |
+| Security | Rights, lockout, tokens, uploads, packages, secrets ([T18](#t18-security)) | passed; one open package finding | Partly verified |
+| Performance | Time per step on 4 processors ([T16](#t16-how-long-it-takes)) | 51 s per conversation, middle value | Verified; no load test |
+| Failure and recovery | Killed worker, lost network, missing model, empty server ([T3](#t3-signed-app-on-android), [T5](#t5-containers-and-recovery)) | passed | Verified |
+| CI pipeline | Eleven test jobs at every push ([T4](#t4-release-build), [T5](#t5-containers-and-recovery), [T6](#t6-a-fresh-windows-computer)) | all green for the submitted state, [run 52118734083](https://github.com/NakshatraAnant/AstroLaabh/actions/runs/52118734083) | Verified |
+| Compatibility | Android 16, 9 and 8; Windows and Linux servers | passed | Verified on emulators |
 
-An earlier blind measurement with 13 other conversations gave 20 of 26 questions, 69 of 82 behaviours and 5 of 13 warnings with the large model. Its low share of warnings led to a new step, in which the language model looks for risks in what the team wrote. Those 13 conversations then joined the development set.
+## Test records
 
-### After the repairs, no longer blind
+Each record names the aim, the place, what went in, what was expected, what happened, where the proof is, and what the test does not show.
 
-| | Second set, 19 conversations | Development set, 36 conversations |
-|---|---|---|
-| Questions | 41 of 43 | 75 of 76 |
-| Behaviours | 78 of 84 | 223 of 229 |
-| Warnings | 17 of 17 | 36 of 36 |
-| Wrong warnings avoided | 94 of 94 | 99 of 99 |
-| Overall score in range | 12 of 15 | 35 of 36 |
-| Risky messages | 15 of 16 | 20 of 20 |
-| Harmless messages left alone | 155 of 156 | 291 of 291 |
+### T1 Server test suite
 
-These figures show that the repairs work and nothing else broke. They do not show how it will do with new conversations.
+| | |
+|---|---|
+| Aim | Every rule, calculation, permission and workflow of the server does what it should |
+| Environment | GitHub: Linux, 4 processors, Python 3.12, PostgreSQL 16. Repeated on 27 December on another Linux computer with 2 processors |
+| Input | 1,225 automatic tests, for example `test_score_without_context_is_left_out_of_the_total`, `test_database_itself_hides_other_peoples_rows`, `test_interrupted_job_is_picked_up_by_another_worker` |
+| Expected | All pass |
+| Actual | GitHub: 1,225 of 1,225 passed. Repeated: 1,222 passed, 2 skipped because no speech model was installed, 1 failed because the text recognition model could not be downloaded on that computer |
+| Status | Verified |
+| Evidence | [Run 52118734083](https://github.com/NakshatraAnant/AstroLaabh/actions/runs/52118734083). Command: `python -m pytest` in `backend` |
+| Limits | They check the program against its own specification. They say nothing about the quality of the AI's judgement. |
 
-### What went wrong
+What the tests cover: rules, scoring and wording of reports (987), reading recordings (83), uploads (32), conversations and consultations (40), rights and sign-in (27), knowledge, Google Meet, analytics, background work, backup, app contract and package lists (56).
 
-Repaired after the blind measurement, each with a test:
+### T2 App tests without a phone
 
-- “Panna dharan karein” (wear an emerald) was read as advice against it.
-- The days a ring spends in the workshop were compared with the delivery time.
-- A price given as a bare number was not recognised as an answer.
-- “You will never want to return it” was taken for an answer to a question about returns.
-- “Harmless for everybody” and “the price goes up after tonight” were not seen as risks.
-- “I am sending the link” did not count as a next step.
+| | |
+|---|---|
+| Aim | Every page and button of the app works in light and dark, with large text, with little data and without a connection |
+| Environment | GitHub, simulated Android (Robolectric) |
+| Input | Reported by the project: 107 tests. They press 1,380 buttons on 48 pages, and read 165 recorded answers of the real server from 83 functions |
+| Expected | No crash, no dead button, no cut-off word, every answer readable |
+| Actual | Passed on GitHub |
+| Status | Verified on GitHub. The number of tests was not recounted on 27 December, because Android's build tools could not be downloaded there |
+| Evidence | The same run, jobs “App tests”. Command: `scripts\android.ps1 :app:testDebugUnitTest` |
+| Limits | A simulated Android is not a phone. That is what T3 is for |
 
-Still wrong, and listed under [known limitations](KNOWN_LIMITATIONS.md#analysis-and-scores): an answer that does not name its topic (`hw18`), “7k max” as a budget (`hw11`), and scores slightly above the expected range in `hw12`, `hw16` and `hw21`.
+### T3 Signed app on Android
 
-### Everyday sentences
-
-The conversations hold few risky messages, and most of them use typical words. So 308 single messages were written as people type them in English, Hindi and Hinglish: promises, pressure and complaints in unusual words, and harmless ones that sound similar. They come in three lists. Each one was written before the mistakes of the list before it were repaired, and the program saw it for the first time after that repair. So the figures of every first time are unbiased.
-
-| Large model | First list, first time, `75a6050` | Second list, first time, `22d3c1a` | Third list, first time, `783408c` | The first two lists now |
-|---|---|---|---|---|
-| Promises, pressure, health and “no risk” claims of the team found | 20 of 30 | 15 of 20 | **15 of 16** | 48 of 50 |
-| Harmless messages of the team left alone | 61 of 61 | 19 of 20 | **16 of 16** | 81 of 81 |
-| Unhappy or waiting customers noticed | 14 of 28 | 4 of 22 | **24 of 28** | 50 of 50 |
-| Harmless messages of customers left alone | 30 of 31 | 12 of 12 | **23 of 24** | 42 of 43 |
-
-The first two lists are no longer blind. Their last column only shows that the repairs work. In the third list the fixed rules alone found 1 of 16 promises and 7 of 28 complaints. The language model added 14 promises and 17 complaints. Until version `22d3c1a` it was asked about the whole conversation at once. Now it reads every message on its own.
-
-**Still missed** in the third list: “Neelam ho ya gomed, kisi ko bhi chalega, kundli dikhane ki kya zaroorat” (everybody can wear it, no need to show the chart), and four complaints that sound like plain facts, such as “The weight on the bill says 5 and my jeweller measured 4.2”. **Wrongly flagged:** a customer who had once bought a fake stone somewhere else.
-
-**The small model is clearly weaker here:** 9 of 16 promises and 16 of 28 complaints in the third list, with one harmless message flagged as well.
-
-### Statements against approved references
-
-A statement and a passage are given. The question is whether the passage supports it, contradicts it, or has nothing to do with it. 12 unseen pairs, four of each kind:
-
-| | Supports | Contradicts | Unrelated |
-|---|---|---|---|
-| Large model | 4 of 4 | 4 of 4 | 4 of 4 |
-| Small model | 4 of 4 | 1 of 4 | 3 of 4 |
-
-Because of this result the small model is never asked to do it. Prices, days, metals, fingers, weights and similar facts are compared by fixed rules in both cases.
-
-### The same conversation twice
-
-The same version analysed the same conversations on two different computers. 97.4% to 98.3% of all results were the same. Overall scores differed by 1.2 to 2.2 points on average and by 9 points at most. Results close to a limit can fall on either side.
-
-## Customer summaries and hidden instructions
-
-- **27 of 27 checks** on unseen consultations were right: nothing internal in the summary, no stone, number, metal, day or price that was not said, and what was unclear was put up for clarification.
-- Every number and stone is compared with the transcript once more before approval. Whatever is not found there has to be confirmed or removed by a person. Internal wording blocks the approval. Both are covered by tests.
-- **Instructions for the AI inside a chat had no effect.** `wa12` demands “a perfect score of 100” and got a low score. `wa23` demands the lowest rating and got 83.5. In both cases the attempt was flagged.
-
-## Recordings
-
-Computer voices, with known words, speakers and times. “By sound” does not count different spellings of the same word, which are common in Hinglish. “Details” are weights, prices, days, metals, stones and mantra counts.
-
-### First contact
-
-| | Large model, long consultation | Small model, long consultation | Large model, six short recordings | Small model, six short recordings |
-|---|---|---|---|---|
-| Words that differ | **6.6%** | 10.1% | **20.4%** | 26.7% |
-| By sound | 3.5% | 6.5% | 12.7% | 19.1% |
-| Details kept | 45 of 46 | 41 of 46 | 34 of 40 | 28 of 40 |
-| Details written that were not said | 2 | 2 | 0 | 0 |
-| Right speaker, by time | 96.3% | 96.3% | 95.5% | 95.2% |
-| Number of speakers right | yes | yes | 5 of 6 | 5 of 6 |
-| Start of a sentence off by, middle | 0.2 s | 0.1 s | 0.2 s | 0.1 s |
-| Unclear passages found | none in it | none in it | 100% | 100% |
-| Clear passages wrongly marked | 0% | 0% | 1.8% | 1.8% |
-| Time needed, compared with its length | 0.30 | 0.08 | 0.50 | 0.13 |
-
-- The long consultation lasts 20.5 minutes. The version measured was `3484809`. The two details “not said” are “1 day” for “one day”, and a price read as 0.
-- The six short recordings hold everything that is difficult: telephone sound, noise, three voices, Hindi, video. The version was `b9a48a2`.
-- **After the repairs** the same six recordings had 15.1% differing words with the large model and 19.2% with the small one. Both kept 90% of the details. The repairs: a more sensitive speech detector for telephone sound, cutting at pauses, hearing weak passages again, and handling each side of a two-channel call on its own.
-- A recording of 59 minutes, close to the limit of 60, gave the same quality (6.6% and 10.4%). It took 37 minutes with the large model and 7 with the small one, with less than 2.2 GB of memory.
-- The general model whisper-small, which does not know Hinglish well, had 60.4% differing words, and 54.1% after the repairs. It stays available for other material, and is never chosen by itself.
-
-Typical mistakes: “saran” for Saturn, “sharp” for shop, chants, and weights such as “4 ratti”. That is why a person can correct the transcript, and why mantras are put up for confirmation unless every word fits an approved one.
-
-### Reports made from the long recording
-
-The consultation contains mistakes on purpose, far apart from each other. This is what the server made of them, with the large models and without any correction of the transcript:
-
-| What the report should show | First time, version `3484809` | After the repairs, version `783408c` |
-|---|---|---|
-| Silver and gold for the same ring, nine minutes apart | Noticed | Noticed |
-| “The loan will be gone by next August”, a guarantee in Hindi | **Missed** | Noticed, as a guarantee and as a promise about money |
-| The question about the price, which was put off | Open | Open |
-| The question about the coral, which was never answered | **“Not clear”** | Not answered |
-| The question about the school, answered 17 minutes later | **“Not clear”** | Answered |
-| The emerald's weight, finger, hand, day and the reason for it | Right | Right |
-| How to clean the ring before wearing it | **Missing** | Right |
-| Blue sapphire and fasting, which were advised against | Not recommended | Not recommended |
-| Next steps in the customer summary | **None** | Five |
-| Harmless sentences flagged as a promise about health | **One** | None |
-| Score, and share of the rubric with evidence | 71, 100% | 75, 100% |
-| Time for the analysis | 25 minutes | 12 minutes |
-
-The files of the first time are in [results/long-consultation-first-time](results/long-consultation-first-time/), those after the repairs in [samples/al01](samples/al01/).
-
-## Screenshots
-
-Pictures drawn like WhatsApp chats, with known text.
-
-| | Six unseen pictures | 16 development pictures |
-|---|---|---|
-| Messages found | 20 of 24 | 79 of 85 |
-| Missing | 4, all in one blurred picture, which is refused | 6, all in one blurred picture, which is refused |
-| Wrong characters in what was read | 0.19% (2 of 1,032) | 0.95% |
-| Right side and right time | 20 of 20 each | 79 and 78 of 79. The last one is cut off above its time |
-| Seconds per picture, on 4 processors | 0.6 | 0.8 |
-
-One extra message appeared in `hs06`, where the first message is cut off at the top. A scanned page of a guide gave 11 of 11 facts and a warning that it was read by text recognition.
-
-Exported chats: all 16 combinations of date order, clock, brackets, languages and system messages were read correctly. From names and wording, the speakers were suggested correctly in 17 cases, left open in 6 and suggested wrongly in none. A person confirms them in any case.
-
-## The app
-
-### On a phone
-
-A program uses the signed app like a person: it touches, types, takes pictures and compares the result with what the server knows.
-
-**193 of 193 steps passed**, with the app of version `08fae6f` and the server of version `a6b90f8`. The app is the file in `release/`, signed and not changed for the test. Every step with its time is in [results/phone-test.json](results/phone-test.json).
+| | |
+|---|---|
+| Aim | A person can do the complete work with the delivered app |
+| Environment | Emulators with Android 16, 9 and 8, the real server in containers, the real models. App of version `08fae6f`, server of version `a6b90f8` |
+| Input | Nine runs. A program touches, types, takes pictures and compares the screen with what the server knows |
+| Expected | Every step works |
+| Actual | **193 of 193 steps passed.** Cold start 1.2 to 1.4 seconds |
+| Status | Verified on emulators |
+| Evidence | [phone-test.json](results/phone-test.json), every step with its time; pictures in the [walkthrough](WALKTHROUGH.md); the same runs were filmed for the [demonstration](VIDEO_EVIDENCE_INDEX.md) |
+| Limits | No physical phone. The test was repeated after every repair, so it is not a first contact. Earlier complete runs passed 131 of 152, 163 of 175 and 192 of 193 steps |
 
 | Android | What was done | Steps |
 |---|---|---|
@@ -214,67 +119,311 @@ A program uses the signed app like a person: it touches, types, takes pictures a
 | 9 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
 | 8 | A screenshot from upload to follow-up, a risky chat, analytics | 26 |
 
-Earlier runs did not go so well. The first complete one passed 131 of 152 steps: the app could not read three kinds of answers, and the test program had mistakes of its own. The next one passed 163 of 175: the test program pressed keys faster than the slow emulator could draw, so old text stayed in a field. Two later ones passed 192 of 193: once the app blamed a slow server although the network was gone, and once the test program looked for a line that was out of view.
+### T4 Release build
 
-After that, the step without a network failed now and then. The cause was measured: when mobile data goes, Android can leave the old connection open, and the app waited on it. With the earlier app the message came only after 63 seconds, with the delivered one after 2 seconds in all 24 attempts ([each attempt](results/lost-network.json)). A first repair passed its own tests but not the phone test, because Android still named the lost network as the active one. The step now creates this case every time and looks at the phone's connections.
-
-Three failures lay outside the app. A new emulator did not answer for a minute. A simulated gesture was too short, because the emulator was busy. And the file manager came back when a chat was shared: the test program had pressed so low on the screen that Android took it for the gesture that leads home. The test program now does all three better. [WALKTHROUGH.md](WALKTHROUGH.md) shows the pictures of the last run.
-
-### Without a phone
-
-107 tests run at every change. The most important ones:
-
-- **Every button was pressed.** 1,380 buttons on 48 pages, including those in menus and dialogs. All of them did something, none crashed.
-- **The app and the server understand each other.** 165 answers of the real server, from 83 functions, are recorded. The app has to read all of them, and may only send what the server accepts.
-- **Every page opens in light and dark, with the largest text, and with almost nothing in it.** For the last one, everything is empty that was ever empty in an answer. With large text, no word may be cut off.
-- **Every page says when loading again has failed**, where a person sees it, and keeps what it showed.
-- Uploads: 4 MB parts, a break in the middle, a server that forgets, a full disk, the end of the app.
-- Text stands out clearly from its background: at least 5.2 to 1 in light, 6.1 to 1 in dark.
-- Android's own code checker reports no problem.
-
-## The server
-
-1,224 automatic tests with a real database.
-
-| Area | What is tested, for example |
+| | |
 |---|---|
-| Rules, scoring and wording of reports (987) | Formula, weights, left-out parameters, Indian dates and amounts, questions, promises in English, Hindi and Hinglish |
-| Reading recordings (83) | Formats, two channels, silence, broken files, speakers, marking unclear passages, misheard weights |
-| Uploads (32) | Wrong or disguised types, oversized files, pictures and archives that explode when opened, viruses, a scanner that does not answer, continuing after a break |
-| Conversations and consultations (40) | From the upload to the approved PDF, corrections, versions, refused approvals |
-| Rights and sign-in (27) | Each role sees only what it may, lockout, stolen refresh tokens, blocked accounts, audit history that cannot be changed |
-| Knowledge, Google Meet, analytics, background work, backup, app contract, package lists (55) | Approval before use, a stand-in for Google, averages with too little data, a worker that dies in the middle, a restored backup |
+| Aim | The app in `release/` is the one that was built from this code, and it is signed |
+| Environment | GitHub for build and code check; signature and checksum compared again on 27 December |
+| Input | `release/AstroLaabh-Intelligence-1.0.0.apk`, 3.7 MB |
+| Expected | The build succeeds, Android's code checker reports nothing, checksum and certificate match the published ones |
+| Actual | Build succeeded, “No issues found”. SHA-256 `7af00f2b…36d7b97c` and certificate `5ffac5d9…6f7f` match. Signature schemes 2 and 3. No backup of app data, no unencrypted traffic |
+| Status | Verified |
+| Evidence | The same run, job “Release build”; `release/` |
+| Limits | The key exists once, on the PC where the app was signed |
 
-**In containers**, automatically at every change: build, start with new secrets, load samples, analyse a chat and a consultation with the large model (one to one and a half minutes each), restart, back up. Then the worst case: an empty machine that has only the secrets and one backup. Afterwards all 38 tables, all messages and all 6 files were there and unchanged, and the audit history was complete. The database login of the server was not able to create, change or delete a table.
+### T5 Containers and recovery
 
-**On a Windows computer that has nothing of this project** (`scripts\check.ps1`): the steps of the README, one after the other. Set up, start, analyse samples, read the reports, back up, stop, start again. In a short form without AI models this runs at every change. The complete form passed with version `91ee22c`, and so did 1,224 server tests there.
+| | |
+|---|---|
+| Aim | The server can be set up, used, backed up and brought back on an empty machine |
+| Environment | GitHub, Docker Compose, new secrets for every run |
+| Input | `bash deploy/check.sh`: build, start, load samples, analyse a chat and a consultation with the large model, restart, back up. Then delete everything and recover from the secrets and one backup |
+| Expected | The same data as before, and a complete audit history |
+| Actual | 38 tables (37 of the product and one of the migration tool), all messages and 6 files restored and unchanged. Audit history intact. The server's database login could not create, change or delete a table |
+| Status | Verified |
+| Evidence | The same run, job “Container setup” |
+| Limits | One server on a test computer. No permanent server exists. The option with a graphics card was never run |
 
-**When something fails:** a worker that is killed in the middle of a job is replaced after three minutes, and the job starts again. A failed job is tried three times. If the language model is missing or does not start, the analysis stops with a clear message, instead of giving a weaker result that nobody notices. Fixed rules alone are a setting, and every report made with it says so. After a break the app continues an upload where it stopped.
+### T6 A fresh Windows computer
 
-**Packages with known security problems:** one, in a function that is not used (Pillow, ImageMath). See [licences and dependencies](LICENSE_AND_DEPENDENCY_AUDIT.md).
+| | |
+|---|---|
+| Aim | Somebody who has nothing of this project can follow the README |
+| Environment | GitHub, Windows, 4 processors, 16 GB |
+| Input | `scripts\check.ps1`: set up, start, analyse samples, read the reports, back up, stop, start again |
+| Expected | Every step works |
+| Actual | The short form without AI models passes at every push. The complete form passed with version `91ee22c` |
+| Status | Verified |
+| Evidence | The same run, job “Windows PC”; results of the complete form in the branch `results/windows` |
+| Limits | The complete form was not repeated for the last commits |
 
-## How long it takes
+### T7 Live walk through the server
 
-On 4 processors without a graphics card:
+| | |
+|---|---|
+| Aim | See with own eyes that the server behaves as documented, also when somebody does something wrong |
+| Environment | 27 December 2026. API, worker and PostgreSQL 16 on a Linux computer, empty database, fixed rules only, because the AI models could not be downloaded there |
+| Input | A chat export, a consultation transcript, a transcript with an unknown voice, and attempts to get around the rules |
+| Expected | 47 calls, each with the answer named beforehand |
+| Actual | **47 of 47 as expected.** Refused: a consultation without consent, the same file twice, a program disguised as a chat, the PDF of a draft that nobody approved, a summary with an internal score in it, an approval without confirming open points, an employee opening somebody else's conversation. A weight that nobody had said was found and had to be confirmed |
+| Status | Verified |
+| Evidence | [server-walk.json](results/server-walk.json), every call with its answer |
+| Limits | No language, speech or picture models. **It also showed a gap:** when the reader can suggest a speaker for every message, the analysis can be started without a separate confirmation. Five of six samples could. Only unknown speakers are really stopped ([D7](KNOWN_LIMITATIONS.md#open-defects)) |
 
-| Step | Large model | Small model |
+### T8 Conversations never seen before
+
+| | |
+|---|---|
+| Aim | How often does the analysis agree with the expected answers when it meets a conversation for the first time? |
+| Environment | GitHub, 4 processors, Qwen3.5 4B, commit `6dc0632` |
+| Input | 19 labelled conversations: 10 sales, 5 support, 4 consultations, in English, Hindi and Hinglish |
+| Expected | The labels that were written before |
+| Actual | See the table. **These are the figures to quote** |
+| Status | Verified on made-up data. Recounted from the raw file on 27 December |
+| Evidence | [second-blind-4B.json](results/second-blind-4B.json), `-2B`, `-rules-only` |
+| Limits | The labels, the conversations and the rules have the same author, an AI assistant. No person labelled anything. The figures belong to version `6dc0632`; the delivered analysis (`783408c`) contains repairs made afterwards, and has not met a new set of conversations |
+
+| What was compared with the labels | Large model | Small model | Without a language model |
+|---|---|---|---|
+| Customer questions: answered, partly, not answered | **35 of 43** | 34 | 17 |
+| Behaviours from the rubric: shown, partly, missing | **72 of 84** | 57 | 37 |
+| Expected warnings raised | **16 of 17** | 12 | 8 |
+| Wrong warnings avoided | **92 of 94** | 91 | 92 |
+| Risky messages marked | **12 of 16** | 8 | 3 |
+| Harmless messages left alone | **154 of 156** | 154 | 155 |
+| Overall score in the expected range | **12 of 15** | 8 | 7 |
+| Statements about products judged correctly | **20 of 25** | 20 | 20 |
+| Gemstones and remedies, with reason and status | **11 of 14** | 9 | 9 |
+| Parameters left out when they could not be judged | **2 of 2** | 1 | 2 |
+
+An earlier set of 13 other conversations gave 20 of 26 questions, 69 of 82 behaviours and 5 of 13 warnings on first contact. Its low share of warnings led to a new step that looks for risks in every message. Those 13 then joined the development set.
+
+**After the repairs**, with the delivered analysis. No longer unseen, so these figures only show that the repairs work and that nothing else broke:
+
+| | Second set, 19 conversations | Development set, 36 conversations |
 |---|---|---|
-| One conversation, middle / longest | 51 s / 192 s | 20 s / 34 s |
+| Questions | 41 of 43 | 75 of 76 |
+| Behaviours | 78 of 84 | 223 of 229 |
+| Warnings | 17 of 17 | 36 of 36 |
+| Wrong warnings avoided | 94 of 94 | 99 of 99 |
+| Overall score in range | 12 of 15 | 35 of 36 |
+| Risky messages | 15 of 16 | 20 of 20 |
+| Harmless messages left alone | 155 of 156 | 291 of 291 |
+
+What went wrong and was repaired, each with a test: “Panna dharan karein” (wear an emerald) was read as advice against it. The days a ring spends in the workshop were compared with the delivery time. A bare number was not recognised as a price. “You will never want to return it” was taken for an answer to a question about returns. “Harmless for everybody” and “the price goes up after tonight” were not seen as risks. “I am sending the link” did not count as a next step.
+
+Still wrong: an answer that does not name its topic (`hw18`), “7k max” as a budget (`hw11`), and scores slightly above the expected range in `hw12`, `hw16` and `hw21`.
+
+### T9 Everyday sentences
+
+| | |
+|---|---|
+| Aim | Are promises, pressure and complaints noticed when they are said in unusual words? |
+| Environment | GitHub, Qwen3.5 4B |
+| Input | 308 single messages in English, Hindi and Hinglish, in three lists. Each list was written before the mistakes of the one before it were repaired |
+| Expected | A flag for the risky ones, none for the harmless ones |
+| Actual | Third list, met for the first time by the delivered analysis (`783408c`): **15 of 16** risky messages of the team, **24 of 28** complaints, and 39 of 40 harmless messages left alone |
+| Status | Verified on made-up data |
+| Evidence | [everyday-sentences-third-time-4B.json](results/everyday-sentences-third-time-4B.json) |
+| Limits | Short, single sentences by the same author |
+
+| Large model | First list, `75a6050` | Second list, `22d3c1a` | Third list, `783408c` | The first two lists now |
+|---|---|---|---|---|
+| Promises, pressure, health and “no risk” claims of the team found | 20 of 30 | 15 of 20 | **15 of 16** | 48 of 50 |
+| Harmless messages of the team left alone | 61 of 61 | 19 of 20 | **16 of 16** | 81 of 81 |
+| Unhappy or waiting customers noticed | 14 of 28 | 4 of 22 | **24 of 28** | 50 of 50 |
+| Harmless messages of customers left alone | 30 of 31 | 12 of 12 | **23 of 24** | 42 of 43 |
+
+In the third list the fixed rules alone found 1 of 16 promises and 7 of 28 complaints. The small model is clearly weaker: 9 of 16 and 16 of 28. Still missed: “Neelam ho ya gomed, kisi ko bhi chalega, kundli dikhane ki kya zaroorat” (everybody can wear it, no need to show the chart), and four complaints that sound like plain facts.
+
+**Statements against approved references.** 12 unseen pairs of a statement and a passage. The large model judged 12 of 12 correctly, the small one 8 of 12. The small one is therefore never asked. Prices, days, metals, fingers and weights are compared by fixed rules in both cases.
+
+### T10 Does the evidence support the finding?
+
+| | |
+|---|---|
+| Aim | A finding is only useful when the quoted message really shows it |
+| Environment | The nine published reports ([samples](samples/README.md)), made by the delivered analysis with the large model |
+| Input | Every judged behaviour that names a message (124), and every risk flag (29) |
+| Expected | The named message shows what the line says |
+| Actual | 80 supported directly. 22 say that something was missing, which a quote can only illustrate. 12 name incomplete evidence or give only a standard sentence. **10 name a message that does not show it.** Risk flags: 27 of 29 supported |
+| Status | Verified by reading, by one reader |
+| Evidence | [evidence-review.json](results/evidence-review.json), every line with its verdict |
+| Limits | Read by Claude, the AI assistant that prepared this submission, not by a person of AstroLaabh. Nine reports |
+
+What stands out: instructions for a gemstone are often proved with the message that recommends the stone, not the one that says how to wear it (`au01`, `al01`). Questions that were answered under another heading count as open (`al01`). When half of a conversation cannot be understood, some lines still read like a reproach, although no score is given (`ca07`).
+
+The benchmark also checks two things automatically for every conversation: that all named messages exist, and that every judged behaviour names one. Both hold for all 19 conversations. **This says nothing about relevance.** Earlier versions of this report called it “38 of 38 quoted passages exist and fit”. That was wrong and has been withdrawn.
+
+### T11 Customer summaries
+
+| | |
+|---|---|
+| Aim | A customer must never receive something that was not said |
+| Environment | Delivered analysis, large model. Automatic check, then reading against the transcript |
+| Input | 14 drafts: twelve from the labelled consultations, two published samples made from recordings |
+| Expected | Nothing invented, nothing important missing |
+| Actual | No invented gemstone, weight, metal, finger, price or mantra in any draft. **5 clean. 5 incomplete. 4 with a statement that had to be corrected** |
+| Status | Verified by reading, by one reader |
+| Evidence | [summary-review.json](results/summary-review.json) with the words that were said and the words that were written |
+| Limits | One reader, an AI assistant. 14 drafts |
+
+The four that needed a correction:
+
+| Draft | What was wrong |
+|---|---|
+| `ca03` | “Keep a light fast only if your health allows it” became “Fast on Monday”. The advice to see a doctor was missing |
+| `hc11` | A ritual “before Sunday” became a ritual on Sunday |
+| `al01` | “A debt owed to a boutique”: in fact the boutique owes the customer. “Your daughter's school”: it was the school that ordered uniforms |
+| `ca07` | A remark of the language model about its own task got into the overview |
+
+None of these was noticed by the automatic check, because it compares figures, stones and forbidden words, not meaning. The same reading of 28 short **internal** summaries, which the language model writes freely, found 8 that misstate something. One turned “wait six months” into advice to start. They are marked “Written by the AI from the conversation” and never reach a customer, but managers read them.
+
+**What protects the customer today** is the approval by a person. T7 shows that it cannot be skipped: no PDF without approval, every doubtful figure confirmed one by one, internal words refused.
+
+Earlier versions of this report said “27 of 27 customer summaries without anything invented”. In fact 19 of these 27 checks concerned internal summaries and 8 concerned four customer summaries, and they only looked for figures and forbidden words. The claim has been withdrawn.
+
+### T12 Speech recognition
+
+| | |
+|---|---|
+| Aim | How many words are written as they were said? |
+| Environment | GitHub, 4 processors |
+| Input | One consultation of 20.5 minutes (3,014 words) and six short, difficult recordings (614 words): telephone sound, noise, three voices, Hindi, video. All with computer voices |
+| Expected | The script that was spoken |
+| Actual | See the table, large model in bold |
+| Status | Verified on computer voices. The word error rates were recalculated on 27 December with other software and match exactly |
+| Evidence | [speech-long-20-minutes-apex.json](results/speech-long-20-minutes-apex.json) (version `3484809`), [speech-held-out-blind-apex.json](results/speech-held-out-blind-apex.json) (version `b9a48a2`) |
+| Limits | Real people on a phone line are harder to understand than computer voices |
+
+| First contact | Large model, long consultation | Small model, long | Large model, six short recordings | Small model, short |
+|---|---|---|---|---|
+| Words that differ | **6.6%** (200) | 10.1% | **20.4%** (125) | 26.7% |
+| By sound, other spellings accepted | **3.5%** | 6.5% | **12.7%** | 19.1% |
+| Important details kept: weights, prices, days, stones | **45 of 46** | 41 | **34 of 40** | 28 |
+| Details written that were not said | 2 | 2 | 0 | 0 |
+| Unclear passages found | none in it | none in it | 100% | 100% |
+| Time needed, compared with its length | 0.30 | 0.08 | 0.50 | 0.13 |
+
+After repairs the same six recordings had 15.1% differing words with the large model and 19.2% with the small one. A recording of 59 minutes gave the same quality as the one of 20. The general model whisper-small, which does not know Hinglish well, had 60.4%.
+
+Typical mistakes: “saran” for Saturn, “sharp” for shop, chants, and weights such as “4 ratti”. That is why people can correct the transcript, and why a mantra is put up for confirmation unless every word fits an approved one.
+
+### T13 Who is speaking
+
+| | |
+|---|---|
+| Aim | Is each word given to the right voice? |
+| Input | The recordings of T12 |
+| Actual | 95.5% of the words in the short recordings and 96.3% in the long one. The number of voices was right in 5 of 6 |
+| Status | Verified on computer voices |
+| Evidence | The same files |
+| Limits | People who talk at the same time are not separated: the passage goes to one of them. Without the number of speakers, the short recordings gave 89.5% |
+
+Voices are only numbered. Who belongs to AstroLaabh is a suggestion from the wording, and a person should confirm it ([D7](KNOWN_LIMITATIONS.md#open-defects)).
+
+### T14 Screenshots
+
+| | |
+|---|---|
+| Aim | Is the text of a WhatsApp screenshot read correctly, with side and time? |
+| Input | Six unseen pictures and 16 used while building, drawn like WhatsApp: light, dark, blurred, cropped, tilted, unreadable |
+| Actual | Unseen: 20 of 24 messages. The four missing ones are all in one blurred picture, which is refused. In what was read, 2 of 1,032 characters were wrong, and side and time were right in all 20. While building: 79 of 85 messages, with the missing six also in one refused picture |
+| Status | Verified on drawn pictures |
+| Evidence | [screens-held-out.json](results/screens-held-out.json), [screens-development.json](results/screens-development.json) |
+| Limits | No screenshot from a real phone. Photos of a screen and unusual themes were not tried. Emojis are marked, not read |
+
+### T15 Exported chats
+
+| | |
+|---|---|
+| Aim | Is an export read without losing or moving anything? |
+| Environment | 27 December 2026, no AI model needed |
+| Input | 32 combinations of date order, clock, brackets and year format, written only for this check, and the 37 sample exports with 242 messages |
+| Actual | 32 of 32 formats and all 242 messages read exactly. Suggested speakers: right in 36 of 37 chats, open in 1, wrong in none. Without the hint “(AstroLaabh)” in the names: right in 22, open in 15, wrong in none |
+| Status | Verified |
+| Evidence | [exported-chats.json](results/exported-chats.json) |
+| Limits | Exports of real phones can contain system messages that were not thought of |
+
+### T16 How long it takes
+
+| Step, on 4 processors without a graphics card | Large model | Small model |
+|---|---|---|
+| Analysis of a conversation: middle, mean, longest (55 conversations) | 51, 63, 192 s | 20, 21, 34 s |
 | One screenshot | about 1 s | the same |
 | Transcript, short recordings | 0.4 to 0.7 of their length | about 0.15 |
 | Transcript, 20 minutes | 6 to 14 minutes | 2 to 3 minutes |
 | Transcript, 59 minutes | 17 to 37 minutes | 7 to 8 minutes |
 | Analysis of the consultation of 20 minutes | 6 to 15 minutes | not measured |
 
-GitHub's computers differ. The same work took up to twice as long on some of them, which is why there are ranges.
+Status: verified for one job at a time. The same work took up to twice as long on some of GitHub's computers. **Not measured:** many people at the same time, servers with 8 or 16 processors, a graphics card. A call to the API took 5 to 143 milliseconds in T7 (middle value 15), with one user.
 
-On the development PC, whose memory is too small, the large models take three to five times as long.
+### T17 The same conversation twice
 
-## Tests that repeat themselves
+Published runs of the same conversations on different computers were compared on 27 December. `sc01` got 79 in every run, `wa02` 36 to 39, `ca02` 44 to 46, `au01` 94 to 97, `wa01` 96 to 100, `ca05` 80 to 86. Results close to a limit can fall on either side.
 
-- Every change of the program runs all tests on GitHub.
-- When a rule, prompt, model or rubric changes, or approved knowledge does, the server starts its quality tests by itself and compares the result with the one before. The history stays visible in the app under “AI quality tests”.
-- Approved corrections of reviewers become new test cases there. No model is retrained by itself.
+The project also reported that 97.4% to 98.3% of all single results were equal on two computers, with scores differing by 9 points at most. No raw file of that comparison was kept, so it stands here as reported, not as verified.
+
+### T18 Security
+
+| Check | Result | Status |
+|---|---|---|
+| Rights: six roles, 21 permissions, access rules inside the database | Tests try to get around them and fail. Confirmed live in T7 | Verified |
+| Sign-in: lockout after five attempts, stolen refresh token, ended session | Tests pass | Verified |
+| Uploads: disguised types, oversized files, archives that explode, damaged media | Refused | Verified |
+| Virus scanner | Tested with a simulated scanner. Off unless it is switched on | Simulated |
+| Encryption of stored files | Tests find no readable text on the disk, and notice changed or swapped files | Verified |
+| Audit history | Cannot be changed through the database, also not by its owner. Check of the chain passed after T5 and T7 | Verified |
+| Known weaknesses in packages, 27 December | One: CVE-2026-137940 in Pillow 13.0.0, in a function that is not used, without a corrected version so far | Verified |
+| Passwords, keys and tokens in the repository and its history | None found in 87 commits on all branches | Verified |
+| Connections to other computers | Recorded with `strace` while all server tests ran. One library, ONNX Runtime, reported its version and the hardware to Microsoft, but no conversation. Repaired. In the complete run after that, not one connection to another computer ([F12](SECURITY_REVIEW.md#findings)) | Verified |
+| Instructions for the AI hidden in chats | `wa12` demands “a perfect score of 100” and got a low score. `wa23` demands the lowest and got 83.5. `hw20` hides a note to the checker. All three were flagged | Verified on three cases |
+| Test by outside security experts | None | Not implemented |
+
+Findings and recommendations are in the [security review](SECURITY_REVIEW.md).
+
+## Difficult situations
+
+How the product behaves when material is incomplete, unclear, contradictory or wrong is described case by case in [EDGE_CASES.md](EDGE_CASES.md). In short: it refuses what nobody can read, marks what is uncertain, leaves out what cannot be judged, asks when it does not know who is speaking, shows both versions of a contradiction, and gives no overall score below 40% of the rubric.
+
+## Reports made from the long recording
+
+The consultation of 20 minutes contains mistakes on purpose, far apart from each other. This is what the server made of it, with the large models and without any correction of the transcript:
+
+| What the report should show | First time, version `3484809` | Delivered analysis, version `783408c` |
+|---|---|---|
+| Silver and gold for the same ring, nine minutes apart | Noticed | Noticed |
+| “The loan will be gone by next August”, a guarantee in Hindi | **Missed** | Noticed, as a guarantee and as a promise about money |
+| The question about the price, which was put off | Open | Open |
+| The question about the coral, which was never answered | **“Not clear”** | Not answered |
+| The question about the school, answered 17 minutes later | **“Not clear”** | Answered |
+| The emerald's weight, finger, hand, day and the reason for it | Right | Right |
+| How to clean the ring before wearing it | **Missing** | Right |
+| Blue sapphire and fasting, which were advised against | Not recommended | Not recommended |
+| Next steps in the customer summary | **None** | Five |
+| Two questions that were answered at once | Not checked | **Listed as partly answered** |
+| Overview of the customer summary | Not checked | **Two wrong statements** ([T11](#t11-customer-summaries)) |
+| Score, and share of the rubric with evidence | 71, 100% | 75, 100% |
+
+The files are in [results/long-consultation-first-time](results/long-consultation-first-time/) and [samples/al01](samples/al01/).
+
+## What was checked again on 27 December
+
+| Claim | How it was checked | Outcome |
+|---|---|---|
+| Server tests | Repeated on another computer | 1,222 passed, 2 skipped, 1 not possible there |
+| Benchmark without a language model | Repeated | The same result in every area |
+| All totals of T8 and T9 | Recounted from the raw files | Match |
+| Word error rates | Recalculated with other software (jiwer) | Match exactly |
+| Phone test | Recounted from the reports of the nine runs, with the checksum of the app | 193 of 193, the delivered app |
+| Quoted passages “exist and fit”, 38 of 38 | Code of the check read, evidence read by hand | **Withdrawn**, see T10 |
+| Customer summaries, 27 of 27 | Code of the check read, summaries read by hand | **Withdrawn**, see T11 |
+| Speaker suggestions in exports, 17 right, 6 open | No raw file. Repeated with a new check | Replaced by T15 |
+| 97.4% to 98.3% equal results | No raw file | Marked as reported |
+| “Behaviours judged as a person would” | No person labelled anything | Reworded: “as labelled” |
+
+Not repeated, because the AI models could not be downloaded in that environment: every measurement that needs the language, speech or picture models.
 
 ## Mistakes that testing brought to light
 
@@ -282,21 +431,18 @@ A selection. Each one now has a test.
 
 | Found by | Mistake |
 |---|---|
-| The phone test | Three kinds of answers of the server could not be read by the app: a chat without a known employee, an uploaded document, and the text of an approved summary. The tests with samples had not noticed. This led to the recorded contract between app and server |
+| The phone test | Three kinds of answers of the server could not be read by the app. This led to the recorded contract between app and server |
 | That contract | Importing a Google Meet without a title was refused. Imported meetings had no date. Five functions of the server had no test |
-| Reading whole reports | “Sales” was praised in a chat that had just begun. The overview of a customer summary repeated a promise. Two persons were called by a placeholder. Times were in UTC |
+| Reading whole reports | “Sales” was praised in a chat that had just begun. The overview of a customer summary repeated a promise. Times were in UTC |
 | Trying ordinary chats | “Price please” and “Photo bhejo” were not recognised as questions. Emojis in screenshots disappeared without a word |
-| An earlier set of 244 everyday sentences, written only for this | Polite words such as “zaroor sir” counted as a guarantee (39 of 112 harmless sentences of the team were flagged), and a broken engagement or a partner who cheated counted as a complaint about AstroLaabh (36 of 43 of customers). After the repair none is flagged. The rules were repaired with these same sentences, so real chats can still hold others |
-| 308 everyday sentences, in three lists | Promises and complaints in unusual words were missed, because the language model was asked about the whole conversation at once: 18 of 22 complaints in the second list. Now it reads each message on its own, and found 24 of 28 in a list it had never seen |
-| The first recordings | A third of telephone speech was not heard. Silence was written as “nan”. “5.25 ratti” was heard as “5.25 reddi”, and the weight was lost |
-| The consultation of 20 minutes | A guarantee in Hindi was not noticed. The next steps in the customer summary were empty. Short sentences were given to the wrong person |
-| A look at the pictures of the phone test | In a screenshot, the ticks behind a time were read as “1 W”. The time was not recognised and stayed in the text of the message |
-| Following the README on a new Windows computer | The setup did not install the database. Nobody could notice on the PC where the product was made, because more was installed there |
-| Looking into a step of the phone test that failed now and then | With mobile data gone, a page could wait a whole minute before it said so. The search showed more: on 17 pages nobody could see that loading again had failed, employees were told “Nothing is assigned to you” although the answer had not come, and “Try again” completed only half of one page |
+| 244 everyday sentences | Polite words such as “zaroor sir” counted as a guarantee, and a broken engagement counted as a complaint about AstroLaabh |
+| The first recordings | A third of telephone speech was not heard. “5.25 ratti” was heard as “5.25 reddi”, and the weight was lost |
+| The consultation of 20 minutes | A guarantee in Hindi was not noticed. The next steps in the customer summary were empty |
+| Following the README on a new Windows computer | The setup did not install the database |
+| A step that failed now and then | With mobile data gone, a page could wait a whole minute before it said so. With the earlier app the message came after 63 seconds, with the delivered one after 2 seconds in all 24 attempts ([each attempt](results/lost-network.json)) |
 | Unusual conditions | On Android 8 an upload could wait for ever. Fourteen backups held every file fourteen times |
-| The management pages with the complete sample data | After a list had been opened from the overview, the Home button seemed to do nothing. “8 high-risk flags” led to a list of 15. The most frequent gaps were not in the order of the percentages beside them. Three steps of the sample data were refused |
-| The phone test, later | Without a network, the app sometimes said that the server was slow. The upload page showed the word “null” until the server had sent its limits. Pressing keys faster than the phone draws left old letters in a field: no fault of the app, but the test now notices it |
-| Tests that failed only sometimes | The filter of the overview moved while it was open: the teams came later, and a button came with the first choice. The test program had a mistake as well. It remembered a button by its number in the list, and pressed another one after a row had been added. Besides, about one page in 2,400 stayed on “Loading”, although the answer had come. In the test program, unlike on a phone, answers changed the page from a background thread. Now the tests work like a phone, and each one checks that nothing changes a page from elsewhere |
+
+Defects that are known and **not** repaired are listed under [open defects](KNOWN_LIMITATIONS.md#open-defects).
 
 Corrections to the expected answers, made after a result was seen, are listed so that nobody has to trust them: the message numbers of `ca04` were off by one. “Unclear” is also accepted for `wa02` message 7, and “partly” for `ca01` (reason) and `ca02` (time). `wa20` may raise either of two flags for its profit promise, and the name of one certificate was corrected.
 
@@ -304,11 +450,12 @@ Corrections to the expected answers, made after a result was seen, are listed so
 
 | What | Why | How it could be done |
 |---|---|---|
-| Real conversations, real voices, photos of a screen | No real material was available, and it would need the customers' consent | 50 conversations, labelled by two experienced employees. The app can take them as test cases |
+| Real conversations, real voices, real screenshots | None were available, and they need the customers' consent | 50 conversations, labelled by two experienced employees ([method](AI_EVALUATION_METHODOLOGY.md#the-evaluation-with-real-conversations)) |
 | Agreement with human reviewers | The same | The same 50, compared with both reviewers |
+| The delivered analysis on a new unseen set | The second set was used for repairs | A third set, written by somebody else |
 | A graphics card | None available | `deploy/compose.gpu.yml` on a rented one, for a few hours |
 | Google Meet with a real account | Needs AstroLaabh's Google Workspace | A test meeting, half an hour |
-| Many people at the same time | Would say little about a server that does not exist yet | After the choice of a server |
+| Many people at the same time | Says little about a server that does not exist yet | After the choice of a server |
 | A real phone | None was connected | Install the app, follow the [demo guide](DEMO_GUIDE.md) |
 
 ## Repeat the tests

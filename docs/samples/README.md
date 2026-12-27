@@ -23,4 +23,6 @@ Version 1.0.0 (commit `783408c`), language model Qwen/Qwen3.5-4B, in containers 
 - `customer-summary-draft.txt` is the unapproved draft. Before approval there is no PDF. Only `au01` has an approved summary, to show what a customer would get.
 - “No overall score” is a result too: `wa16` is only a greeting, and in `ca07` nobody knows who is speaking.
 
+**What is wrong in them** was read by hand: 10 of 124 findings quote a message that does not show them, 2 of 29 flags are wrong, 3 of the 9 short summaries misstate something (`ca02`, `ca05`, `al01`), and so does the customer draft of `al01`. Each place is listed in [evidence-review.json](../results/evidence-review.json) and [summary-review.json](../results/summary-review.json).
+
 The expected results are in the `.json` files next to the inputs, and the comparison is in the [testing report](../TESTING_REPORT.md). To make these files again: `python -m app.demo export --to <folder>` in `backend`.

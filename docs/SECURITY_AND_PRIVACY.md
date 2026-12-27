@@ -1,27 +1,31 @@
 # Security and privacy
 
-The platform handles private conversations, voices and birth details. This document says what protects them, what was tested, and what AstroLaabh still has to do before real customer data is used.
+The platform handles private conversations, voices and birth details. This document says what protects them, what was tested, and what AstroLaabh still has to do before real customer data is used. The findings of the last review, with their weight and the recommended repair, are in [SECURITY_REVIEW.md](SECURITY_REVIEW.md).
+
+States: **Verified** means tested directly. **Simulated** means tested with a stand-in. **Not implemented** means that nothing exists.
 
 ## Protection measures
 
 | Requirement in the brief | How it is done | State |
 |---|---|---|
-| Secure sign-in | Passwords stored with Argon2id. Five wrong attempts lock an account for 15 minutes. The first password must be changed. | Built, tested |
-| Roles | 21 permissions in six roles, checked by the server on every call. PostgreSQL applies its own access rules underneath. | Built, tested |
-| Sessions | Access token for 15 minutes. Refresh token for 14 days, works once, stored only as a hash. Reuse ends the session. Devices can be signed out one by one, with immediate effect. | Built, tested |
-| Encrypted transport | HTTPS only. The app refuses unencrypted connections. | Built, tested |
-| Encrypted files | AES-256-GCM. Changed, swapped or shortened files are detected when they are read. | Built, tested |
-| Secrets | Only on the server, in a settings file or environment variables. The app contains no keys. Logs and answers never show them. | Built |
-| Request limits | Per person and per address, stricter for sign-in and uploads | Built, tested |
-| Checks on uploads | Size limits, real file type read from the content, limits for unpacked archives, image dimensions and the length of a conversation, safe file names | Built, tested |
-| Virus scanning | Every upload passes a ClamAV server when `ASTRO_CLAMAV_HOST` is set. If it cannot be reached, uploads are refused. | Built, tested with a simulated scanner, not switched on by default |
-| Audit history | Each entry holds the hash of the one before. PostgreSQL refuses changes. Can be checked in the app. | Built, tested |
-| Access log | Who called what and when, with ids only. No message text, search words or tokens. | Built |
-| Storage time | 365 days by default, adjustable. Expired conversations are deleted with files, transcripts and reports. | Built, tested |
-| Backup and recovery | Encrypted backups with checksums, restored into a new empty database | Built, tested |
-| Error monitoring | Rotating log files, `/health`, `/ready`, a state page in the app. No outside service. | Built |
-| Vulnerable packages | Fixed versions with checksums, checked with `pip-audit` | See [LICENSE_AND_DEPENDENCY_AUDIT.md](LICENSE_AND_DEPENDENCY_AUDIT.md) |
-| Human approval | A customer summary can only be exported after approval. The app sends nothing by itself. | Built, tested |
+| Secure sign-in | Passwords stored with Argon2id. Five wrong attempts lock an account for 15 minutes. The first password must be changed. | Verified |
+| Roles | 21 permissions in six roles, checked by the server on every call. PostgreSQL applies its own access rules underneath. | Verified |
+| Sessions | Access token for 15 minutes. Refresh token for 14 days, works once, stored only as a hash. Reuse ends the session. Devices can be signed out one by one, with immediate effect. | Verified |
+| Encrypted transport | HTTPS only. The app refuses unencrypted connections. | Verified |
+| Encrypted files | AES-256-GCM. Changed, swapped or shortened files are detected when they are read. | Verified |
+| Secrets | Only on the server, in a settings file or environment variables. The app contains no keys. Logs and answers never show them. | Implemented, not fully verified |
+| Request limits | Per person and per address, stricter for sign-in and uploads | Verified |
+| Checks on uploads | Size limits, real file type read from the content, limits for unpacked archives, image dimensions and the length of a conversation, safe file names | Verified |
+| Virus scanning | Every upload passes a ClamAV server when `ASTRO_CLAMAV_HOST` is set. If it cannot be reached, uploads are refused. | Simulated. Not switched on by default |
+| Audit history | Each entry holds the hash of the one before. PostgreSQL refuses changes. Can be checked in the app. | Verified |
+| Access log | Who called what and when, with ids only. No message text, search words or tokens. | Implemented, not fully verified |
+| Storage time | 365 days by default, adjustable. Expired conversations are deleted with files, transcripts and reports. | Verified |
+| Backup and recovery | Encrypted backups with checksums, restored into a new empty database | Verified |
+| Error monitoring | Rotating log files, `/health`, `/ready`, a state page in the app. No outside service. | Implemented, not fully verified |
+| Vulnerable packages | Fixed versions with checksums, checked with `pip-audit` at every push | One open finding in a function that is not used, see [LICENSE_AND_DEPENDENCY_AUDIT.md](LICENSE_AND_DEPENDENCY_AUDIT.md) |
+| Second factor at sign-in | – | Not implemented |
+| Outgoing connections blocked | Only for the database and the backup | Partial |
+| Human approval | A customer summary can only be exported after approval. The app sends nothing by itself. | Verified |
 
 ## Who sees what
 
@@ -55,7 +59,7 @@ This confirmation does not replace the customer's consent. AstroLaabh has to ask
 
 Phone numbers that WhatsApp shows instead of a name are masked when a chat is read. Notices on the phone name no customer. The preview in the list of recent apps is hidden, and screenshots can be blocked in the settings.
 
-No conversation leaves the server. The only optional outside connection is Google Meet and Drive, which an administrator has to set up and connect.
+The program sends no conversation to anybody. The only outside connection in its code is Google Meet and Drive, which an administrator has to set up and connect, and which only fetches finished meetings. One library, ONNX Runtime, reports technical data to its maker by default. This is switched off ([F12](SECURITY_REVIEW.md#findings)). The network does not enforce this: the API and the worker could reach the internet ([F5](SECURITY_REVIEW.md#findings)).
 
 ## Deleting
 
@@ -67,7 +71,7 @@ Uploaded text is treated as data. It is marked as such for the language model, w
 
 ## Before real customer data is used
 
-1. **Legal check.** India's Digital Personal Data Protection Rules were notified in November 2025. Most duties, among them notice, security measures and reporting of breaches, apply from May 2027 ([overview](https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html), [SCC Online](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/)). A lawyer should confirm the consent text, the storage time and the privacy notice. This document is not legal advice.
+1. **Legal check.** India's Digital Personal Data Protection Rules were notified in November 2025. Most duties, among them notice, security measures and reporting of breaches, apply from mid-May 2027 (sources name 13 or 14 May) ([overview](https://www.india-briefing.com/news/dpdp-rules-2025-india-data-protection-law-compliance-40769.html), [SCC Online](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/)). A lawyer should confirm the consent text, the storage time and the privacy notice. This document is not legal advice.
 2. **Server.** Use a certificate from a public authority, an encrypted disk, and a firewall that opens port 443 only. See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md).
 3. **Keys.** Keep a copy of `ASTRO_STORAGE_KEY` in a separate safe place. Without it, neither files nor backups can be opened.
 4. **Virus scanner.** Switch ClamAV on.

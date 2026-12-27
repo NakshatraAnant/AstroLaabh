@@ -1,0 +1,42 @@
+{
+ "about": {
+  "what": "Reading exported chats: a new check with formats written only for it, and the 37 sample exports read again",
+  "when": "27 December 2026",
+  "version": "f7bbbb7",
+  "by": "Claude, the AI assistant that prepared the submission",
+  "models": "none are used in this step"
+ },
+ "formats": {
+  "what": "date order (day or month first), 12 or 24 hours, AM or am or narrow space, with and without brackets, two or four digits for the year; each with a message over two lines and a colon in the text",
+  "read_exactly": 32,
+  "of": 32,
+  "read_exactly_means": "speaker, text, order, date and minute of all messages"
+ },
+ "samples": {
+  "exports": 37,
+  "messages": 242,
+  "text_identical": 240,
+  "the_other_two": "wa15: \"<Media omitted>\" and \"This message was deleted\" are shown as [photo, video or file not included in export] and [deleted message], as intended"
+ },
+ "who_is_who": {
+  "names_as_in_the_samples": {
+   "speakers": 73,
+   "right": 72,
+   "left_open": 1,
+   "wrong": 0,
+   "note": "easy: the team members are called \"(AstroLaabh)\" in the samples"
+  },
+  "without_that_hint": {
+   "conversations": 37,
+   "right": 22,
+   "left_open": 15,
+   "wrong": 0
+  },
+  "transcripts_vtt": {
+   "conversations": 18,
+   "right": 14,
+   "left_open": 4,
+   "wrong": 0
+  }
+ }
+}

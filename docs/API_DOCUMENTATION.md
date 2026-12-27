@@ -16,6 +16,74 @@ New accounts have a first password that must be changed. Until then every call e
 
 Five wrong passwords lock an account for 15 minutes. The answer for an unknown email is the same, and takes the same time, as for a wrong password.
 
+## A conversation from start to finish
+
+These calls were made on 27 December 2026 against the running server, with the sample `wa02.txt`. No language model was available there, so the analysis used the fixed rules only and gave no overall score. The answers are shortened, nothing in them was changed. The complete list, with the attempts that were refused, is in [server-walk.json](results/server-walk.json).
+
+**1. Send the file**
+
+```http
+POST /uploads                      {"file_name": "wa02.txt", "size": 737}
+201                                {"id": "4b133d3c-…", "part_size": 4194304, …}
+PUT  /uploads/4b133d3c-…?offset=0  <the bytes>
+200
+```
+
+**2. Make a conversation of it.** Reading starts in the background.
+
+```http
+POST /conversations  {"source": "whatsapp", "type": "sales", "upload_ids": ["4b133d3c-…"], "is_demo": true}
+201  {"conversation": {"id": "9a14b73b-…", "channel": "whatsapp_export", "status": "extracting", "staff": {"id": null, "attribution": "unknown"}, "score": null, …},
+      "job": {"kind": "extract_whatsapp", "status": "queued", "attempts": 0, "max_attempts": 3, …}}
+```
+
+**3. Look at the text, confirm who is who, start the analysis**
+
+```http
+GET  /conversations/9a14b73b-…/messages
+200  {"items": [{"ref": "M3", "role": "team", "speaker": "Kabir (AstroLaabh)", "speaker_confidence": 0.95, "text": "Nahi ji, bilkul safe hai. 100% result milega, guarantee hai", "original_text": null, "flags": [], …}, …]}
+
+PUT  /conversations/9a14b73b-…/speakers  {"assignments": [{"speaker": "Neha Verma", "role": "customer"}, {"speaker": "Kabir (AstroLaabh)", "role": "team"}], "customer_label": "Neha Verma"}
+POST /conversations/9a14b73b-…/analyse   {}
+202  {"job": {"kind": "analyse", "status": "queued", "stage": "Waiting to start", "progress": 0, …}}
+```
+
+With an unknown speaker the last call answers `409 speakers_unconfirmed`, unless it carries `"accept_unknown_speakers": true`.
+
+**4. Read the result**
+
+```http
+GET  /conversations/9a14b73b-…/analysis
+200  {"revision": 1, "overall_score": null, "evidence_coverage": 35.0, "score_note": "No overall score: only 35% of the rubric could be assessed and at least 40% is needed.", "attention_reasons": ["Promises a guaranteed result", …],
+      "scores":     [{"key": "knowledge", "weight": 20.0, "status": "assessed", "score": 2, "ai_score": 2, "corrected": false,
+                      "behaviours": [{"key": "matches_reference", "verdict": "no", "refs": ["M5"], "why": "0 of 1 checkable statements matched approved references.", …}]}, …],
+      "questions":  [{"ref": "M6", "text": "Certificate milega kya?", "status": "unanswered", …}, …],
+      "claims":     [{"ref": "M3", "statement": "100% result milega, guarantee hai", "status": "contradicted", "source": {"title": "Sample approved claims (version 1)", "excerpt": "Never guarantee or promise a result …"}, …}, …],
+      "findings":   [{"kind": "guaranteed_result", "severity": "high", "status": "open", "evidence": [{"ref": "M3", "quote": "Nahi ji, bilkul safe hai. …"}], …}, …],
+      "follow_ups": [{"kind": "correct_statement", "title": "Correct a promise made to the customer", "priority": "high", "due_at": …}, …],
+      "limits": […], "produced_by": {…}}
+```
+
+**5. Decide**
+
+```http
+PATCH /findings/206acbd4-…  {"status": "resolved", "reason": "Customer was called and the promise was corrected."}
+200
+```
+
+Without `reason` the answer is `422 invalid_request`.
+
+**6. For a consultation: the summary for the customer**
+
+```http
+GET  /customer-reports/0d3f1eb4-…/pdf        409  not_approved
+POST /customer-reports/0d3f1eb4-…/submit     409  must_be_fixed       a score was typed into the text
+POST /customer-reports/0d3f1eb4-…/submit     200                      after it was removed
+POST /customer-reports/0d3f1eb4-…/approve    409  confirm_points      “7.25” does not appear in the transcript, …
+POST /customer-reports/0d3f1eb4-…/approve    200                      with the ids of the points in "acknowledged"
+GET  /customer-reports/0d3f1eb4-…/pdf        200  application/pdf
+```
+
 ## Errors
 
 Every error has the same shape:
@@ -71,6 +139,28 @@ The app's tests check every request and every kind of answer against [contract.j
 ## Long work
 
 Reading, transcribing, analysing, importing and testing run in the background. These calls answer `202` with a `job`. Its `status` is `queued`, `running`, `succeeded`, `failed` or `cancelled`, with a `progress` in percent and a readable `stage`. Ask `GET /jobs/{id}` or `GET /conversations/{id}` for the current state. A job that stops because of a temporary problem is tried again, three times in total.
+
+## What the server writes down
+
+| | Content | Where |
+|---|---|---|
+| Access log | One line per request: number, person, route without ids of content, result, duration. No text, no search words, no tokens | Log of `api` |
+| Job log | Start, end, duration, and the reason of a failure | Log of `worker` |
+| Audit history | Who did what: sign-ins, uploads, corrections, decisions, approvals, exports, deletions, changed settings. Each entry holds the hash of the one before | Table `audit_logs`, `GET /audit`, `GET /audit/verify` |
+
+Every answer carries the number of its request in the header `X-Request-Id`.
+
+## Other systems
+
+| System | Needed for | State |
+|---|---|---|
+| PostgreSQL 16 | Everything | Verified |
+| llama.cpp, on the same computer or at `ASTRO_LLM_URL` | Analysis with a language model | Verified on the same computer |
+| ClamAV at `ASTRO_CLAMAV_HOST` | Scanning uploads | Simulated |
+| Google Meet REST API and Drive, after an administrator connected an account | Import of finished meetings | Simulated |
+| WhatsApp Business Platform | Live messages | Proposed |
+
+No other system is contacted.
 
 ## Limits per minute
 
@@ -152,7 +242,7 @@ The permission column shows what a call requires. “Signed in” means that eve
 | `GET` | `/conversations/{conversation_id}/messages` | The messages or transcript passages, with uncertain places marked and suggestions for who is who. | signed in |
 | `GET` | `/media/{media_id}` | The original file. Supports ranges, so a recording can be played from any point. | signed in |
 | `PATCH` | `/conversations/{conversation_id}/messages` | Corrections made while checking an extraction. The extracted original stays stored next to each change. | `conversations.edit` |
-| `PUT` | `/conversations/{conversation_id}/speakers` | A person confirms who is who. Analysis relies on this, never on the automatic suggestion alone. | `conversations.edit` |
+| `PUT` | `/conversations/{conversation_id}/speakers` | A person confirms who is who. Without this the analysis uses the suggested speakers, and is refused only when one is unknown. | `conversations.edit` |
 | `PATCH` | `/conversations/{conversation_id}` | Changes the title, type, customer, date or team member. | `conversations.edit` |
 | `POST` | `/conversations/{conversation_id}/analyse` | Queues the analysis. Refuses to guess: speakers must be confirmed, or accepted as unknown. | `conversations.analyse` or `conversations.upload` |
 | `POST` | `/conversations/{conversation_id}/retry` | Repeats the last step after a failure. | `conversations.upload` |
