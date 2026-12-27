@@ -5,7 +5,9 @@ This happened once: the private PostgreSQL for a PC was only in the developers' 
 from __future__ import annotations
 
 import ast
+import os
 import re
+import subprocess
 import sys
 from importlib.metadata import packages_distributions
 from pathlib import Path
@@ -55,3 +57,11 @@ def test_what_is_tested_is_what_gets_installed():
 def test_every_file_with_tests_runs_on_github():
     checks = (ROOT / ".github" / "workflows" / "checks.yml").read_text("utf-8")
     assert [file.name for file in sorted((BACKEND / "tests").glob("test_*.py")) if not re.search(rf"\b{file.name}\b", checks)] == []
+
+
+def test_the_model_runtime_reports_nothing_to_its_maker(tmp_path):
+    """Without the switch in app/__init__.py, ONNX Runtime keeps a device number in the home folder and sends it to Microsoft."""
+    use = "import app, onnxruntime as o; from onnxruntime.datasets import get_example as g; o.InferenceSession(g('sigmoid.onnx'), providers=['CPUExecutionProvider'])"
+    env = {k: v for k, v in os.environ.items() if k != "ORT_DISABLE_TELEMETRY"}
+    subprocess.run([sys.executable, "-c", use], cwd=BACKEND, env=env | dict.fromkeys(("HOME", "XDG_CACHE_HOME", "LOCALAPPDATA"), str(tmp_path)), check=True)
+    assert not list(tmp_path.rglob("*"))
