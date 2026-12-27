@@ -67,4 +67,4 @@ The gates are described in [PRODUCTION_READINESS.md](PRODUCTION_READINESS.md).
 - **Automatic messages to customers.** The approval is the most important protection.
 - **Ranking of employees.** Conversations differ too much for that.
 - **Judging astrology.** There is no reference that could make it right.
-- **Live recording of Google Meet by a bot.** Google is closing the official way on 15 January 2027.
+- **Live recording of Google Meet by a bot of another company.** It is possible, but the consultation would leave the own server. Google's own recording, imported after the meeting, does the same job.

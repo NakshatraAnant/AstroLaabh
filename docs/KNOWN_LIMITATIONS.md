@@ -73,7 +73,7 @@ Found by testing or by the review of 27 December 2026, and not repaired. The ana
 
 ## Google Meet
 
-- **No live recording.** Google is switching off the interface for that on 15 January 2027.
+- **No live recording.** Google is switching off its own interface for that on 15 January 2027. A meeting bot of another company would work, but would send the consultation outside ([comparison](SYSTEM_ARCHITECTURE.md#google-meet)).
 - **The import of finished recordings and transcripts was tested against a copy of Google's interface, not with a real account.** It needs a Google Workspace edition with recording or transcripts, and the host's permission. Details can differ in practice.
 - Uploading a downloaded recording or transcript works without Google.
 

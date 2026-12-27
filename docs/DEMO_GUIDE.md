@@ -103,7 +103,7 @@ With the sample data loaded: “Home” (what needs attention), “More”, then
 | Question | Answer |
 |---|---|
 | Is it live from WhatsApp? | No. Screenshots and exports are uploaded. The official way to connect a number is described in [SYSTEM_ARCHITECTURE.md](SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later) |
-| Does it record Google Meet? | No. Google is closing the interface for that. Finished recordings and transcripts can be imported, which needs a Google Workspace account, or uploaded as files. The import has not been tested with a real Google account |
+| Does it record Google Meet? | No. The recording or transcript of a meeting is uploaded as a file. An import of finished meetings is built, but was tested only against a copy of Google's interface. [What is missing](SYSTEM_ARCHITECTURE.md#google-meet) |
 | Does data go to OpenAI or Google? | No. All models run on this server |
 | How often is it wrong? | On first contact 8 of 43 questions were judged differently from the label, and 4 of 16 risky messages were missed. In 4 of 14 customer drafts a person had to correct a statement. [TESTING_REPORT.md](TESTING_REPORT.md) has all figures |
 | Can the summary go to the customer without reading it? | No. The app demands an approval, and the approval is needed: the automatic check finds figures and stones that nobody said, but not a lost condition |

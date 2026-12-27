@@ -7,7 +7,7 @@ Which part of which film shows what. Both films were watched completely on 27 De
 | Executive preview | 1:06 | The idea in one minute |
 | Product demonstration | 14:05 | The complete work with the app, in nine chapters, with subtitles |
 
-**What was filmed.** The signed Android app on an Android 16 emulator, used by the program of the [phone test](TESTING_REPORT.md#t3-signed-app-on-android), connected to its own server with the real AI models. People, conversations, products, prices and voices are made up. The narrator is a computer voice. Graphics that explain something are marked “Explanatory graphic”. Both play on GitHub in a smaller size (1280 × 720): the preview in the [README](../README.md#watch-it), the demonstration [chapter by chapter](DEMONSTRATION_FILM.md). The files in full size are part of the submission folder.
+**What was filmed.** The signed Android app on an Android 16 emulator, used by the program of the [phone test](TESTING_REPORT.md#t3-signed-app-on-android), connected to its own server with the real AI models. People, conversations, products, prices and voices are made up. The narrator is a computer voice. Graphics that explain something are marked “Explanatory graphic”. Both play on GitHub in a smaller size (1280 × 720): the preview in the [README](../README.md#watch-it), the demonstration [chapter by chapter](DEMONSTRATION_FILM.md). The files in full size are on [Google Drive](https://drive.google.com/drive/folders/1AqYo1R6HRnoq4vBZrNK3OUHDzr4mx6fE?usp=sharing).
 
 ## Correction of 27 December 2026
 

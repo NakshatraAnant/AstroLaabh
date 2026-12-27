@@ -4,7 +4,7 @@ The complete demonstration of 14 minutes, in nine chapters. Each part plays on t
 
 The film shows the signed app on an Android 16 emulator, connected to its own server with the real AI models. People, conversations, products, prices and voices are made up, and the narrator is a computer voice. What each minute proves is listed in the [video evidence index](VIDEO_EVIDENCE_INDEX.md).
 
-These copies are smaller, 1280 × 720. The film in full size, with chapters and subtitles, is part of the submission folder.
+These copies are smaller, 1280 × 720. The film in full size, with chapters and subtitles, is on [Google Drive](https://drive.google.com/drive/folders/1AqYo1R6HRnoq4vBZrNK3OUHDzr4mx6fE?usp=sharing).
 
 | Chapter | Length | What it shows |
 |---|---|---|
