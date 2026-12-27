@@ -237,8 +237,23 @@ Sources: [connecting a WhatsApp Business app number](https://developers.facebook
 
 ## Google Meet
 
-| Route | State |
-|---|---|
-| Upload a Meet recording or transcript | Works |
-| Import finished meetings from Google | Built and tested against example answers. Needs AstroLaabh's Google Cloud project and a Workspace plan with recording or transcripts before it can be tested for real. |
-| Capture a running meeting | Not available. Google shuts down its interface for this, the Meet Media API, on 15 January 2027 ([release notes](https://developers.google.com/workspace/meet/release-notes)). |
+**The product does not capture a running meeting.** That needs a Google Workspace account that may record, which was not available, or a meeting bot of another company, which was ruled out for privacy. So the fallback that the assignment allows is shown: a transcript and recordings of made-up consultations, uploaded by hand. From the upload on, everything really runs.
+
+### From the meeting to the report
+
+| Step | The fallback, as shown | With AstroLaabh's Google account, not tried yet |
+|---|---|---|
+| Consent | Whoever uploads confirms that everybody agreed. Until then the upload stays locked | The same before each import |
+| Capture | The host records in Meet and downloads the recording or the transcript | The app lists finished meetings and fetches the recording or the transcript through Google's Meet REST API |
+| Transcript | Whisper on the own server, or Google's transcript as VTT, SRT, TXT or DOCX | The same |
+| Speakers | Voices are numbered, and a person says who is who | Names and times come with Google's transcript |
+| Analysis, reports, approval | The same steps as for every conversation | The same |
+| State | **Verified**, with made-up material | **Simulated**, tested against a copy of Google's interface |
+
+### What a capture without manual upload still needs
+
+| Way | What is missing | Assessment |
+|---|---|---|
+| Google's own recording, imported after the meeting | A Workspace edition with recording or transcripts, a Google Cloud project, the approval of the administrator, one test meeting | **Recommended.** The import is built, and the consultation goes from AstroLaabh's Google account straight to its own server |
+| A meeting bot of another company, which joins as a participant | A contract, the consent of everybody, a host who lets it in | Possible, also with a free Google account ([example](https://www.recall.ai/product/meeting-bot-api/google-meet)). Not used, because the whole consultation would go to another company. Its recording could be uploaded like any other |
+| Google's interface for live sound, the Meet Media API | – | Not used. Google switches it off on 15 January 2027 ([release notes](https://developers.google.com/workspace/meet/release-notes)) |

@@ -189,6 +189,6 @@ Only consultations have a customer summary. In sales and support conversations t
 2. “Add”, “Google Meet” lists finished meetings.
 3. Confirm the consent, choose the meeting, import. From there on it is a recording or a transcript like any other.
 
-Until then: download the recording or transcript from Google and upload it as in workflow 8. This works today. A running meeting cannot be recorded.
+Until then: download the recording or transcript from Google and upload it as in workflow 8. This works today. The product does not record a running meeting ([what that needs](SYSTEM_ARCHITECTURE.md#google-meet)).
 
 ![Google Meet](pictures/office-google-meet-the-page-says.png)

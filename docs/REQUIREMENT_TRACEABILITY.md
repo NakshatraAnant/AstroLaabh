@@ -2,7 +2,7 @@
 
 Every requirement of the assignment, what was built for it, what proves it, what is still missing, and the words to use when describing it.
 
-**Sources.** The original assignment PDF was not available when this matrix was revised on 27 December 2026. The requirements are taken from the full summary in the submission brief and from [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md), which was condensed from the PDF earlier. If the PDF words something differently, the PDF counts.
+**Sources.** Compared line by line with the original assignment (PDF, four pages) on 27 December 2026. That added five rows: W19, M5 and R12 to R14. A condensed copy of the assignment is in [PRODUCT_REQUIREMENTS.md](PRODUCT_REQUIREMENTS.md).
 
 ## How to read it
 
@@ -28,13 +28,13 @@ Every requirement of the assignment, what was built for it, what proves it, what
 
 | Part | Requirements | Verified | Not fully verified | Partial | Simulated | Proposed | Not implemented |
 |---|---|---|---|---|---|---|---|
-| Task 1: WhatsApp conversations | 23 | 20 | – | 2 | – | 1 | – |
-| Task 2, route A: Google Meet | 4 | 2 | – | – | 1 | – | 1 |
-| Task 2, route B: recorded calls | 11 | 11 | – | – | – | – | – |
+| Task 1: WhatsApp conversations | 24 | 21 | – | 2 | – | 1 | – |
+| Task 2, route A: Google Meet | 5 | 3 | – | – | 1 | – | 1 |
+| Task 2, route B: recorded calls | 14 | 14 | – | – | – | – | – |
 | Task 2: internal management report | 12 | 11 | – | 1 | – | – | – |
 | Task 2: customer summary | 13 | 10 | 1 | 2 | – | – | – |
 | Submission | 14 | 14 | – | – | – | – | – |
-| **Together** | **77** | **68** | **1** | **5** | **1** | **1** | **1** |
+| **Together** | **82** | **73** | **1** | **5** | **1** | **1** | **1** |
 
 ## Task 1: WhatsApp conversations
 
@@ -63,15 +63,17 @@ Every requirement of the assignment, what was built for it, what proves it, what
 | W16 | Group by employee only when the identity is established | Team member is chosen or confirmed; no ranking, no average below three conversations | Partial | T3; video 6:49; `test_no_average_of_a_person_from_too_few_conversations` | A person recognised only by the name in an export is shown as “not confirmed” but already counts in the figures (D8) | “Grouped by the team member who was chosen. Names recognised in an export should be confirmed first” |
 | W17 | Recommend interventions and follow-ups | Risks with decision and reason, follow-ups with person and date, coaching | Verified | T3, T7; video 4:28, 5:25, 6:57 | None | “Turns findings into tasks” |
 | W18 | Explain a later live connection | WhatsApp Business Platform with an existing number, step by step | Proposed | [Proposal](SYSTEM_ARCHITECTURE.md#live-whatsapp-messages-how-it-could-be-added-later); video 13:07 | Needs Meta's approval, a partner and development | “Designed, not built” |
+| W19 | Evaluators can test new conversations themselves and inspect the result | Any screenshot or exported chat can be added in the app. Text, report card and quotes are open to them | Verified | T3, T6; [setup](../README.md#try-it) | It has to be installed first. There is no public test server | “Can be tested with your own files after the setup” |
 
 ## Task 2, route A: Google Meet
 
 | | Requirement | Product | Status | Evidence | Limitation | Words to use |
 |---|---|---|---|---|---|---|
-| M1 | Capture a live, authorised Meet consultation where possible | None | Not implemented | [Release notes of Google](https://developers.google.com/workspace/meet/release-notes): the Meet Media API ends on 15 January 2027 | Google is closing the only official interface for it | “Not offered, because Google is closing the interface” |
+| M1 | Capture a live, authorised Meet consultation where possible | None. The fallback of the assignment is used instead (M3) | Not implemented | [Google Meet](SYSTEM_ARCHITECTURE.md#google-meet): three ways, and what each one needs | No Workspace account that may record was available. A bot of another company was ruled out, because it would send the consultation outside | “No live capture. Shown with the fallback that the assignment allows” |
 | M2 | Import finished meetings from an authorised account | Recordings and transcripts through the Meet REST API and Drive | Simulated | Five tests in `test_google_meet.py` against a copy of the interface | Never tried with a real account. Needs AstroLaabh's Google Workspace and a Google Cloud project | “Built and tested against a copy of Google's interface, not with a real account” |
 | M3 | Otherwise show the workflow with a recording or transcript | Upload marked as Google Meet, with consent | Verified | T3, T7; sample `ca02`, video 9:06 | A sample transcript, not from a real meeting | “Shown with an uploaded transcript” |
-| M4 | Say what was shown and what is missing | Page “Google Meet” in the app, this matrix, the video | Verified | [Picture](pictures/office-google-meet-the-page-says.png); video 13:17 to 13:30 | None | As M1 and M2 |
+| M4 | Say what was shown and what is missing | Page “Google Meet” in the app, this matrix, the video | Verified | [Picture](pictures/office-google-meet-the-page-says.png); [Google Meet](SYSTEM_ARCHITECTURE.md#google-meet); video 13:17 to 13:30 | None | As M1 and M2 |
+| M5 | Explain how a consultation is captured, transcribed and processed | Step by step, for the fallback and for a real account | Verified | [From the meeting to the report](SYSTEM_ARCHITECTURE.md#from-the-meeting-to-the-report), [recordings](AI_ARCHITECTURE.md#3-recordings) | None | – |
 
 ## Task 2, route B: recorded calls
 
@@ -88,6 +90,9 @@ Every requirement of the assignment, what was built for it, what proves it, what
 | R9 | Evidence with passage and time | Every flag quotes the passage; a touch plays it | Verified | T10; video 8:52 | As W9 for behaviours. All flags of the call reports but one were supported | “Opens the passage and the recording at that moment” |
 | R10 | Unverified claims go to review, not “false” | The same six states as in task 1 | Verified | T3; video 8:58 | None | As W13 |
 | R11 | One reporting workflow for both routes | Meet, recording and transcript run through the same steps | Verified | T7; [architecture](SYSTEM_ARCHITECTURE.md#the-way-of-a-conversation) | None | “One workflow for all sources” |
+| R12 | Evaluators can upload a new recording themselves | Any recording within the limits can be added in the app | Verified | T3, T6; [setup](../README.md#try-it) | As W19 | As W19 |
+| R13 | Adapt the reports to sales and support calls. Consultation details count as not discussed | Calls have their own rubric. Sections that do not apply say “Not discussed”, and there is no customer summary | Verified | `test_sales_call_has_no_customer_summary_and_says_not_discussed`; [support call](samples/ca05/internal-report.pdf) | The app still offers a customer summary for calls and then answers “not found” (D13) | “Reports follow the type of the call” |
+| R14 | Show the upload with at least one existing recording | 15 sample recordings. The film follows one from the upload to the approved PDF | Verified | T12; video 7:12 to 10:26 | Computer voices. No recording of a real call was used | “Shown with recordings made of computer voices” |
 
 ## Task 2: internal management report
 

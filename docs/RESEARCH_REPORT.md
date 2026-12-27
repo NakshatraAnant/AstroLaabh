@@ -91,6 +91,7 @@ E2E Networks publishes prices per hour: an NVIDIA T4 for ₹30 and an L4 for ₹
 
 - The interface for live audio and video (Meet Media API) will be switched off on 15 January 2027 ([release notes](https://developers.google.com/workspace/meet/release-notes)). It was therefore not used.
 - The Meet REST API is not affected. After a meeting, and with the host's permission, it gives the list of participants, recordings and transcripts with names and times ([guide](https://developers.google.com/meet/api/guides/artifacts)). The server has an import for this. It was tested against a copy of the interface, not against Google, because that needs a Google Workspace account of AstroLaabh.
+- Bots of other companies join a meeting as a participant and record it, also without a paid Google account ([example](https://www.recall.ai/product/meeting-bot-api/google-meet), [overview, November 2026](https://www.forasoft.com/blog/article/meeting-bot-api-architecture)). They were not used, because the consultation would go to another company.
 - Without an account, a downloaded recording or transcript can be uploaded.
 
 ## 13. WhatsApp

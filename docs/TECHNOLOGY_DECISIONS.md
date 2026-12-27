@@ -52,7 +52,7 @@ Reasons for the individual models are in [MODEL_SELECTION.md](MODEL_SELECTION.md
 
 | Idea | Why not |
 |---|---|
-| Live recording of Google Meet by a bot | Google is closing the interface in January 2027 |
+| A meeting bot of another company for Google Meet | It works, but the whole consultation would go to that company ([comparison](SYSTEM_ARCHITECTURE.md#google-meet)) |
 | Reading WhatsApp Web automatically | Against WhatsApp's terms |
 | A language model on the phone | Large, slow, and customer data would lie on phones |
 | Letting the model write the customer summary freely | It could add something that nobody said. The summary is assembled from checked parts |
